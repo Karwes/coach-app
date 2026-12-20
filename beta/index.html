@@ -127,8 +127,30 @@ table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6p
 .bub{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 .bub.me{align-self:flex-end;background:var(--acc);color:var(--acctx);border-bottom-right-radius:5px}
 .bub.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:5px}
-.bub img{max-width:180px;max-height:180px;border-radius:10px;display:block;margin-bottom:4px}
+.bub img{max-width:240px;max-height:260px;width:100%;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
 .bub.typing{color:var(--hint)}
+/* чат v26: аватар, время, разделители дней, карточка записи */
+.brow{display:flex;gap:8px;align-items:flex-end;max-width:92%}.brow.me{align-self:flex-end;flex-direction:row-reverse}
+.brow .bub{max-width:100%}
+.ava{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acctx);display:grid;place-items:center;font:800 13px Montserrat,Inter,sans-serif;margin-bottom:16px}
+.bcol{display:flex;flex-direction:column;min-width:0}.brow.me .bcol{align-items:flex-end}
+.btime{font-size:11px;color:var(--hint);margin:3px 6px 0}
+.dsep{align-self:center;font-size:12px;color:var(--hint);background:var(--card);padding:4px 12px;border-radius:999px;margin:6px 0}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--hint);animation:dot 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.fcard{padding:12px 12px 10px;min-width:250px}
+.fc-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.fc-h .sp{flex:1}.fc-h b{color:var(--acc);font-family:Montserrat,Inter,sans-serif}
+.fc-it{display:flex;align-items:center;gap:8px;width:100%;border:0;background:var(--bg2);color:inherit;font:inherit;text-align:left;border-radius:12px;padding:8px 10px;margin-top:5px;cursor:pointer}
+.fc-it .sp{flex:1;min-width:0}.fc-it .nm{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc-it .sm{font-size:12px;color:var(--hint)}
+.fc-it .kc{font-weight:700;white-space:nowrap}.fc-it .ch{color:var(--hint);font-size:18px}
+.fc-it.gone{opacity:.45;text-decoration:line-through;cursor:default}
+.fc-bar{height:8px;border-radius:5px;background:var(--bg2);overflow:hidden;margin:12px 0 6px;position:relative}.fc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;animation:growx .6s ease-out}
+.fc-st{display:flex;justify-content:space-between;gap:8px;font-size:13px}.fc-st .muted{white-space:nowrap}
+.fc-tip{margin-top:9px;padding-top:9px;border-top:1px solid var(--sep);font-size:13px;line-height:1.4}
+.fc-act{display:flex;gap:6px;margin-top:10px}.fc-act button{flex:1;border:0;border-radius:12px;padding:8px 6px;background:var(--bg2);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.fc-act button.dl{color:#FF8A65}
+.qchips button.wt{color:#5EC8FF}.qchips button.tp{color:var(--tx)}
 .bkb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bkb button{border:0;border-radius:14px;padding:7px 11px;background:var(--bg2);color:var(--acc);font:inherit;font-size:13px;cursor:pointer}
 .qchips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:var(--card);border-top:1px solid var(--sep);scrollbar-width:none}.qchips button{flex:none;white-space:nowrap;border:0;border-radius:16px;padding:7px 11px;background:var(--bg2);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
 .inbar{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card)}
@@ -420,8 +442,10 @@ const Demo = (() => {
         const v = view(), left = v.norm.kcal - v.eat.kcal;
         const reply = (a.voice ? '🎙 <i>банан средний</i>\n\n' : '') + `✅ Записал:\n• <b>${name}</b>, 150 г — ${kcal} ккал\n\nСегодня: <b>${v.eat.kcal}</b> из ${v.norm.kcal} ккал\nМожно ещё: <b>${left}</b> ккал`;
         const kb = /греч/.test(name) ? [{ text: '🔄 гречка варёная', id: 1 }] : [];
-        chat.push({ role: 'me', text: a.text || '', photo: !!a.photo, voice: !!a.voice }, { role: 'bot', text: reply, kb });
-        return { reply, kb, today: v };
+        const id = rows[rows.length - 1].id, card = { items: [{ id, name, grams: 150, kcal, p: 12, f: 8, c: 15, est: !!a.photo }], add: { kcal }, day: { kcal: v.eat.kcal, norm: v.norm.kcal }, state: (b => ({ big: b.t, small: b.s || null, tone: { 'st-ok': 'good', 'st-warn': 'warn', 'st-low': 'low', 'st-over': 'over' }[b.cls] || 'neutral' }))(balState(v.eat.kcal, v.norm.kcal, v.burn, { hour: kyivHour(Date.now()) })) };
+        const tip = (a.voice ? '🎙 <i>банан средний</i>\n' : '') + (v.norm.p - v.eat.p > 30 ? `🥩 Белка ещё ${Math.round(v.norm.p - v.eat.p)} г — следующий приём сделай белковым: творог, курица, рыба, яйца.` : '');
+        chat.push({ role: 'me', text: a.text || '', photo: !!a.photo, voice: !!a.voice, at: Date.now() }, { role: 'bot', text: tip, kb, card, at: Date.now() });
+        return { reply: tip, kb, card, today: v };
       }
       if (op === 'fs') { chat.forEach(m => m.kb = []); chat.push({ role: 'bot', text: '✏️ Исправил: гречка → <b>гречка варёная</b>' }); return { today: view(), chat }; }
       if (op === 'chat_clear') { chat.length = 0; return { chat: [] }; }
@@ -812,6 +836,7 @@ async function act(op, args, noRender) {
     S.gam = null; S.prog = null; Platform.haptic('medium');
   } catch (e) { Platform.toast('Не получилось: ' + e.message); }
   if (!noRender) render();
+  if ($('#chat').classList.contains('on')) drawChat();
 }
 
 function settingsView(d) {
@@ -922,25 +947,59 @@ function openChat() { overlay('chat', true); drawChat(); }
 function closeChat() { if (CH.rec) recStop(true); overlay('chat', false); render(); }
 // старые ответы бота могли содержать список команд — в приложении они не нужны, при показе убираем (в базе не трогаем)
 const noCmds = t => String(t || '').replace(/\n*Команды:[\s\S]*$/, '').split('\n').filter(l => !/^\s*\/[a-z_]+\b/.test(l)).join('\n').replace(/ — \/[a-z_]+/g, '').trim();
+const CH_PH = () => { const h = kyivHour(Date.now()) ?? 12;
+  return h >= 5 && h < 11 ? ['овсянка 60 г с бананом', 'кофе с молоком', '2 яйца и тост']
+    : h < 16 ? ['гречка 150 г и курица 150 г', 'тарелка супа', 'овощной салат']
+    : h < 19 ? ['творог 200 г', 'яблоко', 'протеин 30 г']
+    : ['рис 150 г и рыба 150 г', 'кефир 250 мл', 'прошёл за день 9 000 шагов']; };
+const CH_TPL = [['⚖️ Вес', 'вес '], ['🚶 Шаги', 'прошёл шагов: '], ['🏋️ Тренировка', 'был в зале: ']];
+const dayLbl = d => { const t = kyivDay(Date.now()), y = kyivDay(Date.now() - 864e5); return d === t ? 'Сегодня' : d === y ? 'Вчера' : new Date(d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); };
+const TONE_COL = { neutral: 'var(--acc)', good: 'var(--acc)', warn: '#FFD24A', over: '#FF9F43', low: '#5EC8FF' };
+function cardView(m) {
+  const c = m.card, rows = S.data.today?.rows || [], isToday = m.at ? kyivDay(m.at) === kyivDay(Date.now()) : true;
+  const its = c.items.map(it => { const r = rows.find(x => x.id === it.id); return { ...it, ...(r ? { grams: r.grams, kcal: r.kcal } : {}), live: !!r, gone: isToday && !r }; });
+  const sum = its.filter(x => !x.gone).reduce((a, x) => a + (+x.kcal || 0), 0);
+  const d = c.day, st = c.state;
+  const bar = d && d.norm ? `<div class="fc-bar"><i style="width:${Math.min(100, d.kcal / d.norm * 100).toFixed(1)}%;background:${TONE_COL[st?.tone] || 'var(--acc)'}"></i></div>
+      <div class="fc-st"><span><b>${esc(st?.big || '')}</b>${st?.small ? ` <span class="muted">· ${esc(st.small)}</span>` : ''}</span><span class="muted">${N(d.kcal)} / ${N(d.norm)}</span></div>` : '';
+  const anyLive = its.some(x => x.live);
+  return `<div class="bub bot fcard"><div class="fc-h"><span>✅</span><span class="sp">Записал</span><b>+${N(sum)} ккал</b></div>
+    ${its.map(x => `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерно' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? '<span class="ch">›</span>' : ''}</button>`).join('')}
+    ${isToday ? bar : ''}
+    ${m.text ? `<div class="fc-tip">${safeHtml(noCmds(m.text))}</div>` : ''}
+    ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}
+    ${anyLive ? `<div class="fc-act"><button data-again="${its.filter(x => x.live).map(x => x.id).join(',')}">↻ Ещё раз</button><button class="dl" data-undo="${its.filter(x => x.live).map(x => x.id).join(',')}">↩ Отменить</button></div>` : ''}</div>`;
+}
 const kyivDay = at => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev' }).format(new Date(at)); } catch { return ''; } };
 function bubble(m) {
+  const t = m.at ? `<div class="btime">${hm(m.at)}</div>` : '';
+  if (m.role === 'me') return `<div class="brow me"><div class="bcol">${bubble0(m)}${t}</div></div>`;
+  return `<div class="brow"><div class="ava">Т</div><div class="bcol">${m.typing ? '<div class="bub bot"><span class="dots"><i></i><i></i><i></i></span></div>' : m.card ? cardView(m) : bubble0(m)}${t}</div></div>`;
+}
+function bubble0(m) {
   if (m.role === 'me') return `<div class="bub me">${m.img ? `<img src="${m.img}" alt="">` : m.photo ? '📷 фото<br>' : ''}${m.voice ? '🎤 голосовое' : ''}${esc(m.text || '')}</div>`;
   return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function drawChat() {
   const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [];
-  el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><b class="sp" style="text-align:center">Записать</b><button class="back" id="chCat">📒 Продукты</button></div>
-    <div class="msgs" id="msgs">${msgs.map(bubble).join('')}${msgs.some(m => !m.at || kyivDay(m.at) === kyivDay(Date.now())) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
-        <div class="ch-ex">${['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды'].map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
+  el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><div class="sp" style="text-align:center;line-height:1.15"><b>Записать</b><div class="small muted">еда · шаги · вода · вес</div></div><button class="back" id="chCat">📒 Продукты</button></div>
+    <div class="msgs" id="msgs">${msgs.map((m, i) => { const d = m.at ? kyivDay(m.at) : kyivDay(Date.now()), p = i ? (msgs[i - 1].at ? kyivDay(msgs[i - 1].at) : kyivDay(Date.now())) : null; return (d !== p ? `<div class="dsep">${dayLbl(d)}</div>` : '') + bubble(m); }).join('')}${msgs.some(m => !m.at || kyivDay(m.at) === kyivDay(Date.now())) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
+        <div class="ch-ex">${[...CH_PH().slice(0, 2), 'прошёл 9 тысяч шагов', 'выпил 500 мл воды'].map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
         <div class="small muted">📷 фото тарелки или этикетки · 🎤 голосом<br>Без ожидания — «📒 Продукты» и ⭐ избранное.</div></div>`}
-      ${CH.busy ? bubble({ role: 'bot', text: 'Считаю…', typing: true }) : ''}</div>
-    ${favs.length ? `<div class="qchips">${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}</div>` : ''}
+      ${CH.busy ? bubble({ role: 'bot', typing: true }) : ''}</div>
+    <div class="qchips"><button class="wt" id="chW">💧 +250 мл</button>${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}${CH_PH().map(x => `<button class="tp" data-ex="${x}">${x}</button>`).join('')}${CH_TPL.map(([l, x]) => `<button class="tp" data-tpl="${x}">${l}</button>`).join('')}</div>
     <div class="inbar"><button class="ib" id="chPh" aria-label="Фото">📷</button><input type="file" id="chFile" accept="image/*" hidden>
       <textarea id="cin" rows="1" placeholder="Что съел?">${esc(CH.draft)}</textarea>
       <button class="ib ${CH.rec ? 'rec' : 'go'}" id="chGo">${CH.rec ? '■ ' + Math.round((Date.now() - CH.rec.t0) / 1000) : CH.draft.trim() ? '➤' : '🎤'}</button></div>`;
   const box = $('#msgs'); box.scrollTop = box.scrollHeight;
   $('#chBack').onclick = closeChat;
   el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { CH.draft = b.dataset.ex; drawChat(); $('#cin').focus(); });
+  el.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { CH.draft = b.dataset.tpl; drawChat(); const ta = $('#cin'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
+  $('#chW').onclick = async () => { if (CH.busy) return; Platform.haptic(); await act('water', { add: 250 }, true); const w = S.data.today.water;
+    S.data.chat = [...(S.data.chat || []), { role: 'me', text: '💧 +250 мл', at: Date.now() }, { role: 'bot', text: w ? `💧 Вода: <b>${F1(w.ml / 1000)} л</b> из ${F1(w.goal / 1000)} л${w.ml >= w.goal ? ' ✅' : ''}` : '💧 Записал', at: Date.now() }]; drawChat(); };
+  el.querySelectorAll('[data-row]').forEach(b => b.onclick = () => { const r = (S.data.today?.rows || []).find(x => x.id === +b.dataset.row); if (r) openFood(r); else Platform.toast('Эта запись уже изменена или удалена.'); });
+  el.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; for (const id of b.dataset.again.split(',')) await act('again', { id: +id }, true); snack('↻ Записал ещё раз'); drawChat(); });
+  el.querySelectorAll('[data-undo]').forEach(b => b.onclick = async () => { if (!(await Platform.confirm('Убрать эту запись из дневника?'))) return; for (const id of b.dataset.undo.split(',')) await act('food_del', { id: +id }, true); snack('↩ Запись убрана'); drawChat(); });
   $('#chCat').onclick = openCatalog;
   const ta = $('#cin');
   const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
@@ -964,7 +1023,7 @@ function drawChat() {
     const f = S.data.favs[+b.dataset.qf]; Platform.haptic();
     try { const r = await Api.call('fav_use', { i: +b.dataset.qf }); if (r.today) S.data.today = r.today; S.gam = null;
       const left = S.data.today.norm ? S.data.today.norm.kcal - S.data.today.eat.kcal : null;
-      S.data.chat = [...(S.data.chat || []), { role: 'me', text: '⭐ ' + f.name + ', ' + N(f.grams) + ' г' }, { role: 'bot', text: `✅ Записал: <b>${esc(f.name)}</b>, ${N(f.grams)} г — ${N(f.kcal)} ккал${left != null ? `\nМожно ещё: <b>${N(left)}</b> ккал` : ''}` }];
+      S.data.chat = [...(S.data.chat || []), { role: 'me', text: '⭐ ' + f.name + ', ' + N(f.grams) + ' г', at: Date.now() }, { role: 'bot', at: Date.now(), text: `✅ Записал: <b>${esc(f.name)}</b>, ${N(f.grams)} г — ${N(f.kcal)} ккал${left != null ? `\nМожно ещё: <b>${N(left)}</b> ккал` : ''}` }];
     } catch (e) { Platform.toast('Не получилось: ' + e.message); }
     drawChat();
   });
@@ -977,11 +1036,12 @@ function drawChat() {
 }
 async function chatSend(payload, me) {
   CH.busy = true;
+  me.at = me.at || Date.now();
   S.data.chat = [...(S.data.chat || []), me];
   drawChat();
   try {
     const r = await Api.call('say', payload);
-    S.data.chat.push({ role: 'bot', text: r.reply, kb: r.kb || [] });
+    S.data.chat.push({ role: 'bot', text: r.reply, kb: r.kb || [], card: r.card || undefined, at: Date.now() });
     if (r.today) S.data.today = r.today;
     S.gam = null; S.prog = null; Platform.haptic('medium');
   } catch (e) { S.data.chat.push({ role: 'bot', text: 'Не получилось отправить (' + esc(e.message) + '). Проверь интернет и попробуй ещё раз.' }); }

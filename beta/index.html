@@ -11,7 +11,7 @@
   --tx:var(--tg-theme-text-color,#16181d);--hint:var(--tg-theme-hint-color,#8a8f98);
   --acc:var(--tg-theme-button-color,#2f7cf6);--acctx:var(--tg-theme-button-text-color,#fff);
   --card:var(--tg-theme-section-bg-color,var(--bg));--sep:color-mix(in srgb,var(--hint) 22%,transparent);
-  --good:#2fa36b;--warn:#e08a16;--bad:#d9473f;
+  --good:#2fa36b;--warn:#e0a316;--bad:#d9473f;--over:#f08a24;
   --p:#3d7be0;--f:#d99a17;--c:#2fa36b;
 }
 @media (prefers-color-scheme:dark){:root:not(.tg){--bg:#17181c;--bg2:#0f1013;--tx:#eceef2;--hint:#8d939c;--card:#1f2127}}
@@ -92,7 +92,8 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
 .bal .e{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
 .bal .m{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--tx);opacity:.6}
 .bal .ml{position:absolute;top:21px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
-.bstate{font-size:17px;font-weight:600;line-height:1.3}.bsub{font-size:14px;color:var(--hint);margin-top:4px;line-height:1.35}
+.bstate{font-size:19px;font-weight:700;line-height:1.3}.st-neu{color:var(--text)}.st-low{color:#3b82f6}.st-over{color:#f08a24}
+.pline{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0 2px;color:var(--hint)}.pline .pbar{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden}.pline .pbar i{display:block;height:100%;background:#e0567a;border-radius:3px}.pline b{color:var(--text)}.bsub{font-size:14px;color:var(--hint);margin-top:4px;line-height:1.35}
 .b3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center}.b3 div{background:var(--bg2);border-radius:12px;padding:8px 4px}.b3 b{display:block;font-size:17px}.b3 span{font-size:11px;color:var(--hint)}
 .seg{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:3px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;color:var(--tx);font:inherit;font-size:13px;font-weight:600;padding:7px 0;border-radius:9px;cursor:pointer}.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-size:10px;fill:var(--hint)}
@@ -384,20 +385,30 @@ function todayView(t, opts = {}) {
 }
 
 // баланс дня одной карточкой: полоса «съедено → норма → расход» и одно понятное состояние
-function balState(eaten, norm, burn, protLeft) {
-  const left = norm - eaten;
-  if (burn == null) return left >= 0 ? { cls: 'st-ok', t: `Можно съесть ещё ${N(left)} ккал`, s: protLeft ? `из них белка ${N(protLeft)} г` : '' } : { cls: 'st-warn', t: `Сверх нормы на ${N(-left)} ккал`, s: '' };
-  const planned = burn - norm, def = burn - eaten;
-  if (left >= 0) return { cls: 'st-ok', t: `Можно съесть ещё ${N(left)} ккал`, s: (protLeft ? `Из них белка ${N(protLeft)} г. ` : '') + (planned >= 50 ? `Тогда день закроется с дефицитом ≈ ${N(planned)} ккал — как задумано.` : planned <= -50 ? `Тогда будет профицит ≈ ${N(-planned)} ккал — как задумано для набора.` : 'Тогда день закроется в ноль — как задумано.') };
-  if (def > 0) return { cls: 'st-warn', t: `Сверх нормы на ${N(-left)} ккал`, s: `Но тело за день потратит больше: дефицит всё равно ≈ ${N(def)} ккал — вес идёт вниз, просто медленнее. Урезать завтра не нужно.` };
-  return { cls: 'st-bad', t: `Профицит ≈ ${N(-def)} ккал`, s: 'Сегодня в плюс. Ничего страшного: завтра обычная норма, урезать не нужно.' };
+// Те же правила, что balanceState в live.js на сервере — менять вместе.
+function balState(eaten, norm, burn, o = {}) {
+  const bulk = o.goal === 'bulk', hour = o.hour ?? 12, left = norm - eaten, tol = Math.max(80, norm * 0.05);
+  if (eaten <= 0) return { k: 'start', cls: 'st-neu', t: `На сегодня ${N(norm)} ккал` };
+  if (Math.abs(left) <= tol) return { k: 'norm', cls: 'st-ok', t: 'В норме 👌' };
+  if (left > 0) {
+    if (hour >= 20 && eaten < norm * 0.6) return { k: 'low', cls: 'st-low', t: bulk ? `Добери ещё ${N(left)} ккал` : `Сегодня мало: до нормы ${N(left)} ккал` };
+    return { k: 'left', cls: 'st-ok', t: bulk ? `Нужно ещё ${N(left)} ккал` : `Осталось ${N(left)} ккал` };
+  }
+  const over = -left;
+  if (burn == null || bulk) return { k: 'over', cls: 'st-warn', t: `+${N(over)} ккал к плану` };
+  const bal = burn - eaten;
+  if (bal > 100) return { k: 'overdef', cls: 'st-warn', t: `+${N(over)} ккал к плану`, s: 'дефицит сохраняется' };
+  if (bal >= -100) return { k: 'maint', cls: 'st-warn', t: 'Сегодня на поддержании' };
+  return { k: 'surplus', cls: 'st-over', t: `Профицит ${N(-bal)} ккал` };
 }
 function balanceCard(t, opts) {
   const n = t.norm, e = t.eat.kcal, burn = t.burn, top = Math.max(e, n.kcal, burn || 0) * 1.08 || 1, X = v => Math.min(100, v / top * 100);
-  const st = balState(e, n.kcal, burn, n.p && n.p - t.eat.p > 5 ? Math.round(n.p - t.eat.p) : 0);
-  const col = e <= n.kcal ? 'var(--acc)' : burn != null && e <= burn ? 'var(--warn)' : 'var(--bad)';
+  const st = balState(e, n.kcal, burn, { goal: S.data?.settings?.profile?.goal, hour: kyivHour(Date.now()) });
+  const col = e <= n.kcal * 1.05 ? 'var(--acc)' : burn != null && e <= burn ? 'var(--warn)' : 'var(--over)';
+  const pl = n.p ? Math.max(0, Math.round(n.p - t.eat.p)) : 0, pPct = n.p ? Math.min(100, t.eat.p / n.p * 100) : 0;
+  const prot = n.p && pl > 5 && ['start', 'left', 'low'].includes(st.k) ? `<div class="pline"><span>🥩 Белок</span><div class="pbar"><i style="width:${pPct}%"></i></div><span><b>${N(t.eat.p)}</b> / ${N(n.p)} г</span></div>` : '';
   const close = burn != null && Math.abs(X(burn) - X(n.kcal)) < 14;
-  return `<div class="card"><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}
+  return `<div class="card"><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}${prot}
     <div class="bal"><div class="e" style="width:${X(e)}%;background:${col}"></div>
       <div class="m" style="left:${X(n.kcal)}%"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(n.kcal)))}%">норма</div>
       ${burn != null ? `<div class="m" style="left:${X(burn)}%;opacity:.3"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(burn)))}%;${close ? 'top:-19px' : ''}">расход</div>` : ''}</div>

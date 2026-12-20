@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Тренер</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -16,7 +16,7 @@
 }
 @media (prefers-color-scheme:dark){:root:not(.tg){--bg:#17181c;--bg2:#0f1013;--tx:#eceef2;--hint:#8d939c;--card:#1f2127}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg2);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;margin:0;background:var(--bg2);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
 main{padding:12px 12px 84px;max-width:560px;margin:0 auto}
 h1{font-size:22px;margin:6px 4px 12px;font-weight:700;letter-spacing:-.2px}
 h2{font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;margin:18px 6px 8px}
@@ -73,6 +73,13 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .back{border:0;background:none;color:var(--acc);font:inherit;padding:4px;margin:0 0 4px;cursor:pointer}
 .tap{cursor:pointer}.acc{color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:0;border-radius:18px;padding:8px 12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--acc);color:var(--acctx)}
+.sbar{position:relative;height:14px;border-radius:7px;background:var(--bg2);margin:14px 0 22px}
+.sbar .in{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:0 7px 7px 0}
+.sbar .tk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.55}
+.sbar .tl{position:absolute;top:18px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
+button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
+.glasses{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.glasses span{font-size:20px;line-height:1}.glasses span.off{filter:grayscale(1);opacity:.25}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.quick button{border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}.quick button:last-child{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
 .what{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
 input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
@@ -165,7 +172,7 @@ const Demo = (() => {
   const view = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
     return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
-      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 8500, stepKcal: 0.032, perWeek: -0.4 };
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 8500, stepKcal: 0.032, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
@@ -175,16 +182,19 @@ const Demo = (() => {
   const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
   const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
   const gam = () => ({ points: 540, weekPts: 120, level: 'Ученик', levelN: 2, nextLevel: { name: 'Боец', at: 700 }, levelFrom: 250,
-    streak: { food: 5, foodBest: 5, steps: 2, weigh: 3 }, steps: { goal: 9500, today: Demo.steps, week: 41200, total: 85300, weekKm: 30.9, totalKm: 64 },
+    streak: { food: 5, foodBest: 5, steps: 2, weigh: 3, water: 4 }, steps: { goal: 9500, today: Demo.steps, week: 41200, total: 85300, weekKm: 30.9, totalKm: 64 },
     journey: { km: 64, next: { name: 'Николаев', km: 130, left: 66 }, passed: ['Марафон', 'Затока'] },
     weight: { delta: -1.8, equiv: 'новорождённый малыш', fatKcal: 13860 },
     train: { today: 0, week: 7.4, month: 18.2, weekEq: '5 легковых машин', workoutsWeek: 2, workoutsMonth: 6, workoutsAll: 6 },
     prs: [{ name: 'Жим лёжа', kg: 80, reps: 5, day: day(1) }, { name: 'Присед', kg: 100, reps: 6, day: day(4) }],
     achievements: ACH.map(([id, icon, title, cur, need]) => ({ id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need })),
-    challenges, chTypes: CH_T, team, lbOn, lbNick,
+    challenges, chTypes: CH_T, team, lbOn, lbNick, totals: TOT,
+    water: { goal: 2450, today: Demo.water, week: 11.5, month: 31.2, total: 64.8, total_: { eq: '≈ 6,5 × ведро', next: { name: 'ванна', at: 150, pct: 43 } } },
+    eaten: { week: 9800, month: 41200, total: 131000, monthEq: '≈ 0,5 месяца питания взрослого', total_: { eq: '≈ 1,7 × месяц питания взрослого', next: { name: 'целая свинья', at: 175000, pct: 75 } } },
     board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
+  const TOT = { km: 812, water: 412, kcal: 1480000, water_: { eq: '≈ 2,1 × бочка', next: { name: 'куб воды', at: 1000, pct: 41 } }, kcal_: { eq: '≈ 1,6 × год питания одного человека', next: { name: 'тонна риса', at: 3600000, pct: 41 } }, ocean: '0,000000000000000031' };
   const CH_T = { steps: 'шаги', protein: 'белок', food: 'записи еды', weigh: 'взвешивания' };
-  const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, board: [] });
+  const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, totals: TOT, board: [] });
   const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
   const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260) })).filter(x => x.kcal);
   const clients = [
@@ -200,6 +210,7 @@ const Demo = (() => {
       if (op === 'coach') return coach();
       if (op === 'me') return Demo.role === 'coach' ? coach() : me();
       if (op === 'gam') return gam();
+      if (op === 'water') { Demo.water = Math.max(0, a.add != null ? Demo.water + a.add : a.set); return { today: view() }; }
       if (op === 'lb') { lbOn = !!a.on; if (a.nick != null) lbNick = a.nick; return gam(); }
       if (op === 'weight') { weights.push({ day: today, kg: a.kg }); return me(); }
       if (op === 'measure') { measures.push({ day: today, ...a }); return me(); }
@@ -242,7 +253,7 @@ const Demo = (() => {
       if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
       return {};
     },
-    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, acts: []
+    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, water: 1250, acts: []
   };
 })();
 
@@ -311,7 +322,7 @@ function todayView(t, opts = {}) {
     <div class="card kv"><div class="k">${t.balance <= 0 ? 'Дефицит сейчас' : 'Профицит сейчас'}</div><div class="v">${N(Math.abs(t.balance))}</div>
       <div class="small muted">если больше не есть</div><div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
   h += `</div>`;
-  if (opts.edit) h += stepsBlock(t);
+  if (opts.edit) h += stepsBlock(t) + waterBlock(t);
   if (opts.edit) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}"><div class="sp"><div class="nm">${esc(a.name)}</div>
@@ -333,10 +344,38 @@ function slideText(t) {
   if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
   return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Пока шагов меньше обычных ' + N(t.baseSteps) + ' — калории добавляют шаги сверх них.</span>' : ''}`;
 }
+function waterBlock(t) {
+  const w = t.water; if (!w) return '';
+  const n = Math.max(4, Math.round(w.goal / 250)), on = Math.min(n, Math.floor(w.ml / 250 + 0.01)), L = x => F1(x / 1000).replace(/,0$/, '');
+  return `<h2>Вода</h2><div class="card"><div class="row"><div class="sp"><b style="font-size:20px">${L(w.ml)} л</b> <span class="muted small">из ${L(w.goal)} л</span></div>
+      <span class="small ${w.ml >= w.goal ? 'st-ok' : 'muted'}">${w.ml >= w.goal ? 'норма выпита ✅' : `ещё ${L(w.goal - w.ml)} л`}</span></div>
+    <div class="glasses">${Array.from({ length: n }, (_, i) => `<span class="${i < on ? '' : 'off'}">💧</span>`).join('')}${w.ml > n * 250 ? `<span>+${L(w.ml - n * 250)} л</span>` : ''}</div>
+    <div class="quick"><button data-w="250">+стакан</button><button data-w="500">+0,5 л</button><button data-w="-250">−250</button><button data-w="set">Итог</button></div>
+    <div class="small muted">Норма ≈ 30 мл на кг веса. Чай и кофе без сахара тоже считаются. Можно написать в чат: «выпил пол-литра воды».${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
+}
+function openWater(ml) {
+  let v = ml || 0; const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Сколько воды выпито за сегодня</b><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
+      <div class="small muted" style="text-align:center">мл</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
+    $('#wv').onchange = e => { const x = Math.round(+e.target.value); if (x >= 0 && x <= 8000) v = x; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('water', { set: v }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
 function stepsBlock(t) {
   const goal = t.stepGoal || 10000, s = t.steps || 0, toGoal = Math.max(0, goal - s);
-  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из ${N(goal)}</span></div>
-      <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов${t.stepKcal ? ` · это ещё ≈ +${N(stepPlus(t, toGoal))} ккал к норме` : ''}` : 'цель дня выполнена ✅'}</div></div></div>
+  const base = t.baseSteps || 0, top = Math.max(goal, s) * 1.08, X = v => Math.min(100, v / top * 100);
+  const extra = Math.max(0, s - base), extraK = t.stepKcal ? Math.round(extra * t.stepKcal) : 0;
+  const bar = base ? `<div class="sbar"><div class="in" style="width:${X(Math.min(s, base))}%"></div>${s > base ? `<div class="ex" style="left:${X(base)}%;width:${X(s) - X(base)}%"></div>` : ''}
+      <div class="tk" style="left:${X(base)}%"></div><div class="tl" style="left:${Math.max(12, Math.min(88, X(base)))}%">в норме ≈ ${N(base)}</div>
+      <div class="tk" style="left:${X(goal)}%;opacity:.25"></div></div>` : '';
+  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из цели ${N(goal)}</span></div>
+      <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов` : 'цель дня выполнена ✅'}</div></div></div>
+    ${bar}
+    ${base ? `<div class="small">${s > base ? `Сверх обычных: <b class="st-ok">+${N(extra)} шагов → +${N(extraK)} ккал</b> к норме` : `Обычные ≈ ${N(base)} шагов <b>уже заложены в твою норму</b> — калории добавляют только шаги сверх них.${t.stepsPartial || s < base ? ' Если к вечеру выйдет меньше обычного, норма после 21:00 немного уменьшится.' : ''}`}</div>` : ''}
     <div class="quick"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">Итог</button></div>
     <div class="small muted">Кнопки прибавляют к уже записанному. «Итог» — вписать точное число из шагомера.</div>
     ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
@@ -450,6 +489,7 @@ function bindToday(t) {
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
   const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.w === 'set' ? openWater(t.water?.ml) : act('water', { add: +b.dataset.w }); });
   const sl = $('#sl'); if (sl) sl.oninput = e => { S.slide = +e.target.value; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); };
   const aa = $('#addAct'); if (aa) aa.onclick = openAct;
   document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
@@ -824,6 +864,12 @@ function achView(g) {
     <div class="note">За неделю ${N(g.steps.week)} шагов ≈ ${F1(g.steps.weekKm)} км.</div></div>`;
   if (g.weight && Math.abs(g.weight.delta) >= 0.3) h += `<h2>Вес</h2><div class="card"><b>${g.weight.delta < 0 ? 'Минус' : 'Плюс'} ${F1(Math.abs(g.weight.delta))} кг</b> — это как ${esc(g.weight.equiv)}
     <div class="note">Считаю по среднему первых и последних трёх взвешиваний — так скачки воды не мешают.</div></div>`;
+  const wt = g.water;
+  if (wt) h += `<h2>Вода</h2><div class="trio"><div class="card"><div class="v">${F1(wt.week)}</div><div class="small muted">л за неделю</div></div>
+      <div class="card"><div class="v">${F1(wt.month)}</div><div class="small muted">л за месяц</div></div><div class="card"><div class="v">💧 ${g.streak.water || 0}</div><div class="small muted">дней в норме</div></div></div>
+    ${wt.total ? `<div class="card small">Всего выпито <b>${F1(wt.total)} л</b>${wt.total_.eq ? ` — это ${esc(wt.total_.eq)}` : ''}.${wt.total_.next ? `<br>До «${esc(wt.total_.next.name)}» — ${wt.total_.next.pct}%${bar(wt.total_.next.pct, 'var(--p)')}` : ''}</div>` : ''}`;
+  const ea = g.eaten;
+  if (ea && ea.total) h += `<h2>Съедено за всё время</h2><div class="card small"><b>${N(ea.total)} ккал</b>${ea.total_.eq ? ` — это ${esc(ea.total_.eq)}` : ''}${ea.monthEq ? `<br>За этот месяц: ${N(ea.month)} ккал (${esc(ea.monthEq)})` : ''}${ea.total_.next ? `<br>До «${esc(ea.total_.next.name)}» — ${ea.total_.next.pct}%${bar(ea.total_.next.pct, 'var(--warn)')}` : ''}</div>`;
   const t = g.train;
   if (t.workoutsAll || g.prs.length) h += `<h2>Тренировки</h2><div class="trio"><div class="card"><div class="v">${t.workoutsWeek}</div><div class="small muted">за неделю</div></div>
       <div class="card"><div class="v">${F1(t.week)} т</div><div class="small muted">тоннаж недели</div></div><div class="card"><div class="v">${F1(t.month)} т</div><div class="small muted">за месяц</div></div></div>
@@ -835,6 +881,7 @@ function achView(g) {
   const tm = g.team;
   if (tm) h += `<h2>Командная цель</h2><div class="card"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
     <div class="small muted" style="margin-top:6px">Все подопечные вместе за этот месяц · твой вклад ${F1(tm.mine)} км</div></div>`;
+  if (g.totals) h += totalsCard(g.totals);
   h += `<h2>Рейтинг недели</h2><div class="card"><div class="row"><div class="sp"><b>Участвовать</b><div class="small muted">Только очки за дисциплину и шаги — вес и калории никто не видит.</div></div>
       <label class="sw"><input type="checkbox" id="lbOn" ${g.lbOn ? 'checked' : ''}><span></span></label></div>
     ${g.lbOn ? `<input class="inp" id="lbNick" maxlength="20" placeholder="Ник в рейтинге" value="${esc(g.lbNick)}">
@@ -842,6 +889,16 @@ function achView(g) {
   const done = g.achievements.filter(a => a.done), rest = g.achievements.filter(a => !a.done).sort((a, b) => b.cur / b.need - a.cur / a.need);
   h += `<h2>Достижения · ${done.length} из ${g.achievements.length}</h2><div class="achs">${[...done, ...rest].map(a => `<div class="ach ${a.done ? '' : 'off'}" data-ach="${esc(a.id)}"><div class="ic">${a.icon}</div><div class="t">${esc(a.title)}</div>${a.done ? '' : bar(a.cur / a.need * 100)}</div>`).join('')}</div>`;
   return h;
+}
+function totalsCard(T) {
+  const row = (ic, v, unit, L, col) => `<div style="margin:6px 0 10px"><div class="row"><b class="sp">${ic} ${v} ${unit}</b></div>
+    ${L.eq ? `<div class="small muted">это ${esc(L.eq)}</div>` : ''}${L.next ? `<div class="small" style="margin-top:4px">следующая цель — «${esc(L.next.name)}»: ${L.next.pct}%</div>${bar(L.next.pct, col)}` : ''}</div>`;
+  return `<h2>Все подопечные вместе</h2><div class="card">
+    <div class="small muted" style="margin-bottom:4px">За всё время, вместе со всеми</div>
+    <div style="margin:6px 0 10px"><b>👟 ${N(T.km)} км</b> <span class="small muted">пройдено</span></div>
+    ${row('💧', N(T.water), 'л воды', T.water_, 'var(--p)')}
+    ${T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
+    ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}</div>`;
 }
 function bindAch(g) {
   document.querySelectorAll('[data-ach]').forEach(el => el.onclick = () => { const a = g.achievements.find(x => x.id === el.dataset.ach);
@@ -859,7 +916,8 @@ function coachExtras(d) {
       <div class="small muted">${esc(d.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''} · ${c.days} дн. из периода ${dShort(c.start)}–${dShort(c.end)}</div></div><button class="plus" data-chdel="${esc(c.id)}">✕</button></div>`).join('')}</div>` : ''}
     <button class="btn out" id="chAdd">＋ Новый челлендж для всех</button>
     ${tm ? `<h2>Командная цель</h2><div class="card tap" id="teamEdit"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
-      <div class="small muted" style="margin-top:6px">Шаги всех подопечных за месяц · нажми, чтобы поменять цель</div></div>` : ''}`;
+      <div class="small muted" style="margin-top:6px">Шаги всех подопечных за месяц · нажми, чтобы поменять цель</div></div>` : ''}
+    ${d.totals ? totalsCard(d.totals) : ''}`;
 }
 function openChallenge(d) {
   let type = 'steps', target = 8000, days = 5, len = 7, title = '';

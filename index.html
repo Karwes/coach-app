@@ -48,6 +48,7 @@ h2{font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;let
 .list .nm{font-weight:500}
 .btn{border:0;border-radius:12px;background:var(--acc);color:var(--acctx);font:inherit;font-weight:600;padding:12px 16px;width:100%;cursor:pointer}
 .btn.sec{background:var(--bg2);color:var(--tx)}
+.btn.out{background:var(--card);color:var(--acc)}
 .btn.danger{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .sw{position:relative;width:48px;height:28px;flex:none}
 .sw input{display:none}
@@ -72,6 +73,22 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .back{border:0;background:none;color:var(--acc);font:inherit;padding:4px;margin:0 0 4px;cursor:pointer}
 .tap{cursor:pointer}.acc{color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:0;border-radius:18px;padding:8px 12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--acc);color:var(--acctx)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.quick button{border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}.quick button:last-child{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.what{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
+.flash{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;font-weight:500}
+.plus{border:0;border-radius:10px;background:var(--bg2);color:var(--acc);font:inherit;font-size:18px;font-weight:700;width:40px;height:36px;cursor:pointer;flex:none}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ach{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.25;cursor:pointer}
+.ach .ic{font-size:26px;line-height:1.2}.ach.off .ic{filter:grayscale(1);opacity:.35}.ach.off .t{color:var(--hint)}
+.ach .bar{height:4px;margin-top:6px}
+.lvl{display:flex;align-items:baseline;gap:8px}.lvl .big{font-size:24px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.trio .card{margin:0;text-align:center;padding:12px 6px}.trio .v{font-size:22px;font-weight:700}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.route span{font-size:12px;padding:3px 8px;border-radius:10px;background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.lb .it{cursor:default}.lb .me{font-weight:700;color:var(--acc)}
+.inp{width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;padding:0 12px;margin:8px 0}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0}.mgrid label{font-size:13px;color:var(--hint)}.mgrid .inp{margin:4px 0 0}
+table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6px 0;border-bottom:1px solid var(--sep)}table.m td:not(:first-child){text-align:right}table.m tr:last-child td{border:0}
 .demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
 </style>
 </head>
@@ -120,21 +137,50 @@ const Demo = (() => {
   const view = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
     return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
-      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720 };
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 8500, stepKcal: 0.032, perWeek: -0.4 };
   };
+  let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
+  const yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32 }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20 }];
+  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000], ['steps15k', '🚀', '15 000 за день', 11200, 15000], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
+  let lbOn = false, lbNick = 'Тим';
+  const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
+  const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
+  const gam = () => ({ points: 540, weekPts: 120, level: 'Ученик', levelN: 2, nextLevel: { name: 'Боец', at: 700 }, levelFrom: 250,
+    streak: { food: 5, foodBest: 5, steps: 2, weigh: 3 }, steps: { goal: 9500, today: Demo.steps, week: 41200, total: 85300, weekKm: 30.9, totalKm: 64 },
+    journey: { km: 64, next: { name: 'Николаев', km: 130, left: 66 }, passed: ['Марафон', 'Затока'] },
+    weight: { delta: -1.8, equiv: 'новорождённый малыш', fatKcal: 13860 },
+    train: { today: 0, week: 7.4, month: 18.2, weekEq: '5 легковых машин', workoutsWeek: 2, workoutsMonth: 6, workoutsAll: 6 },
+    prs: [{ name: 'Жим лёжа', kg: 80, reps: 5, day: day(1) }, { name: 'Присед', kg: 100, reps: 6, day: day(4) }],
+    achievements: ACH.map(([id, icon, title, cur, need]) => ({ id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need })),
+    challenges, chTypes: CH_T, team, lbOn, lbNick,
+    board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
+  const CH_T = { steps: 'шаги', protein: 'белок', food: 'записи еды', weigh: 'взвешивания' };
+  const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, board: [] });
   const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
   const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260) })).filter(x => x.kcal);
   const clients = [
-    { id: 1, name: 'Тимур', status: 'active', approved: true, kcal: 2250, protein: 180, today: { kcal: 1056, p: 106 }, days7: 7, lastDay: today, pending: false },
-    { id: 2, name: 'Аня', status: 'active', approved: true, kcal: 1650, protein: 120, today: { kcal: 1720, p: 98 }, days7: 6, lastDay: today, pending: true },
-    { id: 3, name: 'Олег', status: 'active', approved: true, kcal: 2600, protein: 190, today: null, days7: 2, lastDay: day(3), pending: false },
+    { id: 1, name: 'Тимур', status: 'active', approved: true, kcal: 2250, protein: 180, today: { kcal: 1056, p: 106 }, days7: 7, lastDay: today, pending: false, g: { streak: 5, weekPts: 120 } },
+    { id: 2, name: 'Аня', status: 'active', approved: true, kcal: 1650, protein: 120, today: { kcal: 1720, p: 98 }, days7: 6, lastDay: today, pending: true, g: { streak: 12, weekPts: 150 }, clapped: true },
+    { id: 3, name: 'Олег', status: 'active', approved: true, kcal: 2600, protein: 190, today: null, days7: 2, lastDay: day(3), pending: false, g: { streak: 0, weekPts: 20 } },
     { id: 4, name: 'Марина', status: 'pending', approved: false, kcal: null, protein: null, today: null, days7: 0, lastDay: null, pending: false }
   ];
   return {
     async call(op, a = {}) {
       await new Promise(r => setTimeout(r, 150));
-      if (op === 'coach') return { role: 'coach', day: today, clients };
-      if (op === 'me') return Demo.role === 'coach' ? { role: 'coach', day: today, clients } : { role: 'client', isCoach: true, name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37] };
+      const me = () => ({ role: 'client', isCoach: true, name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], favs, yesterday, measures });
+      if (op === 'coach') return coach();
+      if (op === 'me') return Demo.role === 'coach' ? coach() : me();
+      if (op === 'gam') return gam();
+      if (op === 'lb') { lbOn = !!a.on; if (a.nick != null) lbNick = a.nick; return gam(); }
+      if (op === 'weight') { weights.push({ day: today, kg: a.kg }); return me(); }
+      if (op === 'measure') { measures.push({ day: today, ...a }); return me(); }
+      if (op === 'fav_add') { const r = rows.find(x => x.id === a.id); if (r && !favs.some(f => f.name === r.name)) favs.push({ ...r }); return { favs }; }
+      if (op === 'fav_del') { favs.splice(a.i, 1); return { favs }; }
+      if (op === 'fav_use' || op === 'again') { const f = op === 'again' ? yesterday.find(x => x.id === a.id) : favs[a.i]; rows.push({ ...f, id: Date.now() + Math.random() }); return { today: view() }; }
+      if (op === 'clap') { const c = clients.find(x => x.id === a.id); if (c) c.clapped = true; return { ok: true }; }
+      if (op === 'ch_add') { challenges.push({ id: String(Date.now()), ...a, start: today, end: day(1 - a.len), cnt: 0, active: true }); return { ok: true }; }
+      if (op === 'ch_del') { const i = challenges.findIndex(c => c.id === a.id); if (i >= 0) challenges.splice(i, 1); return { ok: true }; }
+      if (op === 'team_goal') { team.name = a.name; team.km = a.km; return { ok: true }; }
       if (op === 'client') return { role: 'coach_client', name: clients.find(c => c.id === a.id)?.name, today: view(), weights, history, settings };
       if (op === 'food_del') { rows = rows.filter(r => r.id !== a.id); return { today: view() }; }
       if (op === 'food_grams') { rows = rows.map(r => r.id === a.id ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams), p: +(r.p * a.grams / r.grams).toFixed(1), f: +(r.f * a.grams / r.grams).toFixed(1), c: +(r.c * a.grams / r.grams).toFixed(1) } : r); return { today: view() }; }
@@ -173,9 +219,10 @@ const ICON = {
   food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   weight: '<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   set: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  ach: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
-const S = { data: null, tab: 'today', viewing: null, os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
+const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
 
 function tabs(list) {
   const t = $('#tabs'); t.hidden = false;
@@ -202,16 +249,19 @@ function todayView(t, opts = {}) {
   const left = n.kcal - t.eat.kcal;
   let h = `<div class="card"><div class="ringwrap">${ring(t.eat.kcal, n.kcal)}<div class="sp">
       ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
-      ${n.adj ? `<div class="note">Норма ${N(n.base)} ${n.adj > 0 ? '+' : '−'} ${N(Math.abs(n.adj))} ккал за активность</div>` : ''}</div>`;
+      ${n.adj ? `<div class="note">${n.adj > 0 ? `Шаги и тренировки сегодня добавили <b class="st-ok">+${N(n.adj)} ккал</b> к норме (обычная — ${N(n.base)})` : `Норма ${N(n.base)} − ${N(Math.abs(n.adj))} ккал: двигался меньше обычного`}</div>` : ''}
+      ${t.perWeek != null && opts.edit ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
+  if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
   h += `<div class="grid2">
-    <div class="card kv"><div class="k">${left >= 0 ? 'Можно ещё' : 'Перебор'}</div><div class="v ${left >= 0 ? 'st-ok' : 'st-bad'}">${N(Math.abs(left))} <span class="small muted">ккал</span></div>
+    <div class="card kv" ${opts.edit ? 'style="grid-column:span 2"' : ''}><div class="k">${left >= 0 ? 'Можно ещё' : 'Перебор'}</div><div class="v ${left >= 0 ? 'st-ok' : 'st-bad'}">${N(Math.abs(left))} <span class="small muted">ккал</span></div>
       ${left > 0 && n.p && n.p - t.eat.p > 5 ? `<div class="small muted">белка ${N(n.p - t.eat.p)} г</div>` : ''}</div>
-    <div class="card kv ${opts.edit ? 'tap' : ''}" id="stepsCard"><div class="k">Шаги${opts.edit ? ' <span class="acc">✎</span>' : ''}</div><div class="v">${N(t.steps)}</div>${t.stepsPartial ? '<div class="small muted">день ещё идёт</div>' : opts.edit && t.steps == null ? '<div class="small acc">нажми, чтобы ввести</div>' : ''}</div>`;
+    ${opts.edit ? '' : `<div class="card kv"><div class="k">Шаги</div><div class="v">${N(t.steps)}</div>${t.stepsPartial ? '<div class="small muted">день ещё идёт</div>' : ''}</div>`}`;
   if (t.burn != null) h += `
     <div class="card kv"><div class="k">Расход за день ≈</div><div class="v">${N(t.burn)} <span class="small muted">ккал</span></div></div>
     <div class="card kv"><div class="k">${t.balance <= 0 ? 'Дефицит сейчас' : 'Профицит сейчас'}</div><div class="v">${N(Math.abs(t.balance))}</div>
       <div class="small muted">если больше не есть</div><div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
   h += `</div>`;
+  if (opts.edit) h += stepsBlock(t);
   if (opts.edit) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}"><div class="sp"><div class="nm">${esc(a.name)}</div>
@@ -220,6 +270,27 @@ function todayView(t, opts = {}) {
       ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>`;
   } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
+}
+
+function miniRing(v, goal) {
+  const R = 26, C = 2 * Math.PI * R, pct = goal ? Math.min(v / goal, 1) : 0;
+  return `<svg width="64" height="64" viewBox="0 0 64 64" style="transform:rotate(-90deg);flex:none"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="8"/>
+    ${pct > 0.005 ? `<circle cx="32" cy="32" r="${R}" fill="none" stroke="${pct >= 1 ? 'var(--good)' : 'var(--acc)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>`;
+}
+const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; return Math.round((Math.max(s + x, b) - Math.max(s, b)) * (t.stepKcal || 0)); };
+function slideText(t) {
+  const x = S.slide, add = stepPlus(t, x), left = t.norm ? t.norm.kcal - t.eat.kcal : null, km = x * 0.00075;
+  if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
+  return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Пока шагов меньше обычных ' + N(t.baseSteps) + ' — калории добавляют шаги сверх них.</span>' : ''}`;
+}
+function stepsBlock(t) {
+  const goal = t.stepGoal || 10000, s = t.steps || 0, toGoal = Math.max(0, goal - s);
+  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из ${N(goal)}</span></div>
+      <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов${t.stepKcal ? ` · это ещё ≈ +${N(stepPlus(t, toGoal))} ккал к норме` : ''}` : 'цель дня выполнена ✅'}</div></div></div>
+    <div class="quick"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">Итог</button></div>
+    <div class="small muted">Кнопки прибавляют к уже записанному. «Итог» — вписать точное число из шагомера.</div>
+    ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
+      <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>`;
 }
 
 function barChart(hist, norm) {
@@ -237,7 +308,7 @@ function barChart(hist, norm) {
 }
 
 function weightChart(ws) {
-  if (!ws || ws.length < 2) return '<div class="empty small">Пришли вес в чат (например, «вес 82,4») — здесь появится график.</div>';
+  if (!ws || ws.length < 2) return '<div class="empty small">Запиши вес кнопкой выше или пришли в чат («вес 82,4») — здесь появится график.</div>';
   const W = 520, H = 220, L = 50, max = Math.max(...ws.map(w => w.kg)) + 0.4, min = Math.min(...ws.map(w => w.kg)) - 0.4;
   const t0 = Date.parse(ws[0].day), t1 = Date.parse(ws.at(-1).day) || t0 + 1;
   const x = d => L + (Date.parse(d) - t0) / Math.max(t1 - t0, 1) * (W - L - 10), y = v => 12 + (max - v) / (max - min) * (H - 44);
@@ -272,8 +343,10 @@ function openFood(r) {
       <div class="small muted">Б ${F1(r.p * k)} · Ж ${F1(r.f * k)} · У ${F1(r.c * k)}</div>
       <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
       <button class="btn" id="save">Сохранить ${N(g)} г</button><div style="height:8px"></div>
+      <button class="btn sec" id="fav">⭐ В избранное</button><div style="height:8px"></div>
       <button class="btn danger" id="del">Удалить запись</button><div style="height:8px"></div>
       <button class="btn sec" id="cancel">Отмена</button>`;
+    $('#fav').onclick = async () => { closeSheet(); await act('fav_add', { id: r.id }); S.flash = ''; Platform.toast('Добавил в избранное — теперь это блюдо записывается одной кнопкой.'); };
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
     $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
     $('#cancel').onclick = closeSheet;
@@ -311,13 +384,23 @@ function openSteps(cur) {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
     $('#stp').onchange = e => { const v = Math.round(+String(e.target.value).replace(/\s/g, '')); if (v >= 0 && v <= 150000) n = v; draw(); };
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('steps', { steps: n }); };
+    $('#save').onclick = async () => { closeSheet(); await setSteps(S.data.today, n); };
     const au = $('#auto'); if (au) au.onclick = () => { closeSheet(); S.tab = 'set'; render(); };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
+async function setSteps(t, n) {
+  const before = t.norm?.kcal;
+  await act('steps', { steps: n });
+  const after = S.data.today.norm?.kcal;
+  S.flash = `👟 Записал ${N(n)} шагов${before != null && after !== before ? ` — норма ${after > before ? '+' : '−'}${N(Math.abs(after - before))} ккал` : ''}`;
+  S.gam = null; render();
+}
 function bindToday(t) {
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
+  const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
+  const sl = $('#sl'); if (sl) sl.oninput = e => { S.slide = +e.target.value; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); };
   const aa = $('#addAct'); if (aa) aa.onclick = openAct;
   document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
     if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');
@@ -327,10 +410,14 @@ function bindToday(t) {
 function closeSheet() { $('#sheetbg').classList.remove('on'); }
 $('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
 
-async function act(op, args) {
-  try { const r = await Api.call(op, args); if (r.today) S.data.today = r.today; Platform.haptic('medium'); }
-  catch (e) { Platform.toast('Не получилось: ' + e.message); }
-  render();
+async function act(op, args, noRender) {
+  try {
+    const r = await Api.call(op, args);
+    if (r.role === 'client') S.data = { ...S.data, ...r, isCoach: S.data.isCoach };
+    else { if (r.today) S.data.today = r.today; if (r.favs) S.data.favs = r.favs; }
+    S.gam = null; Platform.haptic('medium');
+  } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+  if (!noRender) render();
 }
 
 function settingsView(d) {
@@ -370,6 +457,173 @@ function stepsHelp(url) {
     <div class="note">Ссылка личная — не пересылай её никому.</div>`;
 }
 
+/* ---------- Еда: избранное и «как вчера» ---------- */
+function foodExtras(d) {
+  let h = '';
+  const favs = d.favs || [], y = d.yesterday || [];
+  h += `<h2>Избранное</h2>` + (favs.length ? `<div class="card list">${favs.map((f, i) => `<div class="it"><div class="sp" data-favdel="${i}"><div class="nm">${esc(f.name)}</div>
+      <div class="small muted">${N(f.grams)} г · ${N(f.kcal)} ккал</div></div><button class="plus" data-favuse="${i}">＋</button></div>`).join('')}</div>
+      <div class="note">«＋» — записать на сегодня. Нажми на название, чтобы убрать из избранного.</div>`
+    : `<div class="card small muted">Частые блюда можно записывать одной кнопкой: нажми на запись выше → «⭐ В избранное».</div>`);
+  if (y.length) h += `<h2>Как вчера</h2><div class="card list">${y.map(r => `<div class="it"><div class="sp"><div class="nm">${esc(r.name)}</div>
+      <div class="small muted">${N(r.grams)} г · ${N(r.kcal)} ккал</div></div><button class="plus" data-again="${r.id}">＋</button></div>`).join('')}</div>
+      <button class="btn out" id="allAgain">Записать весь вчерашний день · ${N(y.reduce((s, r) => s + r.kcal, 0))} ккал</button>`;
+  return h;
+}
+function bindFood(d) {
+  document.querySelectorAll('[data-favuse]').forEach(b => b.onclick = async () => { b.disabled = true; await act('fav_use', { i: +b.dataset.favuse }); });
+  document.querySelectorAll('[data-favdel]').forEach(b => b.onclick = async () => { const f = d.favs[+b.dataset.favdel]; if (await Platform.confirm(`Убрать «${f.name}» из избранного?`)) await act('fav_del', { i: +b.dataset.favdel }); });
+  document.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; await act('again', { id: +b.dataset.again }); });
+  const all = $('#allAgain'); if (all) all.onclick = async () => {
+    if (!(await Platform.confirm('Записать на сегодня всё, что ел вчера?'))) return;
+    for (const r of d.yesterday) await act('again', { id: r.id }, true);
+    render();
+  };
+}
+
+/* ---------- Вес и замеры ---------- */
+const MEAS = [['waist', 'Талия'], ['hips', 'Бёдра (ягодицы)'], ['chest', 'Грудь'], ['arm', 'Рука (бицепс)'], ['thigh', 'Бедро'], ['neck', 'Шея']];
+function openWeight(last) {
+  let kg = last || 70;
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Вес сегодня</b><div class="small muted">Лучше утром, после туалета, до еды.</div>
+      <div class="stepper"><button data-d="-1">−1</button><button data-d="-0.1">−0,1</button><input id="kg" inputmode="decimal" value="${F1(kg)}"><button data-d="0.1">+0,1</button><button data-d="1">+1</button></div>
+      <button class="btn" id="save">Сохранить ${F1(kg)} кг</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { kg = Math.round((kg + +b.dataset.d) * 10) / 10; Platform.haptic(); draw(); });
+    $('#kg').onchange = e => { const v = +String(e.target.value).replace(',', '.'); if (v >= 30 && v <= 300) kg = Math.round(v * 10) / 10; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('weight', { kg }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function openMeasure(prev) {
+  const sh = $('#sheet');
+  sh.innerHTML = `<b>Замеры, см</b><div class="small muted">Заполни только то, что мерил. Сантиметр — по голой коже, без натяжения; талия — на уровне пупка.</div>
+    <div class="mgrid">${MEAS.map(([k, l]) => `<div><label>${l}</label><input class="inp" inputmode="decimal" id="m_${k}" placeholder="${prev && prev[k] ? 'было ' + F1(prev[k]) : ''}"></div>`).join('')}</div>
+    <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+  $('#cancel').onclick = closeSheet;
+  $('#save').onclick = async () => {
+    const v = {};
+    for (const [k] of MEAS) { const x = +String($('#m_' + k).value).replace(',', '.'); if (x) v[k] = x; }
+    if (!Object.keys(v).length) return Platform.toast('Впиши хотя бы один замер.');
+    closeSheet(); await act('measure', v);
+  };
+  $('#sheetbg').classList.add('on');
+}
+function measureView(ms) {
+  if (!ms || !ms.length) return `<div class="card"><div class="small muted">По желанию. Замеры показывают изменения, которые весы не видят: вес стоит, а талия уходит — значит, всё идёт как надо.</div><div style="height:10px"></div><button class="btn sec" id="addMeas">＋ Добавить замеры</button></div>`;
+  const last = ms.at(-1), first = ms[0];
+  const val = k => { for (let i = ms.length - 1; i >= 0; i--) if (ms[i][k] != null) return ms[i][k]; return null; };
+  const firstVal = k => { const x = ms.find(m => m[k] != null); return x ? x[k] : null; };
+  const rows = MEAS.filter(([k]) => val(k) != null).map(([k, l]) => { const a = firstVal(k), b = val(k), d = b - a;
+    return `<tr><td>${l}</td><td><b>${F1(b)}</b></td><td class="${Math.abs(d) < 0.05 ? 'muted' : ''}">${Math.abs(d) < 0.05 ? '—' : (d > 0 ? '+' : '−') + F1(Math.abs(d))}</td></tr>`; }).join('');
+  return `<div class="card"><table class="m"><tr><td class="small muted">последние ${dShort(last.day)}</td><td class="small muted">см</td><td class="small muted">с ${dShort(first.day)}</td></tr>${rows}</table>
+    <div style="height:10px"></div><button class="btn sec" id="addMeas">＋ Новые замеры</button></div>`;
+}
+
+/* ---------- Успехи ---------- */
+function bar(pct, col = 'var(--acc)') { return `<div class="bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${col}"></i></div>`; }
+function achView(g) {
+  const lvlPct = g.nextLevel ? (g.points - g.levelFrom) / (g.nextLevel.at - g.levelFrom) * 100 : 100;
+  let h = `<h1>Успехи</h1><div class="card"><div class="lvl"><span class="big">${esc(g.level)}</span><span class="muted small">уровень ${g.levelN}</span><span class="sp"></span><b>⭐ ${N(g.points)}</b></div>
+    ${bar(lvlPct)}<div class="small muted" style="margin-top:6px">${g.nextLevel ? `до уровня «${esc(g.nextLevel.name)}» — ${N(g.nextLevel.at - g.points)} очков` : 'максимальный уровень 👑'} · за эту неделю ${N(g.weekPts)}</div>
+    <div class="note">Очки дают за каждый день: записал еду +10, попал в норму +10, закрыл белок +5, взвесился +5, вписал шаги +5, цель по шагам +10, тренировка +15.</div></div>
+    <div class="trio"><div class="card"><div class="v">🔥 ${g.streak.food}</div><div class="small muted">дней подряд с едой</div></div>
+      <div class="card"><div class="v">👟 ${g.streak.steps}</div><div class="small muted">дней цель по шагам</div></div>
+      <div class="card"><div class="v">⚖️ ${g.streak.weigh}</div><div class="small muted">дней взвешивания</div></div></div>`;
+  const j = g.journey;
+  h += `<h2>Путешествие шагами</h2><div class="card"><div class="row"><div class="sp"><b>${F1(j.km)} км</b> <span class="muted small">от Одессы</span></div><span class="small muted">${N(g.steps.total)} шагов</span></div>
+    ${j.next ? `${bar(100 - j.next.left / Math.max(j.next.km, 1) * 100, 'var(--good)')}<div class="small" style="margin-top:6px">Дальше — <b>${esc(j.next.name)}</b>, осталось ${F1(j.next.left)} км</div>` : '<div class="small st-ok">Весь маршрут пройден 🎉</div>'}
+    ${j.passed.length ? `<div class="route">${j.passed.map(c => `<span>✓ ${esc(c)}</span>`).join('')}</div>` : ''}
+    <div class="note">За неделю ${N(g.steps.week)} шагов ≈ ${F1(g.steps.weekKm)} км.</div></div>`;
+  if (g.weight && Math.abs(g.weight.delta) >= 0.3) h += `<h2>Вес</h2><div class="card"><b>${g.weight.delta < 0 ? 'Минус' : 'Плюс'} ${F1(Math.abs(g.weight.delta))} кг</b> — это как ${esc(g.weight.equiv)}
+    <div class="note">Считаю по среднему первых и последних трёх взвешиваний — так скачки воды не мешают.</div></div>`;
+  const t = g.train;
+  if (t.workoutsAll || g.prs.length) h += `<h2>Тренировки</h2><div class="trio"><div class="card"><div class="v">${t.workoutsWeek}</div><div class="small muted">за неделю</div></div>
+      <div class="card"><div class="v">${F1(t.week)} т</div><div class="small muted">тоннаж недели</div></div><div class="card"><div class="v">${F1(t.month)} т</div><div class="small muted">за месяц</div></div></div>
+    ${t.weekEq ? `<div class="card small">За неделю ты поднял столько же, сколько весят ${esc(t.weekEq)}.</div>` : ''}
+    ${g.prs.length ? `<div class="card list">${g.prs.map(p => `<div class="it"><div class="sp"><div class="nm">🏆 ${esc(p.name)}</div><div class="small muted">${dShort(p.day)}</div></div><b>${F1(p.kg)} × ${p.reps}</b></div>`).join('')}</div>` : ''}`;
+  const chs = (g.challenges || []).filter(c => c.active);
+  if (chs.length) h += `<h2>Челленджи тренера</h2>${chs.map(c => `<div class="card"><div class="row"><b class="sp">⚡ ${esc(c.title)}</b><span class="small">${Math.min(c.cnt, c.days)} / ${c.days}</span></div>
+    ${bar(c.cnt / c.days * 100, c.cnt >= c.days ? 'var(--good)' : 'var(--acc)')}<div class="small muted" style="margin-top:6px">до ${dShort(c.end)} · ${esc(g.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''}</div></div>`).join('')}`;
+  const tm = g.team;
+  if (tm) h += `<h2>Командная цель</h2><div class="card"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
+    <div class="small muted" style="margin-top:6px">Все подопечные вместе за этот месяц · твой вклад ${F1(tm.mine)} км</div></div>`;
+  h += `<h2>Рейтинг недели</h2><div class="card"><div class="row"><div class="sp"><b>Участвовать</b><div class="small muted">Только очки за дисциплину и шаги — вес и калории никто не видит.</div></div>
+      <label class="sw"><input type="checkbox" id="lbOn" ${g.lbOn ? 'checked' : ''}><span></span></label></div>
+    ${g.lbOn ? `<input class="inp" id="lbNick" maxlength="20" placeholder="Ник в рейтинге" value="${esc(g.lbNick)}">
+      ${g.board.length ? `<div class="list lb">${g.board.map(r => `<div class="it"><span style="width:26px">${r.place <= 3 ? ['🥇', '🥈', '🥉'][r.place - 1] : r.place}</span><span class="sp ${r.me ? 'me' : ''}">${esc(r.nick)}</span><span class="small muted">${N(r.weekSteps)} ш.</span><b style="min-width:44px;text-align:right">${N(r.weekPts)}</b></div>`).join('')}</div>` : ''}` : ''}</div>`;
+  const done = g.achievements.filter(a => a.done), rest = g.achievements.filter(a => !a.done).sort((a, b) => b.cur / b.need - a.cur / a.need);
+  h += `<h2>Достижения · ${done.length} из ${g.achievements.length}</h2><div class="achs">${[...done, ...rest].map(a => `<div class="ach ${a.done ? '' : 'off'}" data-ach="${esc(a.id)}"><div class="ic">${a.icon}</div><div class="t">${esc(a.title)}</div>${a.done ? '' : bar(a.cur / a.need * 100)}</div>`).join('')}</div>`;
+  return h;
+}
+function bindAch(g) {
+  document.querySelectorAll('[data-ach]').forEach(el => el.onclick = () => { const a = g.achievements.find(x => x.id === el.dataset.ach);
+    Platform.toast(`${a.icon} ${a.title}\n${a.desc}${a.done ? '\n\nПолучено ✅' : `\n\nПрогресс: ${a.need >= 1000 ? N(a.cur) + ' из ' + N(a.need) : F1(a.cur) + ' из ' + N(a.need)}`}`); });
+  const on = $('#lbOn'); if (on) on.onchange = async e => { S.gam = await Api.call('lb', { on: e.target.checked }); render(); };
+  const nk = $('#lbNick'); if (nk) nk.onchange = async e => { S.gam = await Api.call('lb', { on: true, nick: e.target.value }); Platform.haptic(); render(); };
+}
+
+/* ---------- Тренер: челленджи, командная цель, 👏 ---------- */
+const coachData = () => S.data.role === 'coach' ? S.data : S.coach;
+async function reloadCoach() { const r = await Api.call('coach'); if (S.data.role === 'coach') S.data = r; else S.coach = r; render(); }
+function coachExtras(d) {
+  const chs = d.challenges || [], tm = d.team;
+  return `<h2>Челленджи</h2>${chs.length ? `<div class="card list">${chs.map(c => `<div class="it"><div class="sp"><div class="nm">⚡ ${esc(c.title)}</div>
+      <div class="small muted">${esc(d.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''} · ${c.days} дн. из периода ${dShort(c.start)}–${dShort(c.end)}</div></div><button class="plus" data-chdel="${esc(c.id)}">✕</button></div>`).join('')}</div>` : ''}
+    <button class="btn out" id="chAdd">＋ Новый челлендж для всех</button>
+    ${tm ? `<h2>Командная цель</h2><div class="card tap" id="teamEdit"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
+      <div class="small muted" style="margin-top:6px">Шаги всех подопечных за месяц · нажми, чтобы поменять цель</div></div>` : ''}`;
+}
+function openChallenge(d) {
+  let type = 'steps', target = 8000, days = 5, len = 7, title = '';
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Новый челлендж</b><input class="inp" id="chT" maxlength="60" placeholder="Название, например «Неделя по 8 000»" value="${esc(title)}">
+      <div class="chips">${Object.entries(d.chTypes || {}).map(([k, l]) => `<button data-ty="${k}" class="${k === type ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${type === 'steps' ? `<div class="small muted">Шагов в день</div><div class="stepper"><button data-tg="-1000">−1000</button><input id="chG" inputmode="numeric" value="${target}"><button data-tg="1000">+1000</button></div>` : ''}
+      <div class="small muted">Сколько дней нужно выполнить</div><div class="stepper"><button data-dd="-1">−1</button><input id="chD" inputmode="numeric" value="${days}"><button data-dd="1">+1</button></div>
+      <div class="small muted">За какой срок (дней, с сегодня)</div><div class="stepper"><button data-ln="-1">−1</button><input id="chL" inputmode="numeric" value="${len}"><button data-ln="1">+1</button></div>
+      <button class="btn" id="save">Запустить и сообщить всем</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    $('#chT').oninput = e => title = e.target.value;
+    sh.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { type = b.dataset.ty; draw(); });
+    sh.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { target = Math.max(1000, target + +b.dataset.tg); draw(); });
+    sh.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { days = Math.max(1, Math.min(60, days + +b.dataset.dd)); len = Math.max(len, days); draw(); });
+    sh.querySelectorAll('[data-ln]').forEach(b => b.onclick = () => { len = Math.max(days, Math.min(60, len + +b.dataset.ln)); draw(); });
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      if (!title.trim()) return Platform.toast('Напиши название челленджа.');
+      closeSheet();
+      try { await Api.call('ch_add', { title, type, target: type === 'steps' ? target : null, days, len }); Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+      reloadCoach();
+    };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+const TEAM = [['Одесса → Николаев', 130], ['Одесса → Умань', 470], ['Одесса → Киев', 680], ['Одесса → Львов', 1220], ['Одесса → Краков', 1560], ['Одесса → Берлин', 2150], ['Одесса → Париж', 3200]];
+function openTeam(d) {
+  let name = d.team?.name || TEAM[2][0], km = d.team?.km || TEAM[2][1];
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Командная цель на месяц</b><div class="small muted">Шаги всех подопечных складываются в километры.</div>
+      <div class="chips">${TEAM.map(([n, k]) => `<button data-tm="${k}" class="${k === km ? 'on' : ''}">${n.split('→ ')[1]} · ${N(k)} км</button>`).join('')}</div>
+      <input class="inp" id="tmN" maxlength="60" value="${esc(name)}"><input class="inp" id="tmK" inputmode="numeric" value="${km}">
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { km = +b.dataset.tm; name = TEAM.find(x => x[1] === km)[0]; draw(); });
+    $('#tmN').oninput = e => name = e.target.value; $('#tmK').onchange = e => { const v = +e.target.value; if (v >= 10) km = v; };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); try { await Api.call('team_goal', { name, km }); } catch (e) { Platform.toast('Не получилось: ' + e.message); } reloadCoach(); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function bindCoachExtras() {
+  const d = coachData();
+  const a = $('#chAdd'); if (a) a.onclick = () => openChallenge(d);
+  const t = $('#teamEdit'); if (t) t.onclick = () => openTeam(d);
+  document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) { await Api.call('ch_del', { id: b.dataset.chdel }); reloadCoach(); } });
+}
+
 function coachView(d) {
   const day = d.day;
   const st = c => {
@@ -390,19 +644,24 @@ function coachView(d) {
     <div class="card kv"><div class="k">Сегодня без записей</div><div class="v ${empty ? 'st-warn' : ''}">${empty}</div></div></div>
     ${pend ? `<div class="card small">⚖️ Калибровка нормы ждёт твоего решения: ${pend} — кнопки в чате с ботом.</div>` : ''}
     <div class="card list">${act.map(c => `<div class="it" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)} ${c.pending ? '⚖️' : ''}</div>
-      <div class="small muted">записей за 7 дней: ${c.days7}</div></div><div>${st(c)}</div></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
-    ${other.length ? `<h2>Ожидают</h2><div class="card list">${other.map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}`;
+      <div class="small muted">записей за 7 дней: ${c.days7}${c.g ? ` · 🔥 ${c.g.streak} · ⭐ ${N(c.g.weekPts)} за неделю` : ''}${c.clapped ? ' · 👏' : ''}</div></div><div>${st(c)}</div></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
+    ${other.length ? `<h2>Ожидают</h2><div class="card list">${other.map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}
+    ${coachExtras(d)}`;
 }
 
 function showClient(app, demo) {
   const v = S.viewing;
-  app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>${todayView(v.today)}
+  const cl = (coachData()?.clients || []).find(c => c.id === S.viewingId);
+  app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>
+    <button class="btn ${cl && cl.clapped ? 'sec' : ''}" id="clap" style="margin-bottom:10px">${cl && cl.clapped ? '👏 Сегодня уже отмечен' : '👏 Отметить день — придёт сообщение «Тренер отметил твой день!»'}</button>${todayView(v.today)}
     <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
     <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
   $('#back').onclick = () => { S.viewing = null; render(); };
+  $('#clap').onclick = async () => { if (cl && cl.clapped) return; try { await Api.call('clap', { id: S.viewingId }); if (cl) cl.clapped = true; Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } render(); };
 }
 function bindCoach(app) {
-  app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewing = await Api.call('client', { id: +el.dataset.cid }); render(); window.scrollTo(0, 0); });
+  app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewingId = +el.dataset.cid; S.viewing = await Api.call('client', { id: S.viewingId }); render(); window.scrollTo(0, 0); });
+  bindCoachExtras();
 }
 async function render() {
   const d = S.data, app = $('#app');
@@ -414,7 +673,12 @@ async function render() {
     app.innerHTML = demo + coachView(d); bindCoach(app);
     return;
   }
-  tabs([['today', 'Сегодня', 'today'], ['food', 'Еда', 'food'], ['weight', 'Вес', 'weight'], ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people']] : [])]);
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Еда', 'food'], ['weight', 'Вес', 'weight'], ['ach', 'Успехи', 'ach'], ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people']] : [])]);
+  if (S.tab === 'ach') {
+    if (!S.gam) { app.innerHTML = demo + '<h1>Успехи</h1><div class="empty">Считаю…</div>'; try { S.gam = await Api.call('gam'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } if (S.tab !== 'ach') return; }
+    app.innerHTML = demo + achView(S.gam); bindAch(S.gam);
+    return;
+  }
   if (S.tab === 'coach') {
     if (!S.coach) { app.innerHTML = '<div class="empty">Загружаю…</div>'; try { S.coach = await Api.call('coach'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } }
     if (S.viewing) return showClient(app, demo);
@@ -424,15 +688,20 @@ async function render() {
   const t = d.today;
   if (S.tab === 'today') { app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); }
   if (S.tab === 'food') {
-    app.innerHTML = demo + `<h1>Еда сегодня</h1>${foodView(t, true)}`;
+    app.innerHTML = demo + `<h1>Еда сегодня</h1>${foodView(t, true)}${foodExtras(d)}`;
     app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(t.rows.find(r => r.id === +el.dataset.id)));
+    bindFood(d);
   }
   if (S.tab === 'weight') {
     const ws = d.weights, tr = weightTrend(ws), last = ws.at(-1);
     app.innerHTML = demo + `<h1>Вес</h1><div class="grid2" style="margin-bottom:10px">
       <div class="card kv"><div class="k">Последний</div><div class="v">${last ? F1(last.kg) + ' <span class="small muted">кг</span>' : '—'}</div>${last ? `<div class="small muted">${dShort(last.day)}</div>` : ''}</div>
       <div class="card kv"><div class="k">Тренд в неделю</div><div class="v">${tr == null ? '—' : (tr > 0 ? '+' : '−') + F1(Math.abs(tr))} <span class="small muted">кг</span></div></div></div>
-      <div class="card">${weightChart(ws)}</div><div class="note">Тренд считается по всем взвешиваниям за 2 месяца, поэтому скачки воды почти не влияют.</div>`;
+      <button class="btn" id="addW" style="margin-bottom:10px">＋ Записать вес</button>
+      <div class="card">${weightChart(ws)}</div><div class="note">Тренд считается по всем взвешиваниям за 2 месяца, поэтому скачки воды почти не влияют.</div>
+      <h2>Замеры</h2>${measureView(d.measures)}`;
+    $('#addW').onclick = () => openWeight(last && last.kg);
+    $('#addMeas').onclick = () => openMeasure((d.measures || []).reduce((a, m) => ({ ...a, ...m }), {}));
   }
   if (S.tab === 'set') {
     app.innerHTML = demo + `<h1>Настройки</h1>` + settingsView(d);

@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Тренер</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#ffffff);--bg2:var(--tg-theme-secondary-bg-color,#f2f3f5);
+  --tx:var(--tg-theme-text-color,#16181d);--hint:var(--tg-theme-hint-color,#8a8f98);
+  --acc:var(--tg-theme-button-color,#2f7cf6);--acctx:var(--tg-theme-button-text-color,#fff);
+  --card:var(--tg-theme-section-bg-color,var(--bg));--sep:color-mix(in srgb,var(--hint) 22%,transparent);
+  --good:#2fa36b;--warn:#e08a16;--bad:#d9473f;
+  --p:#3d7be0;--f:#d99a17;--c:#2fa36b;
+}
+@media (prefers-color-scheme:dark){:root:not(.tg){--bg:#17181c;--bg2:#0f1013;--tx:#eceef2;--hint:#8d939c;--card:#1f2127}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;margin:0;background:var(--bg2);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+main{padding:12px 12px 84px;max-width:560px;margin:0 auto}
+h1{font-size:22px;margin:6px 4px 12px;font-weight:700;letter-spacing:-.2px}
+h2{font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;margin:18px 6px 8px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}
+.sp{flex:1}
+.muted{color:var(--hint)}
+.small{font-size:13px}
+.big{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--sep);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;border:0;background:none;color:var(--hint);font:inherit;font-size:11px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--acc)}
+.ringwrap{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.macro{margin:8px 0}
+.macro .lbl{display:flex;font-size:13px;margin-bottom:4px}
+.bar{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .card{margin:0}
+.kv .k{font-size:12px;color:var(--hint)}
+.kv .v{font-size:20px;font-weight:700;margin-top:2px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg2);color:var(--hint)}
+.list .it{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--sep);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.list .nm{font-weight:500}
+.btn{border:0;border-radius:12px;background:var(--acc);color:var(--acctx);font:inherit;font-weight:600;padding:12px 16px;width:100%;cursor:pointer}
+.btn.sec{background:var(--bg2);color:var(--tx)}
+.btn.out{background:var(--card);color:var(--acc)}
+.btn.danger{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{display:none}
+.sw span{position:absolute;inset:0;border-radius:14px;background:color-mix(in srgb,var(--hint) 40%,transparent);transition:.2s}
+.sw span:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--good)}
+.sw input:checked+span:after{left:23px}
+select{font:inherit;color:var(--tx);background:var(--bg2);border:0;border-radius:10px;padding:8px 10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;z-index:9}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.stepper{display:flex;align-items:center;gap:8px;margin:14px 0}
+.stepper button{min-width:48px;padding:0 8px;flex:none;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.stepper input{flex:1;min-width:0;width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:20px;font-weight:700;text-align:center}
+.chart{width:100%;display:block}
+.tip{font-size:17px;fill:var(--hint)}
+.note{font-size:13px;color:var(--hint);margin-top:8px}
+.code{font:12px ui-monospace,Menlo,monospace;background:var(--bg2);padding:10px;border-radius:10px;word-break:break-all;margin:10px 0}
+ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
+.empty{text-align:center;color:var(--hint);padding:24px 8px}
+.st-ok{color:var(--good)}.st-warn{color:var(--warn)}.st-bad{color:var(--bad)}
+.back{border:0;background:none;color:var(--acc);font:inherit;padding:4px;margin:0 0 4px;cursor:pointer}
+.tap{cursor:pointer}.acc{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:0;border-radius:18px;padding:8px 12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--acc);color:var(--acctx)}
+.sbar{position:relative;height:14px;border-radius:7px;background:var(--bg2);margin:14px 0 22px}
+.sbar .in{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:7px}
+.sbar .tk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.55}
+.sbar .tl{position:absolute;top:18px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
+button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
+.glasses{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.glasses span{font-size:20px;line-height:1}.glasses span.off{filter:grayscale(1);opacity:.25}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.quick button{border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}.quick button:last-child{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.quick.q3{grid-template-columns:1fr 1fr 1.3fr}.quick.q4b{grid-template-columns:1fr 1fr 1fr 1.6fr}
+.what{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
+details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
+details.split summary:after{content:' ▸'}details.split[open] summary:after{content:' ▾'}
+.split .ln{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--sep)}.split .ln:last-child{border:0}.split .ln span:first-child{flex:1}.split .ln.tot{font-weight:700}
+.path{margin:8px 0 4px}.path .pt{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}.path .pt .d{width:18px;text-align:center}.path .pt.off{color:var(--hint)}.path .pt.nx{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
+.bal{position:relative;height:16px;border-radius:8px;background:var(--bg2);margin:12px 0 26px}
+.bal .e{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.bal .m{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--tx);opacity:.6}
+.bal .ml{position:absolute;top:21px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
+.bstate{font-size:17px;font-weight:600;line-height:1.3}.bsub{font-size:14px;color:var(--hint);margin-top:4px;line-height:1.35}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center}.b3 div{background:var(--bg2);border-radius:12px;padding:8px 4px}.b3 b{display:block;font-size:17px}.b3 span{font-size:11px;color:var(--hint)}
+.seg{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:3px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;color:var(--tx);font:inherit;font-size:13px;font-weight:600;padding:7px 0;border-radius:9px;cursor:pointer}.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-size:10px;fill:var(--hint)}
+.chart .gb{transform-origin:bottom;transform-box:fill-box;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.chart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease-out .15s forwards}
+.chart .pt{animation:fade .5s ease both}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{from{opacity:0}}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.rings .r{font-size:11px;color:var(--hint);line-height:1.25}.rings .r b{display:block;font-size:14px;color:var(--tx)}
+.rings svg circle.v{animation:ringIn 1s ease-out both}@keyframes ringIn{from{stroke-dasharray:0 999}}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center}.stat3 div{background:var(--bg2);border-radius:12px;padding:8px 4px}.stat3 b{display:block;font-size:16px}.stat3 span{font-size:11px;color:var(--hint)}
+.trb{border:0;border-radius:10px;background:var(--bg2);color:var(--tx);font:inherit;font-size:13px;padding:5px 9px;margin-top:6px;cursor:pointer}.trb.on{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good);font-weight:600}
+.nudge{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.3}.nudge .ic{font-size:22px}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:6px 0;cursor:pointer}
+.flash{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;font-weight:500}
+.plus{border:0;border-radius:10px;background:var(--bg2);color:var(--acc);font:inherit;font-size:18px;font-weight:700;width:40px;height:36px;cursor:pointer;flex:none}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ach{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.25;cursor:pointer}
+.ach .ic{font-size:26px;line-height:1.2}.ach.off .ic{filter:grayscale(1);opacity:.35}.ach.off .t{color:var(--hint)}
+.ach .bar{height:4px;margin-top:6px}
+.lvl{display:flex;align-items:baseline;gap:8px}.lvl .big{font-size:24px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.trio .card{margin:0;text-align:center;padding:12px 6px}.trio .v{font-size:22px;font-weight:700}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.route span{font-size:12px;padding:3px 8px;border-radius:10px;background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.lb .it{cursor:default}.lb .me{font-weight:700;color:var(--acc)}
+.inp{width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;padding:0 12px;margin:8px 0}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0}.mgrid label{font-size:13px;color:var(--hint)}.mgrid .inp{margin:4px 0 0}
+table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6px 0;border-bottom:1px solid var(--sep)}table.m td:not(:first-child){text-align:right}table.m tr:last-child td{border:0}
+.ov{position:fixed;inset:0;background:var(--bg2);z-index:8;display:none;flex-direction:column}.ov.on{display:flex}
+.ovh{display:flex;align-items:center;gap:6px;padding:8px 8px;background:var(--card);border-bottom:1px solid var(--sep)}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.bub{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--acc);color:var(--acctx);border-bottom-right-radius:5px}
+.bub.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:5px}
+.bub img{max-width:180px;max-height:180px;border-radius:10px;display:block;margin-bottom:4px}
+.bub.typing{color:var(--hint)}
+.bkb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bkb button{border:0;border-radius:14px;padding:7px 11px;background:var(--bg2);color:var(--acc);font:inherit;font-size:13px;cursor:pointer}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:var(--card);border-top:1px solid var(--sep);scrollbar-width:none}.qchips button{flex:none;white-space:nowrap;border:0;border-radius:16px;padding:7px 11px;background:var(--bg2);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.inbar{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card)}
+.inbar textarea{flex:1;min-width:0;resize:none;border:0;border-radius:20px;background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;padding:10px 14px;max-height:120px;line-height:1.3}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg2);color:var(--acc);font-size:19px;flex:none;cursor:pointer}
+.ib.go{background:var(--acc);color:var(--acctx)}.ib.rec{background:var(--bad);color:#fff;font-size:14px;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--acctx);font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5;cursor:pointer}
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.dchip{flex:none;width:44px;padding:6px 0 7px;border-radius:12px;background:var(--card);text-align:center;font:inherit;font-size:11px;border:0;color:var(--hint);cursor:pointer}
+.dchip b{display:block;font-size:16px;color:var(--tx)}.dchip i{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0;background:var(--sep)}
+.dchip.on{background:var(--acc);color:var(--acctx)}.dchip.on b{color:var(--acctx)}
+.legend{font-size:12px;color:var(--hint);margin:0 4px 10px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 8px}
+.mealh{display:flex;font-size:13px;font-weight:600;color:var(--hint);padding:10px 0 2px}.mealh span:first-child{flex:1}
+.catrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--sep);cursor:pointer}.catrow:last-child{border:0}
+.okbar{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);font-size:13px;padding:8px 12px;border-radius:10px;margin:8px 12px 0}
+.demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
+  .beta-card{border:1.5px dashed var(--accent, #7c5cff)}
+  #betaRib{position:fixed;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(45deg,#ff6b3d 0 10px,#ffb13d 10px 20px);z-index:999;pointer-events:none;font-size:0}
+  .chat-hello{margin:18px 6px;padding:18px;border-radius:18px;background:var(--card,#fff);text-align:center;line-height:1.45}
+  .chat-hello .ch-h{font-size:19px;font-weight:700;margin-bottom:6px}
+  .ch-ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  .ch-ex button{border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;background:rgba(124,92,255,.12);color:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="app"><div class="empty">Загружаю…</div></main>
+<nav class="tabs" id="tabs" hidden></nav>
+<div class="ov" id="chat"></div>
+<div class="ov" id="catalog"></div>
+<button class="fab" id="fab" hidden aria-label="Записать еду">＋</button>
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ============================================================
+   1. ПЛАТФОРМА — всё, что связано с Telegram, только здесь.
+      При переезде в отдельное приложение меняется этот блок.
+   ============================================================ */
+const BETA = /\/beta\/?/.test(location.pathname);   // тест-версия: отдельная страница и отдельный сервер, только для тренера
+const API_URL = 'https://gefnotobeburrhuouhqm.supabase.co/functions/v1/' + (BETA ? 'bot-beta' : 'bot') + '?api=1';
+const TG = window.Telegram && Telegram.WebApp;
+const Platform = {
+  inTelegram: !!(TG && TG.initData),
+  init() {
+    if (!TG) return;
+    TG.ready(); TG.expand();
+    if (TG.initData) document.documentElement.classList.add('tg');
+  },
+  auth: () => (TG && TG.initData) || '',
+  haptic(kind = 'light') { try { TG.HapticFeedback.impactOccurred(kind); } catch {} },
+  async confirm(text) { if (TG && TG.showConfirm && TG.initData) return new Promise(r => TG.showConfirm(text, r)); return confirm(text); },
+  toast(text) { if (TG && TG.showAlert && TG.initData) TG.showAlert(text); else alert(text); },
+  copy(text) { try { navigator.clipboard.writeText(text); this.toast('Скопировано'); } catch { this.toast(text); } },
+  openLink(u) { if (TG && TG.openLink) TG.openLink(u); else window.open(u, '_blank'); },
+  close() { if (TG) TG.close(); },
+  _back: null,
+  back(fn) { if (!TG || !TG.BackButton) return; if (this._back) TG.BackButton.offClick(this._back); this._back = fn; if (fn) { TG.BackButton.onClick(fn); TG.BackButton.show(); } else TG.BackButton.hide(); }
+};
+
+/* ============================================================
+   2. ДАННЫЕ — запросы к серверу; демо-данные, если открыто не в Telegram
+   ============================================================ */
+const Demo = (() => {
+  const today = new Date().toISOString().slice(0, 10);
+  const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+  let rows = [
+    { id: 1, name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38, at: today + 'T05:40:00Z' },
+    { id: 2, name: 'яйцо куриное', grams: 110, kcal: 172, p: 14, f: 12, c: 1, at: today + 'T05:40:00Z' },
+    { id: 3, name: 'куриная грудка', grams: 200, kcal: 226, p: 47, f: 3, c: 0, at: today + 'T10:20:00Z' },
+    { id: 4, name: 'гречка варёная', grams: 200, kcal: 220, p: 8, f: 2, c: 42, at: today + 'T10:20:00Z' },
+    { id: 5, name: 'творог 5%', grams: 180, kcal: 218, p: 30, f: 9, c: 5, at: today + 'T13:30:00Z' }
+  ];
+  const settings = { live: true, stepsLinked: false, remindHour: 8, remindOff: false, eveHour: 21, nopt: {}, waterGoal: 2450, waterOwn: null, stepGoal: 9500, stepOwn: null,
+    notifKinds: { weigh: 'Утреннее взвешивание', evening: 'Вечерний вопрос (еда и шаги)', back: '«Вернись» после 2 дней без записей', ach: 'Достижения и рекорды', week: 'Итог недели', news: 'Новости бота' },
+    profile: { weight: 86.4, height: 180, age: 30, house: 1, houseName: 'обычный быт', tempo: 'cut_mid', goal: 'cut', pendingReq: false } };
+  const cands = [{ id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
+  const view = () => {
+    const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
+    return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
+      split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
+  };
+  const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
+  let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
+  const yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32 }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20 }];
+  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000], ['steps15k', '🚀', '15 000 за день', 11200, 15000], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
+  let lbOn = false, lbNick = 'Тим';
+  const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
+  const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
+  const gam = () => ({ points: 540, weekPts: 120, level: 'Ученик', levelN: 2, nextLevel: { name: 'Боец', at: 700 }, levelFrom: 250,
+    streak: { food: 5, foodBest: 5, steps: 2, weigh: 3, water: 4 }, steps: { goal: 9500, today: Demo.steps, week: 41200, total: 85300, weekKm: 30.9, totalKm: 64 },
+    journey: { km: 64, next: { name: 'Николаев', km: 130, left: 66 }, passed: ['Марафон', 'Затока'] },
+    weight: { delta: -1.8, equiv: 'новорождённый малыш', fatKcal: 13860 },
+    train: { today: 0, week: 7.4, month: 18.2, weekEq: '5 легковых машин', workoutsWeek: 2, workoutsMonth: 6, workoutsAll: 6 },
+    prs: [{ name: 'Жим лёжа', kg: 80, reps: 5, day: day(1) }, { name: 'Присед', kg: 100, reps: 6, day: day(4) }],
+    achievements: ACH.map(([id, icon, title, cur, need]) => ({ id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need })),
+    challenges, chTypes: CH_T, team, lbOn, lbNick, totals: TOT,
+    water: { goal: 2450, today: Demo.water, week: 11.5, month: 31.2, total: 64.8, total_: { eq: '≈ 6,5 × ведро', next: { name: 'ванна', at: 150, pct: 43 } } },
+    eaten: { week: 9800, month: 41200, total: 131000, monthEq: '≈ 0,5 месяца питания взрослого', total_: { eq: '≈ 1,7 × месяц питания взрослого', next: { name: 'целая свинья', at: 175000, pct: 75 } } },
+    board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
+  const TOT = { km: 812, water: 412, kcal: 1480000, water_: { eq: '≈ 2,1 × бочка', next: { name: 'куб воды', at: 1000, pct: 41 } }, kcal_: { eq: '≈ 1,6 × год питания одного человека', next: { name: 'тонна риса', at: 3600000, pct: 41 } }, ocean: '0,000000000000000031', path: [[1000, 'куб воды'], [10000, 'автоцистерна'], [60000, 'железнодорожная цистерна'], [375000, 'бассейн 25 м'], [1e6, 'миллион литров'], [2.5e6, 'олимпийский бассейн'], [2.4e7, 'самый большой аквариум США'], [3.2e8, 'нефтяной супертанкер'], [2.6e9, 'пирамида Хеопса, налитая водой'], [7.4e12, 'озеро Лох-Несс'], [3.5e13, 'водохранилище Мид у плотины Гувера'], [8.9e13, 'Женевское озеро'], [2.9e14, 'Азовское море'], [2.36e16, 'Байкал'], [7.8e16, 'Каспийское море'], [5.47e20, 'Чёрное море'], [1.335e21, 'Мировой океан']].map(([at, name]) => ({ at, name, done: 412 >= at, pct: 412 / at * 100 >= 1 ? String(Math.round(412 / at * 100)) : (412 / at * 100).toFixed(Math.max(1, -Math.floor(Math.log10(412 / at * 100)) + 1)).replace('.', ',') })) , hpath: [[27, 'Потёмкинская лестница'], [100, 'стометровая высотка'], [330, 'Эйфелева башня'], [828, 'Бурдж-Халифа'], [2061, 'Говерла'], [4806, 'Монблан'], [8849, 'Эверест'], [42195, 'марафон вверх'], [100000, 'граница космоса'], [408000, 'орбита МКС']].map(([at, name]) => ({ at, name, done: 186 >= at, pct: 186 / at * 100 >= 1 ? String(Math.round(186 / at * 100)) : (186 / at * 100).toFixed(2).replace('.', ',') })), floors: 62, heightM: 186 };
+  const CH_T = { steps: 'шаги', protein: 'белок', food: 'записи еды', weigh: 'взвешивания' };
+  const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, totals: TOT, board: [], cands, link: 'https://t.me/moy_trene_bot?start=c1a2b3c4d5',
+    apps: [{ id: 4, name: 'Марина', goal: 'cut', about: 'Узнала от подруги, хожу в зал 2 раза в неделю' }] });
+  const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
+  const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260) })).filter(x => x.kcal);
+  const clients = [
+    { id: 1, name: 'Тимур', status: 'active', approved: true, kcal: 2250, protein: 180, today: { kcal: 1056, p: 106 }, days7: 7, lastDay: today, pending: false, g: { streak: 5, weekPts: 120 }, data: { food: 7, steps: 6, weigh: 5, calW: 12, calD: 18 }, trained: true },
+    { id: 2, name: 'Аня', status: 'active', approved: true, kcal: 1650, protein: 120, today: { kcal: 1720, p: 98 }, days7: 6, lastDay: today, pending: true, g: { streak: 12, weekPts: 150 }, clapped: true, data: { food: 6, steps: 2, weigh: 7, calW: 15, calD: 17 } },
+    { id: 3, name: 'Олег', status: 'active', approved: true, kcal: 2600, protein: 190, today: null, days7: 2, lastDay: day(3), pending: false, g: { streak: 0, weekPts: 20 }, data: { food: 2, steps: 0, weigh: 1, calW: 3, calD: 5 } },
+    { id: 4, name: 'Марина', status: 'pending', approved: false, kcal: null, protein: null, today: null, days7: 0, lastDay: null, pending: false }
+  ];
+  return {
+    async call(op, a = {}) {
+      await new Promise(r => setTimeout(r, 150));
+      const me = () => ({ role: 'client', isCoach: true, name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], favs, yesterday, measures, chat });
+      if (op === 'coach') return coach();
+      if (op === 'me') return Demo.role === 'coach' ? coach() : me();
+      if (op === 'gam') return gam();
+      if (op === 'water') { Demo.water = Math.max(0, a.add != null ? Demo.water + a.add : a.set); return { today: view() }; }
+      if (op === 'lb') { lbOn = !!a.on; if (a.nick != null) lbNick = a.nick; return gam(); }
+      if (op === 'weight') { weights.push({ day: today, kg: a.kg }); return me(); }
+      if (op === 'measure') { measures.push({ day: today, ...a }); return me(); }
+      if (op === 'fav_add') { const r = rows.find(x => x.id === a.id); if (r && !favs.some(f => f.name === r.name)) favs.push({ ...r }); return { favs }; }
+      if (op === 'fav_del') { favs.splice(a.i, 1); return { favs }; }
+      if (op === 'fav_use' || op === 'again') { const f = op === 'again' ? yesterday.find(x => x.id === a.id) : favs[a.i]; rows.push({ ...f, id: Date.now() + Math.random() }); return { today: view() }; }
+      if (op === 'clap') { const c = clients.find(x => x.id === a.id); if (c) c.clapped = true; return { ok: true }; }
+      if (op === 'ch_add') { challenges.push({ id: String(Date.now()), ...a, start: today, end: day(1 - a.len), cnt: 0, active: true }); return { ok: true }; }
+      if (op === 'ch_del') { const i = challenges.findIndex(c => c.id === a.id); if (i >= 0) challenges.splice(i, 1); return { ok: true }; }
+      if (op === 'team_goal') { team.name = a.name; team.km = a.km; return { ok: true }; }
+      if (op === 'say') {
+        await new Promise(r => setTimeout(r, 700));
+        const name = a.photo ? 'омлет из 2 яиц' : a.voice ? 'банан' : (a.text || 'еда').split(/[,и]/)[0].trim().slice(0, 40), kcal = a.photo ? 240 : 150;
+        rows.push({ id: Date.now(), name, grams: 150, kcal, p: 12, f: 8, c: 15, at: new Date().toISOString() });
+        const v = view(), left = v.norm.kcal - v.eat.kcal;
+        const reply = (a.voice ? '🎙 <i>банан средний</i>\n\n' : '') + `✅ Записал:\n• <b>${name}</b>, 150 г — ${kcal} ккал\n\nСегодня: <b>${v.eat.kcal}</b> из ${v.norm.kcal} ккал\nМожно ещё: <b>${left}</b> ккал`;
+        const kb = /греч/.test(name) ? [{ text: '🔄 гречка варёная', id: 1 }] : [];
+        chat.push({ role: 'me', text: a.text || '', photo: !!a.photo, voice: !!a.voice }, { role: 'bot', text: reply, kb });
+        return { reply, kb, today: v };
+      }
+      if (op === 'fs') { chat.forEach(m => m.kb = []); chat.push({ role: 'bot', text: '✏️ Исправил: гречка → <b>гречка варёная</b>' }); return { today: view(), chat }; }
+      if (op === 'chat_clear') { chat.length = 0; return { chat: [] }; }
+      if (op === 'hist') return { from: day(34), day: today, norm: 2250, protein: 180, days: Array.from({ length: 34 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2250 + Math.sin(i * 1.3) * 330), items: 4 })).filter(x => x.kcal) };
+      if (op === 'day') return { view: { ...view(), day: a.day, rows: [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: a.day + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: a.day + 'T11:10:00Z' }, { id: 3, name: 'хлеб ржаной', grams: 60, kcal: 126, p: 4, f: 1, c: 25, at: a.day + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: a.day + 'T16:40:00Z' }, { id: 5, name: 'гречка варёная', grams: 200, kcal: 220, p: 8, f: 2, c: 43, at: a.day + 'T16:40:00Z' }], eat: { kcal: 1230, p: 111, f: 33, c: 121 } } };
+      if (op === 'cat') {
+        const q = (a.q || '').toLowerCase();
+        const mine = [['овсянка на воде', 250, 9, 88, 3, 1.7, 15], ['куриная грудка', 200, 7, 113, 23.6, 1.9, 0.4], ['творог 5%', 180, 6, 121, 17.2, 5, 1.8], ['гречка варёная', 200, 5, 110, 4.2, 1.1, 21.3], ['банан', 120, 4, 96, 1.5, 0.5, 21]];
+        const base = [['яйцо куриное', 55, 157, 12.7, 10.9, 0.7], ['хлеб ржаной', 30, 210, 6.6, 1.2, 42], ['лосось сырой', 100, 208, 20.4, 13.4, 0], ['огурец', 100, 15, 0.8, 0.1, 2.8], ['йогурт греческий 2%', 100, 73, 10, 2, 3.6], ['рис белый варёный', 100, 116, 2.2, 0.5, 24.9], ['арахисовая паста', 100, 588, 25, 50, 20], ['минтай сырой', 100, 72, 15.9, 0.9, 0]];
+        return { mine: mine.map(([name, grams, n, kcal, p, f, c]) => ({ name, grams, n, kcal, p, f, c })).filter(x => x.name.includes(q)), base: base.map(([name, piece, kcal, p, f, c]) => ({ name, grams: piece, piece: piece === 100 ? null : piece, kcal, p, f, c })).filter(x => x.name.includes(q)) };
+      }
+      if (op === 'add') { rows.push({ id: Date.now(), name: a.name, grams: a.grams, kcal: Math.round(a.grams * 1.2), p: 10, f: 3, c: 8, at: new Date().toISOString() }); return { today: view() }; }
+      if (op === 'client') return { role: 'coach_client', name: clients.find(c => c.id === a.id)?.name, today: view(), weights, history, settings };
+      if (op === 'food_del') { rows = rows.filter(r => r.id !== a.id); return { today: view() }; }
+      if (op === 'food_grams') { rows = rows.map(r => r.id === a.id ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams), p: +(r.p * a.grams / r.grams).toFixed(1), f: +(r.f * a.grams / r.grams).toFixed(1), c: +(r.c * a.grams / r.grams).toFixed(1) } : r); return { today: view() }; }
+      if (op === 'live') { settings.live = !!a.on; return { ok: true }; }
+      if (op === 'steps') { Demo.steps = a.steps; return { today: view() }; }
+      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: ACTS.find(x => x[0] === a.type)[1].toLowerCase(), minutes: a.minutes }); return { today: view() }; }
+      if (op === 'act_del') { Demo.acts = Demo.acts.filter(x => x.id !== a.id); return { today: view() }; }
+      if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
+      if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
+      if (op === 'floors') { Demo.floors = a.floors; return { today: view() }; }
+      if (op === 'progress') { const n = a.days || 90; return { day: today, norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, measures,
+        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), t: i % 3 === 0 ? 1 : 0 }; }) }; }
+      if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
+      if (op === 'profile_req' || op === 'to_coach' || op === 'export' || op === 'delete_req') return { ok: true };
+      if (op === 'train_mark') { const ids = a.all ? clients.filter(c => c.status === 'active').map(c => c.id) : [a.id]; clients.forEach(c => { if (ids.includes(c.id)) c.trained = a.on !== false; }); return coach(); }
+      if (op === 'cand') { cands.splice(cands.findIndex(x => x.id === a.id), 1); return coach(); }
+      return {};
+    },
+    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, water: 1250, acts: [], floors: 6
+  };
+})();
+
+const Api = {
+  async call(op, args = {}) {
+    if (!Platform.inTelegram) return Demo.call(op, args);
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: Platform.auth(), op, ...args }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+    return j;
+  }
+};
+
+/* ============================================================
+   3. ИНТЕРФЕЙС
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const N = x => x == null ? '—' : Math.round(x).toLocaleString('ru-RU');
+const F1 = x => x == null ? '—' : String(Math.round(x * 10) / 10).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dShort = d => { const [, m, dd] = d.split('-'); return `${+dd}.${m}`; };
+const ICON = {
+  today: '<path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  weight: '<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  set: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  ach: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+};
+const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
+
+function tabs(list) {
+  const t = $('#tabs'); t.hidden = false;
+  t.innerHTML = list.map(([id, label, ic]) => `<button data-t="${id}" class="${S.tab === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg>${label}</button>`).join('');
+  t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; S.viewing = null; Platform.haptic(); render(); };
+}
+
+function ring(eaten, norm) {
+  const R = 56, C = 2 * Math.PI * R, pct = norm ? Math.min(eaten / norm, 1) : 0, over = norm && eaten > norm;
+  const col = over ? 'var(--bad)' : 'var(--acc)';
+  return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
+    ${pct > 0.005 ? `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>
+    <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
+}
+// из чего сложена норма сегодня: база (обмен × быт, с целью) + шаги + тренировки
+function splitView(t) {
+  const n = t.norm, sp = t.split;
+  if (!sp) return n.adj ? `<div class="note">Шаги и тренировки сегодня: <b class="st-ok">+${N(n.adj)} ккал</b> к норме</div>` : '';
+  const pct = sp.pct ? ` ${sp.pct > 0 ? '+' : '−'}${Math.abs(sp.pct)}%` : '';
+  const L = [];
+  if (sp.bmr && !sp.fixed) L.push([`Базовый обмен (организм в покое)`, `≈ ${N(sp.bmr)} ± ${N(sp.bmrErr)}`]);
+  if (sp.pal && !sp.fixed) L.push([`× бытовая активность «${esc(sp.house)}»${sp.houseAsked ? '' : ' <span class="muted">(уточнит бот)</span>'}`, `× ${F1(sp.pal)}`]);
+  L.push([sp.fixed ? 'База — задал тренер' : `= база${pct ? `, с целью${pct}` : ''}`, `<b>${N(sp.base)}</b>`]);
+  L.push([t.stepsDef ? '🚶 Шаги не внесены — засчитано 2 000' : t.stepsPartial ? `🚶 Шаги: пока ${N(t.steps)}, днём засчитано 2 000` : `🚶 Шаги: ${N(sp.counted)}`, `+${N(sp.steps)}`]);
+  if (sp.train) L.push(['🏋️ Тренировки и тяжёлые дела', `+${N(sp.train)}`]);
+  L.push(['Норма сегодня', `<b>${N(n.kcal)}</b>`]);
+  return `<details class="split"><summary>Из чего норма сегодня: ${N(sp.base)} + ${N(n.adj)} за движение</summary>
+    ${L.map(([a, b], i) => `<div class="ln${i === L.length - 1 ? ' tot' : ''}"><span>${a}</span><span>${b}</span></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">В норму идёт ${t.factorPct || 75}% расхода на движение${pct ? ' и та же цель' + pct : ''}. Раз в неделю бот сверяет вес и питание и при необходимости поправляет базу.</div></details>`;
+}
+function macro(lbl, v, n, col) {
+  const pct = n ? Math.min(v / n * 100, 100) : 0;
+  return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} г</span></span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`;
+}
+
+function todayView(t, opts = {}) {
+  const n = t.norm;
+  if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">Норму ещё не задал тренер.</div></div>`;
+  const left = n.kcal - t.eat.kcal;
+  let h = `<div class="card"><div class="ringwrap">${ring(t.eat.kcal, n.kcal)}<div class="sp">
+      ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
+      ${splitView(t)}
+      ${t.perWeek != null && opts.edit ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
+  if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
+  h += balanceCard(t, opts);
+  if (opts.edit) h += nudges(t) + stepsBlock(t) + waterBlock(t);
+  if (opts.edit) {
+    const acts = t.acts || [];
+    h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}"><div class="sp"><div class="nm">${esc(a.name)}</div>
+      <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня, добавляет калорий к норме.</div>'}
+      <div style="height:10px"></div><button class="btn sec" id="addAct">＋ Добавить тренировку или активность</button>
+      ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>`;
+  } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
+  return h;
+}
+
+// баланс дня одной карточкой: полоса «съедено → норма → расход» и одно понятное состояние
+function balState(eaten, norm, burn, protLeft) {
+  const left = norm - eaten;
+  if (burn == null) return left >= 0 ? { cls: 'st-ok', t: `Можно съесть ещё ${N(left)} ккал`, s: protLeft ? `из них белка ${N(protLeft)} г` : '' } : { cls: 'st-warn', t: `Сверх нормы на ${N(-left)} ккал`, s: '' };
+  const planned = burn - norm, def = burn - eaten;
+  if (left >= 0) return { cls: 'st-ok', t: `Можно съесть ещё ${N(left)} ккал`, s: (protLeft ? `Из них белка ${N(protLeft)} г. ` : '') + (planned >= 50 ? `Тогда день закроется с дефицитом ≈ ${N(planned)} ккал — как задумано.` : planned <= -50 ? `Тогда будет профицит ≈ ${N(-planned)} ккал — как задумано для набора.` : 'Тогда день закроется в ноль — как задумано.') };
+  if (def > 0) return { cls: 'st-warn', t: `Сверх нормы на ${N(-left)} ккал`, s: `Но тело за день потратит больше: дефицит всё равно ≈ ${N(def)} ккал — вес идёт вниз, просто медленнее. Урезать завтра не нужно.` };
+  return { cls: 'st-bad', t: `Профицит ≈ ${N(-def)} ккал`, s: 'Сегодня в плюс. Ничего страшного: завтра обычная норма, урезать не нужно.' };
+}
+function balanceCard(t, opts) {
+  const n = t.norm, e = t.eat.kcal, burn = t.burn, top = Math.max(e, n.kcal, burn || 0) * 1.08 || 1, X = v => Math.min(100, v / top * 100);
+  const st = balState(e, n.kcal, burn, n.p && n.p - t.eat.p > 5 ? Math.round(n.p - t.eat.p) : 0);
+  const col = e <= n.kcal ? 'var(--acc)' : burn != null && e <= burn ? 'var(--warn)' : 'var(--bad)';
+  const close = burn != null && Math.abs(X(burn) - X(n.kcal)) < 14;
+  return `<div class="card"><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}
+    <div class="bal"><div class="e" style="width:${X(e)}%;background:${col}"></div>
+      <div class="m" style="left:${X(n.kcal)}%"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(n.kcal)))}%">норма</div>
+      ${burn != null ? `<div class="m" style="left:${X(burn)}%;opacity:.3"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(burn)))}%;${close ? 'top:-19px' : ''}">расход</div>` : ''}</div>
+    <div class="b3"><div><b>${N(e)}</b><span>съедено</span></div><div><b>${N(n.kcal)}</b><span>норма</span></div>${burn != null ? `<div><b>${N(burn)}</b><span>расход за день</span></div>` : `<div><b>${N(Math.max(0, n.kcal - e))}</b><span>осталось</span></div>`}</div>
+    ${opts.edit ? `<details class="split"><summary>Что значат эти цифры</summary><div class="small" style="margin-top:6px;line-height:1.45">
+      <b>Норма</b> — сколько съесть сегодня, чтобы идти к цели. В неё уже заложен ${t.plan != null && t.plan < 0 ? 'дефицит' : t.plan > 0 ? 'профицит' : 'баланс'}${t.plan != null && Math.abs(t.plan) >= 50 ? ` ≈ ${N(Math.abs(t.plan))} ккал` : ''}.<br>
+      <b>Расход</b> — сколько тело потратит за весь день: обмен + быт + шаги и тренировки. Растёт, когда ты двигаешься.<br>
+      <b>Дефицит</b> = расход − съеденное. Пока съедено меньше расхода, вес идёт вниз, даже если чуть вышел за норму.</div></details>` : ''}</div>`;
+}
+// подсказки «ещё чуть-чуть» — только здесь, не уведомлениями; без «сожги перебор»
+function nudges(t) {
+  const L = [], s = t.steps || 0, goal = t.stepGoal || 10000;
+  if (s < goal && goal - s <= 4000 && kyivHour(Date.now()) < 21) { const x = goal - s; L.push(['🚶', `До цели <b>${N(x)}</b> шагов — это ≈ ${Math.max(5, Math.round(x / 110))} минут ходьбы и <b>+${N(Math.round(x * (t.stepKcal || 0)))} ккал</b> к норме.`]); }
+  if (t.water && t.water.ml < t.water.goal && t.water.goal - t.water.ml <= 750) L.push(['💧', `Ещё <b>${Math.ceil((t.water.goal - t.water.ml) / 250)}</b> ${Math.ceil((t.water.goal - t.water.ml) / 250) === 1 ? 'стакан' : 'стакана'} — и норма воды выпита.`]);
+  if (t.norm && t.norm.p && t.eat.p < t.norm.p * 0.7 && kyivHour(Date.now()) >= 15) L.push(['🥩', `Белка пока ${N(t.eat.p)} из ${N(t.norm.p)} г — следующий приём сделай белковым.`]);
+  const g = S.gam; if (g && g.journey && g.journey.next && g.journey.next.left <= 5) L.push(['🗺', `До города ${esc(g.journey.next.name)} осталось ${F1(g.journey.next.left)} км.`]);
+  return L.slice(0, 2).map(([ic, tx]) => `<div class="nudge"><span class="ic">${ic}</span><span>${tx}</span></div>`).join('');
+}
+// шаги: список записей за сегодня с удалением + ввод итога
+function openStepsEdit(t) {
+  const sh = $('#sheet'), rows = (t.acts || []).filter(a => a.kind === 'steps');
+  sh.innerHTML = `<b>Шаги за сегодня</b><div class="small muted" style="margin-bottom:8px">Сейчас засчитано: <b>${N(t.steps || 0)}</b>${t.stepsDef ? ' (не внесены — считаю 2 000)' : ''}</div>
+    ${rows.length ? `<div class="list">${rows.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${N(a.steps)} шагов</div></div>${a.phone ? '<span class="small muted">с телефона</span>' : `<button class="lnk" data-sdel="${a.id}">Убрать ✕</button>`}</div>`).join('')}</div>` : '<div class="small muted">Записей шагов пока нет.</div>'}
+    <div style="height:10px"></div><button class="btn" id="sset">✏️ Вписать итог за день</button><div style="height:8px"></div><button class="btn sec" id="cancel">Закрыть</button>`;
+  sh.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => { closeSheet(); await act('act_del', { id: +b.dataset.sdel }); S.flash = '🗑 Шаги убраны'; render(); });
+  $('#sset').onclick = () => openSteps(t.steps);
+  $('#cancel').onclick = closeSheet;
+  $('#sheetbg').classList.add('on');
+}
+function openFloors(cur) {
+  let n = cur || 0; const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Этажи пешком за сегодня — всего</b><div class="small muted">Сколько этажей поднялся по лестнице. На iPhone это «Пройдено пролётов» в «Здоровье».</div>
+      <div class="stepper"><button data-d="-1">−1</button><input id="flv" inputmode="numeric" value="${n}"><button data-d="1">+1</button></div>
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
+    $('#flv').onchange = e => { const v = Math.round(+e.target.value); if (v >= 0 && v <= 500) n = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('floors', { floors: n }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function miniRing(v, goal) {
+  const R = 26, C = 2 * Math.PI * R, pct = goal ? Math.min(v / goal, 1) : 0;
+  return `<svg width="64" height="64" viewBox="0 0 64 64" style="transform:rotate(-90deg);flex:none"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="8"/>
+    ${pct > 0.005 ? `<circle cx="32" cy="32" r="${R}" fill="none" stroke="${pct >= 1 ? 'var(--good)' : 'var(--acc)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>`;
+}
+const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; return Math.round((Math.max(s + x, b) - Math.max(s, b)) * (t.stepKcal || 0)); };
+function slideText(t) {
+  const x = S.slide, add = stepPlus(t, x), left = t.norm ? t.norm.kcal - t.eat.kcal : null, km = x * 0.00075;
+  if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
+  return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
+}
+function waterBlock(t) {
+  const w = t.water; if (!w) return '';
+  const n = Math.max(4, Math.round(w.goal / 250)), on = Math.min(n, Math.floor(w.ml / 250 + 0.01)), L = x => F1(x / 1000).replace(/,0$/, '');
+  return `<h2>Вода</h2><div class="card"><div class="row"><div class="sp"><b style="font-size:20px">${L(w.ml)} л</b> <span class="muted small">из ${L(w.goal)} л</span></div>
+      <span class="small ${w.ml >= w.goal ? 'st-ok' : 'muted'}">${w.ml >= w.goal ? 'норма выпита ✅' : `ещё ${L(w.goal - w.ml)} л`}</span></div>
+    <div class="glasses">${Array.from({ length: n }, (_, i) => `<span class="${i < on ? '' : 'off'}">💧</span>`).join('')}${w.ml > n * 250 ? `<span>+${L(w.ml - n * 250)} л</span>` : ''}</div>
+    <div class="quick q3"><button data-w="250">🥛 +250 мл</button><button data-w="500">🍶 +500 мл</button><button data-w="set">✏️ Своё количество</button></div>
+    <div class="small muted">Стакан ≈ 250 мл, бутылочка — 0,5 л. «Своё количество» — вписать точное число или исправить, если нажал лишнее. Норма ≈ 30 мл на кг веса. Чай и кофе без сахара тоже считаются. Можно написать в чат: «выпил пол-литра воды».${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
+}
+function openWater(ml) {
+  let v = ml || 0; const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Сколько воды выпито за сегодня — всего</b><div class="small muted">Впиши общее количество за день в миллилитрах или поправь кнопками.</div><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
+      <div class="small muted" style="text-align:center">мл</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
+    $('#wv').onchange = e => { const x = Math.round(+e.target.value); if (x >= 0 && x <= 8000) v = x; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('water', { set: v }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function stepsBlock(t) {
+  const goal = t.stepGoal || 10000, s = t.steps || 0, toGoal = Math.max(0, goal - s);
+  const base = t.baseSteps || 2000, top = Math.max(goal, s) * 1.08, X = v => Math.min(100, v / top * 100);
+  const k = t.split ? t.split.steps : Math.round(Math.max(s, base) * (t.stepKcal || 0));
+  const bar = `<div class="sbar"><div class="ex" style="left:0;width:${X(s)}%"></div>${t.stepsDef || s < base ? `<div class="in" style="width:${X(base)}%;opacity:.35"></div>` : ''}
+      <div class="tk" style="left:${X(base)}%"></div><div class="tl" style="left:${Math.max(12, Math.min(88, X(base)))}%">минимум 2 000</div>
+      <div class="tk" style="left:${X(goal)}%;opacity:.25"></div></div>`;
+  const txt = t.stepsDef ? `Шаги ещё не внесены — пока засчитываю <b>2 000</b> (+${N(k)} ккал). Впиши, сколько прошёл: <b>каждый шаг</b> добавит калорий к норме.`
+    : t.stepsPartial ? `Пока ${N(s)} шагов — до вечера засчитываю не меньше 2 000 (+${N(k)} ккал). После 21:00 — по факту.`
+    : `Все шаги идут в норму: <b class="st-ok">${N(s)} шагов → +${N(k)} ккал</b>`;
+  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из цели ${N(goal)}</span></div>
+      <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов` : 'цель дня выполнена ✅'}</div></div></div>
+    ${bar}
+    <div class="small">${txt}</div>
+    <div class="quick q4b"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">✏️ Ввести число</button></div>
+    <div class="small muted">«+» прибавляют к уже записанному. «Ввести число» — вписать точный итог за день из шагомера.</div>
+    <button class="lnk" id="stepsEdit">✏️ Изменить или убрать шаги</button>
+    <div class="what"><div class="row"><div class="sp"><b>🪜 Этажи пешком: ${N(t.floors || 0)}</b><div class="small muted">${t.floors ? `+${N(Math.round(t.floors * (t.floorKcal || 0)))} ккал к норме` : 'подъём по лестнице добавляет калорий к норме'}</div></div></div>
+      <div class="quick q4b"><button data-fl="1">+1</button><button data-fl="3">+3</button><button data-fl="5">+5</button><button data-fl="set">✏️ Ввести число</button></div></div>
+    ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
+      <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>`;
+}
+
+function barChart(hist, norm) {
+  if (!hist || hist.length < 3) return '<div class="empty small">График появится, когда наберётся хотя бы 3 дня записей.</div>';
+  const W = 520, H = 190, pad = 30, max = Math.max(norm || 0, ...hist.map(x => x.kcal)) * 1.1, bw = Math.min((W - pad) / hist.length, 48);
+  const y = v => H - 26 - (v / max) * (H - 40);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  hist.forEach((d, i) => {
+    const x = pad + i * bw + 3, over = norm && d.kcal > norm * 1.05, col = over ? 'var(--warn)' : 'var(--acc)';
+    s += `<rect x="${x}" y="${y(d.kcal)}" width="${bw - 6}" height="${H - 26 - y(d.kcal)}" rx="4" fill="${col}" opacity=".85"><title>${dShort(d.day)}: ${N(d.kcal)} ккал</title></rect>`;
+    if (i % 2 === hist.length % 2) s += `<text class="tip" x="${x + (bw - 6) / 2}" y="${H - 4}" text-anchor="middle">${dShort(d.day)}</text>`;
+  });
+  if (norm) s += `<line x1="${pad}" x2="${W}" y1="${y(norm)}" y2="${y(norm)}" stroke="var(--hint)" stroke-dasharray="4 4"/><text class="tip" x="${pad - 2}" y="${y(norm) - 4}">норма</text>`;
+  return s + '</svg>';
+}
+
+function weightChart(ws) {
+  if (!ws || ws.length < 2) return '<div class="empty small">Запиши вес кнопкой выше или пришли в чат («вес 82,4») — здесь появится график.</div>';
+  const W = 520, H = 220, L = 50, max = Math.max(...ws.map(w => w.kg)) + 0.4, min = Math.min(...ws.map(w => w.kg)) - 0.4;
+  const t0 = Date.parse(ws[0].day), t1 = Date.parse(ws.at(-1).day) || t0 + 1;
+  const x = d => L + (Date.parse(d) - t0) / Math.max(t1 - t0, 1) * (W - L - 10), y = v => 12 + (max - v) / (max - min) * (H - 44);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (const v of [min + 0.4, (min + max) / 2, max - 0.4]) s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--sep)"/><text class="tip" x="${L - 4}" y="${y(v) + 4}" text-anchor="end">${F1(v)}</text>`;
+  s += `<path d="${ws.map((w, i) => (i ? 'L' : 'M') + x(w.day).toFixed(1) + ' ' + y(w.kg).toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  ws.forEach(w => s += `<circle cx="${x(w.day)}" cy="${y(w.kg)}" r="4" fill="var(--acc)" stroke="var(--card)" stroke-width="2"><title>${dShort(w.day)}: ${F1(w.kg)} кг</title></circle>`);
+  s += `<text class="tip" x="${L}" y="${H - 4}">${dShort(ws[0].day)}</text><text class="tip" x="${W - 10}" y="${H - 4}" text-anchor="end">${dShort(ws.at(-1).day)}</text>`;
+  return s + '</svg>';
+}
+function weightTrend(ws) {
+  if (!ws || ws.length < 3) return null;
+  const t = ws.map(w => (Date.parse(w.day) - Date.parse(ws[0].day)) / 864e5), n = t.length;
+  const mt = t.reduce((a, b) => a + b) / n, my = ws.reduce((a, w) => a + w.kg, 0) / n;
+  const k = t.reduce((a, ti, i) => a + (ti - mt) * (ws[i].kg - my), 0) / t.reduce((a, ti) => a + (ti - mt) ** 2, 0);
+  return k * 7;
+}
+
+function foodView(t, editable) {
+  if (!t.rows.length) return `<div class="card empty">Сегодня записей нет.<br>Напиши в чат, что съел — текстом, голосом или фото.</div>`;
+  return `<div class="card list">${t.rows.map(r => `<div class="it" data-id="${r.id}"><div class="sp"><div class="nm">${esc(r.name)}</div>
+    <div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><div><b>${N(r.kcal)}</b> <span class="small muted">ккал</span></div></div>`).join('')}</div>
+    ${editable ? '<div class="note">Нажми на запись, чтобы изменить вес порции или удалить. Новую еду пиши в чат с ботом.</div>' : ''}`;
+}
+
+function openFood(r) {
+  let g = r.grams;
+  const sh = $('#sheet');
+  const draw = () => {
+    const k = g / r.grams;
+    sh.innerHTML = `<div class="row"><b class="sp">${esc(r.name)}</b><span class="muted small">${N(r.kcal * k)} ккал</span></div>
+      <div class="small muted">Б ${F1(r.p * k)} · Ж ${F1(r.f * k)} · У ${F1(r.c * k)}</div>
+      <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
+      <button class="btn" id="save">Сохранить ${N(g)} г</button><div style="height:8px"></div>
+      <button class="btn sec" id="fav">⭐ В избранное</button><div style="height:8px"></div>
+      <button class="btn danger" id="del">Удалить запись</button><div style="height:8px"></div>
+      <button class="btn sec" id="cancel">Отмена</button>`;
+    $('#fav').onclick = async () => { closeSheet(); await act('fav_add', { id: r.id }); S.flash = ''; Platform.toast('Добавил в избранное — теперь это блюдо записывается одной кнопкой.'); };
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
+    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); };
+    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); } };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+const ACTS = [['strength', 'Силовая'], ['strength_hard', 'Тяжёлая силовая'], ['circuit', 'Круговая'], ['hiit', 'Интервальная'], ['run', 'Бег'], ['bike', 'Велосипед'], ['swim', 'Плавание'], ['walk', 'Ходьба'], ['sport', 'Спорт / игры'], ['martial', 'Единоборства'], ['dance', 'Танцы'], ['yoga', 'Йога'], ['housework', 'Уборка'], ['housework_hard', 'Тяжёлая работа по дому'], ['garden', 'Огород / сад'], ['work_physical', 'Физическая работа']];
+function openAct() {
+  let type = 'strength', min = 60, it = 'mid';
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Что делал?</b><div class="chips">${ACTS.map(([k, l]) => `<button data-k="${k}" class="${k === type ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <b>Сколько минут?</b><div class="stepper"><button data-d="-15">−15</button><button data-d="-5">−5</button><input id="min" inputmode="numeric" value="${min}"><button data-d="5">+5</button><button data-d="15">+15</button></div>
+      <b>Насколько тяжело?</b><div class="chips">${[['low', 'Легко'], ['mid', 'Нормально'], ['high', 'Тяжело']].map(([k, l]) => `<button data-i="${k}" class="${k === it ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <button class="btn" id="save">Добавить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { type = b.dataset.k; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { it = b.dataset.i; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { min = Math.max(5, Math.min(600, min + +b.dataset.d)); draw(); });
+    $('#min').onchange = e => { const v = Math.round(+e.target.value); if (v >= 5 && v <= 600) min = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('act_add', { type, minutes: min, intensity: it }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function openSteps(cur) {
+  let n = cur || 0;
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Шаги за сегодня — всего</b><div class="small muted">Впиши общий итог за день: посмотри его в «Здоровье» или в приложении шагомера.</div>
+      <div class="stepper"><button data-d="-1000">−1000</button><input id="stp" inputmode="numeric" value="${n}"><button data-d="1000">+1000</button></div>
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
+      ${S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
+    $('#stp').onchange = e => { const v = Math.round(+String(e.target.value).replace(/\s/g, '')); if (v >= 0 && v <= 150000) n = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await setSteps(S.data.today, n); };
+    const au = $('#auto'); if (au) au.onclick = () => { closeSheet(); S.tab = 'set'; render(); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+async function setSteps(t, n) {
+  const before = t.norm?.kcal;
+  await act('steps', { steps: n });
+  const after = S.data.today.norm?.kcal;
+  S.flash = `👟 Записал ${N(n)} шагов${before != null && after !== before ? ` — норма ${after > before ? '+' : '−'}${N(Math.abs(after - before))} ккал` : ''}`;
+  S.gam = null; render();
+}
+function bindToday(t) {
+  const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
+  const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
+  const se = $('#stepsEdit'); if (se) se.onclick = () => openStepsEdit(t);
+  document.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.fl === 'set' ? openFloors(t.floors) : act('floors', { floors: (t.floors || 0) + +b.dataset.fl }); });
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.w === 'set' ? openWater(t.water?.ml) : act('water', { add: +b.dataset.w }); });
+  const sl = $('#sl'); if (sl) sl.oninput = e => { S.slide = +e.target.value; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); };
+  const aa = $('#addAct'); if (aa) aa.onclick = openAct;
+  document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
+    if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');
+    if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +el.dataset.act });
+  });
+}
+function closeSheet() { $('#sheetbg').classList.remove('on'); }
+$('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
+
+async function act(op, args, noRender) {
+  try {
+    const r = await Api.call(op, args);
+    if (r.role === 'client') S.data = { ...S.data, ...r, isCoach: S.data.isCoach };
+    else { if (r.today) S.data.today = r.today; if (r.favs) S.data.favs = r.favs; }
+    S.gam = null; S.prog = null; Platform.haptic('medium');
+  } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+  if (!noRender) render();
+}
+
+function settingsView(d) {
+  const s = d.settings;
+  const hours = [5, 6, 7, 8, 9, 10, 11, 12].map(h => `<option value="${h}" ${h === s.remindHour ? 'selected' : ''}>${h}:00</option>`).join('');
+  return `<h2>Живой баланс</h2><div class="card"><div class="row"><div class="sp"><b>Закреплённое сообщение в чате</b>
+      <div class="small muted">Сколько съедено и сколько можно ещё — вверху чата, обновляется само.</div></div>
+      <label class="sw"><input type="checkbox" id="live" ${s.live ? 'checked' : ''}><span></span></label></div></div>
+    <h2>Уведомления</h2><div class="card"><div class="row"><div class="sp"><b>Все напоминания</b><div class="small muted">Бот пишет не больше 3 раз в день. Ответы на твои сообщения приходят всегда.</div></div>
+      <label class="sw"><input type="checkbox" id="rem" ${s.remindOff ? '' : 'checked'}><span></span></label></div>
+      ${s.remindOff ? '' : `<div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>
+      <div class="row" style="margin-top:10px"><span class="sp muted">Вечерний вопрос (еда и шаги) в</span><select id="eveh">${[18, 19, 20, 21, 22, 23].map(h => `<option value="${h}" ${h === (s.eveHour || 21) ? 'selected' : ''}>${h}:00</option>`).join('')}</select></div>
+      ${Object.entries(s.notifKinds || {}).map(([k, l]) => `<div class="row" style="margin-top:10px"><span class="sp">${esc(l)}</span><label class="sw"><input type="checkbox" data-nk="${k}" ${(s.nopt || {})[k] ? '' : 'checked'}><span></span></label></div>`).join('')}`}</div>
+    <h2>Мои цели</h2><div class="card">
+      <div class="row"><span class="sp">💧 Вода в день<div class="small muted">${s.waterOwn ? 'своя цель' : 'по весу: ≈ 30 мл на кг'}</div></span><button class="lnk" id="wgoal">${F1((s.waterGoal || 0) / 1000)} л ✏️</button></div>
+      <div class="row" style="margin-top:8px"><span class="sp">👟 Шаги в день<div class="small muted">${s.stepOwn ? 'своя цель' : 'по умолчанию'}</div></span><button class="lnk" id="sgoal">${N(s.stepGoal)} ✏️</button></div></div>
+    ${s.profile ? `<h2>Мои данные</h2><div class="card">
+      <div class="row"><span class="sp muted">Вес</span><b>${F1(s.profile.weight)} кг</b></div>
+      <div class="row" style="margin-top:6px"><span class="sp muted">Рост</span><b>${N(s.profile.height)} см</b></div>
+      <div class="row" style="margin-top:6px"><span class="sp muted">Бытовая активность</span><b>${esc(s.profile.houseName || '—')}</b></div>
+      <div class="row" style="margin-top:6px"><span class="sp muted">Цель</span><b>${esc(TEMPO_RU[s.profile.tempo] || '—')}</b></div>
+      ${s.profile.pendingReq ? '<div class="note">⏳ Изменения у тренера на подтверждении.</div>' : '<div style="height:10px"></div><button class="btn sec" id="profReq">Изменить данные</button><div class="small muted" style="margin-top:6px">Изменения вступят в силу после подтверждения тренером — от них зависит норма.</div>'}</div>` : ''}
+    <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
+    <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
+    <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
+    ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
+      <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
+      <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
+}
+const TEMPO_RU = { cut_slow: 'медленная сушка', cut_mid: 'умеренная сушка', cut_fast: 'быстрая сушка', keep: 'поддержание веса', bulk_mid: 'умеренный набор', bulk_fast: 'быстрый набор' };
+const HOUSE_RU = ['💺 В основном сижу', '🏠 Обычный быт', '🧍 Много стою или двигаюсь на работе', '🏗 Тяжёлый физический труд'];
+function openNum(title, hint, val, step, min, max, onSave, extra = '') {
+  let v = val; const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>${title}</b><div class="small muted">${hint}</div><div class="stepper"><button data-d="-${step}">−</button><input id="nv" inputmode="decimal" value="${v ?? ''}"><button data-d="${step}">+</button></div>
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>${extra}<button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(min, Math.min(max, Math.round(((+v || 0) + +b.dataset.d) * 10) / 10)); draw(); });
+    $('#nv').onchange = e => { const x = +String(e.target.value).replace(',', '.'); if (x >= min && x <= max) v = x; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = () => { closeSheet(); onSave(v); };
+    const rs = $('#reset'); if (rs) rs.onclick = () => { closeSheet(); onSave(null); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function openProfile(p) {
+  const sh = $('#sheet'); const st = { weight: p.weight, height: p.height, house: p.house, tempo: p.tempo };
+  sh.innerHTML = `<b>Изменить мои данные</b><div class="small muted">Тренер получит запрос и подтвердит — норма пересчитается.</div>
+    <div class="row" style="margin-top:10px"><span class="sp">Вес, кг</span><input id="pw" class="inp" inputmode="decimal" value="${F1(p.weight)}" style="width:90px"></div>
+    <div class="row" style="margin-top:8px"><span class="sp">Рост, см</span><input id="ph" class="inp" inputmode="numeric" value="${p.height ?? ''}" style="width:90px"></div>
+    <div style="margin-top:8px">Бытовая активность</div><select id="phs" style="width:100%;margin-top:4px">${HOUSE_RU.map((h, i) => `<option value="${i}" ${i === p.house ? 'selected' : ''}>${h}</option>`).join('')}</select>
+    <div style="margin-top:8px">Цель</div><select id="pt" style="width:100%;margin-top:4px">${Object.entries(TEMPO_RU).map(([k, l]) => `<option value="${k}" ${k === p.tempo ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <div style="height:12px"></div><button class="btn" id="save">Отправить тренеру</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+  $('#cancel').onclick = closeSheet;
+  $('#save').onclick = async () => {
+    const w = +String($('#pw').value).replace(',', '.'), h = +$('#ph').value, hs = +$('#phs').value, tp = $('#pt').value, a = {};
+    if (w && Math.abs(w - (p.weight || 0)) >= 0.1) a.weight = w; if (h && h !== p.height) a.height = h; if (hs !== p.house) a.house = hs; if (tp !== p.tempo) a.tempo = tp;
+    closeSheet();
+    if (!Object.keys(a).length) return Platform.toast('Ничего не изменилось.');
+    try { await Api.call('profile_req', a); S.data.settings.profile.pendingReq = true; Platform.toast('Отправил тренеру. Как подтвердит — пришлю сообщение.'); render(); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+  };
+  $('#sheetbg').classList.add('on');
+}
+function openText(title, hint, onSend) {
+  const sh = $('#sheet');
+  sh.innerHTML = `<b>${title}</b><div class="small muted">${hint}</div><textarea id="tx" rows="4" style="width:100%;margin:10px 0;border-radius:12px;border:1px solid var(--sep);background:var(--bg2);color:var(--tx);font:inherit;padding:10px;box-sizing:border-box"></textarea>
+    <button class="btn" id="save">Отправить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+  $('#cancel').onclick = closeSheet;
+  $('#save').onclick = () => { const t = $('#tx').value.trim(); if (!t) return; closeSheet(); onSend(t); };
+  $('#sheetbg').classList.add('on');
+}
+function AUTO_STEPS(s) {
+  return `<h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
+      <div class="small muted">${s.stepsLinked && s.stepsAt ? `Последний раз в ${esc(s.stepsAt)}${s.stepsToday != null ? ', ' + N(s.stepsToday) + ' шагов' : ''}` : 'Шаги приходят в бот сами, бот прибавляет калории за шаги сверх обычного.'}</div></div></div>
+      <div class="chips" id="os"><button data-os="ios" class="${S.os !== 'android' ? 'on' : ''}">iPhone</button><button data-os="android" class="${S.os === 'android' ? 'on' : ''}">Android</button></div>
+      ${S.os === 'android' ? `<div class="small">На Android шаги автоматически передаёт только автоматизатор с доступом к Health Connect (например, Tasker с плагином) — это сложно. Проще раз в день ввести итог: нажми карточку «Шаги» на экране «Сегодня» или кнопку ниже.</div>
+        <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги вручную</button>`
+      : `<ol class="small">
+        <li>${s.shortcutUrl ? `<button class="btn" id="installSc">📲 Установить команду «Шаги для тренера»</button><div class="note">Твоя личная ссылка скопируется сама — команда запомнит её при первом запуске.</div>` : `<b>Установить команду «Шаги для тренера».</b> <span class="muted">Тренер её ещё готовит — пока можно настроить вручную (внизу).</span>`}</li>
+        <li><b>Запусти её один раз</b>: «Команды» → нажми «Шаги для тренера» → разреши доступ к «Здоровью».</li>
+        <li><b>Чтобы шаги шли сами</b>: «Команды» → «Автоматизация» → «+» → «Приложение» → Telegram → «Открыто» → «Запускать сразу» → «Далее» → выбери «Шаги для тренера».</li></ol>
+        <button class="btn sec" id="steps">Настроить вручную (без готовой команды)</button><div id="stepsbox"></div>`}</div>`;
+}
+function stepsHelp(url) {
+  return `<div class="code" id="surl">${esc(url)}</div><button class="btn sec" id="copy">Скопировать ссылку</button>
+    <h2 style="margin-left:0">iPhone</h2><ol class="small">
+    <li>«Команды» → «Автоматизация» → «+» → «Приложение» → Telegram → «Открыто» → «Запускать сразу».</li>
+    <li>«Найти образцы здоровья»: тип <b>Шаги</b>, начало — <b>сегодня</b>.</li>
+    <li>«Вычислить статистику»: <b>Сумма</b>.</li>
+    <li>«Текст»: вставь ссылку, после «n=» добавь «Статистика».</li>
+    <li>«Получить содержимое URL» с этим текстом.</li></ol>
+    <h2 style="margin-left:0">Android</h2><div class="small">Нужен автоматизатор с доступом к Health Connect (например, Tasker с плагином). Без него просто пиши в чат «шаги 8500» или присылай скрин шагомера.</div>
+    <div class="note">Ссылка личная — не пересылай её никому.</div>`;
+}
+
+/* ---------- Мини-чат: записать еду, как в чате с ботом ---------- */
+const safeHtml = s => String(s ?? '').replace(/<(?!\/?(?:b|i|u|code)>)[^>]*>/g, '').replace(/\n/g, '<br>');
+const CH = { busy: false, draft: '', rec: null, recT: null };
+const MEALS = [[5, 'Завтрак'], [11, 'Обед'], [15, 'Перекус'], [18, 'Ужин'], [24, 'Ночью']];
+const kyivHour = at => { try { return +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kiev', hour: '2-digit', hourCycle: 'h23' }).format(new Date(at)); } catch { return null; } };
+function overlay(id, on) {
+  $('#' + id).classList.toggle('on', on);
+  const open = $('#chat').classList.contains('on') || $('#catalog').classList.contains('on');
+  document.body.style.overflow = open ? 'hidden' : '';
+  Platform.back(open ? () => { if ($('#catalog').classList.contains('on')) overlay('catalog', false); else closeChat(); } : null);
+}
+function openChat() { overlay('chat', true); drawChat(); }
+function closeChat() { if (CH.rec) recStop(true); overlay('chat', false); render(); }
+function bubble(m) {
+  if (m.role === 'me') return `<div class="bub me">${m.img ? `<img src="${m.img}" alt="">` : m.photo ? '📷 фото<br>' : ''}${m.voice ? '🎤 голосовое' : ''}${esc(m.text || '')}</div>`;
+  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(m.text)}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
+}
+function drawChat() {
+  const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [];
+  el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><b class="sp" style="text-align:center">Записать</b><button class="back" id="chCat">📒 Продукты</button></div>
+    <div class="msgs" id="msgs">${msgs.length ? msgs.map(bubble).join('') : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
+        <div class="ch-ex">${['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды'].map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
+        <div class="small muted">📷 фото тарелки или этикетки · 🎤 голосом<br>Без ожидания — «📒 Продукты» и ⭐ избранное.</div></div>`}
+      ${CH.busy ? bubble({ role: 'bot', text: 'Считаю…', typing: true }) : ''}</div>
+    ${favs.length ? `<div class="qchips">${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}</div>` : ''}
+    <div class="inbar"><button class="ib" id="chPh" aria-label="Фото">📷</button><input type="file" id="chFile" accept="image/*" hidden>
+      <textarea id="cin" rows="1" placeholder="Что съел?">${esc(CH.draft)}</textarea>
+      <button class="ib ${CH.rec ? 'rec' : 'go'}" id="chGo">${CH.rec ? '■ ' + Math.round((Date.now() - CH.rec.t0) / 1000) : CH.draft.trim() ? '➤' : '🎤'}</button></div>`;
+  const box = $('#msgs'); box.scrollTop = box.scrollHeight;
+  $('#chBack').onclick = closeChat;
+  el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { CH.draft = b.dataset.ex; drawChat(); $('#cin').focus(); });
+  $('#chCat').onclick = openCatalog;
+  const ta = $('#cin');
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
+  fit();
+  ta.oninput = () => { const had = !!CH.draft.trim(); CH.draft = ta.value; fit(); if (had !== !!CH.draft.trim() && !CH.rec) $('#chGo').textContent = CH.draft.trim() ? '➤' : '🎤'; };
+  $('#chGo').onclick = () => {
+    if (CH.busy) return;
+    if (CH.rec) return recStop();
+    const t = CH.draft.trim();
+    if (t) { CH.draft = ''; return chatSend({ text: t }, { role: 'me', text: t }); }
+    recStart();
+  };
+  $('#chPh').onclick = () => $('#chFile').click();
+  $('#chFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const url = await shrink(f); const t = CH.draft.trim(); CH.draft = ''; chatSend({ photo: url, text: t }, { role: 'me', img: url, text: t }); }
+    catch { Platform.toast('Не получилось открыть фото.'); }
+  };
+  el.querySelectorAll('[data-qf]').forEach(b => b.onclick = async () => {
+    if (CH.busy) return;
+    const f = S.data.favs[+b.dataset.qf]; Platform.haptic();
+    try { const r = await Api.call('fav_use', { i: +b.dataset.qf }); if (r.today) S.data.today = r.today; S.gam = null;
+      const left = S.data.today.norm ? S.data.today.norm.kcal - S.data.today.eat.kcal : null;
+      S.data.chat = [...(S.data.chat || []), { role: 'me', text: '⭐ ' + f.name + ', ' + N(f.grams) + ' г' }, { role: 'bot', text: `✅ Записал: <b>${esc(f.name)}</b>, ${N(f.grams)} г — ${N(f.kcal)} ккал${left != null ? `\nМожно ещё: <b>${N(left)}</b> ккал` : ''}` }];
+    } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+    drawChat();
+  });
+  el.querySelectorAll('[data-fs]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { const r = await Api.call('fs', { id: +b.dataset.fs }); S.data.today = r.today; S.data.chat = r.chat; Platform.haptic('medium'); }
+    catch (e) { Platform.toast('Уже исправлено или запись удалена.'); }
+    drawChat();
+  });
+}
+async function chatSend(payload, me) {
+  CH.busy = true;
+  S.data.chat = [...(S.data.chat || []), me];
+  drawChat();
+  try {
+    const r = await Api.call('say', payload);
+    S.data.chat.push({ role: 'bot', text: r.reply, kb: r.kb || [] });
+    if (r.today) S.data.today = r.today;
+    S.gam = null; S.prog = null; Platform.haptic('medium');
+  } catch (e) { S.data.chat.push({ role: 'bot', text: 'Не получилось отправить (' + esc(e.message) + '). Проверь интернет и попробуй ещё раз.' }); }
+  CH.busy = false; drawChat();
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(img.src); res(cv.toDataURL('image/jpeg', 0.82)); };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+// Голос: запись в WAV 16 кГц — этот формат ИИ понимает на любом телефоне
+async function recStart() {
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+    const src = ac.createMediaStreamSource(st), pr = ac.createScriptProcessor(4096, 1, 1), chunks = [];
+    pr.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    src.connect(pr); pr.connect(ac.destination);
+    CH.rec = { st, ac, src, pr, chunks, t0: Date.now() };
+    Platform.haptic('medium'); drawChat();
+    CH.recT = setInterval(() => { if (!CH.rec) return; const s = (Date.now() - CH.rec.t0) / 1000; const g = $('#chGo'); if (g) g.textContent = '■ ' + Math.round(s); if (s >= 60) recStop(); }, 500);
+  } catch { Platform.toast('Микрофон в приложении на этом телефоне недоступен. Голосовое можно записать в чате с ботом — оно попадёт в этот же дневник.'); }
+}
+async function recStop(cancel) {
+  const R = CH.rec; if (!R) return; CH.rec = null; clearInterval(CH.recT);
+  R.pr.disconnect(); R.src.disconnect(); R.st.getTracks().forEach(t => t.stop());
+  const rate = R.ac.sampleRate; try { await R.ac.close(); } catch {}
+  const sec = (Date.now() - R.t0) / 1000;
+  if (cancel || sec < 1) { drawChat(); return; }
+  let n = 0; for (const c of R.chunks) n += c.length;
+  const all = new Float32Array(n); let o = 0; for (const c of R.chunks) { all.set(c, o); o += c.length; }
+  const ratio = rate / 16000, m = Math.floor(n / ratio), pcm = new Int16Array(m);
+  for (let i = 0; i < m; i++) { const a = Math.floor(i * ratio), b = Math.max(a + 1, Math.floor((i + 1) * ratio)); let s2 = 0; for (let j = a; j < b; j++) s2 += all[j]; const v = s2 / (b - a); pcm[i] = Math.max(-1, Math.min(1, v)) * 0x7fff; }
+  const buf = new ArrayBuffer(44 + pcm.length * 2), dv = new DataView(buf), w = (p, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(p + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, pcm.length * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  const u8 = new Uint8Array(buf); let bin = ''; for (let i = 0; i < u8.length; i += 32768) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+  chatSend({ voice: { data: btoa(bin), mime: 'audio/wav' } }, { role: 'me', voice: true, text: ` · ${Math.round(sec)} с` });
+}
+
+/* ---------- Каталог «Мои продукты»: запись без ИИ ---------- */
+const CAT = { q: '', f: 'all', sort: 'freq', data: null, ok: '', t: null };
+const CFILT = [['all', 'Все'], ['mine', 'Мои'], ['prot', 'Белковые'], ['low', 'До 100 ккал'], ['lowf', 'Мало жира'], ['lowc', 'Мало углеводов']];
+const CSORT = [['freq', 'Частые'], ['kcal_a', 'Лёгкие'], ['kcal_d', 'Калорийные'], ['p_d', 'Больше белка']];
+async function openCatalog() { overlay('catalog', true); drawCat(); if (!CAT.data) await loadCat(); }
+async function loadCat() {
+  try { CAT.data = await Api.call('cat', { q: CAT.q }); } catch (e) { CAT.data = { mine: [], base: [], err: e.message }; }
+  drawCatList();
+}
+function catItems() {
+  if (!CAT.data) return null;
+  let L = [...CAT.data.mine.map(x => ({ ...x, mine: true })), ...(CAT.f === 'mine' ? [] : CAT.data.base)];
+  const F = { prot: x => x.p >= 15 || (x.kcal > 0 && x.p * 4 / x.kcal >= 0.3), low: x => x.kcal <= 100, lowf: x => x.f <= 3, lowc: x => x.c <= 5 }[CAT.f];
+  if (F) L = L.filter(F);
+  const S2 = { kcal_a: (a, b) => a.kcal - b.kcal, kcal_d: (a, b) => b.kcal - a.kcal, p_d: (a, b) => b.p - a.p }[CAT.sort];
+  if (S2) L.sort(S2);
+  return L;
+}
+function drawCat() {
+  const el = $('#catalog');
+  el.innerHTML = `<div class="ovh"><button class="back" id="caBack">‹ Назад</button><b class="sp" style="text-align:center">Продукты</b><span style="width:70px"></span></div>
+    <div style="padding:10px 12px 0;background:var(--card)"><input class="inp" id="caQ" placeholder="🔍 Найти продукт" value="${esc(CAT.q)}" style="margin:0">
+      <div class="chips" style="margin:8px 0 4px">${CFILT.map(([k, l]) => `<button data-cf="${k}" class="${CAT.f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="chips" style="margin:0 0 8px">${CSORT.map(([k, l]) => `<button data-cs="${k}" class="${CAT.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <div id="caOk"></div><div class="msgs" id="caList" style="gap:0;padding:4px 14px"></div>`;
+  $('#caBack').onclick = () => overlay('catalog', false);
+  $('#caQ').oninput = e => { CAT.q = e.target.value; clearTimeout(CAT.t); CAT.t = setTimeout(loadCat, 350); };
+  el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CAT.f = b.dataset.cf; el.querySelectorAll('[data-cf]').forEach(x => x.classList.toggle('on', x === b)); drawCatList(); });
+  el.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { CAT.sort = b.dataset.cs; el.querySelectorAll('[data-cs]').forEach(x => x.classList.toggle('on', x === b)); drawCatList(); });
+  drawCatList();
+}
+function drawCatList() {
+  const box = $('#caList'); if (!box) return;
+  $('#caOk').innerHTML = CAT.ok ? `<div class="okbar">${CAT.ok}</div>` : '';
+  const L = catItems();
+  if (!L) { box.innerHTML = '<div class="empty">Загружаю…</div>'; return; }
+  if (!L.length) { box.innerHTML = `<div class="empty small">${CAT.data.err ? 'Не удалось загрузить: ' + esc(CAT.data.err) : CAT.q ? 'Не нашёл. Напиши этот продукт в «Записать» — ИИ посчитает и он появится здесь.' : 'Пока пусто.'}</div>`; return; }
+  box.innerHTML = L.slice(0, 150).map((x, i) => `<div class="catrow" data-ci="${i}"><div class="sp"><div class="nm">${esc(x.name)}${x.mine ? ` <span class="pill">${x.n > 1 ? '×' + x.n : 'моё'}</span>` : ''}</div>
+      <div class="small muted">на 100 г: ${N(x.kcal)} ккал · Б ${F1(x.p)} · Ж ${F1(x.f)} · У ${F1(x.c)}</div></div><button class="plus">＋</button></div>`).join('')
+    + '<div class="note" style="padding:10px 0 20px">Продукты из твоих записей — сверху. Список пополняется сам: всё, что ты записываешь, попадает сюда.</div>';
+  box.querySelectorAll('[data-ci]').forEach(r => r.onclick = () => openAdd(L[+r.dataset.ci]));
+}
+function openAdd(x) {
+  let g = x.grams || 100;
+  const sh = $('#sheet');
+  const draw = () => {
+    const k = g / 100;
+    sh.innerHTML = `<div class="row"><b class="sp">${esc(x.name)}</b><span class="small muted">${N(x.kcal * k)} ккал</span></div>
+      <div class="small muted">Б ${F1(x.p * k)} · Ж ${F1(x.f * k)} · У ${F1(x.c * k)}</div>
+      ${x.piece ? `<div class="chips">${[1, 2, 3].map(n => `<button data-pc="${n}">${n} шт · ${N(x.piece * n)} г</button>`).join('')}</div>` : ''}
+      <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
+      <button class="btn" id="save">Записать ${N(g)} г</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { g = Math.round(x.piece * +b.dataset.pc); draw(); });
+    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 3000) g = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      closeSheet();
+      try {
+        const r = await Api.call('add', { name: x.name, grams: g }); S.data.today = r.today; S.gam = null; S.prog = null; Platform.haptic('medium');
+        const n = r.today.norm, left = n ? n.kcal - r.today.eat.kcal : null;
+        CAT.ok = `✅ ${esc(x.name)}, ${N(g)} г — ${N(x.kcal * g / 100)} ккал${left != null ? ` · можно ещё ${N(left)}` : ''}`;
+        S.data.chat = [...(S.data.chat || []), { role: 'me', text: '📒 ' + x.name + ', ' + N(g) + ' г' }, { role: 'bot', text: '✅ ' + CAT.ok.slice(2) }];
+      } catch (e) { CAT.ok = ''; Platform.toast('Не получилось: ' + e.message); }
+      drawCatList(); if ($('#chat').classList.contains('on')) drawChat();
+    };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+
+/* ---------- Дневник: лента дней и еда по приёмам ---------- */
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+function dayColor(kcal, norm) { if (!kcal) return 'var(--sep)'; if (!norm) return 'var(--acc)'; const r = kcal / norm; return r > 1.1 ? 'var(--warn)' : r < 0.9 ? 'var(--p)' : 'var(--good)'; }
+function daysStrip(d, sel) {
+  const h = S.hist || { days: [] }, today = d.today.day, map = Object.fromEntries(h.days.map(x => [x.day, x]));
+  const norm = d.today.norm?.kcal || h.norm, list = [];
+  for (let i = 34; i >= 0; i--) { const dt = new Date(today + 'T12:00:00Z'); dt.setUTCDate(dt.getUTCDate() - i); list.push(dt.toISOString().slice(0, 10)); }
+  return `<div class="days" id="days">${list.map(day => { const k = day === today ? d.today.eat.kcal : map[day]?.kcal; const dt = new Date(day + 'T12:00:00Z');
+    const col = day === today ? (norm && k > norm * 1.1 ? 'var(--warn)' : 'transparent;border:1.5px solid currentColor;box-sizing:border-box') : dayColor(k, norm);
+    return `<button class="dchip ${day === sel ? 'on' : ''}" data-day="${day}">${day === today ? 'сег.' : WD[dt.getUTCDay()]}<b>${dt.getUTCDate()}</b><i style="background:${col}"></i></button>`; }).join('')}</div>
+    <div class="legend"><i style="background:var(--good);margin-left:0"></i>в норме<i style="background:var(--warn)"></i>больше<i style="background:var(--p)"></i>меньше<i style="background:var(--sep)"></i>нет записей</div>`;
+}
+function mealsView(v, editable) {
+  if (!v.rows.length) return `<div class="card empty">${editable ? 'Сегодня записей нет.<br>Нажми «＋», напиши или сфотографируй, что съел.' : 'В этот день записей нет.'}</div>`;
+  const groups = [];
+  for (const r of v.rows) {
+    const h = r.at ? kyivHour(r.at) : null;
+    const name = h == null ? 'Без времени' : h < 5 ? 'Ночью' : MEALS.filter(m => m[0] <= h).at(-1)[1];
+    let g = groups.find(x => x.name === name); if (!g) groups.push(g = { name, rows: [] }); g.rows.push(r);
+  }
+  return `<div class="card list">${groups.map(g => `<div class="mealh"><span>${g.name}</span><span>${N(g.rows.reduce((s, r) => s + r.kcal, 0))} ккал</span></div>` + g.rows.map(r => `<div class="it" ${editable ? `data-id="${r.id}"` : ''}><div class="sp"><div class="nm">${esc(r.name)}</div>
+    <div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><div><b>${N(r.kcal)}</b> <span class="small muted">ккал</span></div></div>`).join('')).join('')}</div>
+    ${editable ? '<div class="note">Нажми на запись, чтобы изменить порцию, удалить или добавить в избранное. Приём пищи определяется по времени записи.</div>' : ''}`;
+}
+function daySummary(v, isToday) {
+  const n = v.norm, e = v.eat;
+  if (!n) return `<div class="card">Съедено: <b>${N(e.kcal)}</b> ккал</div>`;
+  const left = n.kcal - e.kcal;
+  return `<div class="card">${macroK('Калории', e.kcal, n.kcal)}${macro('Белки', e.p, n.p, 'var(--p)')}${macro('Жиры', e.f, n.f, 'var(--f)')}${macro('Углеводы', e.c, n.c, 'var(--c)')}
+    <div class="small ${left >= 0 ? 'muted' : 'st-warn'}" style="margin-top:4px">${left < 0 ? `Больше нормы на ${N(-left)} ккал` : isToday ? `Можно ещё ${N(left)} ккал` : left > n.kcal * 0.1 ? `Меньше нормы на ${N(left)} ккал` : 'В пределах нормы ✅'}</div></div>`;
+}
+function macroK(lbl, v, n) { const pct = n ? Math.min(v / n * 100, 100) : 0;
+  return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} ккал</span></span></div><div class="bar"><i style="width:${pct}%;background:${v > n * 1.1 ? 'var(--warn)' : 'var(--acc)'}"></i></div></div>`; }
+async function foodTab(app, demo, d) {
+  if (!S.hist) { app.innerHTML = demo + '<h1>Дневник</h1><div class="empty">Загружаю…</div>'; try { S.hist = await Api.call('hist'); } catch { S.hist = { days: [] }; } if (S.tab !== 'food') return; }
+  const today = d.today.day, sel = S.selDay || today, isToday = sel === today;
+  let v = isToday ? d.today : (S.dayCache || {})[sel];
+  if (!v) { try { v = (await Api.call('day', { day: sel })).view; (S.dayCache ||= {})[sel] = v; } catch (e) { v = null; } if (S.tab !== 'food') return; }
+  app.innerHTML = demo + `<h1>Дневник</h1>${daysStrip(d, sel)}
+    ${isToday ? '' : `<h2 style="margin-top:4px">${dShort(sel)} · ${WD[new Date(sel + 'T12:00:00Z').getUTCDay()]}</h2>`}
+    ${v ? daySummary(v, isToday) + mealsView(v, isToday) : '<div class="card empty">Не удалось загрузить день.</div>'}
+    ${isToday ? '<button class="btn" id="addFood" style="margin:4px 0 6px">＋ Записать еду</button>' + foodExtras(d) : ''}`;
+  const ds = $('#days'); const on = ds.querySelector('.on'); if (on) ds.scrollLeft = on.offsetLeft - ds.clientWidth + on.offsetWidth + 8;
+  ds.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.selDay = b.dataset.day; Platform.haptic(); render(); });
+  if (isToday) {
+    app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(d.today.rows.find(r => r.id === +el.dataset.id)));
+    $('#addFood').onclick = openChat;
+    bindFood(d);
+  }
+}
+
+/* ---------- Прогресс: кривые, столбики, кольца ---------- */
+// сглаженный тренд веса (экспоненциальное сглаживание 10% — как в «Hacker's Diet»)
+// шаг сглаживания зависит от промежутка между взвешиваниями: 10% за каждый день
+function emaTrend(pts) { let t = null, px = null; return pts.map(p => { if (t == null) { t = p.w; px = p.x; return t; } const a = 1 - Math.pow(0.9, Math.max(1, p.x - px)); px = p.x; return (t = t + a * (p.w - t)); }); }
+function lineChart(pts, trend, opt = {}) {
+  if (pts.length < 2) return '<div class="small muted">Мало данных — нужно хотя бы 2 записи.</div>';
+  const W = 340, H = 150, P = 26, xs = pts.map(p => p.x), all = [...pts.map(p => p.y), ...(trend || [])];
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = Math.max(0.3, (hi - lo) * 0.15); lo -= pad; hi += pad;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || 1, X = x => P + (x - x0) / Math.max(1, x1 - x0) * (W - P - 6), Y = y => 8 + (hi - y) / (hi - lo) * (H - 28);
+  const path = ys => ys.map((y, i) => `${i ? 'L' : 'M'}${X(pts[i].x).toFixed(1)},${Y(y).toFixed(1)}`).join('');
+  const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${ticks.map(t => `<line x1="${P}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--sep)"/><text x="0" y="${Y(t) + 3}">${F1(t)}</text>`).join('')}
+    ${pts.map((p, i) => `<circle class="pt" cx="${X(p.x)}" cy="${Y(p.y)}" r="2.6" fill="${opt.dot || 'var(--hint)'}" style="animation-delay:${(i / pts.length * .6).toFixed(2)}s"/>`).join('')}
+    ${trend ? `<path class="ln" pathLength="1" d="${path(trend)}" fill="none" stroke="${opt.col || 'var(--acc)'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` : `<path class="ln" pathLength="1" d="${path(pts.map(p => p.y))}" fill="none" stroke="${opt.col || 'var(--acc)'}" stroke-width="2.2"/>`}
+    <text x="${P}" y="${H - 2}">${dShort(pts[0].d)}</text><text x="${W - 30}" y="${H - 2}">${dShort(pts.at(-1).d)}</text></svg>`;
+}
+function barsChart(vals, opt = {}) {
+  const W = 340, H = 140, P = 26, n = vals.length; if (!n) return '';
+  const ref = opt.ref || 0, mx = Math.max(ref * 1.15, ...vals.map(v => v.v || 0)) || 1, bw = (W - P) / n;
+  const Y = v => 6 + (1 - v / mx) * (H - 26);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">
+    ${vals.map((v, i) => v.v ? `<rect class="gb" x="${(P + i * bw + bw * 0.15).toFixed(1)}" y="${Y(v.v).toFixed(1)}" width="${(bw * 0.7).toFixed(1)}" height="${(H - 20 - Y(v.v)).toFixed(1)}" rx="${Math.min(3, bw * 0.3).toFixed(1)}" fill="${opt.color ? opt.color(v) : 'var(--acc)'}" style="animation-delay:${(i / n * .5).toFixed(2)}s"/>` : '').join('')}
+    ${ref ? `<line x1="${P}" x2="${W}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="var(--tx)" stroke-dasharray="4 3" opacity=".45"/><text x="0" y="${Y(ref) + 3}">${opt.refLbl || N(ref)}</text>` : ''}
+    <text x="${P}" y="${H - 4}">${esc(vals[0].l)}</text><text x="${W - 30}" y="${H - 4}">${esc(vals.at(-1).l)}</text></svg>`;
+}
+// по неделям, если период длинный
+function bucket(days, key, weekly, agg = 'avg') {
+  if (!weekly) return days.map(d => ({ v: d[key] || 0, l: dShort(d.d), d }));
+  const out = [];
+  for (let i = 0; i < days.length; i += 7) { const ch = days.slice(i, i + 7), xs = ch.map(d => d[key]).filter(v => v); out.push({ v: xs.length ? (agg === 'sum' ? xs.reduce((a, b) => a + b, 0) : xs.reduce((a, b) => a + b, 0) / xs.length) : 0, l: dShort(ch[0].d) }); }
+  return out;
+}
+function ringMini(v, need, col) {
+  const R = 22, C = 2 * Math.PI * R, pct = Math.min(1, need ? v / need : 0);
+  return `<svg width="56" height="56" viewBox="0 0 56 56" style="transform:rotate(-90deg)"><circle cx="28" cy="28" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="7"/>
+    ${pct > 0.01 ? `<circle class="v" cx="28" cy="28" r="${R}" fill="none" stroke="${pct >= 1 ? 'var(--good)' : col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>`;
+}
+function progressView(P, period) {
+  const days = P.days, weekly = period > 60, wk = days.slice(-7);
+  const wp = days.map((d, i) => ({ x: i, y: d.w, d: d.d })).filter(p => p.y);
+  const tr = wp.length ? emaTrend(wp.map(p => ({ w: p.y, x: p.x }))) : [];
+  const trWeek = tr.length >= 2 ? (() => { const lastX = wp.at(-1).x; const j = wp.findIndex(p => p.x >= lastX - 7); return tr.at(-1) - tr[Math.max(0, j)]; })() : null;
+  const food = days.filter(d => d.i > 0), avgK = food.length ? food.reduce((s, d) => s + d.k, 0) / food.length : null;
+  const st = days.filter(d => d.s != null), avgS = st.length ? st.reduce((s, d) => s + d.s, 0) / st.length : null;
+  const flTot = days.reduce((s, d) => s + (d.fl || 0), 0), waAvg = days.filter(d => d.wa).length ? days.filter(d => d.wa).reduce((s, d) => s + d.wa, 0) / days.filter(d => d.wa).length : null;
+  const rings = [['🍽', 'дней с едой', wk.filter(d => d.i > 0).length, 7, 'var(--acc)'], ['🥩', 'белок закрыт', wk.filter(d => P.protein && d.p >= P.protein * 0.9).length, 7, 'var(--p)'],
+    ['👟', 'цель шагов', wk.filter(d => d.s != null && d.s >= P.stepGoal).length, 7, 'var(--good)'], ['⚖️', 'взвешиваний', wk.filter(d => d.w).length, 7, 'var(--c)']];
+  let h = `<div class="seg" id="per">${[[14, '2 недели'], [30, 'Месяц'], [90, '3 месяца'], [365, 'Год']].map(([v, l]) => `<button data-per="${v}" class="${v === period ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <h2>Эта неделя</h2><div class="card"><div class="rings">${rings.map(([ic, l, v, n, c]) => `<div class="r">${ringMini(v, n, c)}<b>${v}/${n}</b>${ic} ${l}</div>`).join('')}</div></div>
+    <h2>Вес</h2><div class="card">${wp.length ? `<div class="row"><div class="sp"><b style="font-size:22px">${F1(tr.at(-1))}</b> <span class="small muted">кг по тренду</span></div>
+      ${trWeek != null ? `<span class="small ${Math.abs(trWeek) < 0.05 ? 'muted' : (trWeek < 0) === (P.goal !== 'bulk') ? 'st-ok' : 'st-warn'}">${trWeek > 0 ? '+' : trWeek < 0 ? '−' : ''}${F1(Math.abs(trWeek))} кг за неделю</span>` : ''}</div>
+      ${lineChart(wp, tr)}<div class="small muted">Точки — взвешивания, линия — тренд без скачков воды. Смотри на линию.</div>` : '<div class="small muted">Пока нет взвешиваний за этот период.</div>'}
+      <div style="height:8px"></div><button class="btn sec" id="addW">＋ Записать вес</button></div>
+    <h2>Калории</h2><div class="card">${barsChart(bucket(days, 'k', weekly), { ref: P.norm, refLbl: N(P.norm), color: v => !P.norm ? 'var(--acc)' : v.v > P.norm * 1.25 ? 'var(--warn)' : 'var(--acc)' })}
+      <div class="stat3"><div><b>${N(avgK)}</b><span>в среднем за день</span></div><div><b>${food.length}/${days.length}</b><span>дней с записями</span></div><div><b>${N(P.norm)}</b><span>норма без движения</span></div></div>
+      <div class="small muted" style="margin-top:6px">Пунктир — норма без шагов и тренировок; в дни с движением она выше.</div></div>
+    <h2>Шаги${flTot ? ' и этажи' : ''}</h2><div class="card">${barsChart(bucket(days, 's', weekly), { ref: P.stepGoal, refLbl: N(P.stepGoal / 1000) + 'k', color: v => v.v >= P.stepGoal ? 'var(--good)' : 'var(--acc)' })}
+      <div class="stat3"><div><b>${N(avgS)}</b><span>шагов в среднем</span></div><div><b>${N(flTot)}</b><span>этажей пешком</span></div><div><b>${N(flTot * 3)} м</b><span>подъёма</span></div></div></div>
+    <h2>Вода</h2><div class="card">${barsChart(bucket(days, 'wa', weekly).map(v => ({ ...v, v: v.v / 1000 })), { ref: P.waterGoal / 1000, refLbl: F1(P.waterGoal / 1000) + ' л', color: () => 'var(--p)' })}
+      <div class="small muted">В среднем ${waAvg ? F1(waAvg / 1000) : '—'} л в день.</div></div>`;
+  const ms = P.measures || [], keys = ['waist', 'hips', 'chest', 'arm', 'thigh', 'neck'].filter(k => ms.filter(m => m[k]).length >= 2);
+  if (keys.length) h += `<h2>Замеры</h2><div class="card">${keys.map(k => { const pts = ms.filter(m => m[k]).map(m => ({ x: Date.parse(m.day) / 864e5, y: m[k], d: m.day })), dd = pts.at(-1).y - pts[0].y;
+    return `<div class="row"><div class="sp"><b>${MEAS_RU[k]}</b></div><span class="small ${dd < 0 ? 'st-ok' : 'muted'}">${F1(pts[0].y)} → ${F1(pts.at(-1).y)} см (${dd > 0 ? '+' : dd < 0 ? '−' : ''}${F1(Math.abs(dd))})</span></div>${lineChart(pts, null, { col: 'var(--c)' })}`; }).join('<div style="height:10px"></div>')}</div>`;
+  return h;
+}
+const MEAS_RU = { waist: 'Талия', hips: 'Бёдра', chest: 'Грудь', arm: 'Рука', thigh: 'Бедро', neck: 'Шея' };
+
+/* ---------- Еда: избранное и «как вчера» ---------- */
+function foodExtras(d) {
+  let h = '';
+  const favs = d.favs || [], y = d.yesterday || [];
+  h += `<h2>Избранное</h2>` + (favs.length ? `<div class="card list">${favs.map((f, i) => `<div class="it"><div class="sp" data-favdel="${i}"><div class="nm">${esc(f.name)}</div>
+      <div class="small muted">${N(f.grams)} г · ${N(f.kcal)} ккал</div></div><button class="plus" data-favuse="${i}">＋</button></div>`).join('')}</div>
+      <div class="note">«＋» — записать на сегодня. Нажми на название, чтобы убрать из избранного.</div>`
+    : `<div class="card small muted">Частые блюда можно записывать одной кнопкой: нажми на запись выше → «⭐ В избранное».</div>`);
+  if (y.length) h += `<h2>Как вчера</h2><div class="card list">${y.map(r => `<div class="it"><div class="sp"><div class="nm">${esc(r.name)}</div>
+      <div class="small muted">${N(r.grams)} г · ${N(r.kcal)} ккал</div></div><button class="plus" data-again="${r.id}">＋</button></div>`).join('')}</div>
+      <button class="btn out" id="allAgain">Записать весь вчерашний день · ${N(y.reduce((s, r) => s + r.kcal, 0))} ккал</button>`;
+  return h;
+}
+function bindFood(d) {
+  document.querySelectorAll('[data-favuse]').forEach(b => b.onclick = async () => { b.disabled = true; await act('fav_use', { i: +b.dataset.favuse }); });
+  document.querySelectorAll('[data-favdel]').forEach(b => b.onclick = async () => { const f = d.favs[+b.dataset.favdel]; if (await Platform.confirm(`Убрать «${f.name}» из избранного?`)) await act('fav_del', { i: +b.dataset.favdel }); });
+  document.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; await act('again', { id: +b.dataset.again }); });
+  const all = $('#allAgain'); if (all) all.onclick = async () => {
+    if (!(await Platform.confirm('Записать на сегодня всё, что ел вчера?'))) return;
+    for (const r of d.yesterday) await act('again', { id: r.id }, true);
+    render();
+  };
+}
+
+/* ---------- Вес и замеры ---------- */
+const MEAS = [['waist', 'Талия'], ['hips', 'Бёдра (ягодицы)'], ['chest', 'Грудь'], ['arm', 'Рука (бицепс)'], ['thigh', 'Бедро'], ['neck', 'Шея']];
+function openWeight(last) {
+  let kg = last || 70;
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Вес сегодня</b><div class="small muted">Лучше утром, после туалета, до еды.</div>
+      <div class="stepper"><button data-d="-1">−1</button><button data-d="-0.1">−0,1</button><input id="kg" inputmode="decimal" value="${F1(kg)}"><button data-d="0.1">+0,1</button><button data-d="1">+1</button></div>
+      <button class="btn" id="save">Сохранить ${F1(kg)} кг</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { kg = Math.round((kg + +b.dataset.d) * 10) / 10; Platform.haptic(); draw(); });
+    $('#kg').onchange = e => { const v = +String(e.target.value).replace(',', '.'); if (v >= 30 && v <= 300) kg = Math.round(v * 10) / 10; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('weight', { kg }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function openMeasure(prev) {
+  const sh = $('#sheet');
+  sh.innerHTML = `<b>Замеры, см</b><div class="small muted">Заполни только то, что мерил. Сантиметр — по голой коже, без натяжения; талия — на уровне пупка.</div>
+    <div class="mgrid">${MEAS.map(([k, l]) => `<div><label>${l}</label><input class="inp" inputmode="decimal" id="m_${k}" placeholder="${prev && prev[k] ? 'было ' + F1(prev[k]) : ''}"></div>`).join('')}</div>
+    <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+  $('#cancel').onclick = closeSheet;
+  $('#save').onclick = async () => {
+    const v = {};
+    for (const [k] of MEAS) { const x = +String($('#m_' + k).value).replace(',', '.'); if (x) v[k] = x; }
+    if (!Object.keys(v).length) return Platform.toast('Впиши хотя бы один замер.');
+    closeSheet(); await act('measure', v);
+  };
+  $('#sheetbg').classList.add('on');
+}
+function measureView(ms) {
+  if (!ms || !ms.length) return `<div class="card"><div class="small muted">По желанию. Замеры показывают изменения, которые весы не видят: вес стоит, а талия уходит — значит, всё идёт как надо.</div><div style="height:10px"></div><button class="btn sec" id="addMeas">＋ Добавить замеры</button></div>`;
+  const last = ms.at(-1), first = ms[0];
+  const val = k => { for (let i = ms.length - 1; i >= 0; i--) if (ms[i][k] != null) return ms[i][k]; return null; };
+  const firstVal = k => { const x = ms.find(m => m[k] != null); return x ? x[k] : null; };
+  const rows = MEAS.filter(([k]) => val(k) != null).map(([k, l]) => { const a = firstVal(k), b = val(k), d = b - a;
+    return `<tr><td>${l}</td><td><b>${F1(b)}</b></td><td class="${Math.abs(d) < 0.05 ? 'muted' : ''}">${Math.abs(d) < 0.05 ? '—' : (d > 0 ? '+' : '−') + F1(Math.abs(d))}</td></tr>`; }).join('');
+  return `<div class="card"><table class="m"><tr><td class="small muted">последние ${dShort(last.day)}</td><td class="small muted">см</td><td class="small muted">с ${dShort(first.day)}</td></tr>${rows}</table>
+    <div style="height:10px"></div><button class="btn sec" id="addMeas">＋ Новые замеры</button></div>`;
+}
+
+/* ---------- Успехи ---------- */
+function bar(pct, col = 'var(--acc)') { return `<div class="bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${col}"></i></div>`; }
+function achView(g) {
+  const lvlPct = g.nextLevel ? (g.points - g.levelFrom) / (g.nextLevel.at - g.levelFrom) * 100 : 100;
+  let h = `<h1>Успехи</h1><div class="card"><div class="lvl"><span class="big">${esc(g.level)}</span><span class="muted small">уровень ${g.levelN}</span><span class="sp"></span><b>⭐ ${N(g.points)}</b></div>
+    ${bar(lvlPct)}<div class="small muted" style="margin-top:6px">${g.nextLevel ? `до уровня «${esc(g.nextLevel.name)}» — ${N(g.nextLevel.at - g.points)} очков` : 'максимальный уровень 👑'} · за эту неделю ${N(g.weekPts)}</div>
+    <div class="note">Очки дают за каждый день: записал еду +10, попал в норму +10, закрыл белок +5, взвесился +5, вписал шаги +5, цель по шагам +10, тренировка +15.</div></div>
+    <div class="trio"><div class="card"><div class="v">🔥 ${g.streak.food}</div><div class="small muted">дней подряд с едой</div></div>
+      <div class="card"><div class="v">👟 ${g.streak.steps}</div><div class="small muted">дней цель по шагам</div></div>
+      <div class="card"><div class="v">⚖️ ${g.streak.weigh}</div><div class="small muted">дней взвешивания</div></div></div>`;
+  const j = g.journey;
+  h += `<h2>Путешествие шагами</h2><div class="card"><div class="row"><div class="sp"><b>${F1(j.km)} км</b> <span class="muted small">от Одессы</span></div><span class="small muted">${N(g.steps.total)} шагов</span></div>
+    ${j.next ? `${bar(100 - j.next.left / Math.max(j.next.km, 1) * 100, 'var(--good)')}<div class="small" style="margin-top:6px">Дальше — <b>${esc(j.next.name)}</b>, осталось ${F1(j.next.left)} км</div>` : '<div class="small st-ok">Весь маршрут пройден 🎉</div>'}
+    ${j.passed.length ? `<div class="route">${j.passed.map(c => `<span>✓ ${esc(c)}</span>`).join('')}</div>` : ''}
+    <div class="note">За неделю ${N(g.steps.week)} шагов ≈ ${F1(g.steps.weekKm)} км.</div></div>`;
+  if (g.weight && Math.abs(g.weight.delta) >= 0.3) h += `<h2>Вес</h2><div class="card"><b>${g.weight.delta < 0 ? 'Минус' : 'Плюс'} ${F1(Math.abs(g.weight.delta))} кг</b> — это как ${esc(g.weight.equiv)}
+    <div class="note">Считаю по среднему первых и последних трёх взвешиваний — так скачки воды не мешают.</div></div>`;
+  const wt = g.water;
+  if (wt) h += `<h2>Вода</h2><div class="trio"><div class="card"><div class="v">${F1(wt.week)}</div><div class="small muted">л за неделю</div></div>
+      <div class="card"><div class="v">${F1(wt.month)}</div><div class="small muted">л за месяц</div></div><div class="card"><div class="v">💧 ${g.streak.water || 0}</div><div class="small muted">дней в норме</div></div></div>
+    ${wt.total ? `<div class="card small">Всего выпито <b>${F1(wt.total)} л</b>${wt.total_.eq ? ` — это ${esc(wt.total_.eq)}` : ''}.${wt.total_.next ? `<br>До «${esc(wt.total_.next.name)}» — ${wt.total_.next.pct}%${bar(wt.total_.next.pct, 'var(--p)')}` : ''}</div>` : ''}`;
+  const ea = g.eaten;
+  if (ea && ea.total) h += `<h2>Съедено за всё время</h2><div class="card small"><b>${N(ea.total)} ккал</b>${ea.total_.eq ? ` — это ${esc(ea.total_.eq)}` : ''}${ea.monthEq ? `<br>За этот месяц: ${N(ea.month)} ккал (${esc(ea.monthEq)})` : ''}${ea.total_.next ? `<br>До «${esc(ea.total_.next.name)}» — ${ea.total_.next.pct}%${bar(ea.total_.next.pct, 'var(--warn)')}` : ''}</div>`;
+  const t = g.train;
+  if (t.workoutsAll || g.prs.length) h += `<h2>Тренировки</h2><div class="trio"><div class="card"><div class="v">${t.workoutsWeek}</div><div class="small muted">за неделю</div></div>
+      <div class="card"><div class="v">${F1(t.week)} т</div><div class="small muted">тоннаж недели</div></div><div class="card"><div class="v">${F1(t.month)} т</div><div class="small muted">за месяц</div></div></div>
+    ${t.weekEq ? `<div class="card small">За неделю ты поднял столько же, сколько весят ${esc(t.weekEq)}.</div>` : ''}
+    ${g.prs.length ? `<div class="card list">${g.prs.map(p => `<div class="it"><div class="sp"><div class="nm">🏆 ${esc(p.name)}</div><div class="small muted">${dShort(p.day)}</div></div><b>${F1(p.kg)} × ${p.reps}</b></div>`).join('')}</div>` : ''}`;
+  const chs = (g.challenges || []).filter(c => c.active);
+  if (chs.length) h += `<h2>Челленджи тренера</h2>${chs.map(c => `<div class="card"><div class="row"><b class="sp">⚡ ${esc(c.title)}</b><span class="small">${Math.min(c.cnt, c.days)} / ${c.days}</span></div>
+    ${bar(c.cnt / c.days * 100, c.cnt >= c.days ? 'var(--good)' : 'var(--acc)')}<div class="small muted" style="margin-top:6px">до ${dShort(c.end)} · ${esc(g.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''}</div></div>`).join('')}`;
+  const tm = g.team;
+  if (tm) h += `<h2>Командная цель</h2><div class="card"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
+    <div class="small muted" style="margin-top:6px">Все подопечные вместе за этот месяц · твой вклад ${F1(tm.mine)} км</div></div>`;
+  if (g.totals) h += totalsCard(g.totals);
+  h += `<h2>Рейтинг недели</h2><div class="card"><div class="row"><div class="sp"><b>Участвовать</b><div class="small muted">Только очки за дисциплину и шаги — вес и калории никто не видит.</div></div>
+      <label class="sw"><input type="checkbox" id="lbOn" ${g.lbOn ? 'checked' : ''}><span></span></label></div>
+    ${g.lbOn ? `<input class="inp" id="lbNick" maxlength="20" placeholder="Ник в рейтинге" value="${esc(g.lbNick)}">
+      ${g.board.length ? `<div class="list lb">${g.board.map(r => `<div class="it"><span style="width:26px">${r.place <= 3 ? ['🥇', '🥈', '🥉'][r.place - 1] : r.place}</span><span class="sp ${r.me ? 'me' : ''}">${esc(r.nick)}</span><span class="small muted">${N(r.weekSteps)} ш.</span><b style="min-width:44px;text-align:right">${N(r.weekPts)}</b></div>`).join('')}</div>` : ''}` : ''}</div>`;
+  const done = g.achievements.filter(a => a.done), rest = g.achievements.filter(a => !a.done).sort((a, b) => b.cur / b.need - a.cur / a.need);
+  h += `<h2>Достижения · ${done.length} из ${g.achievements.length}</h2><div class="achs">${[...done, ...rest].map(a => `<div class="ach ${a.done ? '' : 'off'}" data-ach="${esc(a.id)}"><div class="ic">${a.icon}</div><div class="t">${esc(a.title)}</div>${a.done ? '' : bar(a.cur / a.need * 100)}</div>`).join('')}</div>`;
+  return h;
+}
+// маршрут к океану: пройденные ступени, следующая с полосой, ещё несколько впереди и сам океан
+function pathView(P, o = { t: '🌊 Маршрут к океану', end: '🌊', more: 'озёра, моря…', col: 'var(--p)', fin: '🌊 Мировой океан выпит. Невероятно.' }) {
+  const i = P.findIndex(x => !x.done); if (i < 0) return `<div class="small">${o.fin}</div>`;
+  const done = P.slice(Math.max(0, i - 2), i), nx = P[i], ahead = P.slice(i + 1, i + 5), last = P[P.length - 1];
+  const pt = (x, cls, d) => `<div class="pt ${cls}"><span class="d">${d}</span><span class="sp">${esc(x.name)}</span><span>${x.done ? '✓' : x.pct + '%'}</span></div>`;
+  return `<div class="small" style="margin:2px 0"><b>${o.t}</b></div><div class="path">
+    ${i > 2 ? `<div class="pt off"><span class="d">·</span><span class="sp">ещё ${i - 2} пройдено</span></div>` : ''}
+    ${done.map(x => pt(x, '', '✅')).join('')}${pt(nx, 'nx', '➡️')}${bar(+String(nx.pct).replace(',', '.'), o.col)}
+    ${ahead.filter(x => x !== last).map(x => pt(x, 'off', '○')).join('')}
+    ${i + 5 < P.length - 1 ? `<div class="pt off"><span class="d">⋮</span><span class="sp">ещё ${P.length - 1 - (i + 5)} ступеней: ${o.more}</span></div>` : ''}
+    ${nx !== last ? pt(last, 'off', o.end) : ''}</div>`;
+}
+function totalsCard(T) {
+  const row = (ic, v, unit, L, col) => `<div style="margin:6px 0 10px"><div class="row"><b class="sp">${ic} ${v} ${unit}</b></div>
+    ${L.eq ? `<div class="small muted">это ${esc(L.eq)}</div>` : ''}${L.next ? `<div class="small" style="margin-top:4px">следующая цель — «${esc(L.next.name)}»: ${L.next.pct}%</div>${bar(L.next.pct, col)}` : ''}</div>`;
+  return `<h2>Все подопечные вместе</h2><div class="card">
+    <div class="small muted" style="margin-bottom:4px">За всё время, вместе со всеми</div>
+    <div style="margin:6px 0 10px"><b>👟 ${N(T.km)} км</b> <span class="small muted">пройдено</span></div>
+    ${row('💧', N(T.water), 'л воды', T.path ? { eq: T.water_.eq } : T.water_, 'var(--p)')}
+    ${T.path ? pathView(T.path) : T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
+    ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}
+    ${T.hpath ? `<div style="margin:6px 0 4px"><b>🪜 ${N(T.floors || 0)} этажей</b> <span class="small muted">пешком — это ${N(T.heightM || 0)} м вверх</span></div>${pathView(T.hpath, { t: '⛰ Маршрут вверх', end: '🛰', more: 'горы…', col: 'var(--good)', fin: '🛰 Добрались до орбиты МКС!' })}` : ''}</div>`;
+}
+function bindAch(g) {
+  document.querySelectorAll('[data-ach]').forEach(el => el.onclick = () => { const a = g.achievements.find(x => x.id === el.dataset.ach);
+    Platform.toast(`${a.icon} ${a.title}\n${a.desc}${a.done ? '\n\nПолучено ✅' : `\n\nПрогресс: ${a.need >= 1000 ? N(a.cur) + ' из ' + N(a.need) : F1(a.cur) + ' из ' + N(a.need)}`}`); });
+  const on = $('#lbOn'); if (on) on.onchange = async e => { S.gam = await Api.call('lb', { on: e.target.checked }); render(); };
+  const nk = $('#lbNick'); if (nk) nk.onchange = async e => { S.gam = await Api.call('lb', { on: true, nick: e.target.value }); Platform.haptic(); render(); };
+}
+
+/* ---------- Тренер: челленджи, командная цель, 👏 ---------- */
+const coachData = () => S.data.role === 'coach' ? S.data : S.coach;
+async function reloadCoach() { const r = await Api.call('coach'); if (S.data.role === 'coach') S.data = r; else S.coach = r; render(); }
+function coachExtras(d) {
+  const chs = d.challenges || [], tm = d.team;
+  return `<h2>Челленджи</h2>${chs.length ? `<div class="card list">${chs.map(c => `<div class="it"><div class="sp"><div class="nm">⚡ ${esc(c.title)}</div>
+      <div class="small muted">${esc(d.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''} · ${c.days} дн. из периода ${dShort(c.start)}–${dShort(c.end)}</div></div><button class="plus" data-chdel="${esc(c.id)}">✕</button></div>`).join('')}</div>` : ''}
+    <button class="btn out" id="chAdd">＋ Новый челлендж для всех</button>
+    ${tm ? `<h2>Командная цель</h2><div class="card tap" id="teamEdit"><div class="row"><b class="sp">${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
+      <div class="small muted" style="margin-top:6px">Шаги всех подопечных за месяц · нажми, чтобы поменять цель</div></div>` : ''}
+    ${d.totals ? totalsCard(d.totals) : ''}`;
+}
+function openChallenge(d) {
+  let type = 'steps', target = 8000, days = 5, len = 7, title = '';
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Новый челлендж</b><input class="inp" id="chT" maxlength="60" placeholder="Название, например «Неделя по 8 000»" value="${esc(title)}">
+      <div class="chips">${Object.entries(d.chTypes || {}).map(([k, l]) => `<button data-ty="${k}" class="${k === type ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${type === 'steps' ? `<div class="small muted">Шагов в день</div><div class="stepper"><button data-tg="-1000">−1000</button><input id="chG" inputmode="numeric" value="${target}"><button data-tg="1000">+1000</button></div>` : ''}
+      <div class="small muted">Сколько дней нужно выполнить</div><div class="stepper"><button data-dd="-1">−1</button><input id="chD" inputmode="numeric" value="${days}"><button data-dd="1">+1</button></div>
+      <div class="small muted">За какой срок (дней, с сегодня)</div><div class="stepper"><button data-ln="-1">−1</button><input id="chL" inputmode="numeric" value="${len}"><button data-ln="1">+1</button></div>
+      <button class="btn" id="save">Запустить и сообщить всем</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    $('#chT').oninput = e => title = e.target.value;
+    sh.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { type = b.dataset.ty; draw(); });
+    sh.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { target = Math.max(1000, target + +b.dataset.tg); draw(); });
+    sh.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { days = Math.max(1, Math.min(60, days + +b.dataset.dd)); len = Math.max(len, days); draw(); });
+    sh.querySelectorAll('[data-ln]').forEach(b => b.onclick = () => { len = Math.max(days, Math.min(60, len + +b.dataset.ln)); draw(); });
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      if (!title.trim()) return Platform.toast('Напиши название челленджа.');
+      closeSheet();
+      try { await Api.call('ch_add', { title, type, target: type === 'steps' ? target : null, days, len }); Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+      reloadCoach();
+    };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+const TEAM = [['Одесса → Николаев', 130], ['Одесса → Умань', 470], ['Одесса → Киев', 680], ['Одесса → Львов', 1220], ['Одесса → Краков', 1560], ['Одесса → Берлин', 2150], ['Одесса → Париж', 3200]];
+function openTeam(d) {
+  let name = d.team?.name || TEAM[2][0], km = d.team?.km || TEAM[2][1];
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Командная цель на месяц</b><div class="small muted">Шаги всех подопечных складываются в километры.</div>
+      <div class="chips">${TEAM.map(([n, k]) => `<button data-tm="${k}" class="${k === km ? 'on' : ''}">${n.split('→ ')[1]} · ${N(k)} км</button>`).join('')}</div>
+      <input class="inp" id="tmN" maxlength="60" value="${esc(name)}"><input class="inp" id="tmK" inputmode="numeric" value="${km}">
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { km = +b.dataset.tm; name = TEAM.find(x => x[1] === km)[0]; draw(); });
+    $('#tmN').oninput = e => name = e.target.value; $('#tmK').onchange = e => { const v = +e.target.value; if (v >= 10) km = v; };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); try { await Api.call('team_goal', { name, km }); } catch (e) { Platform.toast('Не получилось: ' + e.message); } reloadCoach(); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function bindCoachExtras() {
+  const d = coachData();
+  const a = $('#chAdd'); if (a) a.onclick = () => openChallenge(d);
+  const t = $('#teamEdit'); if (t) t.onclick = () => openTeam(d);
+  document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) { await Api.call('ch_del', { id: b.dataset.chdel }); reloadCoach(); } });
+}
+
+function betaCard() {
+  return BETA ? `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Здесь новые изменения до выкладки. Подопечные этого не видят. Данные — настоящие.</div><div style="height:8px"></div><button class="btn sec" id="toMain">← Обычная версия</button></div>`
+    : `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Новые изменения перед выкладкой для всех — посмотреть и одобрить.</div><div style="height:8px"></div><button class="btn sec" id="toBeta">Открыть тест-версию</button></div>`;
+}
+function bindBeta() {
+  const go = path => { location.href = path + location.search + location.hash; };
+  const b = $('#toBeta'); if (b) b.onclick = () => go(location.pathname.replace(/\/?(index\.html)?$/, '/') + 'beta/');
+  const m = $('#toMain'); if (m) m.onclick = () => go(location.pathname.replace(/beta\/?(index\.html)?$/, ''));
+}
+function coachView(d) {
+  const day = d.day;
+  const st = c => {
+    if (c.status === 'pending') return '<span class="pill">заявка</span>';
+    if (c.status === 'onboarding') return '<span class="pill">анкета</span>';
+    if (!c.today) {
+      if (!c.lastDay) return '<span class="muted small">ещё не писал</span>';
+      const gap = Math.round((Date.parse(day) - Date.parse(c.lastDay)) / 864e5);
+      return gap <= 1 ? '<span class="muted small">сегодня пока пусто</span>' : `<span class="st-warn small">молчит ${gap} дн. (с ${dShort(c.lastDay)})</span>`;
+    }
+    const pct = c.kcal ? c.today.kcal / c.kcal : null, cls = pct == null ? '' : pct > 1.1 ? 'st-bad' : pct > 0.85 ? 'st-ok' : '';
+    return `<b class="${cls}">${N(c.today.kcal)}</b><span class="small muted"> / ${N(c.kcal)}</span>`;
+  };
+  const act = d.clients.filter(c => c.status === 'active'), other = d.clients.filter(c => c.status !== 'active');
+  const empty = act.filter(c => !c.today).length, pend = act.filter(c => c.pending).length;
+  return `<h1>Подопечные</h1>${betaCard()}
+    <div class="grid2" style="margin-bottom:10px"><div class="card kv"><div class="k">Активных</div><div class="v">${act.length}</div></div>
+    <div class="card kv"><div class="k">Сегодня без записей</div><div class="v ${empty ? 'st-warn' : ''}">${empty}</div></div></div>
+    ${pend ? `<div class="card small">⚖️ Калибровка нормы ждёт твоего решения: ${pend} — кнопки в чате с ботом.</div>` : ''}
+    ${act.length ? `<div class="row" style="margin:0 4px 8px"><span class="sp small muted">🏋️ — отметить «был на тренировке», норма дня вырастет</span><button class="lnk" id="trAll">Отметить всех</button></div>` : ''}
+    <div class="card list">${act.map(c => `<div class="it"><div class="sp" data-cid="${c.id}"><div class="nm">${esc(c.name || 'id' + c.id)} ${c.pending ? '⚖️' : ''}</div>
+      <div class="small muted">${c.g ? `🔥 ${c.g.streak} · ⭐ ${N(c.g.weekPts)} за неделю` : ''}${c.clapped ? ' · 👏' : ''}</div>
+      ${c.data ? `<div class="small" style="margin-top:3px">${dq('🍽', c.data.food)} ${dq('👟', c.data.steps)} ${dq('⚖️', c.data.weigh)}${c.data.calW < 8 || c.data.calD < 12 ? ` <span class="muted">· сверке нормы не хватает: ${c.data.calW < 8 ? `${8 - c.data.calW} взвеш.` : ''}${c.data.calW < 8 && c.data.calD < 12 ? ', ' : ''}${c.data.calD < 12 ? `${12 - c.data.calD} дн. еды` : ''}</span>` : ' <span class="st-ok">· данных для сверки хватает</span>'}</div>` : ''}</div>
+      <div style="text-align:right"><div data-cid="${c.id}">${st(c)}</div><button class="trb ${c.trained ? 'on' : ''}" data-tr="${c.id}" title="Был на тренировке">🏋️${c.trained ? ' ✓' : ''}</button></div></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
+    ${(d.apps || []).length ? `<h2>Заявки без твоей ссылки</h2><div class="card list">${d.apps.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name || '')}</div><div class="small muted">${esc(APP_GOAL_RU[a.goal] || '')}${a.about ? ' · ' + esc(a.about) : ''}</div></div><span class="small muted">кнопки в чате</span></div>`).join('')}</div>` : ''}
+    ${other.filter(c => !(d.apps || []).some(a => a.id === c.id)).length ? `<h2>Ожидают</h2><div class="card list">${other.filter(c => !(d.apps || []).some(a => a.id === c.id)).map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}
+    ${(d.cands || []).length ? `<h2>Новые продукты в общую базу</h2><div class="card list">${d.cands.map(x => `<div class="it"><div class="sp"><div class="nm">${esc(x.name)}</div><div class="small muted">на 100 г: ${N(x.kcal)} ккал · Б ${F1(x.p)} · Ж ${F1(x.f)} · У ${F1(x.c)} · записан ${x.n} раз(а)</div></div>
+      <button class="lnk" data-cok="${x.id}">✓ В базу</button><button class="lnk" data-cno="${x.id}" style="color:var(--hint);margin-left:8px">✕</button></div>`).join('')}</div><div class="note">Продукты, которые ИИ оценил на глаз и подопечные записали несколько раз. Проверь КБЖУ — после одобрения их будут считать без ИИ.</div>` : ''}
+    ${d.link ? `<h2>Ссылка для новых подопечных</h2><div class="card"><div class="small" style="word-break:break-all">${esc(d.link)}</div><div style="height:8px"></div><button class="btn sec" id="copyLink">Скопировать ссылку</button>
+      <div class="small muted" style="margin-top:6px">По ней человек сразу попадает к тебе и заполняет анкету. Без ссылки — сначала короткая заявка, и ты решаешь, брать ли его.</div></div>` : ''}
+    ${coachExtras(d)}`;
+}
+
+const APP_GOAL_RU = { cut: '🔥 Похудеть', bulk: '💪 Набрать массу', form: '🏃 Подтянуть форму', health: '❤️ Здоровье' };
+const dq = (ic, n) => `<span class="${n >= 5 ? 'st-ok' : n >= 3 ? '' : 'st-warn'}">${ic} ${n}/7</span>`;
+function showClient(app, demo) {
+  const v = S.viewing;
+  const cl = (coachData()?.clients || []).find(c => c.id === S.viewingId);
+  app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>
+    <button class="btn ${cl && cl.clapped ? 'sec' : ''}" id="clap" style="margin-bottom:10px">${cl && cl.clapped ? '👏 Сегодня уже отмечен' : '👏 Отметить день — придёт сообщение «Тренер отметил твой день!»'}</button>${todayView(v.today)}
+    <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
+    <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
+  $('#back').onclick = () => { S.viewing = null; render(); };
+  $('#clap').onclick = async () => { if (cl && cl.clapped) return; try { await Api.call('clap', { id: S.viewingId }); if (cl) cl.clapped = true; Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } render(); };
+}
+function bindCoach(app) {
+  bindBeta();
+  app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewingId = +el.dataset.cid; S.viewing = await Api.call('client', { id: S.viewingId }); render(); window.scrollTo(0, 0); });
+  const setC = r => { if (S.data.role === 'coach') S.data = r; else S.coach = r; Platform.haptic('medium'); render(); };
+  app.querySelectorAll('[data-tr]').forEach(b => b.onclick = async e => { e.stopPropagation(); const c = coachData().clients.find(x => x.id === +b.dataset.tr); try { setC(await Api.call('train_mark', { id: +b.dataset.tr, on: !(c && c.trained) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
+  const ta = $('#trAll'); if (ta) ta.onclick = async () => { if (await Platform.confirm('Отметить тренировку сегодня всем активным подопечным?')) setC(await Api.call('train_mark', { all: true })); };
+  app.querySelectorAll('[data-cok],[data-cno]').forEach(b => b.onclick = async () => { const ok = !!b.dataset.cok; try { setC(await Api.call('cand', { id: +(b.dataset.cok || b.dataset.cno), ok })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
+  const cl = $('#copyLink'); if (cl) cl.onclick = () => Platform.copy(coachData().link);
+  bindCoachExtras();
+}
+async function render() {
+  const d = S.data, app = $('#app');
+  const demo = !Platform.inTelegram ? `<div class="demo">Пример с тестовыми данными. В Telegram здесь будут настоящие.</div>` : '';
+  if (d.role === 'guest') {
+    $('#tabs').hidden = true;
+    const msg = d.status === 'pending' ? ['⏳', 'Заявка у тренера', 'Как только он её примет, бот напишет в чат — и здесь всё откроется.']
+      : d.status === 'onboarding' ? ['📝', 'Сначала несколько вопросов', 'Ответь в чате с ботом на вопросы анкеты (1–2 минуты) — по ним я посчитаю твою норму. Потом здесь появятся калории, шаги, вода и прогресс.']
+      : ['👋', 'Нужно начать в чате', 'Вернись в чат с ботом и нажми «Старт» — это займёт минуту.'];
+    app.innerHTML = `<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:44px">${msg[0]}</div><h1 style="margin:10px 0 6px">${msg[1]}</h1><div class="muted" style="line-height:1.45">${msg[2]}</div>
+      <div style="height:16px"></div><button class="btn" id="toChat">Вернуться в чат</button></div>`;
+    $('#toChat').onclick = () => Platform.close();
+    return;
+  }
+  if (d.role === 'coach') {
+    tabs([['coach', 'Подопечные', 'people']]);
+    if (S.viewing) return showClient(app, demo);
+    app.innerHTML = demo + coachView(d); bindCoach(app);
+    return;
+  }
+  const fab = $('#fab'); fab.hidden = !(S.tab === 'today' || S.tab === 'food') || !(d.today && d.today.norm !== undefined); fab.onclick = openChat;
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Дневник', 'food'], ['weight', 'Прогресс', 'weight'], ['ach', 'Успехи', 'ach'], ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people']] : [])]);
+  if (S.tab === 'ach') {
+    if (!S.gam) { app.innerHTML = demo + '<h1>Успехи</h1><div class="empty">Считаю…</div>'; try { S.gam = await Api.call('gam'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } if (S.tab !== 'ach') return; }
+    app.innerHTML = demo + achView(S.gam); bindAch(S.gam);
+    return;
+  }
+  if (S.tab === 'coach') {
+    if (!S.coach) { app.innerHTML = '<div class="empty">Загружаю…</div>'; try { S.coach = await Api.call('coach'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } }
+    if (S.viewing) return showClient(app, demo);
+    app.innerHTML = demo + coachView(S.coach); bindCoach(app);
+    return;
+  }
+  const t = d.today;
+  if (S.tab === 'today') { app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); }
+  if (S.tab === 'food') {
+    await foodTab(app, demo, d);
+  }
+  if (S.tab === 'weight') {
+    const per = S.per || 30;
+    if (!S.prog || S.prog.per !== per) { app.innerHTML = demo + '<h1>Прогресс</h1><div class="empty">Загружаю…</div>'; try { S.prog = { per, d: await Api.call('progress', { days: per }) }; } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } if (S.tab !== 'weight') return; }
+    const last = d.weights.at(-1);
+    app.innerHTML = demo + `<h1>Прогресс</h1>${progressView(S.prog.d, per)}<h2>Последние замеры</h2>${measureView(d.measures)}`;
+    app.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { S.per = +b.dataset.per; Platform.haptic(); render(); });
+    $('#addW').onclick = () => openWeight(last && last.kg);
+    const am = $('#addMeas'); if (am) am.onclick = () => openMeasure((d.measures || []).reduce((a, m) => ({ ...a, ...m }), {}));
+  }
+  if (S.tab === 'set') {
+    app.innerHTML = demo + `<h1>Настройки</h1>` + settingsView(d);
+    $('#live').onchange = async e => { await Api.call('live', { on: e.target.checked }); d.settings.live = e.target.checked; Platform.haptic(); };
+    $('#rem').onchange = async e => { await Api.call('remind', e.target.checked ? {} : { off: true }); d.settings.remindOff = !e.target.checked; render(); };
+    const rh = $('#remh'); if (rh) rh.onchange = async e => { await Api.call('remind', { hour: +e.target.value }); d.settings.remindHour = +e.target.value; Platform.haptic(); };
+    const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; Platform.haptic(); render(); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    const eh = $('#eveh'); if (eh) eh.onchange = e => prefs({ eveHour: +e.target.value });
+    document.querySelectorAll('[data-nk]').forEach(b => b.onchange = () => { const off = {}; document.querySelectorAll('[data-nk]').forEach(x => { if (!x.checked) off[x.dataset.nk] = true; }); prefs({ nopt: off }); });
+    $('#wgoal').onclick = () => openNum('Своя цель по воде, л в день', 'От 1 до 4 л. Больше 4 л в день не нужно.', (d.settings.waterGoal || 2000) / 1000, 0.25, 1, 4, v => prefs({ wgoal: v == null ? null : Math.round(v * 1000) }), d.settings.waterOwn ? '<button class="btn sec" id="reset">Вернуть по весу</button><div style="height:8px"></div>' : '');
+    $('#sgoal').onclick = () => openNum('Своя цель по шагам в день', 'От 2 000 до 30 000.', d.settings.stepGoal || 9000, 500, 2000, 30000, v => prefs({ sgoal: v }), d.settings.stepOwn ? '<button class="btn sec" id="reset">Вернуть по умолчанию</button><div style="height:8px"></div>' : '');
+    const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
+    $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { await Api.call('to_coach', { text: t }); Platform.toast('Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } });
+    $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { await Api.call('delete_req'); Platform.toast('Запрос отправлен тренеру.'); } };
+    document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
+    const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
+    const st = $('#steps'); if (st) st.onclick = async () => {
+      const r = await Api.call('steps_link'); $('#stepsbox').innerHTML = stepsHelp(r.url);
+      $('#copy').onclick = () => Platform.copy(r.url);
+    };
+    const is = $('#installSc'); if (is) is.onclick = async () => {
+      const r = await Api.call('steps_link');
+      let ok = false; try { await navigator.clipboard.writeText(r.url); ok = true; } catch {}
+      if (!ok) { $('#stepsbox') && ($('#stepsbox').innerHTML = stepsHelp(r.url)); return Platform.toast('Не получилось скопировать ссылку автоматически — скопируй её кнопкой ниже и потом установи команду.'); }
+      Platform.openLink(d.settings.shortcutUrl);
+    };
+  }
+}
+
+(async () => {
+  Platform.init();
+  try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
+  catch (e) { $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
+})();
+</script>
+<div id="betaRib" hidden>ТЕСТ</div>
+<script>if (/\/beta\/?/.test(location.pathname)) document.getElementById('betaRib').hidden = false;</script>
+</body>
+</html>

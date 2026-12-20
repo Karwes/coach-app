@@ -193,6 +193,52 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .cells i.f{background:var(--water);box-shadow:0 0 10px color-mix(in srgb,var(--water) 40%,transparent)}
 .cells i.h{background:linear-gradient(to top,var(--water) 50%,var(--bg2) 50%)}
 .sbar .ex{background:var(--steps)}
+/* ===== Дневник ===== */
+.dchip{width:46px;border-radius:14px;box-shadow:0 0 0 1px #20232C}
+.dchip.on{box-shadow:0 0 14px rgba(182,255,59,.35)}
+.dsum .dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dbig{font-family:var(--fh);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.1}.dbig span{font-size:16px;color:var(--hint);font-weight:700}
+.dpill{font-family:var(--fh);font-weight:800;font-size:12.5px;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:color-mix(in srgb,currentColor 13%,transparent);white-space:nowrap}
+.dtrack{height:10px;border-radius:6px;background:var(--bg2);margin:14px 0 16px;overflow:hidden}.dtrack i{display:block;height:100%;border-radius:6px;animation:grow .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{width:0}}
+.mrings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mring{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.mring text{font:700 11px var(--fb);fill:var(--tx)}.mring b{font-family:var(--fh);font-size:15px}.mring b span{font-size:11px;color:var(--hint);font-weight:600}.mring em{font-style:normal;font-size:11.5px;color:var(--hint)}
+.mring .arc{animation:dash .9s ease-out}@keyframes dash{from{stroke-dasharray:0 200}}
+.meal{padding:14px 16px 6px}
+.mhead,.shead{display:flex;align-items:center;gap:12px}
+.mhead b,.shead b{font-size:16px}
+.mk{font-family:var(--fh);font-weight:800;font-size:20px;white-space:nowrap}.mk span{font-size:12px;color:var(--hint);font-weight:600}
+.mstrip{display:flex;gap:2px;height:6px;margin:12px 0 6px;border-radius:4px;overflow:hidden}.mstrip i{display:block;min-width:2px}
+.mleg{display:flex;gap:14px;font-size:12px;color:var(--hint)}.mleg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.frows{margin-top:6px}
+.frow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--sep);cursor:pointer}
+.frow .nm{font-weight:600}.frow b{font-family:var(--fh);font-size:15px}
+.frow .chev{color:var(--hint);font-size:20px;margin-left:-2px}
+.frow:active{opacity:.6}
+.dhint{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:16px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.dhint button{border:0;background:none;color:var(--hint);font-size:16px;cursor:pointer}
+.dempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 18px}.dempty b{font-size:17px}.dempty .btn{margin-top:8px}
+.sechead{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 8px}.sechead h2{margin:0}
+.lnk{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.favs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.fav{flex:none;width:136px;text-align:left;border:0;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px #20232C;color:var(--tx);font:inherit;padding:12px;display:flex;flex-direction:column;gap:4px;position:relative;cursor:pointer}
+.fav b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:22px}.fav span{font-size:12px;color:var(--hint)}
+.fav i{position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--acc);color:#0C0D11}
+.fav.ed i{background:var(--bad);color:#fff}.fav:active{transform:scale(.97)}
+.ychips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ychip{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px #20232C;color:var(--tx);font:inherit;padding:10px;cursor:pointer}
+.ychip b{display:block;font-size:14px}.ychip span{font-size:11.5px;color:var(--hint)}
+.ylist{margin:12px 0 14px;max-height:45vh;overflow:auto}
+.yrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--sep)}.yrow input{width:20px;height:20px;accent-color:var(--acc)}
+.gline{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 4px}.gval{font-family:var(--fh);font-size:22px}
+.grange{width:100%;accent-color:var(--acc);margin:6px 0 2px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.acts3 button{border:0;border-radius:14px;background:var(--bg2);color:var(--tx);font:inherit;font-size:20px;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.acts3 button span{font-size:12px;font-weight:600}.acts3 .dl span{color:var(--bad)}
+.btn:disabled{opacity:.45}
+#snack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#F2F4F8;color:#0C0D11;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:.25s;z-index:20;pointer-events:none;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snack.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -258,7 +304,7 @@ const Demo = (() => {
   };
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
-  const yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32 }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20 }];
+  const yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10), yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: yd + 'T06:30:00Z' }, { id: 103, name: 'кофе с молоком', grams: 250, kcal: 95, p: 5, f: 4, c: 9, at: yd + 'T06:35:00Z' }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: yd + 'T11:10:00Z' }, { id: 104, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: yd + 'T16:40:00Z' }];
   const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000], ['steps15k', '🚀', '15 000 за день', 11200, 15000], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
   let lbOn = false, lbNick = 'Тим';
   const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
@@ -621,34 +667,7 @@ function weightTrend(ws) {
   return k * 7;
 }
 
-function foodView(t, editable) {
-  if (!t.rows.length) return `<div class="card empty">Сегодня записей нет.<br>Напиши в чат, что съел — текстом, голосом или фото.</div>`;
-  return `<div class="card list">${t.rows.map(r => `<div class="it" data-id="${r.id}"><div class="sp"><div class="nm">${esc(r.name)}</div>
-    <div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><div><b>${N(r.kcal)}</b> <span class="small muted">ккал</span></div></div>`).join('')}</div>
-    ${editable ? '<div class="note">Нажми на запись, чтобы изменить вес порции или удалить. Новую еду пиши в чат с ботом.</div>' : ''}`;
-}
 
-function openFood(r) {
-  let g = r.grams;
-  const sh = $('#sheet');
-  const draw = () => {
-    const k = g / r.grams;
-    sh.innerHTML = `<div class="row"><b class="sp">${esc(r.name)}</b><span class="muted small">${N(r.kcal * k)} ккал</span></div>
-      <div class="small muted">Б ${F1(r.p * k)} · Ж ${F1(r.f * k)} · У ${F1(r.c * k)}</div>
-      <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
-      <button class="btn" id="save">Сохранить ${N(g)} г</button><div style="height:8px"></div>
-      <button class="btn sec" id="fav">⭐ В избранное</button><div style="height:8px"></div>
-      <button class="btn danger" id="del">Удалить запись</button><div style="height:8px"></div>
-      <button class="btn sec" id="cancel">Отмена</button>`;
-    $('#fav').onclick = async () => { closeSheet(); await act('fav_add', { id: r.id }); S.flash = ''; Platform.toast('Добавил в избранное — теперь это блюдо записывается одной кнопкой.'); };
-    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
-    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
-    $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); };
-    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); } };
-  };
-  draw(); $('#sheetbg').classList.add('on');
-}
 const ACTS = [['strength', 'Силовая'], ['strength_hard', 'Тяжёлая силовая'], ['circuit', 'Круговая'], ['hiit', 'Интервальная'], ['run', 'Бег'], ['bike', 'Велосипед'], ['swim', 'Плавание'], ['walk', 'Ходьба'], ['sport', 'Спорт / игры'], ['martial', 'Единоборства'], ['dance', 'Танцы'], ['yoga', 'Йога'], ['housework', 'Уборка'], ['housework_hard', 'Тяжёлая работа по дому'], ['garden', 'Огород / сад'], ['work_physical', 'Физическая работа']];
 function openAct() {
   let type = 'strength', min = 60, it = 'mid';
@@ -1009,43 +1028,148 @@ function daysStrip(d, sel) {
     return `<button class="dchip ${day === sel ? 'on' : ''}" data-day="${day}">${day === today ? 'сег.' : WD[dt.getUTCDay()]}<b>${dt.getUTCDate()}</b><i style="background:${col}"></i></button>`; }).join('')}</div>
     <div class="legend"><i style="background:var(--good);margin-left:0"></i>в норме<i style="background:var(--warn)"></i>больше<i style="background:var(--p)"></i>меньше<i style="background:var(--sep)"></i>нет записей</div>`;
 }
-function mealsView(v, editable) {
-  if (!v.rows.length) return `<div class="card empty">${editable ? 'Сегодня записей нет.<br>Нажми «＋», напиши или сфотографируй, что съел.' : 'В этот день записей нет.'}</div>`;
-  const groups = [];
-  for (const r of v.rows) {
-    const h = r.at ? kyivHour(r.at) : null;
-    const name = h == null ? 'Без времени' : h < 5 ? 'Ночью' : MEALS.filter(m => m[0] <= h).at(-1)[1];
-    let g = groups.find(x => x.name === name); if (!g) groups.push(g = { name, rows: [] }); g.rows.push(r);
-  }
-  return `<div class="card list">${groups.map(g => `<div class="mealh"><span>${g.name}</span><span>${N(g.rows.reduce((s, r) => s + r.kcal, 0))} ккал</span></div>` + g.rows.map(r => `<div class="it" ${editable ? `data-id="${r.id}"` : ''}><div class="sp"><div class="nm">${esc(r.name)}</div>
-    <div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><div><b>${N(r.kcal)}</b> <span class="small muted">ккал</span></div></div>`).join('')).join('')}</div>
-    ${editable ? '<div class="note">Нажми на запись, чтобы изменить порцию, удалить или добавить в избранное. Приём пищи определяется по времени записи.</div>' : ''}`;
+
+/* ---------- Дневник (тёмный стиль) ---------- */
+const MEAL_IC = {
+  'Завтрак': ['<path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.8 1.8M18.4 10.6l-1.8 1.8M3 14.5h2M19 14.5h2"/>', 'f'],
+  'Обед': ['<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>', 'over'],
+  'Перекус': ['<path d="M12 8c-1.5-1.6-5-1.6-6.3 1.4C4.3 12.8 6.6 20 9.5 20c1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c2.9 0 5.2-7.2 3.8-10.6C17 6.4 13.5 6.4 12 8z"/><path d="M12 8c0-2 1-3.5 2.5-4"/>', 'c'],
+  'Ужин': ['<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>', 'floors'],
+  'Ночью': ['<path d="M12 3l2.3 5.3 5.7.5-4.3 3.8 1.3 5.6L12 15.3 7 18.2l1.3-5.6L4 8.8l5.7-.5z"/>', 'low'],
+  'Без времени': ['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>', 'hint']
+};
+const mealIco = n => { const [p, c] = MEAL_IC[n] || MEAL_IC['Без времени']; return `<span class="ico" style="--c0:var(--${c})"><svg viewBox="0 0 24 24">${p}</svg></span>`; };
+const mealOf = r => { const h = r.at ? kyivHour(r.at) : null; return h == null ? 'Без времени' : h < 5 ? 'Ночью' : MEALS.filter(m => m[0] <= h).at(-1)[1]; };
+const hm = at => { try { return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kiev', hour: '2-digit', minute: '2-digit' }).format(new Date(at)); } catch { return ''; } };
+function groupMeals(rows) {
+  const g = [];
+  for (const r of rows) { const n = mealOf(r); let x = g.find(y => y.name === n); if (!x) g.push(x = { name: n, rows: [] }); x.rows.push(r); }
+  for (const x of g) { x.kcal = x.rows.reduce((s, r) => s + r.kcal, 0); x.p = x.rows.reduce((s, r) => s + r.p, 0); x.f = x.rows.reduce((s, r) => s + r.f, 0); x.c = x.rows.reduce((s, r) => s + r.c, 0);
+    const ts = x.rows.map(r => r.at).filter(Boolean).sort(); x.time = ts.length ? (hm(ts[0]) === hm(ts.at(-1)) ? hm(ts[0]) : `${hm(ts[0])}–${hm(ts.at(-1))}`) : ''; }
+  return g;
+}
+// полоска БЖУ: доли калорий из белка, жиров, углеводов
+function macroStrip(p, f, c) {
+  const kp = p * 4, kf = f * 9, kc = c * 4, t = kp + kf + kc || 1;
+  return `<div class="mstrip"><i style="flex:${kp / t};background:var(--p)"></i><i style="flex:${kf / t};background:var(--f)"></i><i style="flex:${kc / t};background:var(--c)"></i></div>
+    <div class="mleg"><span><i style="background:var(--p)"></i>Б ${N(p)}</span><span><i style="background:var(--f)"></i>Ж ${N(f)}</span><span><i style="background:var(--c)"></i>У ${N(c)}</span></div>`;
+}
+function ringSm(v, n, col, lbl) {
+  const R = 21, C = 2 * Math.PI * R, pct = n ? Math.min(1, v / n) : 0;
+  return `<div class="mring"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="6"/>
+    ${pct > 0.01 ? `<circle class="arc" cx="27" cy="27" r="${R}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 27 27)"/>` : ''}
+    <text x="27" y="31" text-anchor="middle">${n ? Math.round(v / n * 100) : 0}%</text></svg><b>${N(v)}<span>/${n ? N(n) : '—'} г</span></b><em>${lbl}</em></div>`;
 }
 function daySummary(v, isToday) {
   const n = v.norm, e = v.eat;
-  if (!n) return `<div class="card">Съедено: <b>${N(e.kcal)}</b> ккал</div>`;
-  const left = n.kcal - e.kcal;
-  return `<div class="card">${macroK('Калории', e.kcal, n.kcal)}${macro('Белки', e.p, n.p, 'var(--p)')}${macro('Жиры', e.f, n.f, 'var(--f)')}${macro('Углеводы', e.c, n.c, 'var(--c)')}
-    <div class="small ${left >= 0 ? 'muted' : 'st-warn'}" style="margin-top:4px">${left < 0 ? `Больше нормы на ${N(-left)} ккал` : isToday ? `Можно ещё ${N(left)} ккал` : left > n.kcal * 0.1 ? `Меньше нормы на ${N(left)} ккал` : 'В пределах нормы ✅'}</div></div>`;
+  if (!n) return `<div class="card dsum"><div class="dtop"><div><div class="dbig">${N(e.kcal)}</div><div class="small muted">ккал съедено</div></div></div><div class="small muted">Норму ещё не задал тренер.</div></div>`;
+  const left = n.kcal - e.kcal, tol = Math.max(80, n.kcal * 0.05);
+  let pill;
+  if (e.kcal <= 0) pill = ['neu', isToday ? `План ${N(n.kcal)}` : 'Нет записей'];
+  else if (Math.abs(left) <= tol) pill = ['ok', 'В норме 👌'];
+  else if (left > 0) pill = isToday ? ['ok', `Осталось ${N(left)}`] : ['low', `Меньше на ${N(left)}`];
+  else pill = ['warn', `+${N(-left)} к плану`];
+  const pct = Math.min(100, e.kcal / n.kcal * 100), over = e.kcal > n.kcal + tol;
+  return `<div class="card dsum">
+    <div class="dtop"><div><div class="dbig">${N(e.kcal)}<span> / ${N(n.kcal)}</span></div><div class="small muted">ккал за ${isToday ? 'сегодня' : 'день'}</div></div><span class="dpill st-${pill[0]}">${pill[1]}</span></div>
+    <div class="dtrack"><i style="width:${pct}%;background:${over ? 'linear-gradient(90deg,var(--acc),var(--warn))' : 'linear-gradient(90deg,#7BD62A,var(--acc))'}"></i></div>
+    <div class="mrings">${ringSm(e.p, n.p, 'var(--p)', 'белки')}${ringSm(e.f, n.f, 'var(--f)', 'жиры')}${ringSm(e.c, n.c, 'var(--c)', 'углеводы')}</div></div>`;
 }
-function macroK(lbl, v, n) { const pct = n ? Math.min(v / n * 100, 100) : 0;
-  return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} ккал</span></span></div><div class="bar"><i style="width:${pct}%;background:${v > n * 1.1 ? 'var(--warn)' : 'var(--acc)'}"></i></div></div>`; }
+function mealsView(v, editable) {
+  if (!v.rows.length) return editable ? `<div class="card dempty"><svg viewBox="0 0 120 90" width="120" height="90"><ellipse cx="60" cy="52" rx="44" ry="26" fill="none" stroke="var(--bg2)" stroke-width="6"/><ellipse cx="60" cy="52" rx="28" ry="15" fill="none" stroke="var(--acc)" stroke-width="3" opacity=".7"/><path d="M14 20v22M9 20v10a5 5 0 0 0 10 0V20M106 20v38M106 20c-5 3-7 9-7 16h7" fill="none" stroke="var(--hint)" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>Пока пусто</b><div class="small muted">Напиши, надиктуй или сфотографируй, что съел, — разложу по приёмам пищи сам.</div><button class="btn" id="addFood2">＋ Записать еду</button></div>`
+    : '<div class="card empty">В этот день записей нет.</div>';
+  return groupMeals(v.rows).map(g => `<div class="card meal">
+    <div class="mhead">${mealIco(g.name)}<div class="sp"><b>${g.name}</b>${g.time ? `<div class="small muted">${g.time}</div>` : ''}</div><div class="mk">${N(g.kcal)}<span> ккал</span></div></div>
+    ${macroStrip(g.p, g.f, g.c)}
+    <div class="frows">${g.rows.map(r => `<div class="frow" ${editable ? `data-id="${r.id}"` : ''}><div class="sp"><div class="nm">${esc(r.name)}</div><div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><b>${N(r.kcal)}</b>${editable ? '<span class="chev">›</span>' : ''}</div>`).join('')}</div></div>`).join('');
+}
+function hintOnce(key, text) {
+  try { if (localStorage.getItem(key)) return ''; } catch { return ''; }
+  return `<div class="dhint" data-hint="${key}"><span>👆</span><div class="sp">${text}</div><button aria-label="Понятно">✕</button></div>`;
+}
+// «Часто ем» и «повторить вчерашнее» — под приёмами пищи
+function foodExtras(d) {
+  let h = '';
+  const favs = d.favs || [], y = d.yesterday || [];
+  if (favs.length) h += `<div class="sechead"><h2>⭐ Часто ем</h2><button class="lnk" id="favEdit">${S.favEdit ? 'Готово' : 'Изменить'}</button></div>
+    <div class="favs">${favs.map((f, i) => `<button class="fav ${S.favEdit ? 'ed' : ''}" data-fav="${i}"><b>${esc(f.name)}</b><span>${N(f.grams)} г · ${N(f.kcal)} ккал</span><i>${S.favEdit ? '✕' : '＋'}</i></button>`).join('')}</div>`;
+  else h += `<div class="card small muted" style="margin-top:6px">⭐ Блюда, которые ешь часто, можно записывать одним нажатием: нажми на продукт в дневнике → «В избранное».</div>`;
+  if (y.length) {
+    const gs = groupMeals(y);
+    h += `<div class="sechead"><h2>↻ Как вчера</h2></div><div class="ychips">${gs.map((g, i) => `<button class="ychip" data-yg="${i}">${mealIco(g.name).replace('class="ico"', 'class="ico sm"')}<div><b>${g.name}</b><span>${g.rows.length} ${plural(g.rows.length, 'продукт', 'продукта', 'продуктов')} · ${N(g.kcal)} ккал</span></div></button>`).join('')}</div>`;
+  }
+  return h;
+}
+function openYesterday(g) {
+  const sel = new Set(g.rows.map(r => r.id)), sh = $('#sheet');
+  const draw = () => {
+    const k = g.rows.filter(r => sel.has(r.id)).reduce((s, r) => s + r.kcal, 0);
+    sh.innerHTML = `<div class="shead">${mealIco(g.name)}<div class="sp"><b>${g.name} — как вчера</b><div class="small muted">Сними галочки с того, что сегодня не ел</div></div></div>
+      <div class="ylist">${g.rows.map(r => `<label class="yrow"><input type="checkbox" data-y="${r.id}" ${sel.has(r.id) ? 'checked' : ''}><div class="sp"><div class="nm">${esc(r.name)}</div><div class="small muted">${N(r.grams)} г</div></div><b>${N(r.kcal)}</b></label>`).join('')}</div>
+      <button class="btn" id="ySave" ${sel.size ? '' : 'disabled'}>Записать на сегодня · ${N(k)} ккал</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-y]').forEach(c => c.onchange = () => { c.checked ? sel.add(+c.dataset.y) : sel.delete(+c.dataset.y); Platform.haptic(); draw(); });
+    $('#cancel').onclick = closeSheet;
+    $('#ySave').onclick = async () => { closeSheet(); const ids = g.rows.filter(r => sel.has(r.id)).map(r => r.id); for (const id of ids) await act('again', { id }, true); render(); snack(`↻ Записал ${ids.length} ${plural(ids.length, 'продукт', 'продукта', 'продуктов')}`); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function bindFood(d) {
+  const fe = $('#favEdit'); if (fe) fe.onclick = () => { S.favEdit = !S.favEdit; Platform.haptic(); render(); };
+  document.querySelectorAll('[data-fav]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.fav, f = d.favs[i];
+    if (S.favEdit) { if (await Platform.confirm(`Убрать «${f.name}» из избранного?`)) await act('fav_del', { i }); return; }
+    b.disabled = true; await act('fav_use', { i }); snack(`＋ ${f.name} · ${N(f.kcal)} ккал`);
+  });
+  const gs = groupMeals(d.yesterday || []);
+  document.querySelectorAll('[data-yg]').forEach(b => b.onclick = () => openYesterday(gs[+b.dataset.yg]));
+}
+function snack(t) {
+  let el = $('#snack'); if (!el) { el = document.createElement('div'); el.id = 'snack'; document.body.appendChild(el); }
+  el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200);
+}
 async function foodTab(app, demo, d) {
   if (!S.hist) { app.innerHTML = demo + '<h1>Дневник</h1><div class="empty">Загружаю…</div>'; try { S.hist = await Api.call('hist'); } catch { S.hist = { days: [] }; } if (S.tab !== 'food') return; }
   const today = d.today.day, sel = S.selDay || today, isToday = sel === today;
   let v = isToday ? d.today : (S.dayCache || {})[sel];
   if (!v) { try { v = (await Api.call('day', { day: sel })).view; (S.dayCache ||= {})[sel] = v; } catch (e) { v = null; } if (S.tab !== 'food') return; }
-  app.innerHTML = demo + `<h1>Дневник</h1>${daysStrip(d, sel)}
-    ${isToday ? '' : `<h2 style="margin-top:4px">${dShort(sel)} · ${WD[new Date(sel + 'T12:00:00Z').getUTCDay()]}</h2>`}
-    ${v ? daySummary(v, isToday) + mealsView(v, isToday) : '<div class="card empty">Не удалось загрузить день.</div>'}
-    ${isToday ? '<button class="btn" id="addFood" style="margin:4px 0 6px">＋ Записать еду</button>' + foodExtras(d) : ''}`;
+  const dt = new Date(sel + 'T12:00:00Z');
+  app.innerHTML = demo + `<div class="thead"><div><h1>Дневник</h1><div class="d">${isToday ? 'Сегодня, ' : ''}${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div></div></div>${daysStrip(d, sel)}
+    ${v ? daySummary(v, isToday) + (isToday && v.rows.length ? hintOnce('hint_food_tap', 'Нажми на продукт — можно поменять граммы, повторить, добавить в избранное или удалить.') : '') + mealsView(v, isToday) : '<div class="card empty">Не удалось загрузить день.</div>'}
+    ${isToday ? foodExtras(d) : ''}`;
   const ds = $('#days'); const on = ds.querySelector('.on'); if (on) ds.scrollLeft = on.offsetLeft - ds.clientWidth + on.offsetWidth + 8;
   ds.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.selDay = b.dataset.day; Platform.haptic(); render(); });
+  app.querySelectorAll('[data-hint] button').forEach(b => b.onclick = () => { const h = b.closest('[data-hint]'); try { localStorage.setItem(h.dataset.hint, '1'); } catch {} h.remove(); });
   if (isToday) {
     app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(d.today.rows.find(r => r.id === +el.dataset.id)));
-    $('#addFood').onclick = openChat;
+    const a2 = $('#addFood2'); if (a2) a2.onclick = openChat;
     bindFood(d);
   }
+}
+function openFood(r) {
+  let g = r.grams;
+  const sh = $('#sheet'), mx = Math.max(500, Math.ceil(r.grams * 3 / 50) * 50);
+  const draw = () => {
+    const k = g / r.grams;
+    sh.innerHTML = `<div class="shead">${mealIco(mealOf(r))}<div class="sp"><b>${esc(r.name)}</b><div class="small muted">${mealOf(r)}${r.at ? ' · ' + hm(r.at) : ''}</div></div><div class="mk">${N(r.kcal * k)}<span> ккал</span></div></div>
+      ${macroStrip(r.p * k, r.f * k, r.c * k)}
+      <div class="gline"><span class="small muted">Порция</span><b class="gval">${N(g)} г</b></div>
+      <input type="range" class="grange" id="grng" min="5" max="${mx}" step="5" value="${Math.min(g, mx)}">
+      <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
+      <button class="btn" id="save" ${g === r.grams ? 'disabled' : ''}>${g === r.grams ? 'Порция без изменений' : `Сохранить ${N(g)} г`}</button>
+      <div class="acts3"><button id="again">↻<span>Ещё раз</span></button><button id="fav">⭐<span>В избранное</span></button><button id="del" class="dl">🗑<span>Удалить</span></button></div>
+      <button class="btn sec" id="cancel">Закрыть</button>`;
+    $('#grng').oninput = e => { g = +e.target.value; $('.gval').textContent = N(g) + ' г'; };
+    $('#grng').onchange = () => { Platform.haptic(); draw(); };
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
+    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); snack('✏️ Порция изменена'); };
+    $('#again').onclick = async () => { closeSheet(); await act('again', { id: r.id }); snack(`↻ Ещё раз: ${r.name}`); };
+    $('#fav').onclick = async () => { closeSheet(); await act('fav_add', { id: r.id }); snack('⭐ В избранном — теперь одним нажатием'); };
+    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); snack('🗑 Удалено'); } };
+  };
+  draw(); $('#sheetbg').classList.add('on');
 }
 
 /* ---------- Прогресс: кривые, столбики, кольца ---------- */
@@ -1116,28 +1240,6 @@ function progressView(P, period) {
 const MEAS_RU = { waist: 'Талия', hips: 'Бёдра', chest: 'Грудь', arm: 'Рука', thigh: 'Бедро', neck: 'Шея' };
 
 /* ---------- Еда: избранное и «как вчера» ---------- */
-function foodExtras(d) {
-  let h = '';
-  const favs = d.favs || [], y = d.yesterday || [];
-  h += `<h2>Избранное</h2>` + (favs.length ? `<div class="card list">${favs.map((f, i) => `<div class="it"><div class="sp" data-favdel="${i}"><div class="nm">${esc(f.name)}</div>
-      <div class="small muted">${N(f.grams)} г · ${N(f.kcal)} ккал</div></div><button class="plus" data-favuse="${i}">＋</button></div>`).join('')}</div>
-      <div class="note">«＋» — записать на сегодня. Нажми на название, чтобы убрать из избранного.</div>`
-    : `<div class="card small muted">Частые блюда можно записывать одной кнопкой: нажми на запись выше → «⭐ В избранное».</div>`);
-  if (y.length) h += `<h2>Как вчера</h2><div class="card list">${y.map(r => `<div class="it"><div class="sp"><div class="nm">${esc(r.name)}</div>
-      <div class="small muted">${N(r.grams)} г · ${N(r.kcal)} ккал</div></div><button class="plus" data-again="${r.id}">＋</button></div>`).join('')}</div>
-      <button class="btn out" id="allAgain">Записать весь вчерашний день · ${N(y.reduce((s, r) => s + r.kcal, 0))} ккал</button>`;
-  return h;
-}
-function bindFood(d) {
-  document.querySelectorAll('[data-favuse]').forEach(b => b.onclick = async () => { b.disabled = true; await act('fav_use', { i: +b.dataset.favuse }); });
-  document.querySelectorAll('[data-favdel]').forEach(b => b.onclick = async () => { const f = d.favs[+b.dataset.favdel]; if (await Platform.confirm(`Убрать «${f.name}» из избранного?`)) await act('fav_del', { i: +b.dataset.favdel }); });
-  document.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; await act('again', { id: +b.dataset.again }); });
-  const all = $('#allAgain'); if (all) all.onclick = async () => {
-    if (!(await Platform.confirm('Записать на сегодня всё, что ел вчера?'))) return;
-    for (const r of d.yesterday) await act('again', { id: r.id }, true);
-    render();
-  };
-}
 
 /* ---------- Вес и замеры ---------- */
 const MEAS = [['waist', 'Талия'], ['hips', 'Бёдра (ягодицы)'], ['chest', 'Грудь'], ['arm', 'Рука (бицепс)'], ['thigh', 'Бедро'], ['neck', 'Шея']];
@@ -1362,7 +1464,7 @@ function showClient(app, demo) {
   const cl = (coachData()?.clients || []).find(c => c.id === S.viewingId);
   app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>
     <button class="btn ${cl && cl.clapped ? 'sec' : ''}" id="clap" style="margin-bottom:10px">${cl && cl.clapped ? '👏 Сегодня уже отмечен' : '👏 Отметить день — придёт сообщение «Тренер отметил твой день!»'}</button>${todayView(v.today)}
-    <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
+    <h2>Еда сегодня</h2>${daySummary(v.today, true)}${mealsView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
     <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
   $('#back').onclick = () => { S.viewing = null; render(); };
   $('#clap').onclick = async () => { if (cl && cl.clapped) return; try { await Api.call('clap', { id: S.viewingId }); if (cl) cl.clapped = true; Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } render(); };

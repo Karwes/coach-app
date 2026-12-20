@@ -383,7 +383,7 @@ const Demo = (() => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
     return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
       split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
-      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, factorPct: 75, goalMult: 0.9, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let phrases = ['кофе с молоком 300 мл'];
@@ -677,23 +677,27 @@ function miniRing(v, goal) {
 }
 const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; return Math.round((Math.max(s + x, b) - Math.max(s, b)) * (t.stepKcal || 0)); };
 // что даст прибавка к норме: если до нормы ещё есть место — «можно съесть ещё», если уже сверх — просто новая норма (без «отработай»)
-function ifGain(t, add) {
-  const n = t.norm;
-  if (!n) return `Норма еды на сегодня вырастет на <b class="st-ok">${N(add)} ккал</b>`;
+// «Прикинуть»: сколько сожжёт → сколько из этого прибавится к еде → сколько можно съесть
+function ifGain(t, add, what) {
+  const n = t.norm, share = (t.factorPct || 75) / 100 * (t.goalMult || 1), burn = share > 0 ? Math.round(add / share) : add;
   if (!add) return '';
+  let h = `🔥 ${what} сожжёшь ещё ≈ <b>${N(burn)} ккал</b>.<br>🍽 Из них к еде на сегодня прибавится <b class="st-ok">+${N(add)} ккал</b> <span class="muted">(в еду идёт ${t.factorPct || 75}% сожжённого${(t.goalMult || 1) !== 1 ? ' с учётом твоей цели' : ''})</span>.`;
+  if (!n) return h;
   const after = n.kcal - t.eat.kcal + add;
-  return `Норма еды на сегодня: ${N(n.kcal)} → <b class="st-ok">${N(n.kcal + add)} ккал</b> (+${N(add)})<br>` +
-    (after > 0 ? `Значит, сегодня можно будет съесть ещё <b>${N(after)} ккал</b>` : after === 0 ? 'Съеденное как раз уложится в новую норму 👌' : `Съедено ${N(t.eat.kcal)} — это будет на ${N(-after)} ккал больше новой нормы`);
+  h += `<br>📊 За день можно съесть: сейчас ${N(n.kcal)} → станет <b>${N(n.kcal + add)} ккал</b>.<br>`;
+  return h + (after > 0 ? `✅ Ты уже съел ${N(t.eat.kcal)} — останется ещё <b>${N(after)} ккал</b>.`
+    : after === 0 ? `✅ Ты уже съел ${N(t.eat.kcal)} — как раз уложишься 👌`
+    : `🟠 Ты уже съел ${N(t.eat.kcal)} — даже с этими шагами это на ${N(-after)} ккал больше, чем можно за день.`);
 }
 function slideText(t) {
   const x = S.slide, add = stepPlus(t, x), km = x * 0.00075;
   if (!x) return 'Подвинь ползунок — покажу, насколько вырастет норма еды.';
-  return `≈ ${F1(km)} км ходьбы.<br>${ifGain(t, add)}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
+  return `🚶 Это ≈ ${F1(km)} км ходьбы.<br>${ifGain(t, add, 'Пройдя их, ты')}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
 }
 function fslideText(t) {
   const x = S.fslide;
   if (!x) return 'Подвинь ползунок — покажу, насколько вырастет норма еды.';
-  return `≈ ${N(x * 3)} м вверх.<br>${ifGain(t, Math.round(x * (t.floorKcal || 0)))}`;
+  return `🪜 Это ≈ ${N(x * 3)} м подъёма.<br>${ifGain(t, Math.round(x * (t.floorKcal || 0)), 'Поднявшись, ты')}`;
 }
 function waterBlock(t) {
   const w = t.water; if (!w) return '';
@@ -870,7 +874,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
-    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 25${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 26${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
@@ -975,7 +979,7 @@ function cardView(m) {
     ${its.map(x => `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерно' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? '<span class="ch">›</span>' : ''}</button>`).join('')}
     ${isToday ? bar : ''}
     ${m.text ? `<div class="fc-tip">${safeHtml(noCmds(m.text))}</div>` : ''}
-    ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}
+    ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}">${esc(b.text)}</button>`).join('')}</div>` : ''}
     ${anyLive ? `<div class="fc-act"><button data-again="${its.filter(x => x.live).map(x => x.id).join(',')}">↻ Ещё раз</button><button class="dl" data-undo="${its.filter(x => x.live).map(x => x.id).join(',')}">↩ Отменить</button></div>` : ''}</div>`;
 }
 const kyivDay = at => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev' }).format(new Date(at)); } catch { return ''; } };
@@ -986,7 +990,7 @@ function bubble(m) {
 }
 function bubble0(m) {
   if (m.role === 'me') return `<div class="bub me">${m.img ? `<img src="${m.img}" alt="">` : m.photo ? '📷 фото<br>' : ''}${m.voice ? '🎤 голосовое' : ''}${esc(m.text || '')}</div>`;
-  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function drawChat() {
   const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [];
@@ -1042,7 +1046,7 @@ function drawChat() {
   });
   el.querySelectorAll('[data-fs]').forEach(b => b.onclick = async () => {
     b.disabled = true;
-    try { const r = await Api.call('fs', { id: +b.dataset.fs }); S.data.today = r.today; S.data.chat = r.chat; Platform.haptic('medium'); }
+    try { const r = await Api.call('fs', { id: +b.dataset.fs, k: +b.dataset.k || 0 }); S.data.today = r.today; S.data.chat = r.chat; Platform.haptic('medium'); }
     catch (e) { Platform.toast('Уже исправлено или запись удалена.'); }
     drawChat();
   });

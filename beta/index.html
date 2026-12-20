@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Тренер</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{
-  --bg:var(--tg-theme-bg-color,#ffffff);--bg2:var(--tg-theme-secondary-bg-color,#f2f3f5);
-  --tx:var(--tg-theme-text-color,#16181d);--hint:var(--tg-theme-hint-color,#8a8f98);
-  --acc:var(--tg-theme-button-color,#2f7cf6);--acctx:var(--tg-theme-button-text-color,#fff);
-  --card:var(--tg-theme-section-bg-color,var(--bg));--sep:color-mix(in srgb,var(--hint) 22%,transparent);
-  --good:#2fa36b;--warn:#e0a316;--bad:#d9473f;--over:#f08a24;
-  --p:#3d7be0;--f:#d99a17;--c:#2fa36b;
+:root{ /* Стиль «Тёмный спортивный» (выбран тренером 20.12.2026) — всегда тёмный, не зависит от темы Telegram */
+  --page:#0C0D11;--bg:#0C0D11;--bg2:#20232C;--card:#16181F;--tx:#F2F4F8;--text:#F2F4F8;--hint:#868B9A;--sep:#262933;
+  --acc:#B6FF3B;--acctx:#0C0D11;--good:#B6FF3B;--warn:#FFC53D;--bad:#FF3D7F;--over:#FF8A3D;--low:#3D9BFF;
+  --eat:#FF8A3D;--norm:#B6FF3B;--burn:#FF3D7F;--steps:#3DD6FF;--water:#3D9BFF;--floors:#C77DFF;--prot:#FF5FA2;
+  --p:#FF5FA2;--f:#FFC53D;--c:#3DFFB0;
+  --fh:Montserrat,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;--fb:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not(.tg){--bg:#17181c;--bg2:#0f1013;--tx:#eceef2;--hint:#8d939c;--card:#1f2127}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;margin:0;background:var(--bg2);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;margin:0;background:var(--page);color:var(--tx);font:15px/1.4 var(--fb);-webkit-font-smoothing:antialiased}
 main{padding:12px 12px 84px;max-width:560px;margin:0 auto}
 h1{font-size:22px;margin:6px 4px 12px;font-weight:700;letter-spacing:-.2px}
 h2{font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;margin:18px 6px 8px}
@@ -120,7 +121,7 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
 .inp{width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;padding:0 12px;margin:8px 0}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0}.mgrid label{font-size:13px;color:var(--hint)}.mgrid .inp{margin:4px 0 0}
 table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6px 0;border-bottom:1px solid var(--sep)}table.m td:not(:first-child){text-align:right}table.m tr:last-child td{border:0}
-.ov{position:fixed;inset:0;background:var(--bg2);z-index:8;display:none;flex-direction:column}.ov.on{display:flex}
+.ov{position:fixed;inset:0;background:var(--page);z-index:8;display:none;flex-direction:column}.ov.on{display:flex}
 .ovh{display:flex;align-items:center;gap:6px;padding:8px 8px;background:var(--card);border-bottom:1px solid var(--sep)}
 .msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
 .bub{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
@@ -150,6 +151,49 @@ table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6p
   .chat-hello .ch-h{font-size:19px;font-weight:700;margin-bottom:6px}
   .ch-ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
   .ch-ex button{border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;background:rgba(124,92,255,.12);color:inherit;cursor:pointer}
+/* ===== Тёмный спортивный: общие детали ===== */
+main{padding:14px 14px 96px}
+h1{font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:24px}
+h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
+.card{border-radius:22px;padding:16px 18px;box-shadow:0 0 0 1px #20232C;margin-bottom:12px}
+.big{font-family:var(--fh);font-weight:800}
+.btn{border-radius:14px;font-weight:700}
+.tabs{background:#111318;border-top:1px solid var(--sep)}
+.tabs button.on{color:var(--acc)}
+.fab{border-radius:20px;background:var(--acc);color:#0C0D11;box-shadow:0 0 24px rgba(182,255,59,.45);font-weight:300}
+.ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--c0);background:color-mix(in srgb,var(--c0) 18%,transparent)}
+.ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:28px;height:28px;border-radius:9px}.ico.sm svg{width:16px;height:16px}
+.thead{display:flex;align-items:center;justify-content:space-between;margin:4px 4px 14px}
+.thead h1{margin:0}.thead .d{font-size:13px;color:var(--hint);margin-top:2px}
+.schip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--card);box-shadow:0 0 0 1px #20232C}
+.schip svg{width:17px;height:17px;stroke:var(--burn);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ring svg .v{filter:drop-shadow(0 0 6px rgba(182,255,59,.5))}
+.ring .in .big{font-size:30px;letter-spacing:-.02em}
+.hero{display:flex;gap:18px;align-items:center}
+.bhead{display:flex;gap:12px;align-items:center}
+.bstate{font-family:var(--fh);font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.01em;line-height:1.2}
+.st-ok{color:var(--good)}.st-warn{color:var(--warn)}.st-over{color:var(--over)}.st-low{color:var(--low)}.st-bad{color:var(--bad)}.st-neu{color:var(--tx)}
+.track{position:relative;height:12px;border-radius:7px;background:var(--bg2);margin:20px 0 28px}
+.track .e{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.track .m{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px}
+.track .ml{position:absolute;top:19px;font-size:11px;color:var(--hint);transform:translateX(-50%);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border-radius:16px;padding:11px 10px;display:flex;flex-direction:column;gap:7px;background:color-mix(in srgb,var(--c0) 9%,transparent)}
+.tile b{font-family:var(--fh);font-size:18px;font-weight:800}.tile span{font-size:11.5px;color:var(--hint)}
+.pline{margin:12px 0 2px}.pline .pbar{height:7px;background:var(--bg2)}.pline .pbar i{background:var(--prot)}
+.nudge{background:var(--card);box-shadow:0 0 0 1px #20232C;border-radius:18px;padding:12px 14px;gap:12px}
+.bar{background:var(--bg2)}
+.stbig{font-family:var(--fh);font-size:24px;font-weight:800}
+.quick button{border-radius:14px;padding:12px 0}
+.quick button:last-child{background:var(--acc);color:#0C0D11}
+.quick.wq button:last-child{background:var(--water);color:#0C0D11}
+.quick.sq button:last-child{background:var(--steps);color:#0C0D11}
+.cells{display:flex;gap:5px;margin:12px 0 4px}.cells i{flex:1;height:30px;border-radius:7px 7px 10px 10px;background:var(--bg2);position:relative;overflow:hidden}
+.cells i.f{background:var(--water);box-shadow:0 0 10px color-mix(in srgb,var(--water) 40%,transparent)}
+.cells i.h{background:linear-gradient(to top,var(--water) 50%,var(--bg2) 50%)}
+.sbar .ex{background:var(--steps)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -173,6 +217,7 @@ const Platform = {
   init() {
     if (!TG) return;
     TG.ready(); TG.expand();
+    try { TG.setHeaderColor('#0C0D11'); TG.setBackgroundColor('#0C0D11'); TG.setBottomBarColor && TG.setBottomBarColor('#111318'); } catch {}
     if (TG.initData) document.documentElement.classList.add('tg');
   },
   auth: () => (TG && TG.initData) || '',
@@ -326,6 +371,20 @@ const ICON = {
   ach: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
+// Значки показателей (свой цвет у каждого — одинаковый во всём приложении)
+const MI = {
+  eat: '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+  norm: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  burn: '<path d="M12 3c.5 3 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1.1-3.6 2.3-4.6.1 1.7.9 2.8 2.1 3.1-.4-3.4.2-6.3.6-9z"/>',
+  steps: '<path d="M5 17.5c-.6-3.5.4-8 3-8.4 2.4-.4 3.1 2.6 2.6 5.3-.4 2-1.6 3.1-3.1 3.1z"/><path d="M5.3 19.5c.2 1.1 1 1.8 2 1.7 1-.1 1.6-.9 1.5-2"/><path d="M14 13.5c-.5-3.5.6-7.9 3.2-8.2 2.4-.3 3 2.7 2.4 5.4-.4 1.9-1.7 2.9-3.2 2.8z"/><path d="M14.3 15.6c.2 1.1 1.1 1.7 2.1 1.6 1-.1 1.5-1 1.4-2"/>',
+  water: '<path d="M12 3c3.2 4.2 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 2.8-6.8 6-11z"/>',
+  floors: '<path d="M3 20h5v-4h4v-4h4V8h5"/>',
+  prot: '<path d="M5 13.5C4 9.5 7 5 12 5s8.2 3.2 7.2 7.2c-.6 2.6-2.8 3.8-4.8 3.8-1.6 0-2.2 1-3.1 2.4C10 20.4 6.2 19.6 5 16.5z"/><circle cx="14" cy="10.5" r="1.6"/>',
+  act: '<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
+  map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  low: '<path d="M12 5v14M6 13l6 6 6-6"/>'
+};
+const ico = (k, c, sm) => `<span class="ico${sm ? ' sm' : ''}" style="--c0:var(--${c || k})"><svg viewBox="0 0 24 24">${MI[k]}</svg></span>`;
 const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
 
 function tabs(list) {
@@ -335,13 +394,28 @@ function tabs(list) {
 }
 
 function ring(eaten, norm) {
-  const R = 56, C = 2 * Math.PI * R, pct = norm ? Math.min(eaten / norm, 1) : 0, over = norm && eaten > norm;
-  const col = over ? 'var(--bad)' : 'var(--acc)';
+  const R = 56, C = 2 * Math.PI * R, pct = norm ? Math.min(eaten / norm, 1) : 0, over = norm && eaten > norm * 1.05;
+  const col = over ? 'var(--over)' : 'var(--acc)';
   return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">
     <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
-    ${pct > 0.005 ? `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>
+    ${pct > 0.005 ? `<circle class="v" cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}" style="animation:ringIn 1s ease-out both"/>` : ''}</svg>
     <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
 }
+const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], MNL = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+function loadStreak() {   // серия дней для значка в шапке — не чаще раза в 10 минут
+  if (S.gam?.streak) { S.streak = S.gam.streak.food; return; }
+  if (S.streakBusy || Date.now() - (S.streakAt || 0) < 6e5) return;
+  S.streakBusy = true;
+  Api.call('gam').then(g => { S.gam = g; S.streak = g.streak?.food; S.streakAt = Date.now(); const c = $('#streakChip');
+    if (c && S.streak) { c.style.visibility = ''; c.querySelector('span').textContent = `${S.streak} ${plural(S.streak, 'день', 'дня', 'дней')}`; } }).catch(() => {}).finally(() => { S.streakBusy = false; });
+}
+function todayHead(day) {
+  const d = new Date((day || '') + 'T12:00:00Z'), ok = !isNaN(d);
+  const st = S.gam?.streak?.food ?? S.streak;
+  return `<div class="thead"><div><h1>Сегодня</h1>${ok ? `<div class="d">${WDL[d.getUTCDay()]}, ${d.getUTCDate()} ${MNL[d.getUTCMonth()]}</div>` : ''}</div>
+    <div class="schip" id="streakChip" ${st ? '' : 'style="visibility:hidden"'}><svg viewBox="0 0 24 24">${MI.burn}</svg><span>${st || 0} ${plural(st || 0, 'день', 'дня', 'дней')}</span></div></div>`;
+}
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 // из чего сложена норма сегодня: база (обмен × быт, с целью) + шаги + тренировки
 function splitView(t) {
   const n = t.norm, sp = t.split;
@@ -367,7 +441,7 @@ function todayView(t, opts = {}) {
   const n = t.norm;
   if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">Норму ещё не задал тренер.</div></div>`;
   const left = n.kcal - t.eat.kcal;
-  let h = `<div class="card"><div class="ringwrap">${ring(t.eat.kcal, n.kcal)}<div class="sp">
+  let h = `<div class="card"><div class="hero">${ring(t.eat.kcal, n.kcal)}<div class="sp">
       ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
       ${splitView(t)}
       ${t.perWeek != null && opts.edit ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
@@ -376,9 +450,9 @@ function todayView(t, opts = {}) {
   if (opts.edit) h += nudges(t) + stepsBlock(t) + waterBlock(t);
   if (opts.edit) {
     const acts = t.acts || [];
-    h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}"><div class="sp"><div class="nm">${esc(a.name)}</div>
+    h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
       <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня, добавляет калорий к норме.</div>'}
-      <div style="height:10px"></div><button class="btn sec" id="addAct">＋ Добавить тренировку или активность</button>
+      <div style="height:10px"></div><button class="btn sec" id="addAct">＋ Тренировка или активность</button>
       ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>`;
   } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
@@ -401,31 +475,34 @@ function balState(eaten, norm, burn, o = {}) {
   if (bal >= -100) return { k: 'maint', cls: 'st-warn', t: 'Сегодня на поддержании' };
   return { k: 'surplus', cls: 'st-over', t: `Профицит ${N(-bal)} ккал` };
 }
+const TONE = { 'st-ok': ['norm', 'norm'], 'st-neu': ['norm', 'norm'], 'st-warn': ['norm', 'warn'], 'st-over': ['burn', 'over'], 'st-low': ['low', 'low'] };
 function balanceCard(t, opts) {
   const n = t.norm, e = t.eat.kcal, burn = t.burn, top = Math.max(e, n.kcal, burn || 0) * 1.08 || 1, X = v => Math.min(100, v / top * 100);
   const st = balState(e, n.kcal, burn, { goal: S.data?.settings?.profile?.goal, hour: kyivHour(Date.now()) });
-  const col = e <= n.kcal * 1.05 ? 'var(--acc)' : burn != null && e <= burn ? 'var(--warn)' : 'var(--over)';
-  const pl = n.p ? Math.max(0, Math.round(n.p - t.eat.p)) : 0, pPct = n.p ? Math.min(100, t.eat.p / n.p * 100) : 0;
-  const prot = n.p && pl > 5 && ['start', 'left', 'low'].includes(st.k) ? `<div class="pline"><span>🥩 Белок</span><div class="pbar"><i style="width:${pPct}%"></i></div><span><b>${N(t.eat.p)}</b> / ${N(n.p)} г</span></div>` : '';
+  const [ik, ic] = TONE[st.cls] || TONE['st-ok'];
+  const fill = e <= n.kcal * 1.05 ? 'linear-gradient(90deg,var(--eat),var(--norm))' : burn != null && e <= burn ? 'linear-gradient(90deg,var(--eat),var(--warn))' : 'linear-gradient(90deg,var(--eat),var(--over))';
+  const pPct = n.p ? Math.min(100, t.eat.p / n.p * 100) : 0, pl = n.p ? Math.max(0, Math.round(n.p - t.eat.p)) : 0;
+  const prot = n.p && pl > 5 && ['start', 'left', 'low'].includes(st.k) ? `<div class="pline"><span style="color:var(--prot);display:flex"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round">${MI.prot}</svg></span><span>Белок</span><div class="pbar"><i style="width:${pPct}%"></i></div><span><b>${N(t.eat.p)}</b> / ${N(n.p)} г</span></div>` : '';
   const close = burn != null && Math.abs(X(burn) - X(n.kcal)) < 14;
-  return `<div class="card"><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}${prot}
-    <div class="bal"><div class="e" style="width:${X(e)}%;background:${col}"></div>
-      <div class="m" style="left:${X(n.kcal)}%"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(n.kcal)))}%">норма</div>
-      ${burn != null ? `<div class="m" style="left:${X(burn)}%;opacity:.3"></div><div class="ml" style="left:${Math.max(10, Math.min(90, X(burn)))}%;${close ? 'top:-19px' : ''}">расход</div>` : ''}</div>
-    <div class="b3"><div><b>${N(e)}</b><span>съедено</span></div><div><b>${N(n.kcal)}</b><span>норма</span></div>${burn != null ? `<div><b>${N(burn)}</b><span>расход за день</span></div>` : `<div><b>${N(Math.max(0, n.kcal - e))}</b><span>осталось</span></div>`}</div>
+  const tile = (k, v, l) => `<div class="tile" style="--c0:var(--${k})">${ico(k)}<b>${N(v)}</b><span>${l}</span></div>`;
+  return `<div class="card"><div class="bhead">${ico(ik, ic)}<div><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}</div></div>${prot}
+    <div class="track"><div class="e" style="width:${X(e)}%;background:${fill}"></div>
+      <div class="m" style="left:${X(n.kcal)}%;background:var(--norm)"></div><div class="ml" style="left:${Math.max(8, Math.min(92, X(n.kcal)))}%">норма</div>
+      ${burn != null ? `<div class="m" style="left:${X(burn)}%;background:var(--burn)"></div><div class="ml" style="left:${Math.max(8, Math.min(92, X(burn)))}%;${close ? 'top:-19px' : ''}">расход</div>` : ''}</div>
+    <div class="tiles">${tile('eat', e, 'съедено')}${tile('norm', n.kcal, 'норма')}${burn != null ? tile('burn', burn, 'расход тела') : tile('norm', Math.max(0, n.kcal - e), 'осталось')}</div>
     ${opts.edit ? `<details class="split"><summary>Что значат эти цифры</summary><div class="small" style="margin-top:6px;line-height:1.45">
       <b>Норма</b> — сколько съесть сегодня, чтобы идти к цели. В неё уже заложен ${t.plan != null && t.plan < 0 ? 'дефицит' : t.plan > 0 ? 'профицит' : 'баланс'}${t.plan != null && Math.abs(t.plan) >= 50 ? ` ≈ ${N(Math.abs(t.plan))} ккал` : ''}.<br>
-      <b>Расход</b> — сколько тело потратит за весь день: обмен + быт + шаги и тренировки. Растёт, когда ты двигаешься.<br>
+      <b>Расход тела</b> — сколько тело потратит за весь день: обмен + быт + шаги и тренировки. Растёт, когда ты двигаешься.<br>
       <b>Дефицит</b> = расход − съеденное. Пока съедено меньше расхода, вес идёт вниз, даже если чуть вышел за норму.</div></details>` : ''}</div>`;
 }
 // подсказки «ещё чуть-чуть» — только здесь, не уведомлениями; без «сожги перебор»
 function nudges(t) {
   const L = [], s = t.steps || 0, goal = t.stepGoal || 10000;
-  if (s < goal && goal - s <= 4000 && kyivHour(Date.now()) < 21) { const x = goal - s; L.push(['🚶', `До цели <b>${N(x)}</b> шагов — это ≈ ${Math.max(5, Math.round(x / 110))} минут ходьбы и <b>+${N(Math.round(x * (t.stepKcal || 0)))} ккал</b> к норме.`]); }
-  if (t.water && t.water.ml < t.water.goal && t.water.goal - t.water.ml <= 750) L.push(['💧', `Ещё <b>${Math.ceil((t.water.goal - t.water.ml) / 250)}</b> ${Math.ceil((t.water.goal - t.water.ml) / 250) === 1 ? 'стакан' : 'стакана'} — и норма воды выпита.`]);
-  if (t.norm && t.norm.p && t.eat.p < t.norm.p * 0.7 && kyivHour(Date.now()) >= 15) L.push(['🥩', `Белка пока ${N(t.eat.p)} из ${N(t.norm.p)} г — следующий приём сделай белковым.`]);
-  const g = S.gam; if (g && g.journey && g.journey.next && g.journey.next.left <= 5) L.push(['🗺', `До города ${esc(g.journey.next.name)} осталось ${F1(g.journey.next.left)} км.`]);
-  return L.slice(0, 2).map(([ic, tx]) => `<div class="nudge"><span class="ic">${ic}</span><span>${tx}</span></div>`).join('');
+  if (s < goal && goal - s <= 4000 && kyivHour(Date.now()) < 21) { const x = goal - s; L.push(['steps', `До цели <b>${N(x)}</b> шагов — это ≈ ${Math.max(5, Math.round(x / 110))} минут ходьбы и <b>+${N(Math.round(x * (t.stepKcal || 0)))} ккал</b> к норме.`]); }
+  if (t.water && t.water.ml < t.water.goal && t.water.goal - t.water.ml <= 750) L.push(['water', `Ещё <b>${Math.ceil((t.water.goal - t.water.ml) / 250)}</b> ${Math.ceil((t.water.goal - t.water.ml) / 250) === 1 ? 'стакан' : 'стакана'} — и норма воды выпита.`]);
+  if (false) L.push(['prot', `Белка пока ${N(t.eat.p)} из ${N(t.norm.p)} г — следующий приём сделай белковым.`]);
+  const g = S.gam; if (g && g.journey && g.journey.next && g.journey.next.left <= 5) L.push(['map', `До города ${esc(g.journey.next.name)} осталось ${F1(g.journey.next.left)} км.`]);
+  return L.slice(0, 2).map(([ic, tx]) => `<div class="nudge">${ico(ic, ic === 'map' ? 'norm' : ic)}<span>${tx}</span></div>`).join('');
 }
 // шаги: список записей за сегодня с удалением + ввод итога
 function openStepsEdit(t) {
@@ -452,9 +529,10 @@ function openFloors(cur) {
   draw(); $('#sheetbg').classList.add('on');
 }
 function miniRing(v, goal) {
-  const R = 26, C = 2 * Math.PI * R, pct = goal ? Math.min(v / goal, 1) : 0;
-  return `<svg width="64" height="64" viewBox="0 0 64 64" style="transform:rotate(-90deg);flex:none"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="8"/>
-    ${pct > 0.005 ? `<circle cx="32" cy="32" r="${R}" fill="none" stroke="${pct >= 1 ? 'var(--good)' : 'var(--acc)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>`;
+  const R = 38, C = 2 * Math.PI * R, pct = goal ? Math.min(v / goal, 1) : 0, col = pct >= 1 ? 'var(--good)' : 'var(--steps)';
+  return `<div style="position:relative;width:92px;height:92px;flex:none"><svg width="92" height="92" viewBox="0 0 92 92" style="transform:rotate(-90deg)"><circle cx="46" cy="46" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="10"/>
+    ${pct > 0.005 ? `<circle cx="46" cy="46" r="${R}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}" style="filter:drop-shadow(0 0 5px ${col});animation:ringIn 1s ease-out both"/>` : ''}</svg>
+    <div style="position:absolute;inset:0;display:grid;place-items:center;font:800 18px var(--fh)">${Math.round(pct * 100)}%</div></div>`;
 }
 const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; return Math.round((Math.max(s + x, b) - Math.max(s, b)) * (t.stepKcal || 0)); };
 function slideText(t) {
@@ -465,11 +543,11 @@ function slideText(t) {
 function waterBlock(t) {
   const w = t.water; if (!w) return '';
   const n = Math.max(4, Math.round(w.goal / 250)), on = Math.min(n, Math.floor(w.ml / 250 + 0.01)), L = x => F1(x / 1000).replace(/,0$/, '');
-  return `<h2>Вода</h2><div class="card"><div class="row"><div class="sp"><b style="font-size:20px">${L(w.ml)} л</b> <span class="muted small">из ${L(w.goal)} л</span></div>
+  return `<h2>Вода</h2><div class="card"><div class="row">${ico('water')}<div class="sp"><span class="stbig">${L(w.ml)}</span> <span class="muted small">из ${L(w.goal)} л</span></div>
       <span class="small ${w.ml >= w.goal ? 'st-ok' : 'muted'}">${w.ml >= w.goal ? 'норма выпита ✅' : `ещё ${L(w.goal - w.ml)} л`}</span></div>
-    <div class="glasses">${Array.from({ length: n }, (_, i) => `<span class="${i < on ? '' : 'off'}">💧</span>`).join('')}${w.ml > n * 250 ? `<span>+${L(w.ml - n * 250)} л</span>` : ''}</div>
-    <div class="quick q3"><button data-w="250">🥛 +250 мл</button><button data-w="500">🍶 +500 мл</button><button data-w="set">✏️ Своё количество</button></div>
-    <div class="small muted">Стакан ≈ 250 мл, бутылочка — 0,5 л. «Своё количество» — вписать точное число или исправить, если нажал лишнее. Норма ≈ 30 мл на кг веса. Чай и кофе без сахара тоже считаются. Можно написать в чат: «выпил пол-литра воды».${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
+    <div class="cells">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'f' : w.ml - i * 250 >= 125 && i === on ? 'h' : ''}"></i>`).join('')}</div>${w.ml > n * 250 ? `<div class="small muted">ещё +${L(w.ml - n * 250)} л сверх нормы</div>` : ''}
+    <div class="quick q3 wq"><button data-w="250">+250 мл</button><button data-w="500">+500 мл</button><button data-w="set">Своё</button></div>
+    <div class="small muted">«Своё» — вписать итог или исправить. Чай и кофе без сахара тоже считаются.${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
 }
 function openWater(ml) {
   let v = ml || 0; const sh = $('#sheet');
@@ -493,15 +571,15 @@ function stepsBlock(t) {
   const txt = t.stepsDef ? `Шаги ещё не внесены — пока засчитываю <b>2 000</b> (+${N(k)} ккал). Впиши, сколько прошёл: <b>каждый шаг</b> добавит калорий к норме.`
     : t.stepsPartial ? `Пока ${N(s)} шагов — до вечера засчитываю не меньше 2 000 (+${N(k)} ккал). После 21:00 — по факту.`
     : `Все шаги идут в норму: <b class="st-ok">${N(s)} шагов → +${N(k)} ккал</b>`;
-  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из цели ${N(goal)}</span></div>
-      <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов` : 'цель дня выполнена ✅'}</div></div></div>
+  return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow" style="gap:16px">${miniRing(s, goal)}<div class="sp"><div style="display:flex;gap:8px;align-items:center;margin-bottom:2px">${ico('steps', 0, 1)}<b>Шаги</b></div><div><span class="stbig">${N(s)}</span> <span class="muted small">из ${N(goal)}</span></div>
+      <div class="small ${toGoal ? 'muted' : 'st-ok'}" style="font-weight:600">${toGoal ? `до цели ${N(toGoal)}` : 'цель дня выполнена ✅'}</div></div></div>
     ${bar}
     <div class="small">${txt}</div>
-    <div class="quick q4b"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">✏️ Ввести число</button></div>
-    <div class="small muted">«+» прибавляют к уже записанному. «Ввести число» — вписать точный итог за день из шагомера.</div>
-    <button class="lnk" id="stepsEdit">✏️ Изменить или убрать шаги</button>
-    <div class="what"><div class="row"><div class="sp"><b>🪜 Этажи пешком: ${N(t.floors || 0)}</b><div class="small muted">${t.floors ? `+${N(Math.round(t.floors * (t.floorKcal || 0)))} ккал к норме` : 'подъём по лестнице добавляет калорий к норме'}</div></div></div>
-      <div class="quick q4b"><button data-fl="1">+1</button><button data-fl="3">+3</button><button data-fl="5">+5</button><button data-fl="set">✏️ Ввести число</button></div></div>
+    <div class="quick q4b sq"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">Итог</button></div>
+    <div class="small muted">«+» прибавляют к записанному, «Итог» — вписать число из шагомера.</div>
+    <button class="lnk" id="stepsEdit">Изменить или убрать шаги ›</button>
+    <div class="what"><div class="row">${ico('floors', 0, 1)}<div class="sp"><b>Этажи пешком: ${N(t.floors || 0)}</b><div class="small muted">${t.floors ? `+${N(Math.round(t.floors * (t.floorKcal || 0)))} ккал к норме` : 'подъём по лестнице добавляет калорий к норме'}</div></div></div>
+      <div class="quick q4b" style="--acc:var(--floors)"><button data-fl="1">+1</button><button data-fl="3">+3</button><button data-fl="5">+5</button><button data-fl="set">Итог</button></div></div>
     ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
       <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>`;
 }
@@ -659,6 +737,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 25${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
@@ -1328,7 +1407,7 @@ async function render() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') { app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); }
+  if (S.tab === 'today') { app.innerHTML = demo + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); loadStreak(); }
   if (S.tab === 'food') {
     await foodTab(app, demo, d);
   }
@@ -1354,6 +1433,7 @@ async function render() {
     const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
     $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { await Api.call('to_coach', { text: t }); Platform.toast('Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } });
     $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    { let n = 0; $('#ver').onclick = () => { if (++n < 5) return; n = 0; $('#verBox').innerHTML = `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Только для проверки обновлений. Откроется, если твой аккаунт добавлен тренером.</div><div style="height:8px"></div><button class="btn sec" id="${BETA ? 'toMain' : 'toBeta'}">${BETA ? '← Обычная версия' : 'Открыть тест-версию'}</button></div>`; bindBeta(); }; }
     $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { await Api.call('delete_req'); Platform.toast('Запрос отправлен тренеру.'); } };
     document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
@@ -1373,7 +1453,9 @@ async function render() {
 (async () => {
   Platform.init();
   try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
-  catch (e) { $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
+  catch (e) {
+    if (e.message === 'beta_only_coach') { $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
+    $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
 })();
 </script>
 <div id="betaRib" hidden>ТЕСТ</div>

@@ -60,7 +60,7 @@ select{font:inherit;color:var(--tx);background:var(--bg2);border:0;border-radius
 .sheet-bg.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .stepper{display:flex;align-items:center;gap:8px;margin:14px 0}
-.stepper button{width:48px;flex:none;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.stepper button{min-width:48px;padding:0 8px;flex:none;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
 .stepper input{flex:1;min-width:0;width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:20px;font-weight:700;text-align:center}
 .chart{width:100%;display:block}
 .tip{font-size:17px;fill:var(--hint)}
@@ -70,6 +70,8 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .empty{text-align:center;color:var(--hint);padding:24px 8px}
 .st-ok{color:var(--good)}.st-warn{color:var(--warn)}.st-bad{color:var(--bad)}
 .back{border:0;background:none;color:var(--acc);font:inherit;padding:4px;margin:0 0 4px;cursor:pointer}
+.tap{cursor:pointer}.acc{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:0;border-radius:18px;padding:8px 12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--acc);color:var(--acctx)}
 .demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
 </style>
 </head>
@@ -117,7 +119,7 @@ const Demo = (() => {
   const settings = { live: true, stepsLinked: false, remindHour: 8, remindOff: false };
   const view = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, rows, eat, norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: 6420, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
+    return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
       burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720 };
   };
   const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
@@ -137,11 +139,14 @@ const Demo = (() => {
       if (op === 'food_del') { rows = rows.filter(r => r.id !== a.id); return { today: view() }; }
       if (op === 'food_grams') { rows = rows.map(r => r.id === a.id ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams), p: +(r.p * a.grams / r.grams).toFixed(1), f: +(r.f * a.grams / r.grams).toFixed(1), c: +(r.c * a.grams / r.grams).toFixed(1) } : r); return { today: view() }; }
       if (op === 'live') { settings.live = !!a.on; return { ok: true }; }
+      if (op === 'steps') { Demo.steps = a.steps; return { today: view() }; }
+      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: ACTS.find(x => x[0] === a.type)[1].toLowerCase(), minutes: a.minutes }); return { today: view() }; }
+      if (op === 'act_del') { Demo.acts = Demo.acts.filter(x => x.id !== a.id); return { today: view() }; }
       if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
       if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
       return {};
     },
-    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client'
+    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, acts: []
   };
 })();
 
@@ -201,13 +206,19 @@ function todayView(t, opts = {}) {
   h += `<div class="grid2">
     <div class="card kv"><div class="k">${left >= 0 ? 'Можно ещё' : 'Перебор'}</div><div class="v ${left >= 0 ? 'st-ok' : 'st-bad'}">${N(Math.abs(left))} <span class="small muted">ккал</span></div>
       ${left > 0 && n.p && n.p - t.eat.p > 5 ? `<div class="small muted">белка ${N(n.p - t.eat.p)} г</div>` : ''}</div>
-    <div class="card kv"><div class="k">Шаги</div><div class="v">${N(t.steps)}</div>${t.stepsPartial ? '<div class="small muted">день ещё идёт</div>' : ''}</div>`;
+    <div class="card kv ${opts.edit ? 'tap' : ''}" id="stepsCard"><div class="k">Шаги${opts.edit ? ' <span class="acc">✎</span>' : ''}</div><div class="v">${N(t.steps)}</div>${t.stepsPartial ? '<div class="small muted">день ещё идёт</div>' : opts.edit && t.steps == null ? '<div class="small acc">нажми, чтобы ввести</div>' : ''}</div>`;
   if (t.burn != null) h += `
     <div class="card kv"><div class="k">Расход за день ≈</div><div class="v">${N(t.burn)} <span class="small muted">ккал</span></div></div>
     <div class="card kv"><div class="k">${t.balance <= 0 ? 'Дефицит сейчас' : 'Профицит сейчас'}</div><div class="v">${N(Math.abs(t.balance))}</div>
       <div class="small muted">если больше не есть</div><div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
   h += `</div>`;
-  if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
+  if (opts.edit) {
+    const acts = t.acts || [];
+    h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}"><div class="sp"><div class="nm">${esc(a.name)}</div>
+      <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня, добавляет калорий к норме.</div>'}
+      <div style="height:10px"></div><button class="btn sec" id="addAct">＋ Добавить тренировку или активность</button>
+      ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>`;
+  } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
 }
 
@@ -270,6 +281,48 @@ function openFood(r) {
     $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); } };
   };
   draw(); $('#sheetbg').classList.add('on');
+}
+const ACTS = [['strength', 'Силовая'], ['strength_hard', 'Тяжёлая силовая'], ['circuit', 'Круговая'], ['hiit', 'Интервальная'], ['run', 'Бег'], ['bike', 'Велосипед'], ['swim', 'Плавание'], ['walk', 'Ходьба'], ['sport', 'Спорт / игры'], ['martial', 'Единоборства'], ['dance', 'Танцы'], ['yoga', 'Йога'], ['housework', 'Уборка'], ['housework_hard', 'Тяжёлая работа по дому'], ['garden', 'Огород / сад'], ['work_physical', 'Физическая работа']];
+function openAct() {
+  let type = 'strength', min = 60, it = 'mid';
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Что делал?</b><div class="chips">${ACTS.map(([k, l]) => `<button data-k="${k}" class="${k === type ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <b>Сколько минут?</b><div class="stepper"><button data-d="-15">−15</button><button data-d="-5">−5</button><input id="min" inputmode="numeric" value="${min}"><button data-d="5">+5</button><button data-d="15">+15</button></div>
+      <b>Насколько тяжело?</b><div class="chips">${[['low', 'Легко'], ['mid', 'Нормально'], ['high', 'Тяжело']].map(([k, l]) => `<button data-i="${k}" class="${k === it ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <button class="btn" id="save">Добавить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { type = b.dataset.k; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { it = b.dataset.i; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { min = Math.max(5, Math.min(600, min + +b.dataset.d)); draw(); });
+    $('#min').onchange = e => { const v = Math.round(+e.target.value); if (v >= 5 && v <= 600) min = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('act_add', { type, minutes: min, intensity: it }); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function openSteps(cur) {
+  let n = cur || 0;
+  const sh = $('#sheet');
+  const draw = () => {
+    sh.innerHTML = `<b>Шаги за сегодня</b><div class="small muted">Посмотри итог в «Здоровье» или в приложении шагомера.</div>
+      <div class="stepper"><button data-d="-1000">−1000</button><input id="stp" inputmode="numeric" value="${n}"><button data-d="1000">+1000</button></div>
+      <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
+      <button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
+    $('#stp').onchange = e => { const v = Math.round(+String(e.target.value).replace(/\s/g, '')); if (v >= 0 && v <= 150000) n = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('steps', { steps: n }); };
+    $('#auto').onclick = () => { closeSheet(); S.tab = 'set'; render(); setTimeout(() => $('#steps') && $('#steps').click(), 50); };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function bindToday(t) {
+  const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
+  const aa = $('#addAct'); if (aa) aa.onclick = openAct;
+  document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
+    if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');
+    if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +el.dataset.act });
+  });
 }
 function closeSheet() { $('#sheetbg').classList.remove('on'); }
 $('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
@@ -357,7 +410,7 @@ async function render() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t)}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`;
+  if (S.tab === 'today') { app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); }
   if (S.tab === 'food') {
     app.innerHTML = demo + `<h1>Еда сегодня</h1>${foodView(t, true)}`;
     app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(t.rows.find(r => r.id === +el.dataset.id)));

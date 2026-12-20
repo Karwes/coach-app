@@ -310,7 +310,11 @@ function coachView(d) {
   const st = c => {
     if (c.status === 'pending') return '<span class="pill">заявка</span>';
     if (c.status === 'onboarding') return '<span class="pill">анкета</span>';
-    if (!c.today) return c.lastDay && c.lastDay !== day ? `<span class="st-warn small">нет записей с ${dShort(c.lastDay)}</span>` : '<span class="st-warn small">сегодня пусто</span>';
+    if (!c.today) {
+      if (!c.lastDay) return '<span class="muted small">ещё не писал</span>';
+      const gap = Math.round((Date.parse(day) - Date.parse(c.lastDay)) / 864e5);
+      return gap <= 1 ? '<span class="muted small">сегодня пока пусто</span>' : `<span class="st-warn small">молчит ${gap} дн. (с ${dShort(c.lastDay)})</span>`;
+    }
     const pct = c.kcal ? c.today.kcal / c.kcal : null, cls = pct == null ? '' : pct > 1.1 ? 'st-bad' : pct > 0.85 ? 'st-ok' : '';
     return `<b class="${cls}">${N(c.today.kcal)}</b><span class="small muted"> / ${N(c.kcal)}</span>`;
   };

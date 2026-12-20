@@ -920,14 +920,17 @@ function overlay(id, on) {
 }
 function openChat() { overlay('chat', true); drawChat(); }
 function closeChat() { if (CH.rec) recStop(true); overlay('chat', false); render(); }
+// старые ответы бота могли содержать список команд — в приложении они не нужны, при показе убираем (в базе не трогаем)
+const noCmds = t => String(t || '').replace(/\n*Команды:[\s\S]*$/, '').split('\n').filter(l => !/^\s*\/[a-z_]+\b/.test(l)).join('\n').replace(/ — \/[a-z_]+/g, '').trim();
+const kyivDay = at => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev' }).format(new Date(at)); } catch { return ''; } };
 function bubble(m) {
   if (m.role === 'me') return `<div class="bub me">${m.img ? `<img src="${m.img}" alt="">` : m.photo ? '📷 фото<br>' : ''}${m.voice ? '🎤 голосовое' : ''}${esc(m.text || '')}</div>`;
-  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(m.text)}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function drawChat() {
   const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [];
   el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><b class="sp" style="text-align:center">Записать</b><button class="back" id="chCat">📒 Продукты</button></div>
-    <div class="msgs" id="msgs">${msgs.length ? msgs.map(bubble).join('') : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
+    <div class="msgs" id="msgs">${msgs.map(bubble).join('')}${msgs.some(m => !m.at || kyivDay(m.at) === kyivDay(Date.now())) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
         <div class="ch-ex">${['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды'].map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
         <div class="small muted">📷 фото тарелки или этикетки · 🎤 голосом<br>Без ожидания — «📒 Продукты» и ⭐ избранное.</div></div>`}
       ${CH.busy ? bubble({ role: 'bot', text: 'Считаю…', typing: true }) : ''}</div>

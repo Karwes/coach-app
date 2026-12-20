@@ -210,7 +210,9 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
       При переезде в отдельное приложение меняется этот блок.
    ============================================================ */
 const BETA = /\/beta\/?/.test(location.pathname);   // тест-версия: отдельная страница и отдельный сервер, только для тренера
-const API_URL = 'https://gefnotobeburrhuouhqm.supabase.co/functions/v1/' + (BETA ? 'bot-beta' : 'bot') + '?api=1';
+const API_MAIN = 'https://gefnotobeburrhuouhqm.supabase.co/functions/v1/bot?api=1';
+// тест-версия: тренер ходит на сервер bot-beta; тестер-подопечный (если bot-beta его не пускает) — на обычный сервер, но с новым дизайном
+let API_URL = BETA ? 'https://gefnotobeburrhuouhqm.supabase.co/functions/v1/bot-beta?api=1' : API_MAIN;
 const TG = window.Telegram && Telegram.WebApp;
 const Platform = {
   inTelegram: !!(TG && TG.initData),
@@ -350,6 +352,7 @@ const Api = {
     if (!Platform.inTelegram) return Demo.call(op, args);
     const r = await fetch(API_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: Platform.auth(), op, ...args }) });
     const j = await r.json().catch(() => ({}));
+    if (!r.ok && BETA && j.error === 'beta_only_coach' && API_URL !== API_MAIN) { API_URL = API_MAIN; return this.call(op, args); }
     if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
     return j;
   }

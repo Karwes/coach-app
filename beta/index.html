@@ -274,6 +274,21 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 details.hint{margin:-4px 4px 12px}details.hint summary{font-size:13px;color:var(--acc);font-weight:700;cursor:pointer;list-style:none}details.hint summary::before{content:'ⓘ ';}
 .kpis.k3{grid-template-columns:repeat(3,1fr)}.kpis.k3 .kpi b{font-size:26px}.kpis.k3 .kpi .kh span{font-size:11px;line-height:1.2}.kpis.k3 .kpi .kh{flex-direction:column;align-items:flex-start;gap:6px}
 .achcard{padding:14px}.abar{height:6px;border-radius:4px;background:var(--bg2);overflow:hidden;margin-bottom:14px}.abar i{display:block;height:100%;background:linear-gradient(90deg,#7BD62A,var(--acc));animation:growx 1s ease-out}
+/* очки v26: задания, рекорды, ступени */
+.qcard .q{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--sep)}.qcard .q:first-of-type{border-top:0}
+.qcard .q i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #3A3F4C;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;color:#0C0D11}
+.qcard .q.ok i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 10px rgba(182,255,59,.5)}.qcard .q.ok .sp{color:var(--hint);text-decoration:line-through}
+.qcard .q b{font-size:12px;color:var(--acc);white-space:nowrap}.qcard .q.ok b{opacity:.5}
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}.qtop .sp{font:800 15px var(--fh)}
+.qpill{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(182,255,59,.12);color:var(--acc)}
+.qdots{display:flex;gap:5px}.qdots i{width:10px;height:10px;border-radius:50%;background:#2A2E38}.qdots i.f{background:var(--acc);box-shadow:0 0 6px rgba(182,255,59,.6)}
+.wq{padding:9px 0;border-top:1px solid var(--sep)}.wq:first-of-type{border-top:0}.wq .row{gap:8px}.wq .row b{font-size:12px;color:var(--acc)}
+.multc{display:inline-block;margin:6px 0 0 6px;font-size:12px;font-weight:800;color:#FFB03B;background:rgba(255,176,59,.12);padding:4px 9px;border-radius:999px}
+.pparts{margin-top:8px}.pparts div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--hint)}.pparts div b{color:var(--tx)}
+.qmini{display:flex;align-items:center;gap:10px;cursor:pointer}.qmini .sp{font-size:13.5px}
+.bdg.tb{--c0:#D08A4E}.bdg.ts{--c0:#C9D1DB}.bdg.tg{--c0:#FFD24A}
+.bdg .md{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 10px var(--fh);color:#0C0D11;background:var(--c0);box-shadow:0 0 0 2px var(--card)}
+.bdg:not(.on) .md{filter:grayscale(1);opacity:.5}
 .achs2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
 .bdg{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;cursor:pointer}
 .bdg .bc{position:relative;width:64px;height:64px}.bdg .bc svg{position:absolute;inset:0}
@@ -348,7 +363,7 @@ const Demo = (() => {
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
   const yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10), yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: yd + 'T06:30:00Z' }, { id: 103, name: 'кофе с молоком', grams: 250, kcal: 95, p: 5, f: 4, c: 9, at: yd + 'T06:35:00Z' }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: yd + 'T11:10:00Z' }, { id: 104, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: yd + 'T16:40:00Z' }];
-  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000], ['steps15k', '🚀', '15 000 за день', 11200, 15000], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
+  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000, 'b'], ['steps15k', '🚀', '15 000 за день', 11200, 15000, 's'], ['steps20k', '🌠', '20 000 за день', 11200, 20000, 'g'], ['fl50', '🪜', '50 этажей за неделю', 50, 50, 'b'], ['qd10', '🎯', 'Задания дня ×10', 4, 10, 'b'], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
   let lbOn = false, lbNick = 'Тим';
   const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
   const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
@@ -358,8 +373,13 @@ const Demo = (() => {
     weight: { delta: -1.8, equiv: 'новорождённый малыш', fatKcal: 13860 },
     train: { today: 0, week: 7.4, month: 18.2, weekEq: '5 легковых машин', workoutsWeek: 2, workoutsMonth: 6, workoutsAll: 6 },
     prs: [{ name: 'Жим лёжа', kg: 80, reps: 5, day: day(1) }, { name: 'Присед', kg: 100, reps: 6, day: day(4) }],
-    achievements: ACH.map(([id, icon, title, cur, need]) => ({ id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need })),
+    achievements: ACH.map(([id, icon, title, cur, need, tier]) => ({ id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need, ...(tier ? { tier } : {}) })),
     challenges, chTypes: CH_T, team, lbOn, lbNick, totals: TOT,
+    bonus: { today: { pts: 50, raw: 45, mult: 1.1, parts: [{ t: 'Еда записана', p: 10 }, { t: 'Шаги вписаны', p: 5 }, { t: 'Норма воды', p: 5 }, { t: '10+ этажей', p: 5 }, { t: 'Задания дня: 2 из 3', p: 10 }, { t: 'Рекорд этажей за 30 дней', p: 10 }] },
+      quests: [{ id: 'steplog', t: 'Впиши шаги за день', done: true }, { id: 'water', t: 'Выпей норму воды: 2,5 л', done: true }, { id: 'steps1k', t: 'Пройди 10 500+ шагов — на 1 000 больше цели', done: false }], questPts: 5, questAll: 10,
+      week: [{ id: 'wsteps', t: '66 500 шагов за неделю', cur: 41200, need: 66500, done: false, pts: 25 }, { id: 'wfloors', t: '50 этажей пешком за неделю', cur: 50, need: 50, done: true, pts: 25 }, { id: 'wprot', t: 'Белок закрыт 5 дней из 7', cur: 3, need: 5, done: false, pts: 25 }, { id: 'wfood', t: 'Еда записана все 7 дней', cur: 5, need: 7, done: false, pts: 25 }],
+      weekExtra: [], workoutsWeek: 2, streak: 8, mult: 1.1, nextMult: { at: 30, mult: 1.2 },
+      records: [{ day: day(0), t: 'Рекорд этажей за 30 дней: 12' }, { day: day(3), t: 'Рекорд шагов за 30 дней: 12 400' }], recordsToday: [] },
     water: { goal: 2450, today: Demo.water, week: 11.5, month: 31.2, total: 64.8, total_: { eq: '≈ 6,5 × ведро', next: { name: 'ванна', at: 150, pct: 43 } } },
     eaten: { week: 9800, month: 41200, total: 131000, monthEq: '≈ 0,5 месяца питания взрослого', total_: { eq: '≈ 1,7 × месяц питания взрослого', next: { name: 'целая свинья', at: 175000, pct: 75 } } },
     board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
@@ -495,9 +515,9 @@ function ring(eaten, norm) {
 const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], MNL = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 function loadStreak() {   // серия дней для значка в шапке — не чаще раза в 10 минут
   if (S.gam?.streak) { S.streak = S.gam.streak.food; return; }
-  if (S.streakBusy || Date.now() - (S.streakAt || 0) < 6e5) return;
+  if (S.streakBusy || Date.now() - (S.streakAt || 0) < 2e4) return;
   S.streakBusy = true;
-  Api.call('gam').then(g => { S.gam = g; S.streak = g.streak?.food; S.streakAt = Date.now(); const c = $('#streakChip');
+  Api.call('gam').then(g => { S.gam = g; S.streak = g.streak?.food; S.streakAt = Date.now(); const c = $('#streakChip'), qs = $('#qSlot'); if (qs) qs.innerHTML = questsMiniIn();
     if (c && S.streak) { c.style.visibility = ''; c.querySelector('span').textContent = `${S.streak} ${plural(S.streak, 'день', 'дня', 'дней')}`; } }).catch(() => {}).finally(() => { S.streakBusy = false; });
 }
 function todayHead(day) {
@@ -538,7 +558,7 @@ function todayView(t, opts = {}) {
       ${t.perWeek != null && opts.edit ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
   if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
   h += balanceCard(t, opts);
-  if (opts.edit) h += nudges(t) + stepsBlock(t) + waterBlock(t);
+  if (opts.edit) h += nudges(t) + questsMini() + stepsBlock(t) + waterBlock(t);
   if (opts.edit) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
@@ -768,6 +788,7 @@ async function setSteps(t, n) {
 function bindToday(t) {
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
   const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
+  const qsl = $('#qSlot'); if (qsl) qsl.onclick = () => { if (!$('#qMini')) return; Platform.haptic(); document.querySelector('#tabs [data-t="ach"]')?.click(); window.scrollTo(0, 0); };
   const se = $('#stepsEdit'); if (se) se.onclick = () => openStepsEdit(t);
   document.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.fl === 'set' ? openFloors(t.floors) : act('floors', { floors: (t.floors || 0) + +b.dataset.fl }); });
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
@@ -1427,8 +1448,12 @@ function achView(g) {
     <div class="card lvlcard"><div class="lring"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="8"/><circle class="arc" cx="48" cy="48" r="${R}" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * Math.max(0.02, lvlPct / 100)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)" style="filter:drop-shadow(0 0 6px rgba(182,255,59,.55))"/></svg><div class="lin"><b>${g.levelN}</b><span>уровень</span></div></div>
       <div class="sp"><div class="lname">${esc(g.level)}</div><div class="lpts">⭐ ${N(g.points)} <span>очков</span></div>
         <div class="small muted">${g.nextLevel ? `до «${esc(g.nextLevel.name)}» — ${N(g.nextLevel.at - g.points)}` : 'максимальный уровень 👑'}</div>
-        <div class="lweek">+${N(g.weekPts)} за неделю</div></div></div>
-    <details class="hint"><summary>За что дают очки</summary><div class="small muted">Записал еду +10, попал в норму +10, закрыл белок +5, взвесился +5, вписал шаги +5, цель по шагам +10, тренировка +15.</div></details>
+        <div class="lweek">+${N(g.weekPts)} за неделю</div>${g.bonus && g.bonus.mult > 1 ? `<span class="multc">×${F1(g.bonus.mult)} за серию</span>` : ''}</div></div>
+    ${bonusView(g)}
+    <details class="hint"><summary>За что дают очки</summary><div class="small muted"><b>Каждый день:</b> записал еду +10, день в норме +10, белок закрыт +5, взвесился +5, вписал шаги +5, цель по шагам +10, вода +5, тренировка +15.<br>
+      <b>Сверх плана:</b> шаги 125% цели +5, 150% цели +10 (выше 25 000 шагов бонус не растёт); 10+ этажей +5, 25+ этажей +10; 3 тренировки за неделю +20, 4 и больше +30.<br>
+      <b>Задания:</b> каждое задание дня +5, все три +10; задание недели +25.<br><b>Рекорды:</b> лучший день по шагам или этажам за 30 дней +10, рекорд в упражнении +10.<br>
+      <b>Серия:</b> 7 дней подряд с записями еды — все очки дня ×1,1, 30 дней — ×1,2.<br>Очков за недоедание и за вес не бывает.</div></details>
     <div class="kpis k3">
       ${kpi(ico('burn', 'over', 1), 'over', g.streak.food, '', 'дней подряд с едой', '', null)}
       ${kpi(ico('steps', 'steps', 1), 'steps', g.streak.steps, '', 'дней цель шагов', '', null)}
@@ -1466,7 +1491,7 @@ function achView(g) {
   const done = g.achievements.filter(a => a.done), rest = g.achievements.filter(a => !a.done).sort((a, b) => b.cur / b.need - a.cur / a.need);
   const BC = ['acc', 'over', 'steps', 'p', 'floors', 'water', 'f', 'c'], RC = 2 * Math.PI * 27;
   h += `<h2>Достижения · ${done.length} из ${g.achievements.length}</h2><div class="card achcard"><div class="abar"><i style="width:${done.length / Math.max(1, g.achievements.length) * 100}%"></i></div><div class="achs2">${[...done, ...rest].map((a, k) => { const c = BC[k % BC.length], pc = Math.min(1, a.cur / a.need);
-    return `<div class="bdg ${a.done ? 'on' : ''}" data-ach="${esc(a.id)}" style="--c0:var(--${c})"><div class="bc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--bg2)" stroke-width="4"/>${!a.done && pc > 0.02 ? `<circle class="arc" cx="32" cy="32" r="27" fill="none" stroke="var(--c0)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(RC * pc).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ''}</svg><span>${a.icon}</span></div><div class="t">${esc(a.title)}</div>${a.done ? '' : `<em>${Math.round(pc * 100)}%</em>`}</div>`; }).join('')}</div></div>`;
+    return `<div class="bdg ${a.done ? 'on' : ''} ${a.tier ? 't' + a.tier : ''}" data-ach="${esc(a.id)}" ${a.tier ? '' : `style="--c0:var(--${c})"`}><div class="bc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--bg2)" stroke-width="4"/>${!a.done && pc > 0.02 ? `<circle class="arc" cx="32" cy="32" r="27" fill="none" stroke="var(--c0)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(RC * pc).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ''}</svg><span>${a.icon}</span>${a.tier ? `<i class="md">${({ b: 'Б', s: 'С', g: 'З' })[a.tier]}</i>` : ''}</div><div class="t">${esc(a.title)}</div>${a.done ? '' : `<em>${Math.round(pc * 100)}%</em>`}</div>`; }).join('')}</div></div>`;
   return h;
 }
 // маршрут к океану: пройденные ступени, следующая с полосой, ещё несколько впереди и сам океан
@@ -1491,6 +1516,29 @@ function totalsCard(T) {
     ${T.path ? pathView(T.path) : T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
     ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}
     ${T.hpath ? `<div style="margin:6px 0 4px"><b>🪜 ${N(T.floors || 0)} этажей</b> <span class="small muted">пешком — это ${N(T.heightM || 0)} м вверх</span></div>${pathView(T.hpath, { t: '⛰ Маршрут вверх', end: '🛰', more: 'горы…', col: 'var(--good)', fin: '🛰 Добрались до орбиты МКС!' })}` : ''}</div>`;
+}
+// очки сегодня + задания дня + задания недели + рекорды
+function bonusView(g) {
+  const b = g.bonus; if (!b) return '';
+  const qd = b.quests.filter(q => q.done).length;
+  let h = `<div class="card"><div class="row"><div class="sp"><b>Сегодня +${N(b.today.pts)} очков</b>${b.today.mult > 1 ? ` <span class="small muted">(${N(b.today.raw)} × ${F1(b.today.mult)})</span>` : ''}</div></div>
+    ${b.today.parts.length ? `<div class="pparts">${b.today.parts.map(p => `<div><span>${esc(p.t)}</span><b>+${N(p.p)}</b></div>`).join('')}</div>` : '<div class="small muted" style="margin-top:4px">Пока ничего — запиши еду, шаги или воду, и очки пойдут.</div>'}
+    ${b.nextMult ? `<div class="small muted" style="margin-top:8px">🔥 Серия ${N(b.streak)} ${plural(b.streak, 'день', 'дня', 'дней')} — ещё ${N(b.nextMult.at - b.streak)} до множителя ×${F1(b.nextMult.mult)}</div>` : ''}</div>`;
+  if (b.quests.length) h += `<h2>Задания дня</h2><div class="card qcard"><div class="qtop"><span class="sp">${qd} из 3</span><span class="qpill">+${b.questPts} за каждое · все три +${b.questAll}</span></div>
+    ${b.quests.map(q => `<div class="q ${q.done ? 'ok' : ''}"><i>${q.done ? '✓' : ''}</i><span class="sp">${esc(q.t)}</span><b>+${b.questPts}</b></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">Каждый день новые. Засчитываются сами, когда запишешь.</div></div>`;
+  if (b.week.length) h += `<h2>Задания недели</h2><div class="card qcard">${b.week.map(q => `<div class="wq"><div class="row"><span class="sp ${q.done ? 'st-ok' : ''}">${q.done ? '✅ ' : ''}${esc(q.t)}</span><b>+${q.pts}</b></div>
+      ${bar(q.cur / q.need * 100, q.done ? 'var(--good)' : 'var(--acc)')}<div class="small muted" style="margin-top:4px">${q.need >= 1000 ? N(q.cur) + ' из ' + N(q.need) : q.cur + ' из ' + q.need}</div></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">Неделя — с понедельника по воскресенье.${b.workoutsWeek ? ` Тренировок на этой неделе: ${b.workoutsWeek}${b.workoutsWeek < 3 ? ` — ещё ${3 - b.workoutsWeek} до бонуса +20` : b.workoutsWeek < 4 ? ' — ещё одна до +30' : ' — бонус +30 ✅'}.` : ' За 3 тренировки за неделю +20, за 4 — +30.'}</div></div>`;
+  if (b.records.length) h += `<h2>Личные рекорды</h2><div class="card list">${b.records.map(r => `<div class="it"><div class="sp"><div class="nm">🏆 ${esc(r.t)}</div><div class="small muted">${dShort(r.day)}</div></div><b class="st-ok">+10</b></div>`).join('')}</div>`;
+  return h;
+}
+// мини-карточка заданий дня на «Сегодня»
+function questsMini() { return `<div id="qSlot">${questsMiniIn()}</div>`; }
+function questsMiniIn() {
+  const b = S.gam?.bonus; if (!b || !b.quests.length) return '';
+  const qd = b.quests.filter(q => q.done).length, nx = b.quests.find(q => !q.done);
+  return `<div class="card qmini" id="qMini">${ico('norm', 'acc')}<div class="sp"><b>Задания дня · ${qd} из 3</b><div class="small muted">${nx ? 'Дальше: ' + esc(nx.t) : 'Все выполнены — +' + (b.questPts * 3 + b.questAll) + ' очков ✅'}</div></div><div class="qdots">${b.quests.map(q => `<i class="${q.done ? 'f' : ''}"></i>`).join('')}</div></div>`;
 }
 function bindAch(g) {
   document.querySelectorAll('[data-ach]').forEach(el => el.onclick = () => { const a = g.achievements.find(x => x.id === el.dataset.ach);

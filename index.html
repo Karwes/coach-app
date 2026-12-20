@@ -75,13 +75,18 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:0;border-radius:18px;padding:8px 12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--acc);color:var(--acctx)}
 .sbar{position:relative;height:14px;border-radius:7px;background:var(--bg2);margin:14px 0 22px}
 .sbar .in{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 55%,transparent)}
-.sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:0 7px 7px 0}
+.sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:7px}
 .sbar .tk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.55}
 .sbar .tl{position:absolute;top:18px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
 button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .glasses{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.glasses span{font-size:20px;line-height:1}.glasses span.off{filter:grayscale(1);opacity:.25}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.quick button{border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}.quick button:last-child{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.quick.q3{grid-template-columns:1fr 1fr 1.3fr}.quick.q4b{grid-template-columns:1fr 1fr 1fr 1.6fr}
 .what{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
+details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
+details.split summary:after{content:' ▸'}details.split[open] summary:after{content:' ▾'}
+.split .ln{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--sep)}.split .ln:last-child{border:0}.split .ln span:first-child{flex:1}.split .ln.tot{font-weight:700}
+.path{margin:8px 0 4px}.path .pt{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}.path .pt .d{width:18px;text-align:center}.path .pt.off{color:var(--hint)}.path .pt.nx{font-weight:600}
 input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 4px}
 .flash{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;font-weight:500}
 .plus{border:0;border-radius:10px;background:var(--bg2);color:var(--acc);font:inherit;font-size:18px;font-weight:700;width:40px;height:36px;cursor:pointer;flex:none}
@@ -171,8 +176,9 @@ const Demo = (() => {
   const settings = { live: true, stepsLinked: false, remindHour: 8, remindOff: false };
   const view = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
-      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 8500, stepKcal: 0.032, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
+    return { day: today, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
+      split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
@@ -192,7 +198,7 @@ const Demo = (() => {
     water: { goal: 2450, today: Demo.water, week: 11.5, month: 31.2, total: 64.8, total_: { eq: '≈ 6,5 × ведро', next: { name: 'ванна', at: 150, pct: 43 } } },
     eaten: { week: 9800, month: 41200, total: 131000, monthEq: '≈ 0,5 месяца питания взрослого', total_: { eq: '≈ 1,7 × месяц питания взрослого', next: { name: 'целая свинья', at: 175000, pct: 75 } } },
     board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
-  const TOT = { km: 812, water: 412, kcal: 1480000, water_: { eq: '≈ 2,1 × бочка', next: { name: 'куб воды', at: 1000, pct: 41 } }, kcal_: { eq: '≈ 1,6 × год питания одного человека', next: { name: 'тонна риса', at: 3600000, pct: 41 } }, ocean: '0,000000000000000031' };
+  const TOT = { km: 812, water: 412, kcal: 1480000, water_: { eq: '≈ 2,1 × бочка', next: { name: 'куб воды', at: 1000, pct: 41 } }, kcal_: { eq: '≈ 1,6 × год питания одного человека', next: { name: 'тонна риса', at: 3600000, pct: 41 } }, ocean: '0,000000000000000031', path: [[1000, 'куб воды'], [10000, 'автоцистерна'], [60000, 'железнодорожная цистерна'], [375000, 'бассейн 25 м'], [1e6, 'миллион литров'], [2.5e6, 'олимпийский бассейн'], [2.4e7, 'самый большой аквариум США'], [3.2e8, 'нефтяной супертанкер'], [2.6e9, 'пирамида Хеопса, налитая водой'], [7.4e12, 'озеро Лох-Несс'], [3.5e13, 'водохранилище Мид у плотины Гувера'], [8.9e13, 'Женевское озеро'], [2.9e14, 'Азовское море'], [2.36e16, 'Байкал'], [7.8e16, 'Каспийское море'], [5.47e20, 'Чёрное море'], [1.335e21, 'Мировой океан']].map(([at, name]) => ({ at, name, done: 412 >= at, pct: 412 / at * 100 >= 1 ? String(Math.round(412 / at * 100)) : (412 / at * 100).toFixed(Math.max(1, -Math.floor(Math.log10(412 / at * 100)) + 1)).replace('.', ',') })) };
   const CH_T = { steps: 'шаги', protein: 'белок', food: 'записи еды', weigh: 'взвешивания' };
   const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, totals: TOT, board: [] });
   const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
@@ -299,6 +305,22 @@ function ring(eaten, norm) {
     ${pct > 0.005 ? `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>
     <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
 }
+// из чего сложена норма сегодня: база (обмен × быт, с целью) + шаги + тренировки
+function splitView(t) {
+  const n = t.norm, sp = t.split;
+  if (!sp) return n.adj ? `<div class="note">Шаги и тренировки сегодня: <b class="st-ok">+${N(n.adj)} ккал</b> к норме</div>` : '';
+  const pct = sp.pct ? ` ${sp.pct > 0 ? '+' : '−'}${Math.abs(sp.pct)}%` : '';
+  const L = [];
+  if (sp.bmr && !sp.fixed) L.push([`Базовый обмен (организм в покое)`, `≈ ${N(sp.bmr)} ± ${N(sp.bmrErr)}`]);
+  if (sp.pal && !sp.fixed) L.push([`× бытовая активность «${esc(sp.house)}»${sp.houseAsked ? '' : ' <span class="muted">(уточнит бот)</span>'}`, `× ${F1(sp.pal)}`]);
+  L.push([sp.fixed ? 'База — задал тренер' : `= база${pct ? `, с целью${pct}` : ''}`, `<b>${N(sp.base)}</b>`]);
+  L.push([t.stepsDef ? '🚶 Шаги не внесены — засчитано 2 000' : t.stepsPartial ? `🚶 Шаги: пока ${N(t.steps)}, днём засчитано 2 000` : `🚶 Шаги: ${N(sp.counted)}`, `+${N(sp.steps)}`]);
+  if (sp.train) L.push(['🏋️ Тренировки и тяжёлые дела', `+${N(sp.train)}`]);
+  L.push(['Норма сегодня', `<b>${N(n.kcal)}</b>`]);
+  return `<details class="split"><summary>Из чего норма сегодня: ${N(sp.base)} + ${N(n.adj)} за движение</summary>
+    ${L.map(([a, b], i) => `<div class="ln${i === L.length - 1 ? ' tot' : ''}"><span>${a}</span><span>${b}</span></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">В норму идёт ${t.factorPct || 75}% расхода на движение${pct ? ' и та же цель' + pct : ''}. Раз в неделю бот сверяет вес и питание и при необходимости поправляет базу.</div></details>`;
+}
 function macro(lbl, v, n, col) {
   const pct = n ? Math.min(v / n * 100, 100) : 0;
   return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} г</span></span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`;
@@ -310,7 +332,7 @@ function todayView(t, opts = {}) {
   const left = n.kcal - t.eat.kcal;
   let h = `<div class="card"><div class="ringwrap">${ring(t.eat.kcal, n.kcal)}<div class="sp">
       ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
-      ${n.adj ? `<div class="note">${n.adj > 0 ? `Шаги и тренировки сегодня добавили <b class="st-ok">+${N(n.adj)} ккал</b> к норме (обычная — ${N(n.base)})` : `Норма ${N(n.base)} − ${N(Math.abs(n.adj))} ккал: двигался меньше обычного`}</div>` : ''}
+      ${splitView(t)}
       ${t.perWeek != null && opts.edit ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
   if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
   h += `<div class="grid2">
@@ -342,7 +364,7 @@ const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; retur
 function slideText(t) {
   const x = S.slide, add = stepPlus(t, x), left = t.norm ? t.norm.kcal - t.eat.kcal : null, km = x * 0.00075;
   if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
-  return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Пока шагов меньше обычных ' + N(t.baseSteps) + ' — калории добавляют шаги сверх них.</span>' : ''}`;
+  return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
 }
 function waterBlock(t) {
   const w = t.water; if (!w) return '';
@@ -350,13 +372,13 @@ function waterBlock(t) {
   return `<h2>Вода</h2><div class="card"><div class="row"><div class="sp"><b style="font-size:20px">${L(w.ml)} л</b> <span class="muted small">из ${L(w.goal)} л</span></div>
       <span class="small ${w.ml >= w.goal ? 'st-ok' : 'muted'}">${w.ml >= w.goal ? 'норма выпита ✅' : `ещё ${L(w.goal - w.ml)} л`}</span></div>
     <div class="glasses">${Array.from({ length: n }, (_, i) => `<span class="${i < on ? '' : 'off'}">💧</span>`).join('')}${w.ml > n * 250 ? `<span>+${L(w.ml - n * 250)} л</span>` : ''}</div>
-    <div class="quick"><button data-w="250">+стакан</button><button data-w="500">+0,5 л</button><button data-w="-250">−250</button><button data-w="set">Итог</button></div>
-    <div class="small muted">Норма ≈ 30 мл на кг веса. Чай и кофе без сахара тоже считаются. Можно написать в чат: «выпил пол-литра воды».${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
+    <div class="quick q3"><button data-w="250">🥛 +250 мл</button><button data-w="500">🍶 +500 мл</button><button data-w="set">✏️ Своё количество</button></div>
+    <div class="small muted">Стакан ≈ 250 мл, бутылочка — 0,5 л. «Своё количество» — вписать точное число или исправить, если нажал лишнее. Норма ≈ 30 мл на кг веса. Чай и кофе без сахара тоже считаются. Можно написать в чат: «выпил пол-литра воды».${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
 }
 function openWater(ml) {
   let v = ml || 0; const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Сколько воды выпито за сегодня</b><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
+    sh.innerHTML = `<b>Сколько воды выпито за сегодня — всего</b><div class="small muted">Впиши общее количество за день в миллилитрах или поправь кнопками.</div><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
       <div class="small muted" style="text-align:center">мл</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
     $('#wv').onchange = e => { const x = Math.round(+e.target.value); if (x >= 0 && x <= 8000) v = x; draw(); };
@@ -367,17 +389,20 @@ function openWater(ml) {
 }
 function stepsBlock(t) {
   const goal = t.stepGoal || 10000, s = t.steps || 0, toGoal = Math.max(0, goal - s);
-  const base = t.baseSteps || 0, top = Math.max(goal, s) * 1.08, X = v => Math.min(100, v / top * 100);
-  const extra = Math.max(0, s - base), extraK = t.stepKcal ? Math.round(extra * t.stepKcal) : 0;
-  const bar = base ? `<div class="sbar"><div class="in" style="width:${X(Math.min(s, base))}%"></div>${s > base ? `<div class="ex" style="left:${X(base)}%;width:${X(s) - X(base)}%"></div>` : ''}
-      <div class="tk" style="left:${X(base)}%"></div><div class="tl" style="left:${Math.max(12, Math.min(88, X(base)))}%">в норме ≈ ${N(base)}</div>
-      <div class="tk" style="left:${X(goal)}%;opacity:.25"></div></div>` : '';
+  const base = t.baseSteps || 2000, top = Math.max(goal, s) * 1.08, X = v => Math.min(100, v / top * 100);
+  const k = t.split ? t.split.steps : Math.round(Math.max(s, base) * (t.stepKcal || 0));
+  const bar = `<div class="sbar"><div class="ex" style="left:0;width:${X(s)}%"></div>${t.stepsDef || s < base ? `<div class="in" style="width:${X(base)}%;opacity:.35"></div>` : ''}
+      <div class="tk" style="left:${X(base)}%"></div><div class="tl" style="left:${Math.max(12, Math.min(88, X(base)))}%">минимум 2 000</div>
+      <div class="tk" style="left:${X(goal)}%;opacity:.25"></div></div>`;
+  const txt = t.stepsDef ? `Шаги ещё не внесены — пока засчитываю <b>2 000</b> (+${N(k)} ккал). Впиши, сколько прошёл: <b>каждый шаг</b> добавит калорий к норме.`
+    : t.stepsPartial ? `Пока ${N(s)} шагов — до вечера засчитываю не меньше 2 000 (+${N(k)} ккал). После 21:00 — по факту.`
+    : `Все шаги идут в норму: <b class="st-ok">${N(s)} шагов → +${N(k)} ккал</b>`;
   return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow">${miniRing(s, goal)}<div class="sp"><div><b style="font-size:20px">${N(s)}</b> <span class="muted small">из цели ${N(goal)}</span></div>
       <div class="small ${toGoal ? 'muted' : 'st-ok'}">${toGoal ? `до цели ${N(toGoal)} шагов` : 'цель дня выполнена ✅'}</div></div></div>
     ${bar}
-    ${base ? `<div class="small">${s > base ? `Сверх обычных: <b class="st-ok">+${N(extra)} шагов → +${N(extraK)} ккал</b> к норме` : `Обычные ≈ ${N(base)} шагов <b>уже заложены в твою норму</b> — калории добавляют только шаги сверх них.${t.stepsPartial || s < base ? ' Если к вечеру выйдет меньше обычного, норма после 21:00 немного уменьшится.' : ''}`}</div>` : ''}
-    <div class="quick"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">Итог</button></div>
-    <div class="small muted">Кнопки прибавляют к уже записанному. «Итог» — вписать точное число из шагомера.</div>
+    <div class="small">${txt}</div>
+    <div class="quick q4b"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">✏️ Ввести число</button></div>
+    <div class="small muted">«+» прибавляют к уже записанному. «Ввести число» — вписать точный итог за день из шагомера или исправить.</div>
     ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
       <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>`;
 }
@@ -466,7 +491,7 @@ function openSteps(cur) {
   let n = cur || 0;
   const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Шаги за сегодня</b><div class="small muted">Посмотри итог в «Здоровье» или в приложении шагомера.</div>
+    sh.innerHTML = `<b>Шаги за сегодня — всего</b><div class="small muted">Впиши общий итог за день: посмотри его в «Здоровье» или в приложении шагомера.</div>
       <div class="stepper"><button data-d="-1000">−1000</button><input id="stp" inputmode="numeric" value="${n}"><button data-d="1000">+1000</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
       ${S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
@@ -890,14 +915,26 @@ function achView(g) {
   h += `<h2>Достижения · ${done.length} из ${g.achievements.length}</h2><div class="achs">${[...done, ...rest].map(a => `<div class="ach ${a.done ? '' : 'off'}" data-ach="${esc(a.id)}"><div class="ic">${a.icon}</div><div class="t">${esc(a.title)}</div>${a.done ? '' : bar(a.cur / a.need * 100)}</div>`).join('')}</div>`;
   return h;
 }
+// маршрут к океану: пройденные ступени, следующая с полосой, ещё несколько впереди и сам океан
+function pathView(P) {
+  const i = P.findIndex(x => !x.done); if (i < 0) return '<div class="small">🌊 Мировой океан выпит. Невероятно.</div>';
+  const done = P.slice(Math.max(0, i - 2), i), nx = P[i], ahead = P.slice(i + 1, i + 5), last = P[P.length - 1];
+  const pt = (x, cls, d) => `<div class="pt ${cls}"><span class="d">${d}</span><span class="sp">${esc(x.name)}</span><span>${x.done ? '✓' : x.pct + '%'}</span></div>`;
+  return `<div class="small" style="margin:2px 0"><b>🌊 Маршрут к океану</b></div><div class="path">
+    ${i > 2 ? `<div class="pt off"><span class="d">·</span><span class="sp">ещё ${i - 2} пройдено</span></div>` : ''}
+    ${done.map(x => pt(x, '', '✅')).join('')}${pt(nx, 'nx', '➡️')}${bar(+String(nx.pct).replace(',', '.'), 'var(--p)')}
+    ${ahead.filter(x => x !== last).map(x => pt(x, 'off', '○')).join('')}
+    ${i + 5 < P.length - 1 ? `<div class="pt off"><span class="d">⋮</span><span class="sp">ещё ${P.length - 1 - (i + 5)} ступеней: озёра, моря…</span></div>` : ''}
+    ${nx !== last ? pt(last, 'off', '🌊') : ''}</div>`;
+}
 function totalsCard(T) {
   const row = (ic, v, unit, L, col) => `<div style="margin:6px 0 10px"><div class="row"><b class="sp">${ic} ${v} ${unit}</b></div>
     ${L.eq ? `<div class="small muted">это ${esc(L.eq)}</div>` : ''}${L.next ? `<div class="small" style="margin-top:4px">следующая цель — «${esc(L.next.name)}»: ${L.next.pct}%</div>${bar(L.next.pct, col)}` : ''}</div>`;
   return `<h2>Все подопечные вместе</h2><div class="card">
     <div class="small muted" style="margin-bottom:4px">За всё время, вместе со всеми</div>
     <div style="margin:6px 0 10px"><b>👟 ${N(T.km)} км</b> <span class="small muted">пройдено</span></div>
-    ${row('💧', N(T.water), 'л воды', T.water_, 'var(--p)')}
-    ${T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
+    ${row('💧', N(T.water), 'л воды', T.path ? { eq: T.water_.eq } : T.water_, 'var(--p)')}
+    ${T.path ? pathView(T.path) : T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
     ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}</div>`;
 }
 function bindAch(g) {

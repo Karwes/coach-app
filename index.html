@@ -307,12 +307,12 @@ function openSteps(cur) {
     sh.innerHTML = `<b>Шаги за сегодня</b><div class="small muted">Посмотри итог в «Здоровье» или в приложении шагомера.</div>
       <div class="stepper"><button data-d="-1000">−1000</button><input id="stp" inputmode="numeric" value="${n}"><button data-d="1000">+1000</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
-      <button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+      ${S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
     $('#stp').onchange = e => { const v = Math.round(+String(e.target.value).replace(/\s/g, '')); if (v >= 0 && v <= 150000) n = v; draw(); };
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await act('steps', { steps: n }); };
-    $('#auto').onclick = () => { closeSheet(); S.tab = 'set'; render(); setTimeout(() => $('#steps') && $('#steps').click(), 50); };
+    const au = $('#auto'); if (au) au.onclick = () => { closeSheet(); S.tab = 'set'; render(); };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -342,7 +342,12 @@ function settingsView(d) {
     <h2>Напоминания</h2><div class="card"><div class="row"><div class="sp"><b>Взвешивание и пустой дневник</b></div>
       <label class="sw"><input type="checkbox" id="rem" ${s.remindOff ? '' : 'checked'}><span></span></label></div>
       ${s.remindOff ? '' : `<div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>`}</div>
-    <h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
+    ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
+      <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
+      <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
+}
+function AUTO_STEPS(s) {
+  return `<h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
       <div class="small muted">${s.stepsLinked && s.stepsAt ? `Последний раз в ${esc(s.stepsAt)}${s.stepsToday != null ? ', ' + N(s.stepsToday) + ' шагов' : ''}` : 'Шаги приходят в бот сами, бот прибавляет калории за шаги сверх обычного.'}</div></div></div>
       <div class="chips" id="os"><button data-os="ios" class="${S.os !== 'android' ? 'on' : ''}">iPhone</button><button data-os="android" class="${S.os === 'android' ? 'on' : ''}">Android</button></div>
       ${S.os === 'android' ? `<div class="small">На Android шаги автоматически передаёт только автоматизатор с доступом к Health Connect (например, Tasker с плагином) — это сложно. Проще раз в день ввести итог: нажми карточку «Шаги» на экране «Сегодня» или кнопку ниже.</div>

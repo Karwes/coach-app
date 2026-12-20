@@ -239,9 +239,7 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .btn:disabled{opacity:.45}
 #snack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#F2F4F8;color:#0C0D11;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:.25s;z-index:20;pointer-events:none;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #snack.on{opacity:1;transform:translate(-50%,0)}
-.fab{width:auto;height:54px;padding:0 20px 0 14px;border-radius:27px;display:flex;align-items:center;gap:6px;font-size:28px}
 .fab[hidden]{display:none}
-.fab b{font-family:var(--fh);font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .dacts{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin:0 0 12px}
 .dacts button{border:0;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px #20232C;color:var(--tx);font:inherit;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-align:center}
 .dacts button b{font-size:13.5px;line-height:1.2}.dacts button span{font-size:11px;color:var(--hint);line-height:1.2}
@@ -292,7 +290,7 @@ details.hint{margin:-4px 4px 12px}details.hint summary{font-size:13px;color:var(
 <nav class="tabs" id="tabs" hidden></nav>
 <div class="ov" id="chat"></div>
 <div class="ov" id="catalog"></div>
-<button class="fab" id="fab" hidden aria-label="Записать еду"><span>＋</span><b>Записать</b></button>
+<button class="fab" id="fab" hidden aria-label="Записать еду">＋</button>
 <div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -478,7 +476,7 @@ const MI = {
   low: '<path d="M12 5v14M6 13l6 6 6-6"/>'
 };
 const ico = (k, c, sm) => `<span class="ico${sm ? ' sm' : ''}" style="--c0:var(--${c || k})"><svg viewBox="0 0 24 24">${MI[k]}</svg></span>`;
-const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
+const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, fslide: 5, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
 
 function tabs(list) {
   const t = $('#tabs'); t.hidden = false;
@@ -628,10 +626,22 @@ function miniRing(v, goal) {
     <div style="position:absolute;inset:0;display:grid;place-items:center;font:800 18px var(--fh)">${Math.round(pct * 100)}%</div></div>`;
 }
 const stepPlus = (t, x) => { const s = t.steps || 0, b = t.baseSteps || 0; return Math.round((Math.max(s + x, b) - Math.max(s, b)) * (t.stepKcal || 0)); };
+// что даст прибавка к норме: если до нормы ещё есть место — «можно съесть ещё», если уже сверх — просто новая норма (без «отработай»)
+function ifGain(t, add) {
+  const n = t.norm; let s = `<b class="st-ok">+${N(add)} ккал</b> к норме`;
+  if (!n || !add) return s;
+  const after = n.kcal - t.eat.kcal + add;
+  return s + (after > 0 ? ` → можно будет съесть ещё <b>${N(after)}</b>` : ` → норма дня станет <b>${N(n.kcal + add)}</b>`);
+}
 function slideText(t) {
-  const x = S.slide, add = stepPlus(t, x), left = t.norm ? t.norm.kcal - t.eat.kcal : null, km = x * 0.00075;
+  const x = S.slide, add = stepPlus(t, x), km = x * 0.00075;
   if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
-  return `≈ ${F1(km)} км · <b class="st-ok">+${N(add)} ккал</b> к норме${left != null ? ` → можно будет съесть ещё <b>${N(Math.max(0, left + add))}</b>` : ''}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
+  return `≈ ${F1(km)} км · ${ifGain(t, add)}${add === 0 ? '<br><span class="muted">Днём засчитываю не меньше 2 000 шагов — калории добавят шаги сверх них.</span>' : ''}`;
+}
+function fslideText(t) {
+  const x = S.fslide;
+  if (!x) return 'Подвинь ползунок — покажу, сколько это даст.';
+  return `≈ ${N(x * 3)} м вверх · ${ifGain(t, Math.round(x * (t.floorKcal || 0)))}`;
 }
 function waterBlock(t) {
   const w = t.water; if (!w) return '';
@@ -671,10 +681,12 @@ function stepsBlock(t) {
     <div class="quick q4b sq"><button data-q="1000">+1000</button><button data-q="3000">+3000</button><button data-q="5000">+5000</button><button data-q="set">Итог</button></div>
     <div class="small muted">«+» прибавляют к записанному, «Итог» — вписать число из шагомера.</div>
     <button class="lnk" id="stepsEdit">Изменить или убрать шаги ›</button>
-    <div class="what"><div class="row">${ico('floors', 0, 1)}<div class="sp"><b>Этажи пешком: ${N(t.floors || 0)}</b><div class="small muted">${t.floors ? `+${N(Math.round(t.floors * (t.floorKcal || 0)))} ккал к норме` : 'подъём по лестнице добавляет калорий к норме'}</div></div></div>
-      <div class="quick q4b" style="--acc:var(--floors)"><button data-fl="1">+1</button><button data-fl="3">+3</button><button data-fl="5">+5</button><button data-fl="set">Итог</button></div></div>
     ${t.stepKcal ? `<div class="what"><div class="small"><b>Если пройду ещё <span id="slv">${N(S.slide)}</span> шагов</b></div>
-      <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>`;
+      <input type="range" id="sl" min="0" max="15000" step="500" value="${S.slide}"><div class="small" id="slr">${slideText(t)}</div></div>` : ''}</div>
+    <h2>Этажи пешком</h2><div class="card"><div class="row">${ico('floors', 0, 1)}<div class="sp"><b>Сегодня ${N(t.floors || 0)} ${plural(t.floors || 0, 'этаж', 'этажа', 'этажей')}</b><div class="small muted">${t.floors ? `+${N(Math.round(t.floors * (t.floorKcal || 0)))} ккал к норме` : 'подъём по лестнице добавляет калорий к норме'}</div></div></div>
+      <div class="quick q4b" style="--acc:var(--floors)"><button data-fl="1">+1</button><button data-fl="3">+3</button><button data-fl="5">+5</button><button data-fl="set">Итог</button></div>
+    ${t.floorKcal ? `<div class="what"><div class="small"><b>Если поднимусь ещё на <span id="flv">${N(S.fslide)}</span> <span id="flw">${plural(S.fslide, 'этаж', 'этажа', 'этажей')}</span></b></div>
+      <input type="range" id="fsl" min="0" max="50" step="1" value="${S.fslide}" style="accent-color:var(--floors)"><div class="small" id="flr">${fslideText(t)}</div></div>` : ''}</div>`;
 }
 
 function barChart(hist, norm) {
@@ -761,6 +773,7 @@ function bindToday(t) {
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.w === 'set' ? openWater(t.water?.ml) : act('water', { add: +b.dataset.w }); });
   const sl = $('#sl'); if (sl) sl.oninput = e => { S.slide = +e.target.value; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); };
+  const fsl = $('#fsl'); if (fsl) fsl.oninput = e => { S.fslide = +e.target.value; $('#flv').textContent = N(S.fslide); $('#flw').textContent = plural(S.fslide, 'этаж', 'этажа', 'этажей'); $('#flr').innerHTML = fslideText(t); };
   const aa = $('#addAct'); if (aa) aa.onclick = openAct;
   document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
     if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');

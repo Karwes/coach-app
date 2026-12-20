@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренер</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#ffffff);--bg2:var(--tg-theme-secondary-bg-color,#f2f3f5);
+  --tx:var(--tg-theme-text-color,#16181d);--hint:var(--tg-theme-hint-color,#8a8f98);
+  --acc:var(--tg-theme-button-color,#2f7cf6);--acctx:var(--tg-theme-button-text-color,#fff);
+  --card:var(--tg-theme-section-bg-color,var(--bg));--sep:color-mix(in srgb,var(--hint) 22%,transparent);
+  --good:#2fa36b;--warn:#e08a16;--bad:#d9473f;
+  --p:#3d7be0;--f:#d99a17;--c:#2fa36b;
+}
+@media (prefers-color-scheme:dark){:root:not(.tg){--bg:#17181c;--bg2:#0f1013;--tx:#eceef2;--hint:#8d939c;--card:#1f2127}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg2);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+main{padding:12px 12px 84px;max-width:560px;margin:0 auto}
+h1{font-size:22px;margin:6px 4px 12px;font-weight:700;letter-spacing:-.2px}
+h2{font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;margin:18px 6px 8px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}
+.sp{flex:1}
+.muted{color:var(--hint)}
+.small{font-size:13px}
+.big{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--sep);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;border:0;background:none;color:var(--hint);font:inherit;font-size:11px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--acc)}
+.ringwrap{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.macro{margin:8px 0}
+.macro .lbl{display:flex;font-size:13px;margin-bottom:4px}
+.bar{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .card{margin:0}
+.kv .k{font-size:12px;color:var(--hint)}
+.kv .v{font-size:20px;font-weight:700;margin-top:2px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg2);color:var(--hint)}
+.list .it{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--sep);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.list .nm{font-weight:500}
+.btn{border:0;border-radius:12px;background:var(--acc);color:var(--acctx);font:inherit;font-weight:600;padding:12px 16px;width:100%;cursor:pointer}
+.btn.sec{background:var(--bg2);color:var(--tx)}
+.btn.danger{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{display:none}
+.sw span{position:absolute;inset:0;border-radius:14px;background:color-mix(in srgb,var(--hint) 40%,transparent);transition:.2s}
+.sw span:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--good)}
+.sw input:checked+span:after{left:23px}
+select{font:inherit;color:var(--tx);background:var(--bg2);border:0;border-radius:10px;padding:8px 10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;z-index:9}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.stepper{display:flex;align-items:center;gap:8px;margin:14px 0}
+.stepper button{width:48px;flex:none;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.stepper input{flex:1;min-width:0;width:100%;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:20px;font-weight:700;text-align:center}
+.chart{width:100%;display:block}
+.tip{font-size:17px;fill:var(--hint)}
+.note{font-size:13px;color:var(--hint);margin-top:8px}
+.code{font:12px ui-monospace,Menlo,monospace;background:var(--bg2);padding:10px;border-radius:10px;word-break:break-all;margin:10px 0}
+ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
+.empty{text-align:center;color:var(--hint);padding:24px 8px}
+.st-ok{color:var(--good)}.st-warn{color:var(--warn)}.st-bad{color:var(--bad)}
+.back{border:0;background:none;color:var(--acc);font:inherit;padding:4px;margin:0 0 4px;cursor:pointer}
+.demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
+</style>
+</head>
+<body>
+<main id="app"><div class="empty">Загружаю…</div></main>
+<nav class="tabs" id="tabs" hidden></nav>
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ============================================================
+   1. ПЛАТФОРМА — всё, что связано с Telegram, только здесь.
+      При переезде в отдельное приложение меняется этот блок.
+   ============================================================ */
+const API_URL = 'https://gefnotobeburrhuouhqm.supabase.co/functions/v1/bot?api=1';
+const TG = window.Telegram && Telegram.WebApp;
+const Platform = {
+  inTelegram: !!(TG && TG.initData),
+  init() {
+    if (!TG) return;
+    TG.ready(); TG.expand();
+    if (TG.initData) document.documentElement.classList.add('tg');
+  },
+  auth: () => (TG && TG.initData) || '',
+  haptic(kind = 'light') { try { TG.HapticFeedback.impactOccurred(kind); } catch {} },
+  async confirm(text) { if (TG && TG.showConfirm && TG.initData) return new Promise(r => TG.showConfirm(text, r)); return confirm(text); },
+  toast(text) { if (TG && TG.showAlert && TG.initData) TG.showAlert(text); else alert(text); },
+  copy(text) { try { navigator.clipboard.writeText(text); this.toast('Скопировано'); } catch { this.toast(text); } },
+  openLink(u) { if (TG && TG.openLink) TG.openLink(u); else window.open(u, '_blank'); },
+  close() { if (TG) TG.close(); }
+};
+
+/* ============================================================
+   2. ДАННЫЕ — запросы к серверу; демо-данные, если открыто не в Telegram
+   ============================================================ */
+const Demo = (() => {
+  const today = new Date().toISOString().slice(0, 10);
+  const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+  let rows = [
+    { id: 1, name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 },
+    { id: 2, name: 'яйцо куриное', grams: 110, kcal: 172, p: 14, f: 12, c: 1 },
+    { id: 3, name: 'куриная грудка', grams: 200, kcal: 226, p: 47, f: 3, c: 0 },
+    { id: 4, name: 'гречка варёная', grams: 200, kcal: 220, p: 8, f: 2, c: 42 },
+    { id: 5, name: 'творог 5%', grams: 180, kcal: 218, p: 30, f: 9, c: 5 }
+  ];
+  const settings = { live: true, stepsLinked: false, remindHour: 8, remindOff: false };
+  const view = () => {
+    const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
+    return { day: today, rows, eat, norm: { kcal: 2250, base: 2200, adj: 50, p: 180, f: 70, c: 225 }, steps: 6420, stepsPartial: true, actLines: ['🚶 Пока 6 420 шагов (обычно ≈ 8 750) — итог посчитаем вечером'],
+      burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720 };
+  };
+  const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
+  const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260) })).filter(x => x.kcal);
+  const clients = [
+    { id: 1, name: 'Тимур', status: 'active', approved: true, kcal: 2250, protein: 180, today: { kcal: 1056, p: 106 }, days7: 7, lastDay: today, pending: false },
+    { id: 2, name: 'Аня', status: 'active', approved: true, kcal: 1650, protein: 120, today: { kcal: 1720, p: 98 }, days7: 6, lastDay: today, pending: true },
+    { id: 3, name: 'Олег', status: 'active', approved: true, kcal: 2600, protein: 190, today: null, days7: 2, lastDay: day(3), pending: false },
+    { id: 4, name: 'Марина', status: 'pending', approved: false, kcal: null, protein: null, today: null, days7: 0, lastDay: null, pending: false }
+  ];
+  return {
+    async call(op, a = {}) {
+      await new Promise(r => setTimeout(r, 150));
+      if (op === 'me') return Demo.role === 'coach' ? { role: 'coach', day: today, clients } : { role: 'client', name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37] };
+      if (op === 'client') return { role: 'coach_client', name: clients.find(c => c.id === a.id)?.name, today: view(), weights, history, settings };
+      if (op === 'food_del') { rows = rows.filter(r => r.id !== a.id); return { today: view() }; }
+      if (op === 'food_grams') { rows = rows.map(r => r.id === a.id ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams), p: +(r.p * a.grams / r.grams).toFixed(1), f: +(r.f * a.grams / r.grams).toFixed(1), c: +(r.c * a.grams / r.grams).toFixed(1) } : r); return { today: view() }; }
+      if (op === 'live') { settings.live = !!a.on; return { ok: true }; }
+      if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
+      if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
+      return {};
+    },
+    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client'
+  };
+})();
+
+const Api = {
+  async call(op, args = {}) {
+    if (!Platform.inTelegram) return Demo.call(op, args);
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: Platform.auth(), op, ...args }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+    return j;
+  }
+};
+
+/* ============================================================
+   3. ИНТЕРФЕЙС
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const N = x => x == null ? '—' : Math.round(x).toLocaleString('ru-RU');
+const F1 = x => x == null ? '—' : String(Math.round(x * 10) / 10).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dShort = d => { const [, m, dd] = d.split('-'); return `${+dd}.${m}`; };
+const ICON = {
+  today: '<path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  weight: '<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  set: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+};
+const S = { data: null, tab: 'today', viewing: null };
+
+function tabs(list) {
+  const t = $('#tabs'); t.hidden = false;
+  t.innerHTML = list.map(([id, label, ic]) => `<button data-t="${id}" class="${S.tab === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg>${label}</button>`).join('');
+  t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; S.viewing = null; Platform.haptic(); render(); };
+}
+
+function ring(eaten, norm) {
+  const R = 56, C = 2 * Math.PI * R, pct = norm ? Math.min(eaten / norm, 1) : 0, over = norm && eaten > norm;
+  const col = over ? 'var(--bad)' : 'var(--acc)';
+  return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/></svg>
+    <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
+}
+function macro(lbl, v, n, col) {
+  const pct = n ? Math.min(v / n * 100, 100) : 0;
+  return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} г</span></span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`;
+}
+
+function todayView(t, opts = {}) {
+  const n = t.norm;
+  if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">Норму ещё не задал тренер.</div></div>`;
+  const left = n.kcal - t.eat.kcal;
+  let h = `<div class="card"><div class="ringwrap">${ring(t.eat.kcal, n.kcal)}<div class="sp">
+      ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
+      ${n.adj ? `<div class="note">Норма ${N(n.base)} ${n.adj > 0 ? '+' : '−'} ${N(Math.abs(n.adj))} ккал за активность</div>` : ''}</div>`;
+  h += `<div class="grid2">
+    <div class="card kv"><div class="k">${left >= 0 ? 'Можно ещё' : 'Перебор'}</div><div class="v ${left >= 0 ? 'st-ok' : 'st-bad'}">${N(Math.abs(left))} <span class="small muted">ккал</span></div>
+      ${left > 0 && n.p && n.p - t.eat.p > 5 ? `<div class="small muted">белка ${N(n.p - t.eat.p)} г</div>` : ''}</div>
+    <div class="card kv"><div class="k">Шаги</div><div class="v">${N(t.steps)}</div>${t.stepsPartial ? '<div class="small muted">день ещё идёт</div>' : ''}</div>`;
+  if (t.burn != null) h += `
+    <div class="card kv"><div class="k">Расход за день ≈</div><div class="v">${N(t.burn)} <span class="small muted">ккал</span></div></div>
+    <div class="card kv"><div class="k">${t.balance <= 0 ? 'Дефицит сейчас' : 'Профицит сейчас'}</div><div class="v">${N(Math.abs(t.balance))}</div>
+      <div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
+  h += `</div>`;
+  if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
+  return h;
+}
+
+function barChart(hist, norm) {
+  if (!hist || !hist.length) return '<div class="empty small">Пока мало дней</div>';
+  const W = 520, H = 190, pad = 30, max = Math.max(norm || 0, ...hist.map(x => x.kcal)) * 1.1, bw = (W - pad) / hist.length;
+  const y = v => H - 26 - (v / max) * (H - 40);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  hist.forEach((d, i) => {
+    const x = pad + i * bw + 3, over = norm && d.kcal > norm * 1.05, col = over ? 'var(--warn)' : 'var(--acc)';
+    s += `<rect x="${x}" y="${y(d.kcal)}" width="${bw - 6}" height="${H - 26 - y(d.kcal)}" rx="4" fill="${col}" opacity=".85"><title>${dShort(d.day)}: ${N(d.kcal)} ккал</title></rect>`;
+    if (i % 2 === hist.length % 2) s += `<text class="tip" x="${x + (bw - 6) / 2}" y="${H - 4}" text-anchor="middle">${dShort(d.day)}</text>`;
+  });
+  if (norm) s += `<line x1="${pad}" x2="${W}" y1="${y(norm)}" y2="${y(norm)}" stroke="var(--hint)" stroke-dasharray="4 4"/><text class="tip" x="${pad - 2}" y="${y(norm) - 4}">норма</text>`;
+  return s + '</svg>';
+}
+
+function weightChart(ws) {
+  if (!ws || ws.length < 2) return '<div class="empty small">Пришли вес в чат (например, «вес 82,4») — здесь появится график.</div>';
+  const W = 520, H = 220, L = 50, max = Math.max(...ws.map(w => w.kg)) + 0.4, min = Math.min(...ws.map(w => w.kg)) - 0.4;
+  const t0 = Date.parse(ws[0].day), t1 = Date.parse(ws.at(-1).day) || t0 + 1;
+  const x = d => L + (Date.parse(d) - t0) / Math.max(t1 - t0, 1) * (W - L - 10), y = v => 12 + (max - v) / (max - min) * (H - 44);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (const v of [min + 0.4, (min + max) / 2, max - 0.4]) s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--sep)"/><text class="tip" x="${L - 4}" y="${y(v) + 4}" text-anchor="end">${F1(v)}</text>`;
+  s += `<path d="${ws.map((w, i) => (i ? 'L' : 'M') + x(w.day).toFixed(1) + ' ' + y(w.kg).toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  ws.forEach(w => s += `<circle cx="${x(w.day)}" cy="${y(w.kg)}" r="4" fill="var(--acc)" stroke="var(--card)" stroke-width="2"><title>${dShort(w.day)}: ${F1(w.kg)} кг</title></circle>`);
+  s += `<text class="tip" x="${L}" y="${H - 4}">${dShort(ws[0].day)}</text><text class="tip" x="${W - 10}" y="${H - 4}" text-anchor="end">${dShort(ws.at(-1).day)}</text>`;
+  return s + '</svg>';
+}
+function weightTrend(ws) {
+  if (!ws || ws.length < 3) return null;
+  const t = ws.map(w => (Date.parse(w.day) - Date.parse(ws[0].day)) / 864e5), n = t.length;
+  const mt = t.reduce((a, b) => a + b) / n, my = ws.reduce((a, w) => a + w.kg, 0) / n;
+  const k = t.reduce((a, ti, i) => a + (ti - mt) * (ws[i].kg - my), 0) / t.reduce((a, ti) => a + (ti - mt) ** 2, 0);
+  return k * 7;
+}
+
+function foodView(t, editable) {
+  if (!t.rows.length) return `<div class="card empty">Сегодня записей нет.<br>Напиши в чат, что съел — текстом, голосом или фото.</div>`;
+  return `<div class="card list">${t.rows.map(r => `<div class="it" data-id="${r.id}"><div class="sp"><div class="nm">${esc(r.name)}</div>
+    <div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><div><b>${N(r.kcal)}</b> <span class="small muted">ккал</span></div></div>`).join('')}</div>
+    ${editable ? '<div class="note">Нажми на запись, чтобы изменить вес порции или удалить. Новую еду пиши в чат с ботом.</div>' : ''}`;
+}
+
+function openFood(r) {
+  let g = r.grams;
+  const sh = $('#sheet');
+  const draw = () => {
+    const k = g / r.grams;
+    sh.innerHTML = `<div class="row"><b class="sp">${esc(r.name)}</b><span class="muted small">${N(r.kcal * k)} ккал</span></div>
+      <div class="small muted">Б ${F1(r.p * k)} · Ж ${F1(r.f * k)} · У ${F1(r.c * k)}</div>
+      <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
+      <button class="btn" id="save">Сохранить ${N(g)} г</button><div style="height:8px"></div>
+      <button class="btn danger" id="del">Удалить запись</button><div style="height:8px"></div>
+      <button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
+    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); };
+    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); } };
+  };
+  draw(); $('#sheetbg').classList.add('on');
+}
+function closeSheet() { $('#sheetbg').classList.remove('on'); }
+$('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
+
+async function act(op, args) {
+  try { const r = await Api.call(op, args); if (r.today) S.data.today = r.today; Platform.haptic('medium'); }
+  catch (e) { Platform.toast('Не получилось: ' + e.message); }
+  render();
+}
+
+function settingsView(d) {
+  const s = d.settings;
+  const hours = [5, 6, 7, 8, 9, 10, 11, 12].map(h => `<option value="${h}" ${h === s.remindHour ? 'selected' : ''}>${h}:00</option>`).join('');
+  return `<h2>Живой баланс</h2><div class="card"><div class="row"><div class="sp"><b>Закреплённое сообщение в чате</b>
+      <div class="small muted">Сколько съедено и сколько можно ещё — вверху чата, обновляется само.</div></div>
+      <label class="sw"><input type="checkbox" id="live" ${s.live ? 'checked' : ''}><span></span></label></div></div>
+    <h2>Напоминания</h2><div class="card"><div class="row"><div class="sp"><b>Взвешивание и пустой дневник</b></div>
+      <label class="sw"><input type="checkbox" id="rem" ${s.remindOff ? '' : 'checked'}><span></span></label></div>
+      ${s.remindOff ? '' : `<div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>`}</div>
+    <h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
+      <div class="small muted">Бот прибавит калории за шаги сверх обычного.</div></div></div>
+      <div style="height:10px"></div><button class="btn sec" id="steps">${s.stepsLinked ? 'Показать инструкцию' : 'Подключить шаги'}</button><div id="stepsbox"></div></div>`;
+}
+function stepsHelp(url) {
+  return `<div class="code" id="surl">${esc(url)}</div><button class="btn sec" id="copy">Скопировать ссылку</button>
+    <h2 style="margin-left:0">iPhone</h2><ol class="small">
+    <li>«Команды» → «Автоматизация» → «+» → «Приложение» → Telegram → «Открыто» → «Запускать сразу».</li>
+    <li>«Найти образцы здоровья»: тип <b>Шаги</b>, начало — <b>сегодня</b>.</li>
+    <li>«Вычислить статистику»: <b>Сумма</b>.</li>
+    <li>«Текст»: вставь ссылку, после «n=» добавь «Статистика».</li>
+    <li>«Получить содержимое URL» с этим текстом.</li></ol>
+    <h2 style="margin-left:0">Android</h2><div class="small">Нужен автоматизатор с доступом к Health Connect (например, Tasker с плагином). Без него просто пиши в чат «шаги 8500» или присылай скрин шагомера.</div>
+    <div class="note">Ссылка личная — не пересылай её никому.</div>`;
+}
+
+function coachView(d) {
+  const day = d.day;
+  const st = c => {
+    if (c.status === 'pending') return '<span class="pill">заявка</span>';
+    if (c.status === 'onboarding') return '<span class="pill">анкета</span>';
+    if (!c.today) return c.lastDay && c.lastDay !== day ? `<span class="st-warn small">нет записей с ${dShort(c.lastDay)}</span>` : '<span class="st-warn small">сегодня пусто</span>';
+    const pct = c.kcal ? c.today.kcal / c.kcal : null, cls = pct == null ? '' : pct > 1.1 ? 'st-bad' : pct > 0.85 ? 'st-ok' : '';
+    return `<b class="${cls}">${N(c.today.kcal)}</b><span class="small muted"> / ${N(c.kcal)}</span>`;
+  };
+  const act = d.clients.filter(c => c.status === 'active'), other = d.clients.filter(c => c.status !== 'active');
+  const empty = act.filter(c => !c.today).length, pend = act.filter(c => c.pending).length;
+  return `<h1>Подопечные</h1>
+    <div class="grid2" style="margin-bottom:10px"><div class="card kv"><div class="k">Активных</div><div class="v">${act.length}</div></div>
+    <div class="card kv"><div class="k">Сегодня без записей</div><div class="v ${empty ? 'st-warn' : ''}">${empty}</div></div></div>
+    ${pend ? `<div class="card small">⚖️ Калибровка нормы ждёт твоего решения: ${pend} — кнопки в чате с ботом.</div>` : ''}
+    <div class="card list">${act.map(c => `<div class="it" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)} ${c.pending ? '⚖️' : ''}</div>
+      <div class="small muted">записей за 7 дней: ${c.days7}</div></div><div>${st(c)}</div></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
+    ${other.length ? `<h2>Ожидают</h2><div class="card list">${other.map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}`;
+}
+
+async function render() {
+  const d = S.data, app = $('#app');
+  const demo = !Platform.inTelegram ? `<div class="demo">Пример с тестовыми данными. В Telegram здесь будут настоящие.</div>` : '';
+  if (d.role === 'guest') { $('#tabs').hidden = true; app.innerHTML = `<div class="card empty">${d.status === 'pending' ? 'Заявка у тренера на подтверждении ⏳' : d.status === 'onboarding' ? 'Сначала заполни анкету в чате с ботом.' : 'Напиши боту /start, чтобы подключиться к тренеру.'}</div>`; return; }
+  if (d.role === 'coach') {
+    tabs([['coach', 'Подопечные', 'people']]);
+    if (S.viewing) {
+      const v = S.viewing;
+      app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>${todayView(v.today)}
+        <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
+        <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
+      $('#back').onclick = () => { S.viewing = null; render(); };
+      return;
+    }
+    app.innerHTML = demo + coachView(d);
+    app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewing = await Api.call('client', { id: +el.dataset.cid }); render(); window.scrollTo(0, 0); });
+    return;
+  }
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Еда', 'food'], ['weight', 'Вес', 'weight'], ['set', 'Настройки', 'set']]);
+  const t = d.today;
+  if (S.tab === 'today') app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t)}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`;
+  if (S.tab === 'food') {
+    app.innerHTML = demo + `<h1>Еда сегодня</h1>${foodView(t, true)}`;
+    app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(t.rows.find(r => r.id === +el.dataset.id)));
+  }
+  if (S.tab === 'weight') {
+    const ws = d.weights, tr = weightTrend(ws), last = ws.at(-1);
+    app.innerHTML = demo + `<h1>Вес</h1><div class="grid2" style="margin-bottom:10px">
+      <div class="card kv"><div class="k">Последний</div><div class="v">${last ? F1(last.kg) + ' <span class="small muted">кг</span>' : '—'}</div>${last ? `<div class="small muted">${dShort(last.day)}</div>` : ''}</div>
+      <div class="card kv"><div class="k">Тренд в неделю</div><div class="v">${tr == null ? '—' : (tr > 0 ? '+' : '−') + F1(Math.abs(tr))} <span class="small muted">кг</span></div></div></div>
+      <div class="card">${weightChart(ws)}</div><div class="note">Тренд считается по всем взвешиваниям за 2 месяца, поэтому скачки воды почти не влияют.</div>`;
+  }
+  if (S.tab === 'set') {
+    app.innerHTML = demo + `<h1>Настройки</h1>` + settingsView(d);
+    $('#live').onchange = async e => { await Api.call('live', { on: e.target.checked }); d.settings.live = e.target.checked; Platform.haptic(); };
+    $('#rem').onchange = async e => { await Api.call('remind', e.target.checked ? {} : { off: true }); d.settings.remindOff = !e.target.checked; render(); };
+    const rh = $('#remh'); if (rh) rh.onchange = async e => { await Api.call('remind', { hour: +e.target.value }); d.settings.remindHour = +e.target.value; Platform.haptic(); };
+    $('#steps').onclick = async () => {
+      const r = await Api.call('steps_link'); $('#stepsbox').innerHTML = stepsHelp(r.url);
+      $('#copy').onclick = () => Platform.copy(r.url);
+    };
+  }
+}
+
+(async () => {
+  Platform.init();
+  try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
+  catch (e) { $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
+})();
+</script>
+</body>
+</html>

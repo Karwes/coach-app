@@ -131,7 +131,8 @@ const Demo = (() => {
   return {
     async call(op, a = {}) {
       await new Promise(r => setTimeout(r, 150));
-      if (op === 'me') return Demo.role === 'coach' ? { role: 'coach', day: today, clients } : { role: 'client', name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37] };
+      if (op === 'coach') return { role: 'coach', day: today, clients };
+      if (op === 'me') return Demo.role === 'coach' ? { role: 'coach', day: today, clients } : { role: 'client', isCoach: true, name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37] };
       if (op === 'client') return { role: 'coach_client', name: clients.find(c => c.id === a.id)?.name, today: view(), weights, history, settings };
       if (op === 'food_del') { rows = rows.filter(r => r.id !== a.id); return { today: view() }; }
       if (op === 'food_grams') { rows = rows.map(r => r.id === a.id ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams), p: +(r.p * a.grams / r.grams).toFixed(1), f: +(r.f * a.grams / r.grams).toFixed(1), c: +(r.c * a.grams / r.grams).toFixed(1) } : r); return { today: view() }; }
@@ -182,7 +183,7 @@ function ring(eaten, norm) {
   const col = over ? 'var(--bad)' : 'var(--acc)';
   return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">
     <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
-    <circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/></svg>
+    ${pct > 0.005 ? `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}"/>` : ''}</svg>
     <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
 }
 function macro(lbl, v, n, col) {
@@ -204,15 +205,15 @@ function todayView(t, opts = {}) {
   if (t.burn != null) h += `
     <div class="card kv"><div class="k">Расход за день ≈</div><div class="v">${N(t.burn)} <span class="small muted">ккал</span></div></div>
     <div class="card kv"><div class="k">${t.balance <= 0 ? 'Дефицит сейчас' : 'Профицит сейчас'}</div><div class="v">${N(Math.abs(t.balance))}</div>
-      <div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
+      <div class="small muted">если больше не есть</div><div class="small muted">план: ${t.plan < 0 ? 'дефицит' : 'профицит'} ${N(Math.abs(t.plan))}</div></div>`;
   h += `</div>`;
   if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
 }
 
 function barChart(hist, norm) {
-  if (!hist || !hist.length) return '<div class="empty small">Пока мало дней</div>';
-  const W = 520, H = 190, pad = 30, max = Math.max(norm || 0, ...hist.map(x => x.kcal)) * 1.1, bw = (W - pad) / hist.length;
+  if (!hist || hist.length < 3) return '<div class="empty small">График появится, когда наберётся хотя бы 3 дня записей.</div>';
+  const W = 520, H = 190, pad = 30, max = Math.max(norm || 0, ...hist.map(x => x.kcal)) * 1.1, bw = Math.min((W - pad) / hist.length, 48);
   const y = v => H - 26 - (v / max) * (H - 40);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
   hist.forEach((d, i) => {
@@ -324,25 +325,33 @@ function coachView(d) {
     ${other.length ? `<h2>Ожидают</h2><div class="card list">${other.map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}`;
 }
 
+function showClient(app, demo) {
+  const v = S.viewing;
+  app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>${todayView(v.today)}
+    <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
+    <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
+  $('#back').onclick = () => { S.viewing = null; render(); };
+}
+function bindCoach(app) {
+  app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewing = await Api.call('client', { id: +el.dataset.cid }); render(); window.scrollTo(0, 0); });
+}
 async function render() {
   const d = S.data, app = $('#app');
   const demo = !Platform.inTelegram ? `<div class="demo">Пример с тестовыми данными. В Telegram здесь будут настоящие.</div>` : '';
   if (d.role === 'guest') { $('#tabs').hidden = true; app.innerHTML = `<div class="card empty">${d.status === 'pending' ? 'Заявка у тренера на подтверждении ⏳' : d.status === 'onboarding' ? 'Сначала заполни анкету в чате с ботом.' : 'Напиши боту /start, чтобы подключиться к тренеру.'}</div>`; return; }
   if (d.role === 'coach') {
     tabs([['coach', 'Подопечные', 'people']]);
-    if (S.viewing) {
-      const v = S.viewing;
-      app.innerHTML = demo + `<button class="back" id="back">‹ Все подопечные</button><h1>${esc(v.name || '')}</h1>${todayView(v.today)}
-        <h2>Еда сегодня</h2>${foodView(v.today, false)}<h2>Калории за 2 недели</h2><div class="card">${barChart(v.history, v.today.norm?.kcal)}</div>
-        <h2>Вес</h2><div class="card">${weightChart(v.weights)}</div>`;
-      $('#back').onclick = () => { S.viewing = null; render(); };
-      return;
-    }
-    app.innerHTML = demo + coachView(d);
-    app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); S.viewing = await Api.call('client', { id: +el.dataset.cid }); render(); window.scrollTo(0, 0); });
+    if (S.viewing) return showClient(app, demo);
+    app.innerHTML = demo + coachView(d); bindCoach(app);
     return;
   }
-  tabs([['today', 'Сегодня', 'today'], ['food', 'Еда', 'food'], ['weight', 'Вес', 'weight'], ['set', 'Настройки', 'set']]);
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Еда', 'food'], ['weight', 'Вес', 'weight'], ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people']] : [])]);
+  if (S.tab === 'coach') {
+    if (!S.coach) { app.innerHTML = '<div class="empty">Загружаю…</div>'; try { S.coach = await Api.call('coach'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } }
+    if (S.viewing) return showClient(app, demo);
+    app.innerHTML = demo + coachView(S.coach); bindCoach(app);
+    return;
+  }
   const t = d.today;
   if (S.tab === 'today') app.innerHTML = demo + `<h1>Сегодня</h1>${todayView(t)}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`;
   if (S.tab === 'food') {

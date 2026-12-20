@@ -175,7 +175,7 @@ const ICON = {
   set: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
-const S = { data: null, tab: 'today', viewing: null };
+const S = { data: null, tab: 'today', viewing: null, os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
 
 function tabs(list) {
   const t = $('#tabs'); t.hidden = false;
@@ -343,8 +343,15 @@ function settingsView(d) {
       <label class="sw"><input type="checkbox" id="rem" ${s.remindOff ? '' : 'checked'}><span></span></label></div>
       ${s.remindOff ? '' : `<div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>`}</div>
     <h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
-      <div class="small muted">Бот прибавит калории за шаги сверх обычного.</div></div></div>
-      <div style="height:10px"></div><button class="btn sec" id="steps">${s.stepsLinked ? 'Показать инструкцию' : 'Подключить шаги'}</button><div id="stepsbox"></div></div>`;
+      <div class="small muted">${s.stepsLinked && s.stepsAt ? `Последний раз в ${esc(s.stepsAt)}${s.stepsToday != null ? ', ' + N(s.stepsToday) + ' шагов' : ''}` : 'Шаги приходят в бот сами, бот прибавляет калории за шаги сверх обычного.'}</div></div></div>
+      <div class="chips" id="os"><button data-os="ios" class="${S.os !== 'android' ? 'on' : ''}">iPhone</button><button data-os="android" class="${S.os === 'android' ? 'on' : ''}">Android</button></div>
+      ${S.os === 'android' ? `<div class="small">На Android шаги автоматически передаёт только автоматизатор с доступом к Health Connect (например, Tasker с плагином) — это сложно. Проще раз в день ввести итог: нажми карточку «Шаги» на экране «Сегодня» или кнопку ниже.</div>
+        <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги вручную</button>`
+      : `<ol class="small">
+        <li>${s.shortcutUrl ? `<button class="btn" id="installSc">📲 Установить команду «Шаги для тренера»</button><div class="note">Твоя личная ссылка скопируется сама — команда запомнит её при первом запуске.</div>` : `<b>Установить команду «Шаги для тренера».</b> <span class="muted">Тренер её ещё готовит — пока можно настроить вручную (внизу).</span>`}</li>
+        <li><b>Запусти её один раз</b>: «Команды» → нажми «Шаги для тренера» → разреши доступ к «Здоровью».</li>
+        <li><b>Чтобы шаги шли сами</b>: «Команды» → «Автоматизация» → «+» → «Приложение» → Telegram → «Открыто» → «Запускать сразу» → «Далее» → выбери «Шаги для тренера».</li></ol>
+        <button class="btn sec" id="steps">Настроить вручную (без готовой команды)</button><div id="stepsbox"></div>`}</div>`;
 }
 function stepsHelp(url) {
   return `<div class="code" id="surl">${esc(url)}</div><button class="btn sec" id="copy">Скопировать ссылку</button>
@@ -427,9 +434,17 @@ async function render() {
     $('#live').onchange = async e => { await Api.call('live', { on: e.target.checked }); d.settings.live = e.target.checked; Platform.haptic(); };
     $('#rem').onchange = async e => { await Api.call('remind', e.target.checked ? {} : { off: true }); d.settings.remindOff = !e.target.checked; render(); };
     const rh = $('#remh'); if (rh) rh.onchange = async e => { await Api.call('remind', { hour: +e.target.value }); d.settings.remindHour = +e.target.value; Platform.haptic(); };
-    $('#steps').onclick = async () => {
+    document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
+    const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
+    const st = $('#steps'); if (st) st.onclick = async () => {
       const r = await Api.call('steps_link'); $('#stepsbox').innerHTML = stepsHelp(r.url);
       $('#copy').onclick = () => Platform.copy(r.url);
+    };
+    const is = $('#installSc'); if (is) is.onclick = async () => {
+      const r = await Api.call('steps_link');
+      let ok = false; try { await navigator.clipboard.writeText(r.url); ok = true; } catch {}
+      if (!ok) { $('#stepsbox') && ($('#stepsbox').innerHTML = stepsHelp(r.url)); return Platform.toast('Не получилось скопировать ссылку автоматически — скопируй её кнопкой ниже и потом установи команду.'); }
+      Platform.openLink(d.settings.shortcutUrl);
     };
   }
 }

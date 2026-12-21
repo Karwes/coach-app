@@ -710,10 +710,10 @@ function openFloors(cur) {
   let n = cur || 0; const sh = $('#sheet');
   const draw = () => {
     sh.innerHTML = `<b>Этажи пешком за сегодня — всего</b><div class="small muted">Сколько этажей поднялся по лестнице. На iPhone это «Пройдено пролётов» в «Здоровье».</div>
-      <div class="stepper"><button data-d="-1">−1</button><input id="flv" inputmode="numeric" value="${n}"><button data-d="1">+1</button></div>
+      <div class="stepper"><button data-d="-1">−1</button><input id="flin" inputmode="numeric" value="${n}"><button data-d="1">+1</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
-    $('#flv').onchange = e => { const v = Math.round(+e.target.value); if (v >= 0 && v <= 500) n = v; draw(); };
+    numIn('#flin', x => x >= 0 && x <= 500, x => { n = Math.round(x); });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await act('floors', { floors: n }); };
   };
@@ -755,7 +755,7 @@ function openWater(ml) {
     sh.innerHTML = `<b>Сколько воды выпито за сегодня — всего</b><div class="small muted">Впиши общее количество за день в миллилитрах или поправь кнопками.</div><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
       <div class="small muted" style="text-align:center">мл</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
-    $('#wv').onchange = e => { const x = Math.round(+e.target.value); if (x >= 0 && x <= 8000) v = x; draw(); };
+    numIn('#wv', x => x >= 0 && x <= 8000, x => { v = Math.round(x); });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await act('water', { set: v }); };
   };
@@ -926,7 +926,7 @@ function openSteps(cur) {
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
       ${S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
-    $('#stp').onchange = e => { const v = Math.round(+String(e.target.value).replace(/\s/g, '')); if (v >= 0 && v <= 150000) n = v; draw(); };
+    numIn('#stp', x => x >= 0 && x <= 150000, x => { n = Math.round(x); });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await setSteps(S.data.today, n); };
     const au = $('#auto'); if (au) au.onclick = () => { closeSheet(); S.tab = 'set'; render(); };
@@ -957,6 +957,11 @@ function bindToday(t) {
     if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');
     if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +el.dataset.act });
   });
+}
+// поле с числом: значение берём сразу при вводе и не перерисовываем окно, иначе первое нажатие «Сохранить» теряется
+function numIn(sel, ok, set) {
+  const el = $(sel);
+  el.oninput = () => { const t = el.value.replace(/\s/g, '').replace(',', '.'), x = +t, good = t !== '' && ok(x); $('#save').disabled = !good; if (good) set(x); };
 }
 function closeSheet() { $('#sheetbg').classList.remove('on'); }
 $('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
@@ -1008,7 +1013,7 @@ function openNum(title, hint, val, step, min, max, onSave, extra = '') {
     sh.innerHTML = `<b>${title}</b><div class="small muted">${hint}</div><div class="stepper"><button data-d="-${step}">−</button><input id="nv" inputmode="decimal" value="${v ?? ''}"><button data-d="${step}">+</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>${extra}<button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(min, Math.min(max, Math.round(((+v || 0) + +b.dataset.d) * 10) / 10)); draw(); });
-    $('#nv').onchange = e => { const x = +String(e.target.value).replace(',', '.'); if (x >= min && x <= max) v = x; draw(); };
+    numIn('#nv', x => x >= min && x <= max, x => { v = x; });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = () => { closeSheet(); onSave(v); };
     const rs = $('#reset'); if (rs) rs.onclick = () => { closeSheet(); onSave(null); };
@@ -1130,7 +1135,7 @@ function drawChat() {
   el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { CH.draft = b.dataset.ex; drawChat(); $('#cin').focus(); });
   el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { if (CH.busy) return; Platform.haptic(); const t = b.dataset.say; chatSend({ text: t }, { role: 'me', text: t }); });
   $('#phAdd').onclick = () => openText('Своя фраза', 'Что ты ешь или делаешь часто — одной строкой, как написал бы боту. Например: «кофе с молоком 300 мл» или «творог 5% 200 г».', async t => {
-    try { const r = await Api.call('phr_add', { text: t }); S.data.phrases = r.phrases; CH.edit = false; snack('💬 Фраза добавлена — теперь одним нажатием'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } drawChat(); });
+    try { const r = await Api.call('phr_add', { text: t }); S.data.phrases = r.phrases; CH.edit = false; snack('💬 Фраза добавлена — теперь одним нажатием'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } drawChat(); }, { max: 120 });
   const pe = $('#phEd'); if (pe) pe.onclick = () => { CH.edit = !CH.edit; drawChat(); };
   el.querySelectorAll('[data-pdel]').forEach(b => b.onclick = async () => { try { const r = await Api.call('phr_del', { i: +b.dataset.pdel }); S.data.phrases = r.phrases; if (!r.phrases.length) CH.edit = false; } catch (e) { Platform.toast('Не получилось: ' + e.message); } drawChat(); });
   el.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { CH.draft = b.dataset.tpl; drawChat(); const ta = $('#cin'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
@@ -1270,18 +1275,18 @@ function drawCatList() {
   box.querySelectorAll('[data-ci]').forEach(r => r.onclick = () => openAdd(L[+r.dataset.ci]));
 }
 function openAdd(x) {
-  let g = x.grams || 100;
+  let g = x.grams || 100; const x0 = x;
   const sh = $('#sheet');
   const draw = () => {
     const k = g / 100;
-    sh.innerHTML = `<div class="row"><b class="sp">${esc(x.name)}</b><span class="small muted">${N(x.kcal * k)} ккал</span></div>
-      <div class="small muted">Б ${F1(x.p * k)} · Ж ${F1(x.f * k)} · У ${F1(x.c * k)}</div>
+    sh.innerHTML = `<div class="row"><b class="sp">${esc(x.name)}</b><span class="small muted" id="adK">${N(x.kcal * k)} ккал</span></div>
+      <div class="small muted" id="adM">Б ${F1(x.p * k)} · Ж ${F1(x.f * k)} · У ${F1(x.c * k)}</div>
       ${x.piece ? `<div class="chips">${[1, 2, 3].map(n => `<button data-pc="${n}">${n} шт · ${N(x.piece * n)} г</button>`).join('')}</div>` : ''}
       <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
       <button class="btn" id="save">Записать ${N(g)} г</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
     sh.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { g = Math.round(x.piece * +b.dataset.pc); draw(); });
-    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 3000) g = v; draw(); };
+    numIn('#gin', x => x >= 1 && x <= 3000, x => { g = Math.round(x); const q = g / 100; $('#save').textContent = `Записать ${N(g)} г`; $('#adK').textContent = `${N(x0.kcal * q)} ккал`; $('#adM').textContent = `Б ${F1(x0.p * q)} · Ж ${F1(x0.f * q)} · У ${F1(x0.c * q)}`; });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => {
       closeSheet();
@@ -1466,7 +1471,7 @@ function openFood(r) {
   const draw = () => {
     const k = g / r.grams;
     sh.innerHTML = `<div class="shead">${mealIco(mealOf(r))}<div class="sp"><b>${esc(r.name)}</b><div class="small muted">${mealOf(r)}${r.at ? ' · ' + hm(r.at) : ''}</div></div><div class="mk">${N(r.kcal * k)}<span> ккал</span></div></div>
-      ${macroStrip(r.p * k, r.f * k, r.c * k)}
+      <div id="fdM">${macroStrip(r.p * k, r.f * k, r.c * k)}</div>
       <div class="gline"><span class="small muted">Порция</span><b class="gval">${N(g)} г</b></div>
       <input type="range" class="grange" id="grng" min="5" max="${mx}" step="5" value="${Math.min(g, mx)}">
       <div class="stepper"><button data-d="-50">−50</button><button data-d="-10">−10</button><input id="gin" inputmode="numeric" value="${g}"><button data-d="10">+10</button><button data-d="50">+50</button></div>
@@ -1478,7 +1483,7 @@ function openFood(r) {
     $('#grng').oninput = e => { g = +e.target.value; $('.gval').textContent = N(g) + ' г'; };
     $('#grng').onchange = () => { Platform.haptic(); draw(); };
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
-    $('#gin').onchange = e => { const v = Math.round(+e.target.value.replace(',', '.')); if (v > 0 && v <= 5000) g = v; draw(); };
+    numIn('#gin', x => x >= 1 && x <= 5000, x => { g = Math.round(x); const q = g / r.grams, b = $('#save'); b.disabled = g === r.grams; b.textContent = b.disabled ? 'Порция без изменений' : `Сохранить ${N(g)} г`; $('.gval').textContent = N(g) + ' г'; $('#grng').value = Math.min(g, mx); $('.shead .mk').innerHTML = `${N(r.kcal * q)}<span> ккал</span>`; $('#fdM').innerHTML = macroStrip(r.p * q, r.f * q, r.c * q); });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); snack('✏️ Порция изменена'); };
     $('#again').onclick = async () => { closeSheet(); await act('again', { id: r.id }); snack(`↻ Ещё раз: ${r.name}`); };
@@ -1713,7 +1718,7 @@ function openWeight(last) {
       <div class="stepper"><button data-d="-1">−1</button><button data-d="-0.1">−0,1</button><input id="kg" inputmode="decimal" value="${F1(kg)}"><button data-d="0.1">+0,1</button><button data-d="1">+1</button></div>
       <button class="btn" id="save">Сохранить ${F1(kg)} кг</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { kg = Math.round((kg + +b.dataset.d) * 10) / 10; Platform.haptic(); draw(); });
-    $('#kg').onchange = e => { const v = +String(e.target.value).replace(',', '.'); if (v >= 30 && v <= 300) kg = Math.round(v * 10) / 10; draw(); };
+    numIn('#kg', x => x >= 30 && x <= 300, x => { kg = Math.round(x * 10) / 10; $('#save').textContent = `Сохранить ${F1(kg)} кг`; });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => { closeSheet(); await act('weight', { kg }); };
   };
@@ -1994,7 +1999,7 @@ async function showClient(app, demo) {
     app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openCoachFood(w.rows.find(r => r.id === +el.dataset.id), sel));
     app.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => openText(b.dataset.cm ? `Комментарий: ${esc(b.dataset.cm.toLowerCase())}` : 'Комментарий к дню', 'Человек увидит его в приложении. Отдельного сообщения в Telegram не будет.', t => cCall('c_comment', { day: sel, meal: b.dataset.cm, text: t }, '💬 Комментарий добавлен'), { max: 500 }));
     app.querySelectorAll('[data-fdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить комментарий?')) cCall('c_feed_del', { fid: b.dataset.fdel, day: sel }); });
-    $('#cSteps').onclick = () => openNum('Шаги за день', 'Итог за весь день. Если телефон прислал больше, останется число телефона.', w.steps || 0, 500, 0, 150000, async n => { if (n != null && await cCall('c_steps', { day: sel, steps: n }) && S.cday.view.steps !== n) Platform.toast(`Осталось ${N(S.cday.view.steps)}: в этот день есть другие записи шагов.`); });
+    $('#cSteps').onclick = () => openNum('Шаги за день', 'Итог за весь день. Если телефон прислал больше, останется число телефона.', w.steps || 0, 500, 0, 150000, async n => { if (n != null && await cCall('c_steps', { day: sel, steps: n }) && S.viewing && S.viewingId === id && S.cday?.day === sel && S.cday.view && S.cday.view.steps !== n) Platform.toast(`Осталось ${N(S.cday.view.steps)}: в этот день есть другие записи шагов.`); });
     const cp = $('#clap'); if (cp) cp.onclick = async () => { if (cl && cl.clapped) return; try { await Api.call('clap', { id }); if (cl) cl.clapped = true; Platform.haptic('medium'); } catch (e) { cErr(e); } render(); };
     return;
   }

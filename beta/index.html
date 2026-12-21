@@ -287,8 +287,12 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .kpi .kh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--hint)}
 .kpi b{font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.05}.kpi b small{font-size:13px;color:var(--hint);font-weight:700}
 .kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--hint)}.kpi em.up{color:var(--good)}.kpi em.dn{color:var(--warn)}
-.wrings{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.wrings div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--hint)}
-.wrings div.on span{color:var(--acc);font-weight:800}.wrings .arc{animation:dash 1s ease-out}
+.wrings{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.wrings button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--hint);background:none;border:0;padding:6px 0;border-radius:12px;min-width:0;font-family:inherit}
+.wrings button.sel{background:var(--bg2)}.wrings button.sel circle:not(.arc){stroke:#2B2F3A}#rings.still .arc{animation:none}
+.rleg{margin:10px 0 12px;display:flex;flex-direction:column;gap:7px}.rl{display:flex;align-items:center;gap:8px;font-size:14px}.rl i{width:10px;height:10px;border-radius:50%;flex:none}.rl span{margin-left:auto;color:var(--hint);text-align:right}
+.ropts{display:flex;flex-direction:column;gap:6px;margin:12px 0}.ropts button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg2);border:0;border-radius:14px;padding:9px 12px;color:inherit;font-family:inherit;box-shadow:inset 0 0 0 1px transparent}.ropts button.on{box-shadow:inset 0 0 0 1px var(--acc)}
+.ropts em{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;color:#0C0D11;box-shadow:inset 0 0 0 2px #3A3F4C}.ropts button.on em{box-shadow:none}.ropts b{display:block;font-size:15px}.ropts small{color:var(--hint);font-size:12px}
+.wrings button.on span{color:var(--acc);font-weight:800}.wrings .arc{animation:dash 1s ease-out}
 .pcard .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
 .pbig{font-family:var(--fh);font-weight:800;font-size:26px;line-height:1.1}.pbig small{font-size:13px;color:var(--hint);font-weight:700}
 .drops{display:flex;gap:5px;margin:4px 0 10px}.drops i{flex:1;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--bg2)}
@@ -542,8 +546,9 @@ const Demo = (() => {
       if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
       if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
       if (op === 'floors') { Demo.floors = a.floors; return { today: view() }; }
-      if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, measures,
-        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), t: i % 3 === 0 ? 1 : 0 }; }) }; }
+      if (op === 'rings') { Demo.rings = a.rings; return { rings: a.rings }; }
+      if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, rings: Demo.rings || null, hide: cx.hide || [], measures,
+        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), t: i % 3 === 0 ? 1 : 0 }; }) }; }
       if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
       if (op === 'profile_req' || op === 'to_coach' || op === 'export' || op === 'delete_req') return { ok: true };
       if (op === 'train_mark') { const ids = a.all ? clients.filter(c => c.status === 'active').map(c => c.id) : [a.id]; clients.forEach(c => { if (ids.includes(c.id)) c.trained = a.on !== false; }); return coach(); }
@@ -1056,7 +1061,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
-    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 27${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 28${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
@@ -1631,13 +1636,58 @@ function areaChart(pts, trend, col) {
     <path class="ln" pathLength="1" d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px ${col})"/>
     <text x="${P}" y="${H - 3}">${dShort(pts[0].d)}</text><text x="${W - 30}" y="${H - 3}">${dShort(pts.at(-1).d)}</text></svg>`;
 }
-// неделя: на каждый день три кольца — еда записана, белок, шаги
-function weekRings(P) {
-  const wk = [], today = P.day;
+// неделя: на каждый день три круга. Какие — выбирает сам человек (ключи те же, что RING_KEYS в api.js)
+// v — доля 0…1; больше цели круг просто полный, без красного и без наград за недоедание. s — текст для выбранного дня.
+const part = (a, b) => b > 0 ? Math.min(1, Math.max(0, (a || 0) / b)) : 0;
+const RINGS = {
+  food: { n: 'Питание', d: 'калории и белок вместе', col: 'eat', v: (x, P) => P.norm || P.protein ? avgOf([P.norm ? part(x.k, x.n || P.norm) : null, P.protein ? part(x.p, P.protein) : null].filter(v => v != null)) : x.i > 0 ? 1 : 0, s: (x, P) => x.i > 0 ? `${N(x.k || 0)} ккал, белок ${N(x.p || 0)} г` : 'нет записей' },
+  move: { n: 'Движение', d: 'шаги, а тренировка — как половина цели', col: 'acc', v: (x, P) => Math.min(1, part(x.s, P.stepGoal) + (x.t ? 0.5 : 0)), s: x => [x.s != null ? `${N(x.s)} ${plural(x.s, 'шаг', 'шага', 'шагов')}` : '', x.t ? 'тренировка' : ''].filter(Boolean).join(' + ') || 'нет записей' },
+  habit: { n: 'Режим', d: 'записал еду, внёс шаги, пил воду', col: 'water', v: (x, P) => avgOf([x.i > 0 ? 1 : 0, x.s != null ? 1 : 0, ...(ringHid(P, 'water') ? [] : [part(x.wa, P.waterGoal)])]), s: (x, P) => [`еда ${x.i > 0 ? '✓' : '—'}`, `шаги ${x.s != null ? '✓' : '—'}`, ...(ringHid(P, 'water') ? [] : [`вода ${part(x.wa, P.waterGoal) >= 0.9 ? '✓' : x.wa ? F1(x.wa / 1000) + ' л' : '—'}`])].join(', ') },
+  kcal: { n: 'Калории', d: 'сколько съедено от нормы дня, с учётом движения', col: 'eat', v: (x, P) => P.norm ? part(x.k, x.n || P.norm) : x.i > 0 ? 1 : 0, s: (x, P) => x.i > 0 ? `${N(x.k || 0)}${P.norm ? ' из ' + N(x.n || P.norm) : ''} ккал` : 'нет записей' },
+  prot: { n: 'Белок', d: 'сколько съедено от нормы', col: 'prot', v: (x, P) => part(x.p, P.protein), s: (x, P) => `${N(x.p || 0)}${P.protein ? ' из ' + N(P.protein) : ''} г` },
+  steps: { n: 'Шаги', d: 'от твоей цели', col: 'steps', v: (x, P) => part(x.s, P.stepGoal), s: (x, P) => x.s != null ? `${N(x.s)} из ${N(P.stepGoal)}` : 'не внесены' },
+  water: { n: 'Вода', d: 'от твоей цели', col: 'water', hide: 'water', v: (x, P) => part(x.wa, P.waterGoal), s: (x, P) => `${F1((x.wa || 0) / 1000)} из ${F1(P.waterGoal / 1000)} л` },
+  train: { n: 'Тренировка', d: 'была в этот день или нет', col: 'burn', v: x => x.t ? 1 : 0, s: x => x.t ? 'была' : 'не было' },
+  floors: { n: 'Этажи', d: 'полный круг — 10 этажей', col: 'floors', hide: 'floors', v: x => part(x.fl, 10), s: x => x.fl ? `${x.fl} ${plural(x.fl, 'этаж', 'этажа', 'этажей')}` : 'нет записей' },
+  log: { n: 'Еда записана', d: 'есть хоть одна запись', col: 'eat', v: x => x.i > 0 ? 1 : 0, s: x => x.i > 0 ? 'да' : 'нет' }
+};
+const RING_BASE = ['food', 'move', 'habit'], RING_COLS = ['eat', 'acc', 'water', 'burn', 'steps', 'floors'];
+const ringHid = (P, k) => !!(P.hide || []).includes(k);
+const ringOk = (P, k) => !!RINGS[k] && !(RINGS[k].hide && ringHid(P, RINGS[k].hide));
+// три разных круга: выбор человека, а если тренер скрыл один из блоков — на его место встаёт базовый
+function ringPick(P) { const out = [...new Set(P.rings || [])].filter(k => ringOk(P, k)).slice(0, 3); for (const k of RING_BASE) if (out.length < 3 && !out.includes(k)) out.push(k); return out; }
+function ringCols(ks) { const used = []; return ks.map(k => { const c = used.includes(RINGS[k].col) ? RING_COLS.find(x => !used.includes(x) && !ks.some(q => RINGS[q].col === x)) || RING_COLS.find(x => !used.includes(x)) : RINGS[k].col; used.push(c); return `var(--${c})`; }); }
+function weekRings(P, ro) {
+  const wk = [], today = P.day, ks = ringPick(P), cols = ringCols(ks);
   for (let i = 6; i >= 0; i--) { const dd = new Date(today + 'T12:00:00Z'); dd.setUTCDate(dd.getUTCDate() - i); const k = dd.toISOString().slice(0, 10); wk.push({ k, dow: dd.getUTCDay(), x: P.days.find(x => x.d === k) || {} }); }
-  const ring = (r, pct, col) => { const C = 2 * Math.PI * r; return `<circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="4"/>${pct > 0.02 ? `<circle class="arc" cx="22" cy="22" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * Math.min(1, pct)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 22 22)"/>` : ''}`; };
-  return `<div class="wrings">${wk.map(({ k, dow, x }) => `<div class="${k === today ? 'on' : ''}"><svg viewBox="0 0 44 44" width="40" height="40">${ring(19, x.i > 0 ? 1 : 0, 'var(--eat)')}${ring(13.5, P.protein ? (x.p || 0) / P.protein : 0, 'var(--p)')}${ring(8, P.stepGoal && x.s != null ? x.s / P.stepGoal : 0, 'var(--steps)')}</svg><span>${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][dow]}</span></div>`).join('')}</div>
-    <div class="mleg" style="justify-content:center;margin-top:8px"><span><i style="background:var(--eat)"></i>еда записана</span><span><i style="background:var(--p)"></i>белок</span><span><i style="background:var(--steps)"></i>шаги</span></div>`;
+  const sel = wk.find(w => S.ringDay && S.ringDay.at === today && w.k === S.ringDay.d) || wk[6];
+  const ring = (r, pct, col) => { const C = 2 * Math.PI * r; return `<circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="4"/>${pct > 0.02 ? `<circle class="arc" cx="22" cy="22" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 22 22)"/>` : ''}`; };
+  return `<div class="wrings">${wk.map(({ k, dow, x }) => `<button data-rd="${k}" class="${k === today ? 'on' : ''}${k === sel.k ? ' sel' : ''}" aria-label="${dRu(k)}" aria-pressed="${k === sel.k}"><svg viewBox="0 0 44 44" width="40" height="40">${ks.map((q, i) => ring([19, 13.5, 8][i], RINGS[q].v(x, P), cols[i])).join('')}</svg><span>${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][dow]}</span></button>`).join('')}</div>
+    <div class="rleg"><div class="small muted">${sel.k === today ? 'Сегодня' : dRu(sel.k)}</div>${ks.map((q, i) => `<div class="rl"><i style="background:${cols[i]}"></i><b>${RINGS[q].n}</b><span>${RINGS[q].s(sel.x, P)}</span></div>`).join('')}</div>
+    ${ro ? '' : '<button class="btn sec" id="ringSet">Выбрать свои круги</button>'}`;
+}
+// нажатие на день перерисовывает только карточку кругов
+function bindRings(P, ro) {
+  const box = $('#rings'); if (!box) return;
+  box.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => { S.ringDay = { d: b.dataset.rd, at: P.day }; Platform.haptic(); box.innerHTML = weekRings(P, ro); box.classList.add('still'); bindRings(P, ro); const f = box.querySelector(`[data-rd="${b.dataset.rd}"]`); if (f) f.focus({ preventScroll: true }); });
+  const s = $('#ringSet'); if (s) s.onclick = () => openRings(P);
+}
+function openRings(P) {
+  const sh = $('#sheet'); let cur = ringPick(P);
+  const draw = () => {
+    const cols = ringCols(cur);
+    sh.innerHTML = `<b>Какие круги показывать</b><div class="small muted">Выбери три. Первый — внешний, третий — внутренний.</div>
+      <div class="ropts">${Object.keys(RINGS).filter(k => ringOk(P, k)).map(k => { const i = cur.indexOf(k); return `<button data-rk="${k}" class="${i >= 0 ? 'on' : ''}" aria-pressed="${i >= 0}"><em style="${i >= 0 ? `background:${cols[i]}` : ''}">${i >= 0 ? i + 1 : ''}</em><span><b>${RINGS[k].n}</b><small>${RINGS[k].d}</small></span></button>`; }).join('')}</div>
+      <button class="btn" id="save" ${cur.length === 3 ? '' : 'disabled'}>${cur.length === 3 ? 'Сохранить' : `Выбери ещё ${3 - cur.length}`}</button><div style="height:8px"></div><button class="btn sec" id="ringBase">Вернуть базовые</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    sh.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { const k = b.dataset.rk; if (cur.includes(k)) cur = cur.filter(x => x !== k); else if (cur.length < 3) cur = [...cur, k]; else return Platform.toast('Уже выбрано три. Сначала сними лишний.'); Platform.haptic(); const y = sh.scrollTop; draw(); sh.scrollTop = y; });
+    $('#cancel').onclick = closeSheet; $('#ringBase').onclick = () => save(null); $('#save').onclick = () => save(cur);
+  };
+  const save = async v => {
+    closeSheet();
+    try { const r = await Api.call('rings', { rings: v }); P.rings = r.rings; S.rings = { v: r.rings }; if (S.prog) S.prog.d.rings = r.rings; Platform.haptic('medium'); } catch (e) { return Platform.toast('Не получилось сохранить: ' + e.message); }
+    const box = $('#rings'); if (box && S.tab === 'weight') { box.innerHTML = weekRings(P); bindRings(P); }
+  };
+  draw(); $('#sheetbg').classList.add('on');
 }
 function kpi(ico, col, val, unit, lbl, delta, good) {
   return `<div class="kpi" style="--c0:var(--${col})"><div class="kh">${ico}<span>${lbl}</span></div><b>${val}<small>${unit}</small></b>${delta ? `<em class="${good == null ? '' : good ? 'up' : 'dn'}">${delta}</em>` : '<em>&nbsp;</em>'}</div>`;
@@ -1681,7 +1731,7 @@ function progressView(P, per, ro) {
       ${kpi(ico('water', 'water', 1), 'water', waAvg != null ? F1(waAvg / 1000) : '—', ' л', 'воды в день', waHit ? `цель ${waHit} ${plural(waHit, 'день', 'дня', 'дней')}` : '', null)}
     </div>
     <div class="note" style="margin:-2px 4px 12px">Сравнение — с таким же периодом перед этим.</div>
-    <h2>Последние 7 дней</h2><div class="card">${weekRings(P)}</div>
+    <h2>Последние 7 дней</h2><div class="card" id="rings">${weekRings(P, ro)}</div>
     <h2>Вес</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${wDelta != null ? `${sgn(wDelta)}${F1(Math.abs(wDelta))}<small> кг</small>` : '—'}</div><div class="small muted">за ${perLbl(per) === 'с начала' ? 'всё время' : perLbl(per)}</div></div>
       ${perWeek != null && Math.abs(perWeek) >= 0.05 && n >= 10 ? `<span class="dpill st-${wGood == null ? 'neu' : wGood ? 'ok' : 'warn'}">${sgn(perWeek)}${F1(Math.abs(perWeek))} кг/нед</span>` : ''}</div>
       ${areaChart(wp, tr, 'var(--acc)')}<div class="small muted">Точки — взвешивания, линия — тренд без скачков воды. Смотри на линию.</div>
@@ -1708,9 +1758,10 @@ async function progressTab(app, demo, d) {
     try { S.prog = { per, d: await Api.call('progress', { days: req }) }; } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; }
     if (S.tab !== 'weight') return;
   }
+  if (S.rings) S.prog.d.rings = S.rings.v;   // выбор, сохранённый, пока грузились данные
   const last = d.weights.at(-1);
   app.innerHTML = demo + `<div class="thead"><div><h1>Прогресс</h1><div class="d">${perLbl(per) === 'с начала' ? 'Всё время' : 'За ' + perLbl(per)}</div></div></div>${progressView(S.prog.d, per)}<h2>Последние замеры</h2>${measureView(d.measures)}`;
-  bindPer(render); if (!hid('period')) bindPeriod(per);
+  bindPer(render); bindRings(S.prog.d); if (!hid('period')) bindPeriod(per);
   { const ch = document.querySelector('.pper .on'), bx = ch?.parentElement; if (ch) bx.scrollLeft = ch.offsetLeft - bx.offsetLeft - 60; }
   $('#addW').onclick = () => openWeight(last && last.kg);
   const am = $('#addMeas'); if (am) am.onclick = () => openMeasure((d.measures || []).reduce((a, m) => ({ ...a, ...m }), {}));
@@ -2089,7 +2140,7 @@ async function showClient(app, demo) {
   if (tab === 'prog') {
     const per = S.per || 7, key = id + ':' + per;
     if (S.cprog?.key !== key) { wait(); try { S.cprog = { key, d: await Api.call('c_progress', { id, days: per === 'all' ? 'all' : Math.min(1000, Math.max(14, per * 2)) }) }; } catch (e) { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить.</div>'; bindHead(); } return; } if (!still() || S.cprog.key !== key) return; }
-    app.innerHTML = head + progressView(S.cprog.d, per, true); bindHead(); bindPer(render); bindPeriod(per); return;
+    app.innerHTML = head + progressView(S.cprog.d, per, true); bindHead(); bindPer(render); bindRings(S.cprog.d, true); bindPeriod(per); return;
   }
   const nn = v.normNow || {}, tile = (k, ic, t, s) => `<button class="mtile" data-man="${k}"><i>${ic}</i><b>${t}</b><span>${s}</span></button>`, set = v.settings || {}, notOn = Object.keys(set.notifKinds || {}).filter(k => !(v.nopt || {})[k]).length;
   const plan = (v.feed || []).filter(x => x.t === 'task' && x.day >= v.today.day), hist = (v.feed || []).filter(x => !(x.t === 'task' && x.day >= v.today.day)).slice(-8).reverse();
@@ -2171,7 +2222,7 @@ function attCard(act) {
 function bindCoach(app) {
   bindBeta();
   app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); const id = +el.dataset.cid, my = S.openSeq = (S.openSeq || 0) + 1; el.style.opacity = .5;
-    try { const v = await Api.call('client', { id }); if (my !== S.openSeq) return; S.viewingId = id; S.viewing = v; S.ctab = 'day'; S.cday = S.chist = S.cprog = null; S.per = 7; render(); window.scrollTo(0, 0); }
+    try { const v = await Api.call('client', { id }); if (my !== S.openSeq) return; S.viewingId = id; S.viewing = v; S.ctab = 'day'; S.cday = S.chist = S.cprog = S.ringDay = null; S.per = 7; render(); window.scrollTo(0, 0); }
     catch (e) { if (my === S.openSeq) cErr(e); } finally { el.style.opacity = ''; } });   // ответ на старое нажатие не открываем
   const setC = r => { if (S.data.role === 'coach') S.data = r; else S.coach = r; Platform.haptic('medium'); render(); };
   app.querySelectorAll('[data-tr]').forEach(b => b.onclick = async e => { e.stopPropagation(); const c = coachData().clients.find(x => x.id === +b.dataset.tr); try { setC(await Api.call('train_mark', { id: +b.dataset.tr, on: !(c && c.trained) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
@@ -2223,7 +2274,7 @@ async function render() {
     $('#live').onchange = async e => { await Api.call('live', { on: e.target.checked }); d.settings.live = e.target.checked; Platform.haptic(); };
     $('#rem').onchange = async e => { await Api.call('remind', e.target.checked ? {} : { off: true }); d.settings.remindOff = !e.target.checked; render(); };
     const rh = $('#remh'); if (rh) rh.onchange = async e => { await Api.call('remind', { hour: +e.target.value }); d.settings.remindHour = +e.target.value; Platform.haptic(); };
-    const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; Platform.haptic(); render(); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; S.prog = null; Platform.haptic(); render(); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
     const eh = $('#eveh'); if (eh) eh.onchange = e => prefs({ eveHour: +e.target.value });
     document.querySelectorAll('[data-nk]').forEach(b => b.onchange = () => { const off = {}; document.querySelectorAll('[data-nk]').forEach(x => { off[x.dataset.nk] = !x.checked; }); prefs({ nopt: off }); });
     $('#wgoal').onclick = () => openNum('Своя цель по воде, л в день', 'От 1 до 4 л. Больше 4 л в день не нужно.', (d.settings.waterGoal || 2000) / 1000, 0.25, 1, 4, v => prefs({ wgoal: v == null ? null : Math.round(v * 1000) }), d.settings.waterOwn ? '<button class="btn sec" id="reset">Вернуть по весу</button><div style="height:8px"></div>' : '');

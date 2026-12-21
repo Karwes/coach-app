@@ -1056,7 +1056,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
-    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия ${BETA ? 27 : 26}${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 27${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;

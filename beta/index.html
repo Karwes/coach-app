@@ -268,6 +268,8 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 #snack.on{opacity:1;transform:translate(-50%,0)}
 #sheetbg.on~#snack{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 .fab[hidden]{display:none}
+.pbar{padding:10px 12px;background:var(--card);border-bottom:1px solid var(--sep)}#app .pbar{padding:0;background:none;border:0;margin:0 0 10px}.pb-t{font-size:13.5px;margin-bottom:8px;text-align:center}.pb-t b{color:var(--acc)}
+.pneed{display:flex;gap:6px;margin:10px 0}.pneed i{flex:1;height:8px;border-radius:4px;background:var(--bg2)}.pneed i.on{background:var(--acc)}
 .dacts{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin:0 0 12px}
 .dacts button{border:0;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px #20232C;color:var(--tx);font:inherit;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-align:center}
 .dacts button b{font-size:13.5px;line-height:1.2}.dacts button span{font-size:11px;color:var(--hint);line-height:1.2}
@@ -413,6 +415,21 @@ const Demo = (() => {
   let feed = [{ fid: 'f1', t: 'task', day: today, text: '10 000 шагов', done: false, at: Date.now() }, { fid: 'f2', t: 'comment', day: today, meal: 'Завтрак', text: 'Отличный завтрак, добавь ещё белка', at: Date.now() }];
   const cx = { note: 'Болит левое плечо, жим пока не давать', hide: [], nopt: { weigh: true, evening: true, back: true }, normNow: { kcal: 2200, p: 180, f: 70, c: 212, fixed: false, min: 1500, minor: false }, auto: { kcal: 2200, p: 180, f: 70, c: 212, tdee: 2610 },
     hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', quests: 'Задания дня', period: 'Итог в жире и весе', ach: 'Вкладка «Успехи»' } };
+  const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'weight', 'measure', 'again', 'fav_use'], pst = {};
+  const pq = d => pst[d] ??= { rows: Array.from({ length: 35 }, (_, n) => day(n)).findIndex(x => x === d) % 9 === 3 ? [] : [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: d + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: d + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 250, kcal: 283, p: 59, f: 5, c: 1, at: d + 'T16:40:00Z' }], steps: null, water: 0, floors: 0, weight: null, acts: [] };
+  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return { ...v, day: d, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts] }; };
+  const pastOp = (op, a) => {
+    const q = pq(a.day), id = Date.now() + Math.random(), at = a.day + 'T' + ({ 'Завтрак': '06', 'Обед': '11', 'Перекус': '14', 'Ужин': '17' }[a.meal] || '11') + ':00:00+00:00', f = q.rows.find(x => x.id === a.id), x = {};
+    if (op === 'food_del') q.rows = q.rows.filter(r => r !== f); if (op === 'food_edit') Object.assign(f, a.name ? { name: a.name } : {});
+    if (op === 'food_grams') q.rows = q.rows.map(r => r === f ? { ...r, grams: a.grams, kcal: Math.round(r.kcal * a.grams / r.grams) } : r);
+    if (op === 'again') q.rows.push({ ...f, id }); if (op === 'fav_use') q.rows.push({ ...favs[a.i], id, at });
+    if (op === 'add') q.rows.push({ id, name: a.name, grams: a.grams, kcal: Math.round(a.grams * 1.2), p: 10, f: 3, c: 8, at });
+    if (op === 'steps') q.steps = a.steps; if (op === 'floors') q.floors = a.floors; if (op === 'water') q.water = a.add != null ? q.water + a.add : a.set; if (op === 'weight') q.weight = a.kg;
+    if (op === 'act_add') q.acts.push({ id, kind: 'session', name: a.name, minutes: a.minutes }); if (op === 'act_del') q.acts = q.acts.filter(r => r.id !== a.id);
+    if (op === 'measure') measures.push({ ...a });
+    if (op === 'say') { const it = { id, name: a.photo ? 'омлет из 2 яиц' : (a.text || 'банан').split(/[,и]/)[0].trim().slice(0, 40), grams: 150, kcal: 150, p: 12, f: 8, c: 15, at }; q.rows.push(it); const v = pv(a.day); Object.assign(x, { reply: '', kb: [], card: { items: [it], add: { kcal: 150 }, day: { kcal: v.eat.kcal, norm: v.norm.kcal } } }); }
+    return { ...x, view: pv(a.day) };
+  };
   const histD = () => ({ from: day(34), day: today, norm: 2200, days: Array.from({ length: 35 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2150 + Math.sin(i * 1.7) * 330) })) });
   const periodD = (days, bulk) => { const n = days === 'all' ? 75 : days, L = Array.from({ length: n }, (_, i) => ({ d: day(n - i), v: i % 11 === 7 ? null : Math.round((bulk ? -285 : 285) + Math.sin(i * 1.6) * 260) })), ok = L.filter(x => x.v != null), bal = ok.reduce((s, x) => s + x.v, 0), kg = Math.abs(bal) / 7700, m = bulk ? Math.min(0.017 * ok.length, 0.06 * kg * 7.7) : 0, fat = (Math.abs(bal) - m * 2500) / 8850, wat = fat * 0.15, sum = +(fat + wat + m).toFixed(2), low = ok.length < 4;
     return { n, from: day(n), to: day(1), short: false, counted: ok.length, partial: 0, level: low ? 'low' : 'good', eaten: ok.length * 2350 - bal, burned: ok.length * 2350, bal, perDay: Math.round(bal / (ok.length || 1)), keep: false, minor: false, strength: Math.round(n / 7 * 3), strengthWeek: 3, protOk: true, goal: bulk ? 'bulk' : 'cut', tissue: low ? null : { dir: bulk ? 'up' : 'down', kg: sum, fat, water: wat, muscle: m }, scale: low || n < 5 ? null : { d: bulk ? sum + 0.4 : -sum - 0.6, t: bulk ? sum : -sum, span: n - 2, rest: bulk ? 0.4 : -0.6 }, calm: !bulk, days: L }; };
@@ -454,6 +471,7 @@ const Demo = (() => {
     async call(op, a = {}) {
       await new Promise(r => setTimeout(r, 150));
       const me = () => ({ role: 'client', isCoach: true, name: 'Тимур', approved: true, sex: 'м', today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], feed, hide: cx.hide, favs, yesterday, measures, chat, top: [{ name: 'гречка', grams: 150, n: 9 }, { name: 'куриная грудка', grams: 200, n: 8 }, { name: 'творог 5%', grams: 180, n: 6 }, { name: 'банан', grams: 120, n: 5 }], phrases });
+      if (a.day && a.day < today && PO.includes(op)) { const x = pastOp(op, a); return op === 'weight' || op === 'measure' ? { ...me(), ...x } : x; }
       if (op === 'coach') return coach();
       if (op === 'me') return Demo.role === 'coach' ? coach() : me();
       if (op === 'gam') return gam();
@@ -485,7 +503,7 @@ const Demo = (() => {
       if (op === 'fs') { chat.forEach(m => m.kb = []); chat.push({ role: 'bot', text: '✏️ Исправил: гречка → <b>гречка варёная</b>' }); return { today: view(), chat }; }
       if (op === 'chat_clear') { chat.length = 0; return { chat: [] }; }
       if (op === 'hist') return { from: day(34), day: today, norm: 2250, protein: 180, days: Array.from({ length: 34 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2250 + Math.sin(i * 1.3) * 330), items: 4 })).filter(x => x.kcal) };
-      if (op === 'day') return { view: { ...view(), day: a.day, rows: [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: a.day + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: a.day + 'T11:10:00Z' }, { id: 3, name: 'хлеб ржаной', grams: 60, kcal: 126, p: 4, f: 1, c: 25, at: a.day + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: a.day + 'T16:40:00Z' }, { id: 5, name: 'гречка варёная', grams: 200, kcal: 220, p: 8, f: 2, c: 43, at: a.day + 'T16:40:00Z' }], eat: { kcal: 1230, p: 111, f: 33, c: 121 } } };
+      if (op === 'day') return { view: pv(a.day) };
       if (op === 'cat') {
         const q = (a.q || '').toLowerCase();
         const mine = [['овсянка на воде', 250, 9, 88, 3, 1.7, 15], ['куриная грудка', 200, 7, 113, 23.6, 1.9, 0.4], ['творог 5%', 180, 6, 121, 17.2, 5, 1.8], ['гречка варёная', 200, 5, 110, 4.2, 1.1, 21.3], ['банан', 120, 4, 96, 1.5, 0.5, 21]];
@@ -573,7 +591,9 @@ const MI = {
   prot: '<path d="M5 13.5C4 9.5 7 5 12 5s8.2 3.2 7.2 7.2c-.6 2.6-2.8 3.8-4.8 3.8-1.6 0-2.2 1-3.1 2.4C10 20.4 6.2 19.6 5 16.5z"/><circle cx="14" cy="10.5" r="1.6"/>',
   act: '<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
   map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
-  low: '<path d="M12 5v14M6 13l6 6 6-6"/>'
+  low: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  weight: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10a5 5 0 0 1 8 0M12 10l1.5-2"/>',
+  tape: '<path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/>'
 };
 const ico = (k, c, sm) => `<span class="ico${sm ? ' sm' : ''}" style="--c0:var(--${c || k})"><svg viewBox="0 0 24 24">${MI[k]}</svg></span>`;
 const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, fslide: 5, flash: '', os: /android/i.test(navigator.userAgent) ? 'android' : 'ios' };
@@ -581,7 +601,7 @@ const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, fsl
 function tabs(list) {
   const t = $('#tabs'); t.hidden = false;
   t.innerHTML = list.map(([id, label, ic]) => `<button data-t="${id}" class="${S.tab === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg>${label}</button>`).join('');
-  t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.openSeq = (S.openSeq || 0) + 1; if (S.viewing) S.per = null; S.tab = b.dataset.t; S.viewing = null; Platform.haptic(); render(); };
+  t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.openSeq = (S.openSeq || 0) + 1; if (S.viewing) S.per = null; S.tab = b.dataset.t; S.viewing = null; S.selDay = null; Platform.haptic(); render(); };
 }
 
 function ring(eaten, norm) {
@@ -709,7 +729,7 @@ function openStepsEdit(t) {
 function openFloors(cur) {
   let n = cur || 0; const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Этажи пешком за сегодня — всего</b><div class="small muted">Сколько этажей поднялся по лестнице. На iPhone это «Пройдено пролётов» в «Здоровье».</div>
+    sh.innerHTML = `<b>Этажи пешком за ${forDay()} — всего</b><div class="small muted">Сколько этажей поднялся по лестнице. На iPhone это «Пройдено пролётов» в «Здоровье».</div>
       <div class="stepper"><button data-d="-1">−1</button><input id="flin" inputmode="numeric" value="${n}"><button data-d="1">+1</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
@@ -752,7 +772,7 @@ function waterBlock(t) {
 function openWater(ml) {
   let v = ml || 0; const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Сколько воды выпито за сегодня — всего</b><div class="small muted">Впиши общее количество за день в миллилитрах или поправь кнопками.</div><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
+    sh.innerHTML = `<b>Сколько воды выпито за ${forDay()} — всего</b><div class="small muted">Впиши общее количество за день в миллилитрах или поправь кнопками.</div><div class="stepper"><button data-d="-250">−250</button><input id="wv" inputmode="numeric" value="${v}"><button data-d="250">+250</button></div>
       <div class="small muted" style="text-align:center">мл</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
     numIn('#wv', x => x >= 0 && x <= 8000, x => { v = Math.round(x); });
@@ -921,10 +941,10 @@ function openSteps(cur) {
   let n = cur || 0;
   const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Шаги за сегодня — всего</b><div class="small muted">Впиши общий итог за день: посмотри его в «Здоровье» или в приложении шагомера.</div>
+    sh.innerHTML = `<b>Шаги за ${forDay()} — всего</b><div class="small muted">Впиши общий итог за день: посмотри его в «Здоровье» или в приложении шагомера.</div>
       <div class="stepper"><button data-d="-1000">−1000</button><input id="stp" inputmode="numeric" value="${n}"><button data-d="1000">+1000</button></div>
       <button class="btn" id="save">Сохранить</button><div style="height:8px"></div>
-      ${S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
+      ${!pastDay() && S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
     numIn('#stp', x => x >= 0 && x <= 150000, x => { n = Math.round(x); });
     $('#cancel').onclick = closeSheet;
@@ -934,6 +954,8 @@ function openSteps(cur) {
   draw(); $('#sheetbg').classList.add('on');
 }
 async function setSteps(t, n) {
+  const pd = pastDay();
+  if (pd) { if (!(await act('steps', { steps: n, day: pd }))) return; const v = dayV(pd); if (v && v.steps != null && v.steps !== n) Platform.toast(`Осталось ${N(v.steps)}: за этот день есть другие записи шагов.`); else snack(`👟 Шаги за ${dRu(pd)} записаны`); return; }
   const before = t.norm?.kcal;
   await act('steps', { steps: n });
   const after = S.data.today.norm?.kcal;
@@ -966,15 +988,47 @@ function numIn(sel, ok, set) {
 function closeSheet() { $('#sheetbg').classList.remove('on'); }
 $('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
 
-async function act(op, args, noRender) {
+/* ---------- Записи за прошедший день (вкладка «Дневник») ----------
+   День берём из ленты: выбран прошедший — все записи идут в него, на экране всегда видно, в какой. */
+const PMEALS = ['Завтрак', 'Обед', 'Перекус', 'Ужин'];
+const pastDay = () => S.tab === 'food' && !S.viewing && S.selDay && S.data?.today && S.selDay < S.data.today.day ? S.selDay : null;
+const dRu = d => `${+d.slice(8)} ${MNL[+d.slice(5, 7) - 1]}`;
+const forDay = () => pastDay() ? dRu(pastDay()) : 'сегодня';
+const dayV = day => day ? (S.dayCache || {})[day] : S.data.today;
+function pMeal() {   // приём пищи по умолчанию — первый незаполненный, дальше как выбрал человек
+  const d = pastDay();
+  if (S.pm?.d !== d) { const has = groupMeals(dayV(d)?.rows || []).map(g => g.name); S.pm = { d, m: ['Завтрак', 'Обед', 'Ужин'].find(x => !has.includes(x)) || 'Перекус' }; }
+  return S.pm.m;
+}
+const pastBar = (head = true) => { if (!pastDay()) return ''; const m = pMeal(); return `<div class="pbar">${head ? `<div class="pb-t">📅 Записываешь за <b>${dRu(pastDay())}</b></div>` : ''}<div class="pchips">${PMEALS.map(x => `<button data-pm="${x}" class="${x === m ? 'on' : ''}">${x}</button>`).join('')}</div></div>`; };
+const bindPM = el => el.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { pMeal(); S.pm.m = b.dataset.pm; Platform.haptic(); document.querySelectorAll('[data-pm]').forEach(x => x.classList.toggle('on', x.dataset.pm === S.pm.m)); });
+function putDay(r) {   // свежий день с сервера — в нужное место
+  if (r.today) S.data.today = r.today;
+  const v = r.view; if (!v) return;
+  (S.dayCache ||= {})[v.day] = v;
+  const put = L => { if (!L) return L; const o = L.filter(x => x.day !== v.day); if (v.rows.length) o.push({ ...(L.find(x => x.day === v.day) || {}), day: v.day, kcal: v.eat.kcal, p: v.eat.p, items: v.rows.length }); return o.sort((a, b) => a.day < b.day ? -1 : 1); };
+  if (S.hist) S.hist.days = put(S.hist.days);
+  const ago = Math.round((Date.parse(S.data.today.day) - Date.parse(v.day)) / 864e5);
+  if (ago <= 13) S.data.history = put(S.data.history);
+  if (ago === 1) S.data.yesterday = v.rows;
+}
+// day в args: дата — за этот день, null — за сегодня, не указан — за день, открытый в «Дневнике»
+async function dayCall(op, args = {}) {
+  const day = 'day' in args ? args.day : pastDay(), a = { ...args };
+  if (day) { a.day = day; if (['say', 'add', 'fav_use'].includes(op) && !a.meal && day === pastDay()) a.meal = pMeal(); } else delete a.day;
+  const r = await Api.call(op, a); putDay(r); S.gam = null; S.prog = null; S.period = null; return r;
+}
+async function act(op, args, noRender) {   // вернёт true, если сохранилось
+  let ok = false;
   try {
-    const r = await Api.call(op, args);
-    if (r.role === 'client') S.data = { ...S.data, ...r, isCoach: S.data.isCoach };
-    else { if (r.today) S.data.today = r.today; if (r.favs) S.data.favs = r.favs; }
-    S.gam = null; S.prog = null; S.period = null; Platform.haptic('medium');
+    const { view, ...r } = await dayCall(op, args);
+    if (r.role === 'client') { S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; if (view) putDay({ view }); }
+    else if (r.favs) S.data.favs = r.favs;
+    Platform.haptic('medium'); ok = true;
   } catch (e) { Platform.toast('Не получилось: ' + e.message); }
   if (!noRender) render();
   if ($('#chat').classList.contains('on')) drawChat();
+  return ok;
 }
 
 function settingsView(d) {
@@ -1092,38 +1146,39 @@ const CH_TPL = [['⚖️ Вес', 'вес '], ['🚶 Шаги', 'прошёл ш
 const dayLbl = d => { const t = kyivDay(Date.now()), y = kyivDay(Date.now() - 864e5); return d === t ? 'Сегодня' : d === y ? 'Вчера' : new Date(d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); };
 const TONE_COL = { neutral: 'var(--acc)', good: 'var(--acc)', warn: '#FFD24A', over: '#FF9F43', low: '#5EC8FF' };
 function cardView(m) {
-  const c = m.card, rows = S.data.today?.rows || [], isToday = m.at ? kyivDay(m.at) === kyivDay(Date.now()) : true;
+  const c = m.card, V = dayV(m.day), rows = V?.rows || [], isToday = m.day ? !!V : m.at ? kyivDay(m.at) === kyivDay(Date.now()) : true;
   const its = c.items.map(it => { const r = rows.find(x => x.id === it.id); return { ...it, ...(r ? { grams: r.grams, kcal: r.kcal, name: r.name } : {}), live: !!r, gone: isToday && !r }; });
   const sum = its.filter(x => !x.gone).reduce((a, x) => a + (+x.kcal || 0), 0);
   let d = c.day, st = c.state;
   const T = S.data.today;
-  if (isToday && T && T.norm) { const b = balState(T.eat.kcal, T.norm.kcal, T.burn, { hour: kyivHour(Date.now()), goal: S.data.settings?.profile?.goal });   // день сейчас, а не на момент записи
+  if (m.day) { if (V?.norm) d = { kcal: V.eat.kcal, norm: V.norm.kcal }; st = { big: 'За ' + dRu(m.day), small: null, tone: 'neutral' }; }
+  else if (isToday && T && T.norm) { const b = balState(T.eat.kcal, T.norm.kcal, T.burn, { hour: kyivHour(Date.now()), goal: S.data.settings?.profile?.goal });   // день сейчас, а не на момент записи
     d = { kcal: T.eat.kcal, norm: T.norm.kcal }; st = { big: b.t, small: b.s || null, tone: { 'st-ok': 'good', 'st-warn': 'warn', 'st-low': 'low', 'st-over': 'over' }[b.cls] || 'neutral' }; }
   const bar = d && d.norm ? `<div class="fc-bar"><i style="width:${Math.min(100, d.kcal / d.norm * 100).toFixed(1)}%;background:${TONE_COL[st?.tone] || 'var(--acc)'}"></i></div>
       <div class="fc-st"><span><b>${esc(st?.big || '')}</b>${st?.small ? ` <span class="muted">· ${esc(st.small)}</span>` : ''}</span><span class="muted">${N(d.kcal)} / ${N(d.norm)}</span></div>` : '';
   const anyLive = its.some(x => x.live);
   return `<div class="bub bot fcard"><div class="fc-h"><span>✅</span><span class="sp">Записал</span><b>+${N(sum)} ккал</b></div>
-    ${its.map(x => `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерно' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? '<span class="ch">›</span>' : ''}</button>`).join('')}
+    ${its.map(x => `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}" data-d="${m.day || ''}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерно' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? '<span class="ch">›</span>' : ''}</button>`).join('')}
     ${isToday ? bar : ''}
     ${m.text ? `<div class="fc-tip">${safeHtml(noCmds(m.text))}</div>` : ''}
-    ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}">${esc(b.text)}</button>`).join('')}</div>` : ''}
-    ${anyLive ? `<div class="fc-act"><button data-edit="${its.filter(x => x.live).map(x => x.id).join(',')}">✏️ КБЖУ и название</button></div><div class="fc-act"><button data-again="${its.filter(x => x.live).map(x => x.id).join(',')}">↻ Ещё раз</button><button class="dl" data-undo="${its.filter(x => x.live).map(x => x.id).join(',')}">↩ Отменить</button></div>` : ''}</div>`;
+    ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}" data-d="${m.day || ''}">${esc(b.text)}</button>`).join('')}</div>` : ''}
+    ${anyLive ? `<div class="fc-act"><button data-edit="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">✏️ КБЖУ и название</button></div><div class="fc-act"><button data-again="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">↻ Ещё раз</button><button class="dl" data-undo="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">↩ Отменить</button></div>` : ''}</div>`;
 }
 const kyivDay = at => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev' }).format(new Date(at)); } catch { return ''; } };
 function bubble(m) {
-  const t = m.at ? `<div class="btime">${hm(m.at)}</div>` : '';
+  const t = m.at ? `<div class="btime">${m.day ? `📅 за ${dRu(m.day)} · ` : ''}${hm(m.at)}</div>` : '';
   if (m.role === 'me') return `<div class="brow me"><div class="bcol">${bubble0(m)}${t}</div></div>`;
   return `<div class="brow"><div class="ava">Т</div><div class="bcol">${m.typing ? '<div class="bub bot"><span class="dots"><i></i><i></i><i></i></span></div>' : m.card ? cardView(m) : bubble0(m)}${t}</div></div>`;
 }
 function bubble0(m) {
   if (m.role === 'me') return `<div class="bub me">${m.img ? `<img src="${m.img}" alt="">` : m.photo ? '📷 фото<br>' : ''}${m.voice ? '🎤 голосовое' : ''}${esc(m.text || '')}</div>`;
-  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="bub bot ${m.typing ? 'typing' : ''}">${safeHtml(noCmds(m.text))}${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}" data-d="${m.day || ''}">${esc(b.text)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function drawChat() {
-  const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [];
-  el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><div class="sp" style="text-align:center;line-height:1.15"><b>Записать</b><div class="small muted">еда · шаги · вода · вес</div></div><button class="back" id="chCat">📒 Продукты</button></div>
-    <div class="msgs" id="msgs">${msgs.map((m, i) => { const d = m.at ? kyivDay(m.at) : kyivDay(Date.now()), p = i ? (msgs[i - 1].at ? kyivDay(msgs[i - 1].at) : kyivDay(Date.now())) : null; return (d !== p ? `<div class="dsep">${dayLbl(d)}</div>` : '') + bubble(m); }).join('')}${msgs.some(m => !m.at || kyivDay(m.at) === kyivDay(Date.now())) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что сегодня было?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.</div>
-        <div class="ch-ex">${['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды'].map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
+  const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [], pd = pastDay(), isNew = m => (!m.at || kyivDay(m.at) === kyivDay(Date.now())) && (m.day || null) === pd;
+  el.innerHTML = `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><div class="sp" style="text-align:center;line-height:1.15"><b>Записать</b><div class="small muted">еда · шаги · вода · вес</div></div><button class="back" id="chCat">📒 Продукты</button></div>${pastBar()}
+    <div class="msgs" id="msgs">${msgs.map((m, i) => { const d = m.at ? kyivDay(m.at) : kyivDay(Date.now()), p = i ? (msgs[i - 1].at ? kyivDay(msgs[i - 1].at) : kyivDay(Date.now())) : null; return (d !== p ? `<div class="dsep">${dayLbl(d)}</div>` : '') + bubble(m); }).join('')}${msgs.some(isNew) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что ${pd ? 'было ' + dRu(pd) : 'сегодня было'}?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.${pd ? ' Можно весь день одним сообщением.' : ''}</div>
+        <div class="ch-ex">${(pd ? ['на завтрак овсянка 80 г, на обед борщ и 2 куска хлеба', 'на ужин рыба 200 г и салат', 'прошёл 9 тысяч шагов'] : ['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды']).map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
         <div class="small muted">📷 фото тарелки или этикетки · 🎤 голосом<br>Без ожидания — «📒 Продукты» и ⭐ избранное.</div></div>`}
       ${CH.busy ? bubble({ role: 'bot', typing: true }) : ''}</div>
     <div class="qchips"><button class="wt" id="chW">💧 +250 мл</button>${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}${(S.data.phrases || []).map((x, i) => `<button class="tp ${CH.edit ? 'ed' : ''}" ${CH.edit ? `data-pdel="${i}"` : `data-say="${esc(x)}"`}>${CH.edit ? '✕ ' : '💬 '}${esc(x)}</button>`).join('')}${CH.edit ? '' : CH_TOP().map(x => `<button class="tp" data-say="${esc(x.name + ' ' + N(x.grams) + ' г')}">🍽 ${esc(x.name)} · ${N(x.grams)} г</button>`).join('') + CH_TPL.map(([l, x]) => `<button class="tp" data-tpl="${x}">${l}</button>`).join('')}<button class="tp add" id="phAdd">＋ Своя фраза</button>${(S.data.phrases || []).length ? `<button class="tp" id="phEd">${CH.edit ? 'Готово' : '✎'}</button>` : ''}</div>
@@ -1131,7 +1186,7 @@ function drawChat() {
       <textarea id="cin" rows="1" placeholder="Что съел?">${esc(CH.draft)}</textarea>
       <button class="ib ${CH.rec ? 'rec' : 'go'}" id="chGo">${CH.rec ? '■ ' + Math.round((Date.now() - CH.rec.t0) / 1000) : CH.draft.trim() ? '➤' : '🎤'}</button></div>`;
   const box = $('#msgs'); box.scrollTop = box.scrollHeight;
-  $('#chBack').onclick = closeChat;
+  $('#chBack').onclick = closeChat; bindPM(el);
   el.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { CH.draft = b.dataset.ex; drawChat(); $('#cin').focus(); });
   el.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { if (CH.busy) return; Platform.haptic(); const t = b.dataset.say; chatSend({ text: t }, { role: 'me', text: t }); });
   $('#phAdd').onclick = () => openText('Своя фраза', 'Что ты ешь или делаешь часто — одной строкой, как написал бы боту. Например: «кофе с молоком 300 мл» или «творог 5% 200 г».', async t => {
@@ -1139,12 +1194,12 @@ function drawChat() {
   const pe = $('#phEd'); if (pe) pe.onclick = () => { CH.edit = !CH.edit; drawChat(); };
   el.querySelectorAll('[data-pdel]').forEach(b => b.onclick = async () => { try { const r = await Api.call('phr_del', { i: +b.dataset.pdel }); S.data.phrases = r.phrases; if (!r.phrases.length) CH.edit = false; } catch (e) { Platform.toast('Не получилось: ' + e.message); } drawChat(); });
   el.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { CH.draft = b.dataset.tpl; drawChat(); const ta = $('#cin'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
-  $('#chW').onclick = async () => { if (CH.busy) return; Platform.haptic(); await act('water', { add: 250 }, true); const w = S.data.today.water;
-    S.data.chat = [...(S.data.chat || []), { role: 'me', text: '💧 +250 мл', at: Date.now() }, { role: 'bot', text: w ? `💧 Вода: <b>${F1(w.ml / 1000)} л</b> из ${F1(w.goal / 1000)} л${w.ml >= w.goal ? ' ✅' : ''}` : '💧 Записал', at: Date.now() }]; drawChat(); };
-  el.querySelectorAll('[data-row]').forEach(b => b.onclick = () => { const r = (S.data.today?.rows || []).find(x => x.id === +b.dataset.row); if (r) openFood(r); else Platform.toast('Эта запись уже изменена или удалена.'); });
-  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { const rs = b.dataset.edit.split(',').map(id => (S.data.today?.rows || []).find(x => x.id === +id)).filter(Boolean); Platform.haptic(); if (rs.length === 1) openFoodEdit(rs[0]); else if (rs.length) pickFoodEdit(rs); });
-  el.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; for (const id of b.dataset.again.split(',')) await act('again', { id: +id }, true); snack('↻ Записал ещё раз'); drawChat(); });
-  el.querySelectorAll('[data-undo]').forEach(b => b.onclick = async () => { if (!(await Platform.confirm('Убрать эту запись из дневника?'))) return; for (const id of b.dataset.undo.split(',')) await act('food_del', { id: +id }, true); snack('↩ Запись убрана'); drawChat(); });
+  $('#chW').onclick = async () => { if (CH.busy) return; Platform.haptic(); if (!(await act('water', { add: 250, day: pd }, true))) return; const w = dayV(pd)?.water, dd = pd ? { day: pd } : {};
+    S.data.chat = [...(S.data.chat || []), { role: 'me', text: '💧 +250 мл', at: Date.now(), ...dd }, { role: 'bot', ...dd, text: w ? `💧 Вода: <b>${F1(w.ml / 1000)} л</b> из ${F1(w.goal / 1000)} л${w.ml >= w.goal ? ' ✅' : ''}` : '💧 Записал', at: Date.now() }]; drawChat(); };
+  el.querySelectorAll('[data-row]').forEach(b => b.onclick = () => { const dy = b.dataset.d || null, r = (dayV(dy)?.rows || []).find(x => x.id === +b.dataset.row); if (r) openFood(r, dy); else Platform.toast('Эта запись уже изменена или удалена.'); });
+  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { const dy = b.dataset.d || null, rs = b.dataset.edit.split(',').map(id => (dayV(dy)?.rows || []).find(x => x.id === +id)).filter(Boolean); Platform.haptic(); if (rs.length === 1) openFoodEdit(rs[0], dy); else if (rs.length) pickFoodEdit(rs, dy); });
+  el.querySelectorAll('[data-again]').forEach(b => b.onclick = async () => { b.disabled = true; let n = 0; for (const id of b.dataset.again.split(',')) n += await act('again', { id: +id, day: b.dataset.d || null }, true); if (n) snack('↻ Записал ещё раз'); drawChat(); });
+  el.querySelectorAll('[data-undo]').forEach(b => b.onclick = async () => { if (!(await Platform.confirm('Убрать эту запись из дневника?'))) return; let n = 0; for (const id of b.dataset.undo.split(',')) n += await act('food_del', { id: +id, day: b.dataset.d || null }, true); if (n) snack('↩ Запись убрана'); drawChat(); });
   $('#chCat').onclick = openCatalog;
   const ta = $('#cin');
   const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
@@ -1160,37 +1215,38 @@ function drawChat() {
   $('#chPh').onclick = () => $('#chFile').click();
   $('#chFile').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const url = await shrink(f); const t = CH.draft.trim(); CH.draft = ''; chatSend({ photo: url, text: t }, { role: 'me', img: url, text: t }); }
+    const at = chDay();
+    try { const url = await shrink(f); const t = CH.draft.trim(); CH.draft = ''; chatSend({ photo: url, text: t }, { role: 'me', img: url, text: t }, at); }
     catch { Platform.toast('Не получилось открыть фото.'); }
   };
   el.querySelectorAll('[data-qf]').forEach(b => b.onclick = async () => {
     if (CH.busy) return;
     const f = S.data.favs[+b.dataset.qf]; Platform.haptic();
-    try { const r = await Api.call('fav_use', { i: +b.dataset.qf }); if (r.today) S.data.today = r.today; S.gam = null;
-      const left = S.data.today.norm ? S.data.today.norm.kcal - S.data.today.eat.kcal : null;
-      S.data.chat = [...(S.data.chat || []), { role: 'me', text: '⭐ ' + f.name + ', ' + N(f.grams) + ' г', at: Date.now() }, { role: 'bot', at: Date.now(), text: `✅ Записал: <b>${esc(f.name)}</b>, ${N(f.grams)} г — ${N(f.kcal)} ккал${left != null ? `\nМожно ещё: <b>${N(left)}</b> ккал` : ''}` }];
+    try { await dayCall('fav_use', { i: +b.dataset.qf, day: pd }); const dd = pd ? { day: pd } : {};
+      const left = !pd && S.data.today.norm ? S.data.today.norm.kcal - S.data.today.eat.kcal : null;
+      S.data.chat = [...(S.data.chat || []), { role: 'me', text: '⭐ ' + f.name + ', ' + N(f.grams) + ' г', at: Date.now(), ...dd }, { role: 'bot', at: Date.now(), ...dd, text: `✅ Записал: <b>${esc(f.name)}</b>, ${N(f.grams)} г — ${N(f.kcal)} ккал${left != null ? `\nМожно ещё: <b>${N(left)}</b> ккал` : ''}` }];
     } catch (e) { Platform.toast('Не получилось: ' + e.message); }
     drawChat();
   });
   el.querySelectorAll('[data-fs]').forEach(b => b.onclick = async () => {
     b.disabled = true;
-    try { const r = await Api.call('fs', { id: +b.dataset.fs, k: +b.dataset.k || 0 }); S.data.today = r.today; S.data.chat = r.chat; Platform.haptic('medium'); }
+    try { const r = await dayCall('fs', { id: +b.dataset.fs, k: +b.dataset.k || 0, day: b.dataset.d || null }); S.data.chat = r.chat; Platform.haptic('medium'); }
     catch (e) { Platform.toast('Уже исправлено или запись удалена.'); }
     drawChat();
   });
 }
-async function chatSend(payload, me) {
-  CH.busy = true;
+const chDay = () => ({ day: pastDay(), meal: pastDay() ? pMeal() : null });   // за какой день пишет человек — на момент действия
+async function chatSend(payload, me, { day, meal } = chDay()) {
+  CH.busy = true; if (day && meal) payload.meal = meal; const dd = day ? { day } : {}; Object.assign(me, dd);   // день запоминаем сразу: пока бот думает, человек может открыть другой
   me.at = me.at || Date.now();
   S.data.chat = [...(S.data.chat || []), me];
   drawChat();
   try {
-    const r = await Api.call('say', payload);
-    S.data.chat.push({ role: 'bot', text: r.reply, kb: r.kb || [], card: r.card || undefined, at: Date.now() });
-    if (r.today) S.data.today = r.today;
-    S.gam = null; S.prog = null; S.period = null; Platform.haptic('medium');
-  } catch (e) { S.data.chat.push({ role: 'bot', text: 'Не получилось отправить (' + esc(e.message) + '). Проверь интернет и попробуй ещё раз.' }); }
-  CH.busy = false; drawChat();
+    const r = await dayCall('say', { ...payload, day });
+    S.data.chat.push({ role: 'bot', ...dd, text: r.reply, kb: r.kb || [], card: r.card || undefined, at: Date.now() });
+    Platform.haptic('medium');
+  } catch (e) { S.data.chat.push({ role: 'bot', ...dd, text: 'Не получилось отправить (' + esc(e.message) + '). Проверь интернет и попробуй ещё раз.' }); }
+  CH.busy = false; drawChat(); if (!$('#chat').classList.contains('on')) render();
 }
 function shrink(file) {
   return new Promise((res, rej) => {
@@ -1215,7 +1271,7 @@ async function recStart() {
   } catch { Platform.toast('Микрофон в приложении на этом телефоне недоступен. Голосовое можно записать в чате с ботом — оно попадёт в этот же дневник.'); }
 }
 async function recStop(cancel) {
-  const R = CH.rec; if (!R) return; CH.rec = null; clearInterval(CH.recT);
+  const R = CH.rec; if (!R) return; CH.rec = null; clearInterval(CH.recT); const at = chDay();
   R.pr.disconnect(); R.src.disconnect(); R.st.getTracks().forEach(t => t.stop());
   const rate = R.ac.sampleRate; try { await R.ac.close(); } catch {}
   const sec = (Date.now() - R.t0) / 1000;
@@ -1229,7 +1285,7 @@ async function recStop(cancel) {
   dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, pcm.length * 2, true);
   new Int16Array(buf, 44).set(pcm);
   const u8 = new Uint8Array(buf); let bin = ''; for (let i = 0; i < u8.length; i += 32768) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
-  chatSend({ voice: { data: btoa(bin), mime: 'audio/wav' } }, { role: 'me', voice: true, text: ` · ${Math.round(sec)} с` });
+  chatSend({ voice: { data: btoa(bin), mime: 'audio/wav' } }, { role: 'me', voice: true, text: ` · ${Math.round(sec)} с` }, at);
 }
 
 /* ---------- Каталог «Мои продукты»: запись без ИИ ---------- */
@@ -1252,12 +1308,12 @@ function catItems() {
 }
 function drawCat() {
   const el = $('#catalog');
-  el.innerHTML = `<div class="ovh"><button class="back" id="caBack">‹ Назад</button><b class="sp" style="text-align:center">Продукты</b><span style="width:70px"></span></div>
+  el.innerHTML = `<div class="ovh"><button class="back" id="caBack">‹ Назад</button><b class="sp" style="text-align:center">Продукты</b><span style="width:70px"></span></div>${pastBar()}
     <div style="padding:10px 12px 0;background:var(--card)"><input class="inp" id="caQ" placeholder="🔍 Найти продукт" value="${esc(CAT.q)}" style="margin:0">
       <div class="chips" style="margin:8px 0 4px">${CFILT.map(([k, l]) => `<button data-cf="${k}" class="${CAT.f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="chips" style="margin:0 0 8px">${CSORT.map(([k, l]) => `<button data-cs="${k}" class="${CAT.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <div id="caOk"></div><div class="msgs" id="caList" style="gap:0;padding:4px 14px"></div>`;
-  $('#caBack').onclick = () => overlay('catalog', false);
+  $('#caBack').onclick = () => { overlay('catalog', false); if (!$('#chat').classList.contains('on')) render(); }; bindPM(el);
   $('#caQ').oninput = e => { CAT.q = e.target.value; clearTimeout(CAT.t); CAT.t = setTimeout(loadCat, 350); };
   el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CAT.f = b.dataset.cf; el.querySelectorAll('[data-cf]').forEach(x => x.classList.toggle('on', x === b)); drawCatList(); });
   el.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { CAT.sort = b.dataset.cs; el.querySelectorAll('[data-cs]').forEach(x => x.classList.toggle('on', x === b)); drawCatList(); });
@@ -1291,10 +1347,10 @@ function openAdd(x) {
     $('#save').onclick = async () => {
       closeSheet();
       try {
-        const r = await Api.call('add', { name: x.name, grams: g }); S.data.today = r.today; S.gam = null; S.prog = null; S.period = null; Platform.haptic('medium');
-        const n = r.today.norm, left = n ? n.kcal - r.today.eat.kcal : null;
-        CAT.ok = `✅ ${esc(x.name)}, ${N(g)} г — ${N(x.kcal * g / 100)} ккал${left != null ? ` · можно ещё ${N(left)}` : ''}`;
-        S.data.chat = [...(S.data.chat || []), { role: 'me', text: '📒 ' + x.name + ', ' + N(g) + ' г' }, { role: 'bot', text: '✅ ' + CAT.ok.slice(2) }];
+        const pd = pastDay(), dd = pd ? { day: pd } : {}, r = await dayCall('add', { name: x.name, grams: g, day: pd }); Platform.haptic('medium');
+        const n = r.today?.norm, left = n ? n.kcal - r.today.eat.kcal : null;
+        CAT.ok = `✅ ${esc(x.name)}, ${N(g)} г — ${N(x.kcal * g / 100)} ккал${left != null ? ` · можно ещё ${N(left)}` : pd ? ` · за ${dRu(pd)}` : ''}`;
+        S.data.chat = [...(S.data.chat || []), { role: 'me', text: '📒 ' + x.name + ', ' + N(g) + ' г', ...dd }, { role: 'bot', text: '✅ ' + CAT.ok.slice(2), ...dd }];
       } catch (e) { CAT.ok = ''; Platform.toast('Не получилось: ' + e.message); }
       drawCatList(); if ($('#chat').classList.contains('on')) drawChat();
     };
@@ -1327,11 +1383,13 @@ const MEAL_IC = {
 const mealIco = n => { const [p, c] = MEAL_IC[n] || MEAL_IC['Без времени']; return `<span class="ico" style="--c0:var(--${c})"><svg viewBox="0 0 24 24">${p}</svg></span>`; };
 const mealOf = r => { const h = r.at ? kyivHour(r.at) : null; return h == null ? 'Без времени' : h < 5 ? 'Ночью' : MEALS.filter(m => m[0] <= h).at(-1)[1]; };
 const hm = at => { try { return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kiev', hour: '2-digit', minute: '2-digit' }).format(new Date(at)); } catch { return ''; } };
+// ровный час по UTC ставит сервер записям задним числом: настоящего времени нет — не показываем
+const clock = at => !at || /T\d\d:00:00(\.0+)?(Z|\+00(:00)?)$/.test(at) ? '' : hm(at);
 function groupMeals(rows) {
-  const g = [];
+  const g = []; rows = [...rows].sort((a, b) => (Date.parse(a.at) || 0) - (Date.parse(b.at) || 0));
   for (const r of rows) { const n = mealOf(r); let x = g.find(y => y.name === n); if (!x) g.push(x = { name: n, rows: [] }); x.rows.push(r); }
   for (const x of g) { x.kcal = x.rows.reduce((s, r) => s + r.kcal, 0); x.p = x.rows.reduce((s, r) => s + r.p, 0); x.f = x.rows.reduce((s, r) => s + r.f, 0); x.c = x.rows.reduce((s, r) => s + r.c, 0);
-    const ts = x.rows.map(r => r.at).filter(Boolean).sort(); x.time = ts.length ? (hm(ts[0]) === hm(ts.at(-1)) ? hm(ts[0]) : `${hm(ts[0])}–${hm(ts.at(-1))}`) : ''; }
+    const ts = x.rows.map(r => clock(r.at)).filter(Boolean); x.time = ts.length ? (ts[0] === ts.at(-1) ? ts[0] : `${ts[0]}–${ts.at(-1)}`) : ''; }
   return g;
 }
 // полоска БЖУ: доли калорий из белка, жиров, углеводов
@@ -1363,7 +1421,7 @@ function daySummary(v, isToday) {
 }
 function mealsView(v, editable, coach) {
   if (!v.rows.length) return editable ? `<div class="card dempty"><svg viewBox="0 0 120 90" width="120" height="90"><ellipse cx="60" cy="52" rx="44" ry="26" fill="none" stroke="var(--bg2)" stroke-width="6"/><ellipse cx="60" cy="52" rx="28" ry="15" fill="none" stroke="var(--acc)" stroke-width="3" opacity=".7"/><path d="M14 20v22M9 20v10a5 5 0 0 0 10 0V20M106 20v38M106 20c-5 3-7 9-7 16h7" fill="none" stroke="var(--hint)" stroke-width="3" stroke-linecap="round"/></svg>
-      <b>Пока пусто</b><div class="small muted">Нажми «Записать еду» и напиши, надиктуй или сфотографируй, что съел, — разложу по приёмам пищи сам.</div></div>`
+      <b>Пока пусто</b><div class="small muted">${pastDay() ? 'Если помнишь, что ел, — допиши. День попадёт в прогресс и в итог.' : 'Нажми «Записать еду» и напиши, надиктуй или сфотографируй, что съел, — разложу по приёмам пищи сам.'}</div></div>`
     : '<div class="card empty">В этот день записей нет.</div>';
   return groupMeals(v.rows).map(g => `<div class="card meal">
     <div class="mhead">${mealIco(g.name)}<div class="sp"><b>${g.name}</b>${g.time ? `<div class="small muted">${g.time}</div>` : ''}</div><div class="mk">${N(g.kcal)}<span> ккал</span></div></div>
@@ -1375,9 +1433,9 @@ function hintOnce(key, text) {
   return `<div class="dhint" data-hint="${key}"><span>👆</span><div class="sp">${text}</div><button aria-label="Понятно">✕</button></div>`;
 }
 // «Часто ем» и «повторить вчерашнее» — под приёмами пищи
-function foodExtras(d) {
+function foodExtras(d, past) {
   let h = '';
-  const favs = d.favs || [], y = d.yesterday || [];
+  const favs = d.favs || [], y = past ? [] : d.yesterday || [];
   if (favs.length) h += `<div class="sechead"><h2>⭐ Часто ем</h2><button class="lnk" id="favEdit">${S.favEdit ? 'Готово' : 'Изменить'}</button></div>
     <div class="favs">${favs.map((f, i) => `<button class="fav ${S.favEdit ? 'ed' : ''}" data-fav="${i}"><b>${esc(f.name)}</b><span>${N(f.grams)} г · ${N(f.kcal)} ккал</span><i>${S.favEdit ? '✕' : '＋'}</i></button>`).join('')}</div>`;
   else h += `<div class="card small muted" style="margin-top:6px">⭐ Блюда, которые ешь часто, можно записывать одним нажатием: нажми на продукт в дневнике → «В избранное».</div>`;
@@ -1396,7 +1454,7 @@ function openYesterday(g) {
       <button class="btn" id="ySave" ${sel.size ? '' : 'disabled'}>Записать на сегодня · ${N(k)} ккал</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-y]').forEach(c => c.onchange = () => { c.checked ? sel.add(+c.dataset.y) : sel.delete(+c.dataset.y); Platform.haptic(); draw(); });
     $('#cancel').onclick = closeSheet;
-    $('#ySave').onclick = async () => { closeSheet(); const ids = g.rows.filter(r => sel.has(r.id)).map(r => r.id); for (const id of ids) await act('again', { id }, true); render(); snack(`↻ Записал ${ids.length} ${plural(ids.length, 'продукт', 'продукта', 'продуктов')}`); };
+    $('#ySave').onclick = async () => { closeSheet(); const ids = g.rows.filter(r => sel.has(r.id)).map(r => r.id); let n = 0; for (const id of ids) n += await act('again', { id, day: null }, true); render(); if (n) snack(`↻ Записал ${n} ${plural(n, 'продукт', 'продукта', 'продуктов')}`); };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -1405,7 +1463,7 @@ function bindFood(d) {
   document.querySelectorAll('[data-fav]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.fav, f = d.favs[i];
     if (S.favEdit) { if (await Platform.confirm(`Убрать «${f.name}» из избранного?`)) await act('fav_del', { i }); return; }
-    b.disabled = true; await act('fav_use', { i }); snack(`＋ ${f.name} · ${N(f.kcal)} ккал`);
+    b.disabled = true; const pd = pastDay(); if (await act('fav_use', { i })) snack(`＋ ${f.name} · ${N(f.kcal)} ккал${pd ? ' · за ' + dRu(pd) : ''}`);
   });
   const gs = groupMeals(d.yesterday || []);
   document.querySelectorAll('[data-yg]').forEach(b => b.onclick = () => openYesterday(gs[+b.dataset.yg]));
@@ -1418,30 +1476,52 @@ async function foodTab(app, demo, d) {
   if (!S.hist) { app.innerHTML = demo + '<h1>Дневник</h1><div class="empty">Загружаю…</div>'; try { S.hist = await Api.call('hist'); } catch { S.hist = { days: [] }; } if (S.tab !== 'food') return; }
   const today = d.today.day, sel = S.selDay || today, isToday = sel === today;
   let v = isToday ? d.today : (S.dayCache || {})[sel];
-  if (!v) { try { v = (await Api.call('day', { day: sel })).view; (S.dayCache ||= {})[sel] = v; } catch (e) { v = null; } if (S.tab !== 'food') return; }
   const dt = new Date(sel + 'T12:00:00Z');
+  const bindStrip = () => {
+    const ds = $('#days'), on = ds.querySelector('.on'); if (on) ds.scrollLeft = on.offsetLeft - ds.clientWidth + on.offsetWidth + 8;
+    ds.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.selDay = b.dataset.day === S.data.today.day ? null : b.dataset.day; Platform.haptic(); render(); });
+  };
+  if (!v) {   // пока день грузится, кнопок другого дня на экране быть не должно
+    app.innerHTML = demo + `<div class="thead"><div><h1>Дневник</h1><div class="d">${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div></div></div>${daysStrip(d, sel)}<div class="empty">Загружаю…</div>`; bindStrip(); $('#fab').hidden = true;
+    let got = null; try { got = (await Api.call('day', { day: sel })).view; } catch {}
+    if (S.tab !== 'food' || S.viewing || (S.selDay || S.data.today.day) !== sel) return;   // уже открыт другой день
+    v = got ? ((S.dayCache ||= {})[sel] ??= got) : null; $('#fab').hidden = !v; d = S.data;
+  }
   app.innerHTML = demo + `<div class="thead"><div><h1>Дневник</h1><div class="d">${isToday ? 'Сегодня, ' : ''}${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div></div></div>${daysStrip(d, sel)}
-    ${v ? daySummary(v, isToday) + (isToday ? `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><b>Записать еду</b><span>написать боту, голосом или фото</span></button><button id="dCat"><i>📒</i><b>Из списка</b><span>мои продукты</span></button><button id="dFav"><i>⭐</i><b>Часто ем</b><span>одним нажатием</span></button></div>` : '') + mealNotes(sel, null) + (isToday && v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, isToday) + (isToday && v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : '<div class="card empty">Не удалось загрузить день.</div>'}
-    ${isToday ? foodExtras(d) : ''}`;
-  const ds = $('#days'); const on = ds.querySelector('.on'); if (on) ds.scrollLeft = on.offsetLeft - ds.clientWidth + on.offsetWidth + 8;
-  ds.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.selDay = b.dataset.day; Platform.haptic(); render(); });
+    ${v ? daySummary(v, isToday) + (isToday ? '' : `<h2>Дописать этот день</h2>${pastBar(false)}`) + `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><b>Записать еду</b><span>написать боту, голосом или фото</span></button><button id="dCat"><i>📒</i><b>Из списка</b><span>мои продукты</span></button><button id="dFav"><i>⭐</i><b>Часто ем</b><span>одним нажатием</span></button></div>` + mealNotes(sel, null) + (isToday ? hintOnce('hint_past', 'Забыл записать день? Нажми на него в ленте сверху и допиши еду, шаги, воду или вес.') : '') + (v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, true) + (v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : '<div class="card empty">Не удалось загрузить день.</div>'}
+    ${isToday ? foodExtras(d) : v ? pastExtras(v) + foodExtras(d, true) : ''}`;
+  bindStrip();
   app.querySelectorAll('[data-hint] button').forEach(b => b.onclick = () => { const h = b.closest('[data-hint]'); try { localStorage.setItem(h.dataset.hint, '1'); } catch {} h.remove(); });
-  if (isToday) {
-    app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(d.today.rows.find(r => r.id === +el.dataset.id)));
+  if (v) {
+    app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(v.rows.find(r => r.id === +el.dataset.id)));
     const a2 = $('#addFood2'); if (a2) a2.onclick = openChat;
     $('#dChat').onclick = openChat; $('#dCat').onclick = openCatalog;
     $('#dFav').onclick = () => { const f = document.querySelector('.favs') || document.querySelector('.sechead') || document.querySelector('.card.small'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    bindFood(d);
+    bindFood(d); if (!isToday) { bindPM(app); bindPast(v); }
   }
 }
+// остальное за прошедший день: шаги, этажи, вода, вес, замеры, активность
+function pastExtras(v) {
+  const row = (k, ic, l, val, col) => `<div class="it tap" data-px="${k}">${ico(ic, col, 1)}<div class="sp"><div class="nm">${l}</div></div><b class="${val ? '' : 'muted'}">${val || 'вписать'}</b><span class="muted">›</span></div>`;
+  const ses = (v.acts || []).filter(a => a.kind === 'session'), ms = (S.data.measures || []).find(m => m.day === v.day);
+  return `<h2>Ещё за ${dRu(v.day)}</h2><div class="card"><div class="list">${row('steps', 'steps', 'Шаги', v.stepsDef || v.steps == null ? '' : N(v.steps))}${hid('floors') ? '' : row('floors', 'floors', 'Этажи', v.floors ? N(v.floors) : '')}${hid('water') ? '' : row('water', 'water', 'Вода', v.water?.ml ? F1(v.water.ml / 1000) + ' л' : '')}${row('weight', 'weight', 'Вес', v.weight ? F1(v.weight) + ' кг' : '', 'acc')}${row('meas', 'tape', 'Замеры', ms ? 'есть' : '', 'norm')}
+    ${ses.map(a => `<div class="it">${ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${a.minutes ? N(a.minutes) + ' мин' : ''}</div></div><button class="lnk" data-pxd="${a.id}" aria-label="Удалить">✕</button></div>`).join('')}</div>
+    <div style="height:10px"></div><button class="btn sec" data-px="act">＋ Тренировка или активность</button></div>`;
+}
+function bindPast(v) {
+  const last = (S.data.weights || []).filter(w => w.day <= v.day).at(-1) || (S.data.weights || [])[0];
+  const go = { steps: () => openSteps(v.stepsDef ? 0 : v.steps), floors: () => openFloors(v.floors), water: () => openWater(v.water?.ml), weight: () => openWeight(v.weight || last?.kg), act: openAct, meas: () => openMeasure((S.data.measures || []).filter(m => m.day <= v.day).reduce((a, m) => ({ ...a, ...m }), {})) };
+  document.querySelectorAll('[data-px]').forEach(b => b.onclick = () => { Platform.haptic(); go[b.dataset.px](); });
+  document.querySelectorAll('[data-pxd]').forEach(b => b.onclick = async () => { if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +b.dataset.pxd }); });
+}
 // правка записи: название и КБЖУ на 100 г (как на этикетке), сразу видно, сколько выйдет на порцию
-function pickFoodEdit(rs) {
+function pickFoodEdit(rs, day = pastDay()) {
   const sh = $('#sheet');
   sh.innerHTML = `<b>Что исправить?</b><div class="list" style="margin:8px 0">${rs.map(r => `<div class="it tap" data-pe="${r.id}"><div class="sp"><div class="nm">${esc(r.name)}</div><div class="small muted">${N(r.grams)} г · ${N(r.kcal)} ккал</div></div><span class="muted">›</span></div>`).join('')}</div><button class="btn sec" id="cancel">Закрыть</button>`;
-  sh.querySelectorAll('[data-pe]').forEach(b => b.onclick = () => openFoodEdit(rs.find(r => r.id === +b.dataset.pe)));
+  sh.querySelectorAll('[data-pe]').forEach(b => b.onclick = () => openFoodEdit(rs.find(r => r.id === +b.dataset.pe), day));
   $('#cancel').onclick = closeSheet; $('#sheetbg').classList.add('on');
 }
-function openFoodEdit(r) {
+function openFoodEdit(r, day = pastDay()) {
   const sh = $('#sheet'), was = Object.fromEntries(['kcal', 'p', 'f', 'c'].map(k => [k, Math.round(r[k] / r.grams * 1000) / 10]));
   const fld = (k, l) => `<label class="kf"><span>${l}</span><input id="ed_${k}" inputmode="decimal" value="${String(was[k]).replace('.', ',')}"></label>`;
   sh.innerHTML = `<b>Изменить запись</b><label class="kf kn"><span>Название</span><input id="ed_name" maxlength="80" value="${esc(r.name)}"></label>
@@ -1459,18 +1539,18 @@ function openFoodEdit(r) {
   $('#cancel').onclick = closeSheet;
   $('#save').onclick = async () => {
     const { v, nm, bad } = chk(); if (bad) return;
-    const a = { id: r.id }; if (nm !== r.name) a.name = nm; if (Object.keys(was).some(k => v[k] !== was[k])) a.per100 = v;
+    const a = { id: r.id, day }; if (nm !== r.name) a.name = nm; if (Object.keys(was).some(k => v[k] !== was[k])) a.per100 = v;
     closeSheet(); if (!a.name && !a.per100) return;
-    await act('food_edit', a); snack('✏️ Запомнил — дальше посчитаю так же');
+    if (await act('food_edit', a)) snack('✏️ Запомнил — дальше посчитаю так же');
   };
   $('#sheetbg').classList.add('on');
 }
-function openFood(r) {
+function openFood(r, day = pastDay()) {
   let g = r.grams;
   const sh = $('#sheet'), mx = Math.max(500, Math.ceil(r.grams * 3 / 50) * 50);
   const draw = () => {
     const k = g / r.grams;
-    sh.innerHTML = `<div class="shead">${mealIco(mealOf(r))}<div class="sp"><b>${esc(r.name)}</b><div class="small muted">${mealOf(r)}${r.at ? ' · ' + hm(r.at) : ''}</div></div><div class="mk">${N(r.kcal * k)}<span> ккал</span></div></div>
+    sh.innerHTML = `<div class="shead">${mealIco(mealOf(r))}<div class="sp"><b>${esc(r.name)}</b><div class="small muted">${mealOf(r)}${clock(r.at) ? ' · ' + clock(r.at) : ''}</div></div><div class="mk">${N(r.kcal * k)}<span> ккал</span></div></div>
       <div id="fdM">${macroStrip(r.p * k, r.f * k, r.c * k)}</div>
       <div class="gline"><span class="small muted">Порция</span><b class="gval">${N(g)} г</b></div>
       <input type="range" class="grange" id="grng" min="5" max="${mx}" step="5" value="${Math.min(g, mx)}">
@@ -1479,16 +1559,16 @@ function openFood(r) {
       <div class="acts3"><button id="again">↻<span>Ещё раз</span></button><button id="fav">⭐<span>В избранное</span></button><button id="del" class="dl">🗑<span>Удалить</span></button></div>
       <button class="btn sec" id="edk" style="margin-bottom:8px">✏️ Изменить КБЖУ и название</button>
       <button class="btn sec" id="cancel">Закрыть</button>`;
-    $('#edk').onclick = () => openFoodEdit(r);
+    $('#edk').onclick = () => openFoodEdit(r, day);
     $('#grng').oninput = e => { g = +e.target.value; $('.gval').textContent = N(g) + ' г'; };
     $('#grng').onchange = () => { Platform.haptic(); draw(); };
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
     numIn('#gin', x => x >= 1 && x <= 5000, x => { g = Math.round(x); const q = g / r.grams, b = $('#save'); b.disabled = g === r.grams; b.textContent = b.disabled ? 'Порция без изменений' : `Сохранить ${N(g)} г`; $('.gval').textContent = N(g) + ' г'; $('#grng').value = Math.min(g, mx); $('.shead .mk').innerHTML = `${N(r.kcal * q)}<span> ккал</span>`; $('#fdM').innerHTML = macroStrip(r.p * q, r.f * q, r.c * q); });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('food_grams', { id: r.id, grams: g }); snack('✏️ Порция изменена'); };
-    $('#again').onclick = async () => { closeSheet(); await act('again', { id: r.id }); snack(`↻ Ещё раз: ${r.name}`); };
-    $('#fav').onclick = async () => { closeSheet(); await act('fav_add', { id: r.id }); snack('⭐ В избранном — теперь одним нажатием'); };
-    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); await act('food_del', { id: r.id }); snack('🗑 Удалено'); } };
+    $('#save').onclick = async () => { closeSheet(); if (await act('food_grams', { id: r.id, grams: g, day })) snack('✏️ Порция изменена'); };
+    $('#again').onclick = async () => { closeSheet(); if (await act('again', { id: r.id, day })) snack(`↻ Ещё раз: ${r.name}`); };
+    $('#fav').onclick = async () => { closeSheet(); if (await act('fav_add', { id: r.id })) snack('⭐ В избранном — теперь одним нажатием'); };
+    $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); if (await act('food_del', { id: r.id, day })) snack('🗑 Удалено'); } };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -1668,6 +1748,7 @@ function periodCard(r, per) {
       <div class="note">${t.dir === 'down' ? !r.calm ? 'Это оценка по записям, а не точное измерение.' : (r.strengthWeek >= 1.9 && r.protOk ? 'Силовые и белок есть — мышцы защищены.' : `Чтобы уходил жир, а не мышцы, нужны ${r.strengthWeek >= 1.9 ? '' : 'силовые от 2 раз в неделю'}${r.strengthWeek < 1.9 && !r.protOk ? ' и ' : ''}${r.protOk ? '' : 'больше белка'}.`)
         : t.muscle > 0 ? 'Мышцы — это верхняя граница: точно их по калориям не посчитать.' : 'Силовых меньше 2 в неделю, поэтому весь излишек считаю жиром.'}</div></div>`;
   }
+  else if (!r.keep && r.need && r.counted < r.need) h += `<h2>Во что это превратилось</h2><div class="card"><b>Пока рано считать</b><div class="pneed">${Array.from({ length: r.need }, (_, i) => `<i class="${i < r.counted ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">Чтобы перевести калории в жир и воду, нужно ${r.need} дня с едой, а записано ${r.counted}. ${r.n < r.need && !r.short ? 'Выбери период длиннее.' : S.viewing ? 'Пропущенные дни подопечный может дописать в «Дневнике».' : 'Пропущенный день можно дописать: «Дневник» → нажми на день в ленте сверху.'}</div></div>`;
   if (r.scale) h += `<h2>Сверка с весами</h2><div class="card">${row('Весы', kgs(r.scale.d))}${row(t.dir === 'down' ? 'Из них жировая ткань' : 'Из них жир и мышцы', kgs(r.scale.t), 'over')}${row('Остальное: вода, соль, еда в животе', kgs(r.scale.rest), 'water')}
       <div class="note">Сравниваю первые и последние взвешивания периода, между ними ≈ ${F1(r.scale.span)} дн. Вода приходит и уходит за 1–3 дня. Одно взвешивание ничего не решает.</div></div>`;
   else if (t) h += `<div class="note" style="margin:0 4px 12px">Чтобы сверить с весами, взвешивайся хотя бы 2 раза в начале и в конце периода и записывай еду почти каждый день.</div>`;
@@ -1714,7 +1795,7 @@ function openWeight(last) {
   let kg = last || 70;
   const sh = $('#sheet');
   const draw = () => {
-    sh.innerHTML = `<b>Вес сегодня</b><div class="small muted">Лучше утром, после туалета, до еды.</div>
+    sh.innerHTML = `<b>Вес ${pastDay() ? 'за ' + forDay() : 'сегодня'}</b><div class="small muted">Лучше утром, после туалета, до еды.</div>
       <div class="stepper"><button data-d="-1">−1</button><button data-d="-0.1">−0,1</button><input id="kg" inputmode="decimal" value="${F1(kg)}"><button data-d="0.1">+0,1</button><button data-d="1">+1</button></div>
       <button class="btn" id="save">Сохранить ${F1(kg)} кг</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { kg = Math.round((kg + +b.dataset.d) * 10) / 10; Platform.haptic(); draw(); });

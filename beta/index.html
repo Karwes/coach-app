@@ -297,6 +297,15 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .pbig{font-family:var(--fh);font-weight:800;font-size:26px;line-height:1.1}.pbig small{font-size:13px;color:var(--hint);font-weight:700}
 .drops{display:flex;gap:5px;margin:4px 0 10px}.drops i{flex:1;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--bg2)}
 .drops i.f{background:var(--water);box-shadow:0 0 8px color-mix(in srgb,var(--water) 45%,transparent)}
+/* ===== Журнал силовой ===== */
+.exr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--bg2);color:var(--tx);font:inherit;border-radius:14px;padding:11px 12px;margin:6px 0;cursor:pointer}.exr b{display:block;font-size:15px}.exr small{display:block;color:var(--hint);font-size:12px;margin-top:1px}.exr i{font-style:normal;color:var(--acc);font-size:18px;font-weight:800}
+.wox{background:var(--bg2);border-radius:16px;padding:12px;margin:10px 0}.wol{font-size:12.5px;color:var(--hint);margin-top:6px}.wol:before{content:'Прошлый раз, '}
+.wos{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1fr) 48px 40px;gap:8px;align-items:center;margin-top:6px}.wos>span{color:var(--hint);font-size:13px;text-align:center}.wosh{margin-top:8px}.wosh span{font-size:11.5px}
+.wos input{width:100%;box-sizing:border-box;min-width:0;height:44px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:17px;font-weight:700;text-align:center;padding:0 4px}
+.wos button{height:44px;border:0;border-radius:12px;background:var(--card);color:var(--hint);font:inherit;font-weight:800;cursor:pointer}.wos button[data-sx]{background:none;font-weight:400}
+.wox .lnk,.woc .lnk{min-width:44px;min-height:44px}.wox [data-del]{margin:-8px -8px -8px 0}
+.wos.ok button[data-ok]{background:var(--acc);color:#0C0D11}.wos.ok input{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.wos.bad input{border-color:var(--warn)}
+.woi{display:flex;justify-content:space-between;gap:12px;margin-top:7px;font-size:14px}.woi b{text-align:right}
 /* ===== Успехи ===== */
 .lvlcard{display:flex;gap:16px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,rgba(182,255,59,.14),var(--card) 60%)}
 .lring{position:relative;width:96px;height:96px;flex:none}.lring .lin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -334,8 +343,8 @@ details.hint{margin:-4px 4px 12px}details.hint summary{font-size:13px;color:var(
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* v27: активность, итог периода, экран тренера */
 .sheet{max-height:90vh;overflow-y:auto;box-sizing:border-box;overscroll-behavior:contain}
-.xbtn{border:0;background:var(--bg2);color:var(--tx);width:40px;height:40px;border-radius:12px;font-size:16px;cursor:pointer}
-.pper .pchips,.agr{overflow-x:auto;scrollbar-width:none}.pper .pchips::-webkit-scrollbar,.agr::-webkit-scrollbar{display:none}.pper .pchips button,.agr button{flex:none;padding:10px 13px}
+.xbtn{border:0;background:var(--bg2);color:var(--tx);width:44px;height:44px;border-radius:12px;font-size:16px;cursor:pointer}
+.pper .pchips,.agr{overflow-x:auto;scrollbar-width:none}.pper .pchips::-webkit-scrollbar,.agr::-webkit-scrollbar{display:none}.pper .pchips button,.agr button{flex:none;padding:10px 13px;min-height:44px}
 .agr{margin:12px 0}.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .agrid button{border:2px solid transparent;border-radius:16px;background:var(--bg2);color:var(--tx);font:inherit;font-size:11px;font-weight:600;line-height:1.2;padding:10px 3px 8px;cursor:pointer;min-width:0;overflow-wrap:anywhere;hyphens:auto}.agrid i{display:block;font-style:normal;font-size:24px;margin-bottom:5px}
 .quick.mq button:last-child{background:var(--bg2);color:var(--tx)}.quick.mq button.on{background:var(--acc)!important;color:#0C0D11!important}.sheet>.btn{margin-top:4px}
@@ -410,7 +419,7 @@ const Demo = (() => {
   const cands = [{ id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
   const view = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
+    return { day: today, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
       split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
       burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, factorPct: 75, goalMult: 0.9, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
@@ -421,7 +430,7 @@ const Demo = (() => {
     hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', quests: 'Задания дня', period: 'Итог в жире и весе', ach: 'Вкладка «Успехи»' } };
   const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'weight', 'measure', 'again', 'fav_use'], pst = {};
   const pq = d => pst[d] ??= { rows: Array.from({ length: 35 }, (_, n) => day(n)).findIndex(x => x === d) % 9 === 3 ? [] : [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: d + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: d + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 250, kcal: 283, p: 59, f: 5, c: 1, at: d + 'T16:40:00Z' }], steps: null, water: 0, floors: 0, weight: null, acts: [] };
-  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return { ...v, day: d, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts] }; };
+  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return { ...v, day: d, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts], wos: Demo.wos.filter(w => w.day === d) }; };
   const pastOp = (op, a) => {
     const q = pq(a.day), id = Date.now() + Math.random(), at = a.day + 'T' + ({ 'Завтрак': '06', 'Обед': '11', 'Перекус': '14', 'Ужин': '17' }[a.meal] || '11') + ':00:00+00:00', f = q.rows.find(x => x.id === a.id), x = {};
     if (op === 'food_del') q.rows = q.rows.filter(r => r !== f); if (op === 'food_edit') Object.assign(f, a.name ? { name: a.name } : {});
@@ -541,11 +550,14 @@ const Demo = (() => {
       if (op === 'food_edit') { rows = rows.map(r => r.id === a.id ? { ...r, ...(a.name ? { name: a.name } : {}), ...(a.per100 ? Object.fromEntries(['kcal', 'p', 'f', 'c'].map(k => [k, +(a.per100[k] * r.grams / 100).toFixed(k === 'kcal' ? 0 : 1)])) : {}) } : r); return { today: view() }; }
       if (op === 'live') { settings.live = !!a.on; return { ok: true }; }
       if (op === 'steps') { Demo.steps = a.steps; return { today: view() }; }
-      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: a.name, minutes: a.minutes }); return { today: view() }; }
-      if (op === 'act_del') { Demo.acts = Demo.acts.filter(x => x.id !== a.id); return { today: view() }; }
+      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: a.name, minutes: a.minutes, str: /^strength/.test(a.type) }); return { today: view() }; }
+      if (op === 'act_del') { Demo.wos = Demo.wos.filter(w => w.aid !== a.id); Demo.acts = Demo.acts.filter(x => x.id !== a.id); return { today: view() }; }
       if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
       if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
       if (op === 'floors') { Demo.floors = a.floors; return { today: view() }; }
+      if (op === 'wo_hist' || op === 'c_wo_hist') return { wos: [...Demo.wos].sort((x, y) => x.day < y.day ? 1 : -1) };
+      if (op === 'wo_save') { const old = Demo.wos.find(w => w.id === a.id || (a.uid && w.uid === a.uid)), w = old || { id: Date.now(), aid: Date.now() + 1, day: a.day || today, uid: a.uid }; Object.assign(w, { minutes: a.minutes, rest: a.rest, rir: a.rir, items: a.items, old: Math.round((SPORT_M[strengthT(a.rest, a.rir, a.items.some(it => ['Ноги', 'Ягодицы'].includes(exOf(it.k)?.g)))] - 1) * 86 * a.minutes / 60), neu: woKcal(a.items, 86, 180, a.minutes) }); if (!old) Demo.wos.push(w); const s = { id: w.aid, kind: 'session', name: 'силовая', minutes: a.minutes, wo: w.id }, L = a.day && a.day !== today ? null : Demo.acts; if (L) { if (a.same) w.aid = s.id = a.same; const i = L.findIndex(x => x.id === w.aid); i < 0 ? L.push(s) : L[i] = s; return { today: view(), wid: w.id }; } return { view: pv(a.day), wid: w.id }; }
+      if (op === 'wo_del') { const w = Demo.wos.find(x => x.id === a.id); Demo.wos = Demo.wos.filter(x => x !== w); if (w.day !== today) return { view: pv(w.day) }; Demo.acts = Demo.acts.filter(x => x.id !== w.aid); return { today: view() }; }
       if (op === 'rings') { Demo.rings = a.rings; return { rings: a.rings }; }
       if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, rings: Demo.rings || null, hide: cx.hide || [], measures,
         days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), t: i % 3 === 0 ? 1 : 0 }; }) }; }
@@ -555,7 +567,10 @@ const Demo = (() => {
       if (op === 'cand') { cands.splice(cands.findIndex(x => x.id === a.id), 1); return coach(); }
       return {};
     },
-    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, water: 1250, acts: [], floors: 6
+    role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, water: 1250, acts: [], floors: 6,
+    wos: [[23, 70, 55, 50, 210], [16, 75, 57.5, 50, 215], [9, 77.5, 60, 55, 225], [4, 80, 60, 55, 230]].map(([n, sq, bp, lp, neu], i) => ({ id: 501 + i, aid: 601 + i, day: day(n), minutes: 60, rest: 'mid', rir: 'some', old: 344, neu: { kcal: neu, lo: Math.round(neu * .14) * 5, hi: Math.round(neu * .26) * 5 }, items: [
+      { k: 'squat', name: 'Присед со штангой', sets: Array.from({ length: 4 }, () => ({ kg: sq, reps: 8 })) }, { k: 'bench', name: 'Жим штанги лёжа', sets: [{ kg: bp, reps: 10 }, { kg: bp, reps: 9 }, { kg: bp, reps: 8 }] },
+      { k: 'lat_pull', name: 'Тяга верхнего блока', sets: Array.from({ length: 3 }, () => ({ kg: lp, reps: 12 })) }, { k: 'plank', name: 'Планка', sets: [{ sec: 45 + i * 5 }, { sec: 45 }] }] }))
   };
 })();
 
@@ -668,8 +683,8 @@ function todayView(t, opts = {}) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
       <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня, добавляет калорий к норме.</div>'}
-      <div style="height:10px"></div><button class="btn sec" id="addAct">＋ Тренировка или активность</button>
-      ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>`;
+      <div style="height:10px"></div><button class="btn" id="addWo">${woDraft() ? '🏋️ Продолжить силовую' : '🏋️ Силовая по подходам'}</button><div style="height:8px"></div><button class="btn sec" id="addAct">＋ Другая активность</button>
+      ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>${(t.wos || []).map(w => woCard(w)).join('')}`;
   } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
 }
@@ -916,7 +931,7 @@ function openAct() {
       <div class="pchips agr">${ACT_GR.filter(g => g[0] !== 'rec' || rec.length).map(([k, l]) => `<button data-gr="${k}" class="${k === st.gr ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="agrid">${list.map(x => `<button data-k="${x[1]}" class="${x[1] === st.key ? 'on' : ''}"><i>${x[2]}</i><span>${x[3].replace('Велотр', 'Вело\u00ADтр').replace('Баскет', 'Баскет\u00AD')}</span></button>`).join('')}</div>
       <h2>${s[3]} · как прошло?</h2>
-      ${s[4] === 'strength' ? `<div class="small muted">Отдых между подходами</div>${seg('rest', [['long', '3 мин и больше'], ['mid', '1,5–2 мин'], ['short', 'до 1 мин']])}
+      ${s[4] === 'strength' ? `<button class="btn sec" id="toWo" style="margin-bottom:12px">🏋️ Записать по подходам</button><div class="small muted">Отдых между подходами</div>${seg('rest', [['long', '3 мин и больше'], ['mid', '1,5–2 мин'], ['short', 'до 1 мин']])}
         <div class="small muted">Сколько повторов ещё мог сделать в конце подхода</div>${seg('rir', [['many', '4 и больше'], ['some', '2–3'], ['none', '0–1']])}
         <div class="small muted">Что тренировал</div><div class="chips">${['ноги', 'спина', 'грудь', 'плечи', 'руки', 'всё тело'].map(m => `<button data-m="${m}" class="${st.mus.includes(m) ? 'on' : ''}">${m}</button>`).join('')}</div>`
       : `${s[4].length > 1 ? `<div class="aopts">${s[4].map((o, i) => `<button data-o="${i}" class="${i === st.opt && !(s[5] && kmv()) ? 'on' : ''}"><b>${o[1]}</b>${o[2] ? `<span>${o[2]}</span>` : ''}</button>`).join('')}</div>` : ''}
@@ -929,6 +944,7 @@ function openAct() {
     on('[data-gr]', d => { st.gr = d.gr; const l = st.gr === 'rec' ? rec : SPORTS.filter(x => x[0] === st.gr).map(x => x[1]); if (!l.includes(st.key)) { st.key = l[0]; st.opt = 0; st.km = ''; } });
     on('[data-k]', d => { st.key = d.k; st.opt = 0; st.km = ''; }); on('[data-o]', d => { st.opt = +d.o; st.km = ''; }); on('[data-seg]', d => { st[d.seg] = d.v; }); on('[data-min]', d => { st.min = +d.min; });
     on('[data-m]', d => { st.mus = d.m === 'всё тело' ? (st.mus.includes(d.m) ? [] : [d.m]) : st.mus.includes(d.m) ? st.mus.filter(x => x !== d.m) : [...st.mus.filter(x => x !== 'всё тело'), d.m]; });
+    const tw = $('#toWo'); if (tw) tw.onclick = () => openWo();
     $('#arng').oninput = e => { st.min = +e.target.value; live(); };
     const k = $('#akm'); if (k) { k.oninput = () => { st.km = k.value; live(); sh.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', +b.dataset.o === st.opt && !kmv())); }; }
     $('#cancel').onclick = closeSheet;
@@ -937,11 +953,287 @@ function openAct() {
       const name = s[4] === 'strength' ? 'силовая' + (st.mus.length ? ': ' + st.mus.join(', ') : '') : s[3].toLowerCase() + (r.km ? ` ${F1(r.km)} км` : s[4].length > 1 ? ` (${r.say})` : '');
       const a = { type: r.type, minutes: st.min, intensity: 'mid', name }; if (r.km) a.km = r.km; if (s[4] === 'strength') Object.assign(a, { rest: st.rest, rir: st.rir, muscles: st.mus });
       try { localStorage.setItem('rec_acts', JSON.stringify([st.key, ...rec.filter(x => x !== st.key)].slice(0, 8))); } catch {}
+      if (s[4] === 'strength' && (dayV(pastDay())?.wos || []).length && !await Platform.confirm('Силовая за этот день уже записана по подходам. Добавить ещё одну?')) return;
       closeSheet(); await act('act_add', a);
     };
   };
   sh.scrollTop = 0; draw(); $('#sheetbg').classList.add('on');
 }
+/* ---------- Журнал силовой ----------
+   Черновик лежит в телефоне: закрыл приложение или пропал свет — подходы на месте. На сервер уходит по «Сохранить». */
+/*EXLIB*/
+// ===== Справочник упражнений и расчёт расхода силовой =====
+// Единственный источник: на страницу попадает копия этого файла между метками EXLIB (node tools\exlib.mjs), совпадение проверяет sim.mjs.
+// Строка: ключ, название, группа, главные мышцы, помогают, доля своего веса, путь снаряда вверх за повтор (доля роста), особенности.
+// Особенности: d — вес одной гантели, их две; u — повторы на каждую сторону; t — на время; a — вес противовеса помогает;
+// b — двигаешь себя, вес только добавочный; g — вес вместе с грифом.
+// Доли и пути — ЧЕРНОВИК по длине рук и ног, тренер сверяет рулеткой: E:\Тренер_проект\02_Планы\Справочник_упражнений.md
+const EX_GROUPS = ['Ноги', 'Ягодицы', 'Спина', 'Грудь', 'Плечи', 'Руки', 'Кор'];
+const EX = [
+  // ноги
+  ['squat', 'Присед со штангой', 'Ноги', 'квадрицепс, ягодицы', 'приводящие, разгибатели спины', 0.85, 0.29, 'g'],
+  ['front_squat', 'Фронтальный присед', 'Ноги', 'квадрицепс', 'ягодицы, разгибатели спины', 0.85, 0.29, 'g'],
+  ['goblet', 'Присед с гантелью или гирей', 'Ноги', 'квадрицепс, ягодицы', 'приводящие, кор', 0.85, 0.29, ''],
+  ['bw_squat', 'Присед без веса', 'Ноги', 'квадрицепс, ягодицы', 'приводящие', 0.85, 0.29, 'b'],
+  ['smith_squat', 'Присед в Смите', 'Ноги', 'квадрицепс, ягодицы', 'приводящие', 0.85, 0.28, 'g'],
+  ['hack', 'Гакк-присед', 'Ноги', 'квадрицепс', 'ягодицы', 0.85, 0.2, ''],
+  ['leg_press', 'Жим ногами', 'Ноги', 'квадрицепс, ягодицы', 'приводящие', 0, 0.17, ''],
+  ['lunge', 'Выпады с гантелями', 'Ноги', 'квадрицепс, ягодицы', 'приводящие, задняя поверхность бедра', 0.85, 0.24, 'du'],
+  ['lunge_bar', 'Выпады со штангой', 'Ноги', 'квадрицепс, ягодицы', 'приводящие, кор', 0.85, 0.24, 'ug'],
+  ['bulgarian', 'Болгарский присед с гантелями', 'Ноги', 'квадрицепс, ягодицы', 'приводящие', 0.8, 0.23, 'du'],
+  ['lunge_bw', 'Выпады без веса', 'Ноги', 'квадрицепс, ягодицы', 'приводящие', 0.85, 0.24, 'ub'],
+  ['step_up', 'Зашагивания с гантелями', 'Ноги', 'квадрицепс, ягодицы', 'икры', 0.9, 0.24, 'du'],
+  ['leg_ext', 'Разгибание ног в тренажёре', 'Ноги', 'квадрицепс', '', 0, 0.2, ''],
+  ['leg_curl', 'Сгибание ног в тренажёре', 'Ноги', 'задняя поверхность бедра', 'икры', 0, 0.2, ''],
+  ['adductor', 'Сведение ног', 'Ноги', 'приводящие', '', 0, 0.15, ''],
+  ['calf_stand', 'Подъём на носки стоя', 'Ноги', 'икроножная', 'камбаловидная', 0.95, 0.05, 'b'],
+  ['calf_seat', 'Подъём на носки сидя', 'Ноги', 'камбаловидная', 'икроножная', 0, 0.05, ''],
+  ['tib_raise', 'Подъём носков на себя', 'Ноги', 'передняя большеберцовая', '', 0, 0.04, ''],
+  ['wall_sit', 'Стульчик у стены', 'Ноги', 'квадрицепс', 'ягодицы', 0, 0, 't'],
+  // ягодицы и задняя поверхность
+  ['hip_thrust', 'Ягодичный мост со штангой', 'Ягодицы', 'большая ягодичная', 'задняя поверхность бедра', 0.35, 0.17, 'g'],
+  ['glute_bridge', 'Ягодичный мост без веса', 'Ягодицы', 'большая ягодичная', 'задняя поверхность бедра', 0.4, 0.14, 'b'],
+  ['bridge_one', 'Ягодичный мост на одной ноге', 'Ягодицы', 'большая ягодичная', 'задняя поверхность бедра, кор', 0.4, 0.14, 'ub'],
+  ['rdl', 'Румынская тяга со штангой', 'Ягодицы', 'задняя поверхность бедра, ягодицы', 'разгибатели спины', 0.4, 0.27, 'g'],
+  ['rdl_db', 'Румынская тяга с гантелями', 'Ягодицы', 'задняя поверхность бедра, ягодицы', 'разгибатели спины', 0.4, 0.27, 'd'],
+  ['good_morning', 'Наклоны со штангой', 'Ягодицы', 'задняя поверхность бедра, ягодицы', 'разгибатели спины', 0.45, 0.25, 'g'],
+  ['kickback', 'Отведение ноги назад в блоке', 'Ягодицы', 'большая ягодичная', 'задняя поверхность бедра', 0, 0.25, 'u'],
+  ['abductor', 'Разведение ног', 'Ягодицы', 'средняя ягодичная', '', 0, 0.15, ''],
+  ['swing', 'Махи гирей', 'Ягодицы', 'ягодицы, задняя поверхность бедра', 'разгибатели спины, кор', 0.4, 0.35, ''],
+  // спина
+  ['deadlift', 'Становая тяга', 'Спина', 'разгибатели спины, ягодицы', 'задняя поверхность бедра, трапеция, предплечья', 0.45, 0.3, 'g'],
+  ['sumo', 'Становая тяга сумо', 'Спина', 'ягодицы, приводящие', 'квадрицепс, разгибатели спины', 0.45, 0.25, 'g'],
+  ['pullup', 'Подтягивания', 'Спина', 'широчайшие', 'бицепс, середина спины', 0.95, 0.3, 'b'],
+  ['chinup', 'Подтягивания обратным хватом', 'Спина', 'широчайшие, бицепс', 'середина спины', 0.95, 0.3, 'b'],
+  ['pullup_help', 'Подтягивания в гравитроне', 'Спина', 'широчайшие', 'бицепс, середина спины', 0.95, 0.3, 'a'],
+  ['lat_pull', 'Тяга верхнего блока', 'Спина', 'широчайшие', 'бицепс, середина спины', 0, 0.32, ''],
+  ['row_bar', 'Тяга штанги в наклоне', 'Спина', 'широчайшие, середина спины', 'бицепс, разгибатели спины', 0, 0.24, 'g'],
+  ['row_db', 'Тяга гантели одной рукой', 'Спина', 'широчайшие, середина спины', 'бицепс', 0, 0.26, 'u'],
+  ['row_cable', 'Тяга нижнего блока к поясу', 'Спина', 'широчайшие, середина спины', 'бицепс', 0, 0.27, ''],
+  ['row_tbar', 'Тяга Т-грифа', 'Спина', 'широчайшие, середина спины', 'бицепс, разгибатели спины', 0, 0.22, ''],
+  ['row_mach', 'Тяга в тренажёре сидя', 'Спина', 'середина спины, широчайшие', 'бицепс', 0, 0.25, ''],
+  ['row_inv', 'Горизонтальные подтягивания', 'Спина', 'середина спины, широчайшие', 'бицепс', 0.6, 0.22, 'b'],
+  ['pullover', 'Пуловер в блоке', 'Спина', 'широчайшие', 'грудь, трицепс', 0, 0.35, ''],
+  ['shrug', 'Шраги', 'Спина', 'верх трапеции', 'предплечья', 0, 0.06, ''],
+  ['hyper', 'Гиперэкстензия', 'Спина', 'разгибатели спины, ягодицы', 'задняя поверхность бедра', 0.5, 0.25, 'b'],
+  // грудь
+  ['bench', 'Жим штанги лёжа', 'Грудь', 'большая грудная', 'трицепс, передняя дельта', 0, 0.23, 'g'],
+  ['bench_inc', 'Жим штанги на наклонной', 'Грудь', 'верх груди', 'передняя дельта, трицепс', 0, 0.24, 'g'],
+  ['bench_db', 'Жим гантелей лёжа', 'Грудь', 'большая грудная', 'трицепс, передняя дельта', 0, 0.25, 'd'],
+  ['bench_db_inc', 'Жим гантелей на наклонной', 'Грудь', 'верх груди', 'передняя дельта, трицепс', 0, 0.25, 'd'],
+  ['chest_mach', 'Жим в тренажёре сидя', 'Грудь', 'большая грудная', 'трицепс, передняя дельта', 0, 0.22, ''],
+  ['fly_db', 'Разводка гантелей', 'Грудь', 'большая грудная', 'передняя дельта', 0, 0.28, 'd'],
+  ['fly_mach', 'Сведение рук в тренажёре', 'Грудь', 'большая грудная', 'передняя дельта', 0, 0.28, ''],
+  ['crossover', 'Сведение рук в кроссовере', 'Грудь', 'большая грудная', 'передняя дельта', 0, 0.25, 'd'],
+  ['pushup', 'Отжимания', 'Грудь', 'большая грудная, трицепс', 'передняя дельта, кор', 0.64, 0.2, 'b'],
+  ['pushup_knee', 'Отжимания с колен', 'Грудь', 'большая грудная, трицепс', 'передняя дельта', 0.49, 0.17, 'b'],
+  ['dips', 'Отжимания на брусьях', 'Грудь', 'низ груди, трицепс', 'передняя дельта', 0.95, 0.2, 'b'],
+  ['dips_help', 'Брусья в гравитроне', 'Грудь', 'низ груди, трицепс', 'передняя дельта', 0.95, 0.2, 'a'],
+  // плечи
+  ['ohp', 'Жим штанги стоя', 'Плечи', 'передняя и средняя дельта', 'трицепс, кор', 0, 0.31, 'g'],
+  ['ohp_db', 'Жим гантелей сидя', 'Плечи', 'передняя и средняя дельта', 'трицепс', 0, 0.29, 'd'],
+  ['ohp_mach', 'Жим вверх в тренажёре', 'Плечи', 'передняя и средняя дельта', 'трицепс', 0, 0.27, ''],
+  ['lateral', 'Махи гантелями в стороны', 'Плечи', 'средняя дельта', 'верх трапеции', 0, 0.33, 'd'],
+  ['lateral_cable', 'Отведение руки в сторону в блоке', 'Плечи', 'средняя дельта', 'верх трапеции', 0, 0.33, 'u'],
+  ['front_raise', 'Подъём гантелей перед собой', 'Плечи', 'передняя дельта', 'верх груди', 0, 0.33, 'd'],
+  ['rear_fly', 'Разводка в наклоне', 'Плечи', 'задняя дельта', 'середина спины', 0, 0.28, 'd'],
+  ['rear_mach', 'Обратная разводка в тренажёре', 'Плечи', 'задняя дельта', 'середина спины', 0, 0.28, ''],
+  ['face_pull', 'Тяга к лицу', 'Плечи', 'задняя дельта', 'середина спины, вращатели плеча', 0, 0.25, ''],
+  ['ext_rot', 'Поворот плеча наружу', 'Плечи', 'вращатели плеча', 'задняя дельта', 0, 0.1, 'u'],
+  ['upright', 'Тяга штанги к подбородку', 'Плечи', 'средняя дельта', 'трапеция, бицепс', 0, 0.27, 'g'],
+  // руки
+  ['curl_bar', 'Подъём штанги на бицепс', 'Руки', 'бицепс', 'плечевая, предплечья', 0, 0.28, 'g'],
+  ['curl_db', 'Подъём гантелей на бицепс', 'Руки', 'бицепс', 'плечевая, предплечья', 0, 0.28, 'd'],
+  ['hammer', 'Молотки', 'Руки', 'плечевая, плечелучевая', 'бицепс', 0, 0.28, 'd'],
+  ['curl_scott', 'Бицепс на скамье Скотта', 'Руки', 'бицепс', 'плечевая', 0, 0.24, ''],
+  ['curl_cable', 'Бицепс в блоке', 'Руки', 'бицепс', 'плечевая', 0, 0.28, ''],
+  ['pushdown', 'Разгибание рук в блоке', 'Руки', 'трицепс', '', 0, 0.22, ''],
+  ['french', 'Французский жим', 'Руки', 'трицепс', '', 0, 0.24, 'g'],
+  ['tri_over', 'Разгибание рук из-за головы', 'Руки', 'трицепс', '', 0, 0.24, ''],
+  ['bench_close', 'Жим узким хватом', 'Руки', 'трицепс', 'большая грудная, передняя дельта', 0, 0.25, 'g'],
+  ['bench_dips', 'Отжимания от скамьи', 'Руки', 'трицепс', 'передняя дельта', 0.5, 0.17, 'b'],
+  ['wrist', 'Сгибание запястий', 'Руки', 'предплечья', '', 0, 0.06, ''],
+  // кор
+  ['crunch', 'Скручивания', 'Кор', 'прямая мышца живота', 'косые', 0.3, 0.08, 'b'],
+  ['crunch_cable', 'Скручивания в блоке', 'Кор', 'прямая мышца живота', 'косые', 0, 0.17, ''],
+  ['leg_raise', 'Подъём ног в висе', 'Кор', 'прямая мышца живота, сгибатели бедра', 'предплечья', 0.32, 0.25, 'b'],
+  ['leg_raise_lie', 'Подъём ног лёжа', 'Кор', 'прямая мышца живота, сгибатели бедра', 'глубокие мышцы живота', 0.32, 0.23, 'b'],
+  ['ab_wheel', 'Ролик для пресса', 'Кор', 'прямая мышца живота', 'широчайшие, косые', 0.4, 0.12, 'b'],
+  ['twist', 'Повороты корпуса с весом', 'Кор', 'косые', 'прямая мышца живота', 0, 0.05, 'u'],
+  ['side_bend', 'Наклоны в сторону с весом', 'Кор', 'косые', 'разгибатели спины', 0.4, 0.08, 'u'],
+  ['vacuum', 'Вакуум живота', 'Кор', 'глубокие мышцы живота', '', 0, 0, 't'],
+  ['pallof', 'Жим Паллофа', 'Кор', 'косые, глубокие мышцы живота', 'ягодицы', 0, 0, 'u'],
+  ['plank', 'Планка', 'Кор', 'прямая мышца живота, глубокие мышцы живота', 'косые, ягодицы, плечи', 0, 0, 't'],
+  ['side_plank', 'Боковая планка', 'Кор', 'косые', 'средняя ягодичная', 0, 0, 'tu'],
+  ['farmer', 'Прогулка фермера', 'Кор', 'предплечья, трапеция', 'кор, ягодицы', 0, 0, 'dt']
+].map(([k, n, g, m, m2, bw, path, f]) => ({ k, n, g, m, m2, bw, path, f }));
+const exOf = k => EX.find(x => x.k === k) || null;
+// во сколько раз вес снаряда за «один повтор» больше вписанного: две гантели, две стороны
+const exMul = e => !e ? 1 : (e.f.includes('d') ? 2 : 1) * (e.f.includes('u') ? 2 : 1);
+
+// Новый расчёт (сверх покоя, ккал): 1,25 × вес × часы + 0,0196 ккал за каждый килограмм, поднятый на метр.
+// 1,25 — наша подгонка под таблицу MET: ходьба, отдых и установка весов между подходами. Идёт РЯДОМ со старым расчётом, в норму не попадает.
+const WO_BASE = 1.25, WO_WORK = 0.0196;
+function woWork(items, kg, height) {   // килограммометры за тренировку
+  let w = 0;
+  for (const it of items || []) {
+    const e = exOf(it.k), path = (e ? e.path : 0.22) * (height || 175) / 100;
+    if (e && e.f.includes('t')) continue;
+    for (const s of it.sets || []) {
+      if (!(s.reps > 0)) continue;
+      const side = e && e.f.includes('u') ? 2 : 1, two = e && e.f.includes('d') ? 2 : 1, body = (e ? e.bw : 0) * kg, own = s.kg || 0;
+      w += Math.max(0, e && e.f.includes('a') ? body - own : body + own * two) * path * s.reps * side;
+    }
+  }
+  return w;
+}
+function woKcal(items, kg, height, min) {
+  const h = min / 60, lo = 1.5 * kg * h, hi = 4 * kg * h, r = x => Math.round(x / 5) * 5;
+  const v = Math.min(hi, Math.max(lo, WO_BASE * kg * h + WO_WORK * woWork(items, kg, height)));
+  return { kcal: r(v), lo: r(v * 0.7), hi: r(v * 1.3) };
+}
+// «3×8×80 кг» — одинаковые подходы подряд складываем
+function setsText(it) {
+  const e = exOf(it.k), t = e && e.f.includes('t'), out = [], f = x => String(Math.round(x * 100) / 100).replace('.', ',');
+  for (const s of it.sets || []) { const q = t ? s.sec : s.reps, l = out.at(-1); if (l && l.q === q && l.kg === (s.kg || 0)) l.n++; else out.push({ n: 1, q, kg: s.kg || 0 }); }
+  return out.map(o => `${o.n > 1 ? o.n + '×' : ''}${o.q}${t ? ' с' : ''}${o.kg ? (e && e.f.includes('a') ? ` с помощью ${f(o.kg)} кг` : `×${f(o.kg)} кг`) : o.n > 1 || t ? '' : ' повт.'}`).join(', ');
+}
+/*/EXLIB*/
+const woKey = () => 'wo_draft_' + (TG?.initDataUnsafe?.user?.id || 'demo');
+const woDraft = () => { try { const d = JSON.parse(localStorage.getItem(woKey()) || 'null'); return d && Array.isArray(d.items) && d.items.length ? d : null; } catch { return null; } };
+const woKeep = d => { try { d ? localStorage.setItem(woKey(), JSON.stringify(d)) : localStorage.removeItem(woKey()); } catch {} };
+const woT = it => !!exOf(it.k)?.f.includes('t'), woNum = v => { const t = String(v ?? '').replace(/\s/g, '').replace(',', '.'); return t === '' ? null : +t; };
+const woGood = (it, s) => { const q = woNum(woT(it) ? s.sec : s.reps), kg = woNum(s.kg) ?? 0; return (woT(it) ? q >= 5 && q <= 3600 : q >= 1 && q <= 200) && kg >= 0 && kg <= 600; };
+const woUnit = it => { const f = exOf(it.k)?.f || ''; return [f.includes('d') ? (it.k === 'crossover' ? 'вес на одной стороне' : 'вес одной гантели') : f.includes('a') ? 'вес — сколько помогает' : f.includes('b') ? 'вес — только добавочный' : f.includes('g') ? 'вес вместе с грифом' : '', f.includes('u') ? 'повторы на каждую сторону' : ''].filter(Boolean).join(', '); };
+const woClean = d => d.items.map(it => ({ k: it.k, name: it.name, sets: it.sets.filter(s => s.ok && woGood(it, s)).map(s => ({ kg: woNum(s.kg) || 0, ...(woT(it) ? { sec: woNum(s.sec) } : { reps: woNum(s.reps) }) })) })).filter(it => it.sets.length);
+const woSame = (a, b) => a.k ? a.k === b.k : !b.k && a.name.toLowerCase() === b.name.toLowerCase();
+const woLast = (it, not, day) => { for (const w of S.woHist || []) if (w.id !== not && w.day <= day) { const x = w.items.find(y => woSame(it, y)); if (x) return { ...x, day: w.day }; } return null; };
+const woLoad = async () => { if (!S.woHist) S.woHist = (await Api.call('wo_hist')).wos; return S.woHist; };
+const kyDay = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(new Date());
+async function openWo(edit) {
+  let now = S.data.today.day;
+  if (Date.now() - (S.woBusy || 0) < 40000) return Platform.toast('Тренировка ещё сохраняется, подожди немного.');
+  if (!edit && !pastDay() && TG?.initData && now !== kyDay()) { now = kyDay(); try { const r = await Api.call('me'); if (r.role === 'client') { S.data = { ...S.data, ...r }; S.woHist = null; now = r.today.day; render(); } } catch { /* нет связи: день берём по часам */ } }   // приложение висело открытым с вечера
+  const day = edit ? edit.day : pastDay() || now;
+  const fill = (it, ok) => ({ k: it.k || null, name: it.name, sets: it.sets.map(s => ({ kg: s.kg ? String(s.kg).replace('.', ',') : '', reps: s.reps ? String(s.reps) : '', sec: s.sec ? String(s.sec) : '', ok })) });
+  let d = edit ? { id: edit.id, day, items: edit.items.map(it => fill(it, true)), rest: edit.rest, rir: edit.rir, min: edit.minutes } : woDraft();
+  if (d && !edit && d.day !== day) {   // черновик другого дня: дописать его или начать новый
+    if (await Platform.confirm(`Есть незаконченная тренировка за ${dRu(d.day)}. Продолжить её?`)) { /* продолжаем */ } else if (await Platform.confirm('Стереть её и начать новую?')) { d = null; woKeep(null); } else return;
+  }
+  d = d || { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: [], rest: 'mid', rir: 'some', min: null };
+  const sh = $('#sheet'), kg = S.data.today?.kg || 75, h = S.data.settings?.profile?.height || 175;
+  let mode = d.items.length || edit ? 'log' : 'pick', gr = null, q = '', busy = false, dirty = false;
+  const leave = async () => { if (edit && dirty && !busy && !await Platform.confirm('Закрыть без сохранения? Исправления пропадут.')) return; closeSheet(); };
+  const save = () => { if (!edit) woKeep(d.items.length ? d : null); };
+  const touch = () => { dirty = true; save(); };
+  const auto = () => { const n = d.items.reduce((a, it) => a + it.sets.length, 0), m = d.t0 && d.t1 ? (d.t1 - d.t0) / 6e4 : 0; return Math.min(180, Math.max(10, Math.round((m >= 20 && m <= 200 ? m : n * 3) / 5) * 5)); };
+  const mins = () => d.min || auto();
+  const est = () => {
+    const its = woClean(d), n = its.reduce((a, it) => a + it.sets.length, 0), all = d.items.reduce((a, it) => a + it.sets.length, 0);
+    const legs = its.some(it => ['Ноги', 'Ягодицы'].includes(exOf(it.k)?.g)), old = Math.max(0, Math.round((SPORT_M[strengthT(d.rest, d.rir, legs)] - 1) * kg * mins() / 60)), e = n ? woKcal(its, kg, h, mins()) : null;
+    return { n, all, old, e };
+  };
+  const foot = () => {
+    const x = est(), b = $('#save'); if (!b) return;
+    $('#woOut').innerHTML = x.e ? `<div class="row"><div class="sp"><div class="small muted">Расход по упражнениям</div><b class="actk">≈ ${N(x.e.kcal)} ккал</b> <span class="small muted">(${N(x.e.lo)}–${N(x.e.hi)})</span></div></div><div class="small muted" style="margin-top:6px">Прежний расчёт: ${N(x.old)} ккал. Пока сравниваем оба, в норму идёт прежний.</div>` : '<div class="small muted">Отметь галочкой сделанные подходы — посчитаю расход.</div>';
+    const hole = d.items.some(it => it.sets.some(s => s.was)); b.disabled = !x.n || busy || hole; b.textContent = busy ? 'Сохраняю…' : hole ? 'Допиши число в отмеченном подходе' : !x.n ? 'Отметь хотя бы один подход' : x.n < x.all ? `Сохранить ${x.n} из ${x.all} подходов` : `Сохранить: ${x.n} ${plural(x.n, 'подход', 'подхода', 'подходов')}`;
+    const al = $('#woAll'); if (al) al.hidden = !d.items.some(it => it.sets.some(s => !s.ok && woGood(it, s)));
+    $('#woMin').textContent = mins() + ' мин';
+  };
+  const add = it => { const l = woLast(it, d.id, d.day), s = l ? l.sets[0] : {}; d.items.push({ k: it.k || null, name: it.name, sets: [{ kg: s.kg ? String(s.kg).replace('.', ',') : '', reps: s.reps ? String(s.reps) : '', sec: s.sec ? String(s.sec) : '', ok: false }] }); mode = 'log'; touch(); draw(); sh.scrollTop = sh.scrollHeight; };
+  const list = () => {
+    const w = q.trim().toLowerCase().replace(/ё/g, 'е'), hit = e => !w || `${e.n} ${e.m} ${e.m2 || ''} ${e.g}`.toLowerCase().replace(/ё/g, 'е').includes(w), mine = [];
+    for (const x of S.woHist || []) if (!x.chat) for (const it of x.items) if (!mine.some(y => woSame(it, y))) mine.push(it);
+    const row = (e, name, sub) => `<button class="exr" ${e ? `data-ex="${e.k}"` : `data-own="${esc(name)}"`}><span class="sp"><b>${esc(name)}</b><small>${esc(sub)}</small></span><i>＋</i></button>`;
+    const cat = EX.filter(e => (!gr || gr === 'mine' || e.g === gr) && hit(e)), my = mine.filter(it => hit(exOf(it.k) || { n: it.name, m: '', g: '' }));
+    const own = w && !cat.some(e => e.n.toLowerCase() === q.trim().toLowerCase()) ? row(null, q.trim().slice(0, 60), 'своё упражнение') : '';
+    return (gr === 'mine' ? my.map(it => row(exOf(it.k), it.name, exOf(it.k)?.m || 'своё упражнение')).join('') : cat.map(e => row(e, e.n, e.m)).join('')) + own || '<div class="empty small">Ничего не нашёл</div>';
+  };
+  const bindList = () => { sh.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { Platform.haptic(); add({ k: b.dataset.ex, name: exOf(b.dataset.ex).n }); }); sh.querySelectorAll('[data-own]').forEach(b => b.onclick = () => { Platform.haptic(); add({ k: null, name: b.dataset.own.replace(/[<>&]/g, '') }); }); };
+  const pick = () => {
+    const rec = d.items.length || edit ? [] : (S.woHist || []).filter(w => !w.chat && w.day <= d.day).slice(0, 3);
+    sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">${d.items.length ? 'Добавить упражнение' : 'Силовая'}</h1><button class="xbtn" id="cancel" aria-label="${d.items.length ? 'Назад' : 'Закрыть'}">${d.items.length ? '‹' : '✕'}</button></div>
+      ${rec.length ? `<div class="small muted" style="margin-top:10px">Повторить прошлую</div>${rec.map((w, i) => `<button class="exr" data-rep="${i}"><span class="sp"><b>${dRu(w.day)}</b><small>${esc(w.items.map(x => x.name).join(', '))}</small></span><i>↻</i></button>`).join('')}` : ''}
+      <input class="inp" id="woQ" placeholder="Найти упражнение или мышцу" value="${esc(q)}">
+      <div class="pchips agr" style="margin:4px 0 10px">${[...((S.woHist || []).some(w => !w.chat) ? [['mine', 'Мои']] : []), ['', 'Все'], ...EX_GROUPS.map(g => [g, g])].map(([k, l]) => `<button data-gr="${k}" class="${(gr || '') === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="woL">${list()}</div>`;
+    $('#cancel').onclick = () => { if (d.items.length) { mode = 'log'; draw(); } else leave(); };
+    $('#woQ').oninput = e => { q = e.target.value; $('#woL').innerHTML = list(); bindList(); };
+    sh.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { gr = b.dataset.gr || null; Platform.haptic(); const x = b.parentElement.scrollLeft; draw(); sh.querySelector('.agr').scrollLeft = x; });
+    sh.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { Platform.haptic(); d.items = rec[+b.dataset.rep].items.map(it => fill(it, false)); d.t0 = Date.now(); mode = 'log'; save(); draw(); sh.scrollTop = 0; });
+    bindList();
+  };
+  const seg = (k, l) => `<div class="seg">${l.map(([v, t]) => `<button data-seg="${k}" data-v="${v}" class="${d[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const log = () => {
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Силовая</h1><div class="small muted">${d.day === now ? 'сегодня' : dRu(d.day)}${edit ? ' · исправление' : ' · черновик сохраняется сам'}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>
+      ${d.items.map((it, i) => { const l = woLast(it, d.id, d.day), u = woUnit(it), t = woT(it), e = exOf(it.k); return `<div class="wox"><div class="row"><div class="sp"><b>${esc(it.name)}</b><div class="small muted">${esc([e?.m, u].filter(Boolean).join(' · '))}</div></div><button class="lnk" data-del="${i}" aria-label="Убрать упражнение">✕</button></div>
+        ${l ? `<div class="wol">${dShort(l.day)}: ${esc(setsText(l))}</div>` : ''}
+        <div class="wos wosh"><span></span><span>кг</span><span>${t ? 'секунды' : 'повторы'}</span><span></span><span></span></div>
+        ${it.sets.map((s, j) => `<div class="wos ${s.ok ? 'ok' : s.was ? 'bad' : ''}" data-row="${i}.${j}"><span>${j + 1}</span><input inputmode="decimal" data-f="kg" value="${esc(s.kg)}" placeholder="0" aria-label="Вес, кг"><input inputmode="numeric" data-f="${t ? 'sec' : 'reps'}" value="${esc(t ? s.sec : s.reps)}" placeholder="—" aria-label="${t ? 'Секунды' : 'Повторы'}"><button data-ok aria-pressed="${!!s.ok}" aria-label="Подход сделан">✓</button><button data-sx aria-label="Убрать подход">✕</button></div>`).join('')}
+        <button class="lnk" data-add="${i}">＋ подход</button></div>`; }).join('')}
+      <button class="btn sec" id="woAdd">＋ Упражнение</button>
+      <div class="row" style="margin-top:16px"><span class="sp">Сколько длилась</span><b class="actk" id="woMin">${mins()} мин</b></div>
+      <input type="range" id="woR" class="grange" min="10" max="180" step="5" value="${Math.min(180, mins())}">
+      <div class="small muted">Отдых между подходами</div>${seg('rest', [['long', '3 мин и больше'], ['mid', '1,5–2 мин'], ['short', 'до 1 мин']])}
+      <div class="small muted">Сколько повторов ещё мог сделать</div>${seg('rir', [['many', '4 и больше'], ['some', '2–3'], ['none', '0–1']])}
+      <div class="card" style="background:var(--bg2);margin:10px 0" id="woOut"></div>
+      <button class="lnk" id="woAll" style="padding:12px 0;min-height:44px" hidden>Отметить все подходы сделанными</button><button class="btn" id="save"></button>${edit ? '' : '<div style="height:8px"></div><button class="btn sec" id="woDrop">Стереть черновик</button>'}`;
+    $('#cancel').onclick = leave; $('#woAdd').onclick = () => { mode = 'pick'; q = ''; draw(); sh.scrollTop = 0; };
+    sh.querySelectorAll('[data-row]').forEach(r => {
+      const [i, j] = r.dataset.row.split('.').map(Number), it = d.items[i], s = it.sets[j], ok = r.querySelector('[data-ok]');
+      const mark = v => { s.ok = v; if (v && !s.was) d.t1 = Date.now(); r.classList.toggle('ok', v); ok.setAttribute('aria-pressed', v); };
+      r.querySelectorAll('input').forEach(el => { el.oninput = () => { s[el.dataset.f] = el.value; dirty = true; const g = woGood(it, s); if (s.ok && !g) { mark(false); s.was = true; } else if (s.was && g) { mark(true); s.was = false; } r.classList.toggle('bad', !!s.was); save(); foot(); }; el.onfocus = () => el.select(); });
+      ok.onclick = () => { if (!s.ok && !woGood(it, s)) { r.classList.add('bad'); s.was = false; save(); foot(); return; } mark(!s.ok); s.was = false; dirty = true; Platform.haptic(s.ok ? 'medium' : undefined); save(); foot(); };
+      r.querySelector('[data-sx]').onclick = () => { it.sets.splice(j, 1); if (!it.sets.length) d.items.splice(i, 1); if (!d.items.length) mode = 'pick'; touch(); draw(); };
+    });
+    sh.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const it = d.items[+b.dataset.add], n = it.sets.length, prev = it.sets.at(-1), l = woLast(it, d.id, d.day)?.sets[n]; it.sets.push(prev.kg || prev.reps || prev.sec ? { ...prev, ok: false, was: false } : l ? { ...fill({ name: '', sets: [l] }, false).sets[0] } : { kg: '', reps: '', sec: '', ok: false }); Platform.haptic(); touch(); draw(); });
+    sh.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const it = d.items[+b.dataset.del]; if (it.sets.some(s => s.ok) && !await Platform.confirm(`Убрать «${it.name}» со всеми подходами?`)) return; d.items = d.items.filter(x => x !== it); if (!d.items.length) mode = 'pick'; touch(); draw(); });
+    sh.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { d[b.dataset.seg] = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); Platform.haptic(); touch(); foot(); });
+    $('#woR').oninput = e => { d.min = +e.target.value; touch(); foot(); };
+    $('#woAll').onclick = () => { d.items.forEach(it => it.sets.forEach(s => { if (woGood(it, s)) { if (!s.ok) d.t1 = Date.now(); s.ok = true; s.was = false; } })); Platform.haptic('medium'); touch(); draw(); };
+    const dr = $('#woDrop'); if (dr) dr.onclick = async () => { if (await Platform.confirm('Стереть эту тренировку? Она ещё не сохранена.')) { woKeep(null); closeSheet(); render(); } };
+    $('#save').onclick = async () => {
+      if (busy) return;
+      let dv = dayV(d.day === S.data.today.day ? null : d.day);
+      if (!edit && !dv) { $('#save').disabled = true; try { dv = (await Api.call('day', { day: d.day })).view; } catch { foot(); return Platform.toast('Нет связи. Подходы на месте, попробуй ещё раз.'); } if (busy) return; foot(); }
+      const old = edit ? null : (dv?.acts || []).find(a => a.str && !a.wo);
+      const same = old && await Platform.confirm(`За этот день уже записана ${old.name}${old.minutes ? ', ' + N(old.minutes) + ' мин' : ''}. Это та же тренировка? Нажми «ОК», и я добавлю к ней подходы, а не посчитаю её дважды.`) ? old : null;
+      if (busy) return; busy = true; S.woBusy = Date.now(); foot();
+      const mine = $('#save'), kids = [...sh.children]; kids.forEach(x => x.inert = true);
+      const a = { items: woClean(d), minutes: mins(), rest: d.rest, rir: d.rir, day: d.day, ...(same ? { same: same.id } : {}), ...(edit ? { id: d.id } : { uid: d.uid }) };
+      const ok = await act('wo_save', a, true); busy = false; S.woBusy = 0; kids.forEach(x => x.inert = false);
+      const here = mine.isConnected && $('#sheetbg').classList.contains('on');
+      if (ok) { if (!edit && woDraft()?.uid === d.uid) woKeep(null); S.woHist = null; if (here) closeSheet(); snack(edit ? '🏋️ Тренировка исправлена' : '🏋️ Тренировка записана'); render(); } else if (here) foot();
+    };
+    foot();
+  };
+  const draw = () => { const y = sh.scrollTop; mode === 'pick' ? pick() : log(); sh.scrollTop = y; };
+  const my = S.woSeq = (S.woSeq || 0) + 1, had = !!S.woHist;
+  $('#sheetbg').classList.add('on'); S.leave = leave; sh.scrollTop = 0; draw();   // подходы видны сразу, история подтянется сама
+  if (had) return;
+  try { await woLoad(); } catch { return; /* без истории журнал тоже работает */ }
+  if (S.woSeq !== my || S.leave !== leave || busy || sh.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+  draw();
+}
+const delActQ = (t, id) => (t.wos || []).some(w => w.aid === id) ? 'Удалить силовую вместе со всеми подходами?' : 'Удалить эту запись активности?';
+// карточка записанной тренировки: подходы и оба расчёта
+const woCard = (w, ro) => `<div class="card woc"><div class="row"><div class="sp"><b>🏋️ Силовая</b><div class="small muted">${w.minutes ? N(w.minutes) + ' мин · ' : ''}${(n => `${n} ${plural(n, 'подход', 'подхода', 'подходов')}`)(w.items.reduce((a, x) => a + x.sets.length, 0))}</div></div>${ro ? '' : `<button class="lnk" data-woe="${w.id}">Изменить</button><button class="lnk" data-wod="${w.id}" aria-label="Удалить тренировку" style="margin-left:12px;color:var(--hint)">✕</button>`}</div>
+  ${w.items.map(it => `<div class="woi"><span>${esc(it.name)}</span><b>${esc(setsText(it))}</b></div>`).join('')}
+  ${w.neu ? `<div class="small muted" style="margin-top:8px">Расход: по упражнениям ≈ ${N(w.neu.kcal)} ккал (${N(w.neu.lo)}–${N(w.neu.hi)}), прежний расчёт ${N(w.old)}. В норму идёт прежний.</div>` : ''}</div>`;
+const bindWo = wos => { document.querySelectorAll('[data-wod]').forEach(b => b.onclick = async () => { const w = (wos || []).find(x => x.id === +b.dataset.wod); if (w && await Platform.confirm('Удалить силовую вместе со всеми подходами?')) { await act('wo_del', { id: w.id, day: w.day }); S.woHist = null; } }); document.querySelectorAll('[data-woe]').forEach(b => b.onclick = () => { const w = (wos || []).find(x => x.id === +b.dataset.woe); if (w) openWo(w); }); };
+// «Прогресс»: рост по упражнениям; тренеру — ещё сравнение расчётов
+function woProg(wos, coach) {
+  const L = [];
+  for (const w of [...wos].reverse()) for (const it of w.items) { let x = L.find(y => woSame(it, y)); if (!x) L.push(x = { k: it.k || null, name: it.name, p: [] }); const t = woT(it), help = exOf(it.k)?.f.includes('a'), kgs = it.sets.map(s => s.kg || 0), any = !help && Math.max(...kgs) > 0, v = t ? Math.max(...it.sets.map(s => s.sec || 0)) : any ? Math.max(...kgs) : Math.max(...it.sets.map(s => s.reps || 0)), u = t ? 'с' : any ? 'кг' : 'повт.'; if (v) { const l = x.p.at(-1); if (l && l.d === w.day && l.u === u) l.y = Math.max(l.y, v); else x.p.push({ x: Date.parse(w.day) / 864e5, y: v, d: w.day, u }); x.last = w.day; } }
+  const xs = L.filter(x => x.p.length).sort((a, b) => a.last < b.last ? 1 : a.last > b.last ? -1 : 0); if (!xs.length) return '';
+  const cur = xs.find(x => (x.k || x.name) === S.woEx) || xs[0], u = cur.p.at(-1).u, pts = cur.p.filter(p => p.u === u), df = pts.at(-1).y - pts[0].y;
+  const cmp = wos.filter(w => w.neu && w.old != null), av = k => Math.round(cmp.reduce((a, w) => a + (k === 'old' ? w.old : w.neu.kcal), 0) / cmp.length);
+  return `<h2>Силовые</h2><div class="card pcard"><div class="pchips agr" id="woEx" style="margin:0 0 10px">${xs.slice(0, 20).map(x => `<button data-wex="${esc(x.k || x.name)}" class="${x === cur ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>
+    <div class="phead"><div><div class="pbig">${F1(pts.at(-1).y)}<small> ${u}</small></div><div class="small muted">${u === 'кг' ? 'самый тяжёлый подход' : u === 'с' ? 'самый долгий подход' : 'больше всего повторов'}, ${dRu(pts.at(-1).d)}</div></div>${pts.length > 1 && df ? `<span class="dpill st-${df > 0 ? 'ok' : 'neu'}">${sgn(df)}${F1(Math.abs(df))} ${u}</span>` : ''}</div>
+    ${pts.length > 1 ? lineChart(pts, null, { col: 'var(--acc)' }) : '<div class="small muted">График появится после второй тренировки с этим упражнением.</div>'}</div>
+    ${coach && cmp.length ? `<div class="card"><b>Сравнение расчётов</b><div class="small muted">По ${cmp.length} ${plural(cmp.length, 'тренировке', 'тренировкам', 'тренировкам')} из журнала, в среднем за одну. В норму идёт прежний.</div><div class="woi"><span>Прежний, по времени</span><b>${N(av('old'))} ккал</b></div><div class="woi"><span>Новый, по упражнениям</span><b>${N(av('neu'))} ккал</b></div>${cmp.slice(0, 8).map(w => `<div class="woi small muted"><span>${dRu(w.day)}, ${N(w.minutes)} мин</span><span>${N(w.old)} → ${N(w.neu.kcal)}</span></div>`).join('')}</div>` : ''}`;
+}
+const bindWoProg = (wos, coach) => { const b = $('#woProg'); if (!b) return; b.querySelectorAll('[data-wex]').forEach(x => x.onclick = () => { S.woEx = x.dataset.wex; Platform.haptic(); const l = $('#woEx').scrollLeft; b.innerHTML = woProg(wos, coach); $('#woEx').scrollLeft = l; bindWoProg(wos, coach); }); };
+async function fillWoProg(load, coach) { const b = $('#woProg'); if (!b) return; try { const w = await load(); if ($('#woProg') !== b) return; b.innerHTML = woProg(w, coach); bindWoProg(w, coach); } catch { b.innerHTML = '<div class="small muted">Силовые не загрузились.</div>'; } }
 function openSteps(cur) {
   let n = cur || 0;
   const sh = $('#sheet');
@@ -980,9 +1272,10 @@ function bindToday(t) {
   document.querySelectorAll('[data-burn]').forEach(b => b.onclick = () => { const r = rawK(t, t.stepKcal); if (!r || !sl) return; S.slide = Math.min(SL_MAX, Math.ceil(+b.dataset.burn / r / 100) * 100); Platform.haptic(); sl.step = 100; sl.value = S.slide; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); });
   const fsl = $('#fsl'); if (fsl) fsl.oninput = e => { S.fslide = +e.target.value; $('#flv').textContent = N(S.fslide); $('#flw').textContent = plural(S.fslide, 'этаж', 'этажа', 'этажей'); $('#flr').innerHTML = fslideText(t); };
   const aa = $('#addAct'); if (aa) aa.onclick = openAct;
+  const aw = $('#addWo'); if (aw) aw.onclick = () => openWo(); bindWo(t.wos);
   document.querySelectorAll('[data-act]').forEach(el => el.onclick = async () => {
     if (el.dataset.phone) return Platform.toast('Шаги с телефона приходят сами — их не нужно удалять.');
-    if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +el.dataset.act });
+    if (await Platform.confirm(delActQ(t, +el.dataset.act))) { await act('act_del', { id: +el.dataset.act }); S.woHist = null; }
   });
 }
 // поле с числом: значение берём сразу при вводе и не перерисовываем окно, иначе первое нажатие «Сохранить» теряется
@@ -990,8 +1283,8 @@ function numIn(sel, ok, set) {
   const el = $(sel);
   el.oninput = () => { const t = el.value.replace(/\s/g, '').replace(',', '.'), x = +t, good = t !== '' && ok(x); $('#save').disabled = !good; if (good) set(x); };
 }
-function closeSheet() { $('#sheetbg').classList.remove('on'); }
-$('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
+function closeSheet() { S.leave = null; $('#sheetbg').classList.remove('on'); }
+$('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') (S.leave || closeSheet)(); };
 
 /* ---------- Записи за прошедший день (вкладка «Дневник») ----------
    День берём из ленты: выбран прошедший — все записи идут в него, на экране всегда видно, в какой. */
@@ -1013,6 +1306,7 @@ function putDay(r) {   // свежий день с сервера — в нуж�
   if (r.today) S.data.today = r.today;
   const v = r.view; if (!v) return;
   (S.dayCache ||= {})[v.day] = v;
+  if (v.day === S.data.today.day) S.data.today = v;   // приложение открыто с вечера: для сервера этот день уже прошлый
   const put = L => { if (!L) return L; const o = L.filter(x => x.day !== v.day); if (v.rows.length) o.push({ ...(L.find(x => x.day === v.day) || {}), day: v.day, kcal: v.eat.kcal, p: v.eat.p, items: v.rows.length }); return o.sort((a, b) => a.day < b.day ? -1 : 1); };
   if (S.hist) S.hist.days = put(S.hist.days);
   const ago = Math.round((Date.parse(S.data.today.day) - Date.parse(v.day)) / 864e5);
@@ -1023,7 +1317,7 @@ function putDay(r) {   // свежий день с сервера — в нуж�
 async function dayCall(op, args = {}) {
   const day = 'day' in args ? args.day : pastDay(), a = { ...args };
   if (day) { a.day = day; if (['say', 'add', 'fav_use'].includes(op) && !a.meal && day === pastDay()) a.meal = pMeal(); } else delete a.day;
-  const r = await Api.call(op, a); putDay(r); S.gam = null; S.prog = null; S.period = null; return r;
+  const r = await Api.call(op, a); putDay(r); S.gam = null; S.prog = null; S.period = null; if (op === 'say') S.woHist = null; return r;
 }
 async function act(op, args, noRender) {   // вернёт true, если сохранилось
   let ok = false;
@@ -1513,13 +1807,14 @@ function pastExtras(v) {
   const ses = (v.acts || []).filter(a => a.kind === 'session'), ms = (S.data.measures || []).find(m => m.day === v.day);
   return `<h2>Ещё за ${dRu(v.day)}</h2><div class="card"><div class="list">${row('steps', 'steps', 'Шаги', v.stepsDef || v.steps == null ? '' : N(v.steps))}${hid('floors') ? '' : row('floors', 'floors', 'Этажи', v.floors ? N(v.floors) : '')}${hid('water') ? '' : row('water', 'water', 'Вода', v.water?.ml ? F1(v.water.ml / 1000) + ' л' : '')}${row('weight', 'weight', 'Вес', v.weight ? F1(v.weight) + ' кг' : '', 'acc')}${row('meas', 'tape', 'Замеры', ms ? 'есть' : '', 'norm')}
     ${ses.map(a => `<div class="it">${ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${a.minutes ? N(a.minutes) + ' мин' : ''}</div></div><button class="lnk" data-pxd="${a.id}" aria-label="Удалить">✕</button></div>`).join('')}</div>
-    <div style="height:10px"></div><button class="btn sec" data-px="act">＋ Тренировка или активность</button></div>`;
+    <div style="height:10px"></div><button class="btn sec" data-px="wo">🏋️ Силовая по подходам</button><div style="height:8px"></div><button class="btn sec" data-px="act">＋ Другая активность</button></div>${(v.wos || []).map(w => woCard(w)).join('')}`;
 }
 function bindPast(v) {
   const last = (S.data.weights || []).filter(w => w.day <= v.day).at(-1) || (S.data.weights || [])[0];
-  const go = { steps: () => openSteps(v.stepsDef ? 0 : v.steps), floors: () => openFloors(v.floors), water: () => openWater(v.water?.ml), weight: () => openWeight(v.weight || last?.kg), act: openAct, meas: () => openMeasure((S.data.measures || []).filter(m => m.day <= v.day).reduce((a, m) => ({ ...a, ...m }), {})) };
+  const go = { steps: () => openSteps(v.stepsDef ? 0 : v.steps), floors: () => openFloors(v.floors), water: () => openWater(v.water?.ml), weight: () => openWeight(v.weight || last?.kg), act: openAct, wo: () => openWo(), meas: () => openMeasure((S.data.measures || []).filter(m => m.day <= v.day).reduce((a, m) => ({ ...a, ...m }), {})) };
   document.querySelectorAll('[data-px]').forEach(b => b.onclick = () => { Platform.haptic(); go[b.dataset.px](); });
-  document.querySelectorAll('[data-pxd]').forEach(b => b.onclick = async () => { if (await Platform.confirm('Удалить эту запись активности?')) await act('act_del', { id: +b.dataset.pxd }); });
+  bindWo(v.wos);
+  document.querySelectorAll('[data-pxd]').forEach(b => b.onclick = async () => { if (await Platform.confirm(delActQ(v, +b.dataset.pxd))) { await act('act_del', { id: +b.dataset.pxd }); S.woHist = null; } });
 }
 // правка записи: название и КБЖУ на 100 г (как на этикетке), сразу видно, сколько выйдет на порцию
 function pickFoodEdit(rs, day = pastDay()) {
@@ -1743,6 +2038,7 @@ function progressView(P, per, ro) {
     <h2>Шаги${cur.some(x => x.fl) ? ' и этажи' : ''}</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${N(sTot)}<small> шагов</small></div><div class="small muted">≈ ${F1(sTot * 0.75 / 1000)} км за период</div></div>${sd.length ? `<span class="dpill st-ok">цель ${sHit} ${plural(sHit, 'день', 'дня', 'дней')}</span>` : ''}</div>
       ${barsChart(bucketBy(cur, 's', size), { ref: P.stepGoal, refLbl: N(P.stepGoal / 1000) + 'k', color: v => v.v >= P.stepGoal ? 'var(--acc)' : 'var(--steps)' })}
       ${cur.some(x => x.fl) ? `<div class="small muted" style="margin-top:6px">🪜 ${N(cur.reduce((a, x) => a + (x.fl || 0), 0))} этажей пешком ≈ ${N(cur.reduce((a, x) => a + (x.fl || 0), 0) * 3)} м подъёма</div>` : ''}</div>
+    <div id="woProg"></div>
     <h2>Вода</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${waAvg != null ? F1(waAvg / 1000) : '—'}<small> л/день</small></div><div class="small muted">цель ${F1(P.waterGoal / 1000)} л</div></div></div>
       <div class="drops">${Array.from({ length: 10 }, (_, i) => `<i class="${waAvg != null && i < Math.round(Math.min(1, waAvg / P.waterGoal) * 10) ? 'f' : ''}"></i>`).join('')}</div>
       ${barsChart(bucketBy(cur, 'wa', size).map(v => ({ ...v, v: v.v / 1000 })), { ref: P.waterGoal / 1000, refLbl: F1(P.waterGoal / 1000) + ' л', color: () => 'var(--water)' })}</div>`;
@@ -1761,7 +2057,7 @@ async function progressTab(app, demo, d) {
   if (S.rings) S.prog.d.rings = S.rings.v;   // выбор, сохранённый, пока грузились данные
   const last = d.weights.at(-1);
   app.innerHTML = demo + `<div class="thead"><div><h1>Прогресс</h1><div class="d">${perLbl(per) === 'с начала' ? 'Всё время' : 'За ' + perLbl(per)}</div></div></div>${progressView(S.prog.d, per)}<h2>Последние замеры</h2>${measureView(d.measures)}`;
-  bindPer(render); bindRings(S.prog.d); if (!hid('period')) bindPeriod(per);
+  bindPer(render); bindRings(S.prog.d); fillWoProg(woLoad); if (!hid('period')) bindPeriod(per);
   { const ch = document.querySelector('.pper .on'), bx = ch?.parentElement; if (ch) bx.scrollLeft = ch.offsetLeft - bx.offsetLeft - 60; }
   $('#addW').onclick = () => openWeight(last && last.kg);
   const am = $('#addMeas'); if (am) am.onclick = () => openMeasure((d.measures || []).reduce((a, m) => ({ ...a, ...m }), {}));
@@ -2125,6 +2421,7 @@ async function showClient(app, demo) {
     app.innerHTML = head + daysStrip(v, sel, S.chist) + `<div class="small muted" style="margin:2px 4px 8px">${sel === today ? 'Сегодня, ' : ''}${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div>${daySummary(w, sel === today)}
       <div class="ctiles">${box(w.steps == null ? '—' : N(w.steps), 'шаги ✏️', 'cSteps')}${box(w.water?.ml ? F1(w.water.ml / 1000) + ' л' : '—', 'вода')}${box(w.burn ? N(w.burn) : '—', 'расход, ккал')}</div>
       ${(w.acts || []).some(a => a.kind === 'session') || w.floors ? `<h2>Активность</h2><div class="card small">${(w.actLines || []).map(esc).join('<br>')}</div>` : ''}
+      ${(w.wos || []).map(x => woCard(x, true)).join('')}
       ${log.length ? `<h2>Что написал</h2><div class="card">${log.map(x => `<div class="fitem"><i>${x.ic}</i><span>${esc(x.t)}${x.pain ? `<br><b class="st-warn">Боль: ${esc(x.pain)}</b>` : ''}</span></div>`).join('')}</div>` : ''}
       <h2>Еда</h2>${mealsView(w, false, true)}<div class="card">${mealNotes(sel, null, true)}<button class="lnk" data-cm="">💬 Комментарий к дню</button></div>
       ${sel === today ? `<button class="btn ${cl && cl.clapped ? 'sec' : ''}" id="clap">${cl && cl.clapped ? '👏 Сегодня уже отмечен' : '👏 Отметить день — человеку придёт сообщение'}</button>` : ''}`;
@@ -2140,7 +2437,7 @@ async function showClient(app, demo) {
   if (tab === 'prog') {
     const per = S.per || 7, key = id + ':' + per;
     if (S.cprog?.key !== key) { wait(); try { S.cprog = { key, d: await Api.call('c_progress', { id, days: per === 'all' ? 'all' : Math.min(1000, Math.max(14, per * 2)) }) }; } catch (e) { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить.</div>'; bindHead(); } return; } if (!still() || S.cprog.key !== key) return; }
-    app.innerHTML = head + progressView(S.cprog.d, per, true); bindHead(); bindPer(render); bindRings(S.cprog.d, true); bindPeriod(per); return;
+    app.innerHTML = head + progressView(S.cprog.d, per, true); bindHead(); bindPer(render); bindRings(S.cprog.d, true); bindPeriod(per); fillWoProg(async () => (await Api.call('c_wo_hist', { id })).wos, true); return;
   }
   const nn = v.normNow || {}, tile = (k, ic, t, s) => `<button class="mtile" data-man="${k}"><i>${ic}</i><b>${t}</b><span>${s}</span></button>`, set = v.settings || {}, notOn = Object.keys(set.notifKinds || {}).filter(k => !(v.nopt || {})[k]).length;
   const plan = (v.feed || []).filter(x => x.t === 'task' && x.day >= v.today.day), hist = (v.feed || []).filter(x => !(x.t === 'task' && x.day >= v.today.day)).slice(-8).reverse();

@@ -721,7 +721,7 @@ function openStepsEdit(t) {
   sh.innerHTML = `<b>Шаги за сегодня</b><div class="small muted" style="margin-bottom:8px">Сейчас засчитано: <b>${N(t.steps || 0)}</b>${t.stepsDef ? ' (не внесены — считаю 2 000)' : ''}</div>
     ${rows.length ? `<div class="list">${rows.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${N(a.steps)} шагов</div></div>${a.phone ? '<span class="small muted">с телефона</span>' : `<button class="lnk" data-sdel="${a.id}">Убрать ✕</button>`}</div>`).join('')}</div>` : '<div class="small muted">Записей шагов пока нет.</div>'}
     <div style="height:10px"></div><button class="btn" id="sset">✏️ Вписать итог за день</button><div style="height:8px"></div><button class="btn sec" id="cancel">Закрыть</button>`;
-  sh.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => { closeSheet(); await act('act_del', { id: +b.dataset.sdel }); S.flash = '🗑 Шаги убраны'; render(); });
+  sh.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => { closeSheet(); if (await act('act_del', { id: +b.dataset.sdel })) { S.flash = '🗑 Шаги убраны'; render(); } });
   $('#sset').onclick = () => openSteps(t.steps);
   $('#cancel').onclick = closeSheet;
   $('#sheetbg').classList.add('on');
@@ -957,7 +957,7 @@ async function setSteps(t, n) {
   const pd = pastDay();
   if (pd) { if (!(await act('steps', { steps: n, day: pd }))) return; const v = dayV(pd); if (v && v.steps != null && v.steps !== n) Platform.toast(`Осталось ${N(v.steps)}: за этот день есть другие записи шагов.`); else snack(`👟 Шаги за ${dRu(pd)} записаны`); return; }
   const before = t.norm?.kcal;
-  await act('steps', { steps: n });
+  if (!(await act('steps', { steps: n }))) return;
   const after = S.data.today.norm?.kcal;
   S.flash = `👟 Записал ${N(n)} шагов${before != null && after !== before ? ` — норма ${after > before ? '+' : '−'}${N(Math.abs(after - before))} ккал` : ''}`;
   S.gam = null; render();
@@ -995,7 +995,9 @@ const pastDay = () => S.tab === 'food' && !S.viewing && S.selDay && S.data?.toda
 const dRu = d => `${+d.slice(8)} ${MNL[+d.slice(5, 7) - 1]}`;
 const forDay = () => pastDay() ? dRu(pastDay()) : 'сегодня';
 const dayV = day => day ? (S.dayCache || {})[day] : S.data.today;
-function pMeal() {   // приём пищи по умолчанию — первый незаполненный, дальше как выбрал человек
+function pMeal() {
+  if (pastDay() && !dayV(pastDay())) return S.pm?.d === pastDay() ? S.pm.m : 'Завтрак';   // день ещё грузится — выбор не запоминаем
+    // приём пищи по умолчанию — первый незаполненный, дальше как выбрал человек
   const d = pastDay();
   if (S.pm?.d !== d) { const has = groupMeals(dayV(d)?.rows || []).map(g => g.name); S.pm = { d, m: ['Завтрак', 'Обед', 'Ужин'].find(x => !has.includes(x)) || 'Перекус' }; }
   return S.pm.m;

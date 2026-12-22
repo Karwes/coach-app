@@ -79,6 +79,14 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:7px}
 .sbar .tk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.55}
 .sbar .tl{position:absolute;top:18px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
+.bmap{display:block;margin:0 auto;max-width:100%}.mbars{display:grid;gap:7px;margin-top:8px}.mbar{display:grid;grid-template-columns:minmax(0,118px) 1fr 34px;gap:8px;align-items:center;font-size:13px}.mbar>span{color:var(--hint);line-height:1.2}.mbar>div{position:relative;height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}.mbar u{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--tx) 14%,transparent)}.mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;opacity:.9}.mbar b{text-align:right}
+.wdots{display:flex;gap:4px;justify-content:center;margin-top:10px}.wdots span{flex:1;max-width:44px;text-align:center;font-size:12px;padding:5px 0;border-radius:8px;background:var(--bg2);color:var(--hint)}.wdots span.on{background:var(--acc);color:var(--acctx);font-weight:700}
+.ltags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ltags span{font-size:12px;padding:3px 8px;border-radius:8px;background:var(--bg2);color:var(--tx)}
+.libc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;color:inherit;font:inherit;cursor:pointer}.sheet .libc{background:var(--bg2)}.sheet .libc .ltags span{background:var(--card)}.libc small{display:block;color:var(--hint);font-size:13px;line-height:1.35}.libc .bmap{flex:none;width:86px}.sheet .gstat{background:var(--page)}.sheet .card.gstat{margin-top:12px}
+.asub{margin:0 0 8px 12px}.exr.on{outline:2px solid var(--acc)}.pcw{position:relative;display:block;min-width:0}.pcw input{width:100%}.pcw.on input{padding-right:22px}.pcw.on:after{content:'%';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--hint);font-size:13px;pointer-events:none}.mxi{width:110px!important;margin:0!important;text-align:center;font-weight:700}.gic{font-style:normal;font-size:20px;width:28px;text-align:center}
+#restBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;z-index:12;display:none;align-items:center;gap:10px;background:var(--bg2);border-radius:14px;padding:6px 6px 6px 16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.5)}#restBar.on{display:flex}#restBar i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 22%,transparent)}#restBar span{position:relative;flex:1}#restBar button{position:relative;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--card);color:var(--tx);font:inherit;font-weight:600}
+.plr em{font-style:normal;color:var(--hint);font-size:12px;display:block}.plr.ss{border-left:3px solid var(--floors);padding-left:9px}.pex{border-left:4px solid var(--gc,var(--sep))}.askc{border-left:4px solid var(--warn)}.askc.ok{border-color:var(--acc)}.askc.no{border-color:var(--sep)}
+.gmini{display:flex;gap:4px;align-items:flex-end;height:56px;margin-top:10px}.gmini button{flex:1;min-width:0;border:0;padding:0;background:none;height:100%;display:flex;align-items:flex-end}.gmini i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--steps) 55%,var(--bg2))}.gmini .on i{background:var(--steps)}
 .slt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}.slt label{display:block;font-size:13px;color:var(--hint);margin-bottom:6px}.slt input{width:100%;min-width:0;height:52px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:700 22px var(--fb);text-align:center;-webkit-appearance:none;appearance:none}.slt .pm{display:flex;gap:8px;margin-top:8px}.slt .pm button{flex:1;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}.sldur{text-align:center;font:800 30px var(--fh);margin:14px 0 2px;color:var(--sleep)}.slq button{min-height:44px;flex:1}
 button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .glasses{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.glasses span{font-size:20px;line-height:1}.glasses span.off{filter:grayscale(1);opacity:.25}
@@ -434,12 +442,12 @@ const Demo = (() => {
   let phrases = ['кофе с молоком 300 мл'], fidN = 3;
   let feed = [{ fid: 'f1', t: 'task', day: today, text: '10 000 шагов', done: false, at: Date.now() }, { fid: 'f2', t: 'comment', day: today, meal: 'Завтрак', text: 'Отличный завтрак, добавь ещё белка', at: Date.now() }];
   const cx = { note: 'Болит левое плечо, жим пока не давать', hide: [], nopt: { weigh: true, evening: true, back: true }, normNow: { kcal: 2200, p: 180, f: 70, c: 212, fixed: false, min: 1500, minor: false }, auto: { kcal: 2200, p: 180, f: 70, c: 212, tdee: 2610 },
-    hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', sleep: 'Сон', quests: 'Задания дня', period: 'Итог в жире и весе', ach: 'Вкладка «Успехи»' } };
+    hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', sleep: 'Сон', quests: 'Задания дня', period: 'Итог в жире и весе', lib: 'Выбор готовых программ', ach: 'Вкладка «Успехи»' } };
   const mkP = () => { const D = (wd, title, t) => ({ id: planId(), wd, title, rows: planParse(t).days[0].rows.map(({ guess, own, ...r }) => r) }), w = k => ({ days: [D(0, 'Ноги', `Присед ${95 + k * 5}х4х6\nЖим ногами 4х12 по 120\nРумынская тяга 3х10 по 60\nРазгибание ног 3х15 рпе 8\nПланка 3х40 сек`), D(2, 'Верх', `Жим лёжа ${70 + k * 2.5}х4х6 // лопатки сведены\nТяга в наклоне 4х8 по 60\nПодтягивания 25 раз\nМолитва 3х15 по 30`), D(4, 'Всё тело', 'Становая 100х3х5\nЖим гантелей сидя 4х8-12 по 18\nБолгарские выпады 3х10 по 12\nМолотки 3х12 по 12')] }); return { name: 'Сила и масса, 3 дня', note: 'Разминка 10 минут перед каждой тренировкой.', weeks: [w(0), w(1), w(2)] }; };
   let P = null, PT = null; const pd = () => { if (!P) { P = { 1: { ...mkP(), pid: 'demoplan', rev: 1, start: planMon(day(7)) } }; PT = [{ ...mkP(), id: 'tpl00001', rev: 1, at: 1 }, { ...prFresh(mkP()), name: 'Новичок, всё тело', weeks: prFresh(mkP()).weeks.slice(0, 1), id: 'tpl00002', rev: 1, at: 0 }]; } return P; };
-  const PM = {}, arcs = {}, planD = () => { const p = pd()[1]; if (!p || Demo.noplan) return null; const w = planWeek(p, today); return { pid: p.pid, name: p.name, note: p.note, start: p.start, week: w.i + 1, weeks: p.weeks.length, before: w.before, over: w.over, mon: w.mon, days: p.weeks[w.i].days, marks: PM }; };
+  const PM = {}, arcs = {}, planD = () => { const p = pd()[1]; if (!p || Demo.noplan) return null; const w = planWeek(p, today), need = planNeed(p, Demo.max); return { max: Demo.max, ...(need.length ? { need, est: { squat: 130, bench: 95 } } : {}), asks: Demo.asks.filter(x => x.pid === p.pid), ...(p.own ? { own: 1, prog: p } : {}), pid: p.pid, name: p.name, note: p.note, start: p.start, week: w.i + 1, weeks: p.weeks.length, before: w.before, over: w.over, mon: w.mon, days: p.weeks[w.i].days.map(d => ({ ...d, rows: planMax(d.rows, Demo.max) })), marks: PM }; };
   const mk0 = (d, n, x) => ({ id: n, day: day(n), dn: planDay(d, 0), rows: d.rows.map(r => ({ k: r.k, name: r.name, t: planText(r), n: planSets(r).length })), all: planCount(d), minutes: 70, rir: 'some', pain: '', why: '', note: '', ...x });
-  const cplan = id => { const p = pd()[id] || null, W = p && p.weeks[0].days; return { prog: p, arc: arcs[id] || [], sees: id === 1, day: today, marks: id === 1 && p ? [mk0(W[2], 3, { st: 'skip', done: 0, why: 'Заболел', note: 'температура, вернусь в понедельник', minutes: null, rir: null, items: null }), mk0(W[1], 5, { st: 'part', done: 9, why: 'Болит', pain: 'плечо в жиме', items: [{ k: 'bench', name: 'Жим штанги лёжа', sets: Array(2).fill({ kg: 70, reps: 6 }) }, { k: 'row_bar', name: 'Тяга штанги в наклоне', sets: Array(4).fill({ kg: 60, reps: 8 }) }, { k: 'crunch_cable', name: 'Скручивания в блоке', sets: Array(3).fill({ kg: 30, reps: 15 }) }] }), mk0(W[0], 7, { st: 'done', done: planCount(W[0]), items: W[0].rows.map(r => ({ k: r.k, name: r.name, sets: planSets(r).map(s => ({ ...s, ...(s.sec ? {} : { reps: s.reps || 10 }) })) })) })] : [] }; };
+  const cplan = id => { const p = pd()[id] || null, W = p && p.weeks[0].days; return { max: id === 1 ? Demo.max : {}, est: { squat: 130, bench: 95 }, asks: id === 1 ? [...Demo.asks].reverse() : [], prog: p, arc: arcs[id] || [], sees: id === 1, day: today, marks: id === 1 && p && W.length > 2 ? [mk0(W[2], 3, { st: 'skip', done: 0, why: 'Заболел', note: 'температура, вернусь в понедельник', minutes: null, rir: null, items: null }), mk0(W[1], 5, { st: 'part', done: 9, why: 'Болит', pain: 'плечо в жиме', items: [{ k: 'bench', name: 'Жим штанги лёжа', sets: Array(2).fill({ kg: 70, reps: 6 }) }, { k: 'row_bar', name: 'Тяга штанги в наклоне', sets: Array(4).fill({ kg: 60, reps: 8 }) }, { k: 'crunch_cable', name: 'Скручивания в блоке', sets: Array(3).fill({ kg: 30, reps: 15 }) }] }), mk0(W[0], 7, { st: 'done', done: planCount(W[0]), items: W[0].rows.map(r => ({ k: r.k, name: r.name, sets: planSets(r).map(s => ({ ...s, ...(s.sec ? {} : { reps: s.reps || 10 }) })) })) })] : [] }; };
   const plist = () => ({ day: today, tpls: PT.filter(t => !t.del), on: clients.filter(c => c.status === 'active').map(c => { const p = pd()[c.id], w = p && planWeek(p, today); return { id: c.id, name: c.name, sees: c.id === 1, plan: p ? { name: p.name, week: w.i + 1, weeks: p.weeks.length, before: w.before, over: w.over, start: p.start, days: p.weeks[w.i].days.length, ok: c.id === 1 ? Object.values(PM).filter(m => m.st !== 'skip').length : 0, skip: 0 } : null }; }) });
   const pset = (id, a, prog) => { const cur = pd()[id]; if (cur && a.pid !== cur.pid) arcs[id] = [cur, ...(arcs[id] || [])]; P[id] = { ...prCopy(prog), pid: cur && a.pid === cur.pid ? cur.pid : planId(), rev: (cur?.rev || 0) + 1, start: a.start || planMon(today) }; return a.tell ? (id === 1 ? 'sent' : 'later') : null; };
   const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'sleep', 'weight', 'measure', 'again', 'fav_use'], pst = {};
@@ -451,6 +459,10 @@ const Demo = (() => {
     if (op === 'day_clear') { const s = (td ? view() : pv(a.day)).clr; trash[a.day] = td ? { s, rows, fl: Demo.floors, wa: Demo.water, ac: Demo.acts, wo: Demo.wos } : { s, q: { ...q }, wo: Demo.wos }; if (td) { rows = []; Demo.floors = 0; Demo.water = 0; Demo.acts = []; } else Object.assign(q, { rows: [], steps: null, floors: 0, water: 0, acts: [] }); Demo.wos = Demo.wos.filter(w => w.day !== a.day); return out(); }
     const t = trash[a.day]; delete trash[a.day]; if (td) { rows = t.rows; Demo.floors = t.fl; Demo.water = t.wa; Demo.acts = t.ac; } else Object.assign(q, t.q); Demo.wos = t.wo; return out();
   };
+  const demoX = { asks: [], max: { squat: 130, bench: 95 }, lib: [
+    { id: 'demo5x5', name: '5×5 для начала', goal: 'strength', type: 'full', level: [1], place: 'gym', days: 3, min: 55, about: 'Три базовых упражнения за тренировку, вес понемногу растёт.', who: 'Новичкам, которые уже знают технику.', prog: 'Сделал все подходы, в следующий раз прибавь 2,5 кг.', by: '', src: [], weeks: [[{ wd: 0, title: 'А', rows: [['squat', '5x5@75%', { rest: 180 }], ['bench', '5x5@75%', { rest: 180 }], ['row_bar', '5x5@r7', { rest: 120 }]] }, { wd: 2, title: 'Б', rows: [['squat', '5x5@75%', { rest: 180 }], ['ohp', '5x5@r7', { rest: 180 }], ['deadlift', '1x5@r7', { rest: 180 }]] }, { wd: 4, title: 'А', rows: [['squat', '5x5@77.5%', { rest: 180 }], ['bench', '5x5@77.5%', { rest: 180 }], ['row_bar', '5x5@r7', { rest: 120 }]] }]] },
+    { id: 'demoul', name: 'Верх и низ, 4 дня', goal: 'mass', type: 'ul', level: [2], place: 'gym', days: 4, min: 65, about: 'Каждая мышца работает дважды в неделю.', who: 'Тем, кто тренируется хотя бы полгода.', prog: 'Дошёл до верхней границы повторов, прибавь вес.', by: '', src: [], weeks: [[{ wd: 0, title: 'Верх', rows: [['bench', '4x6-8', { rest: 150 }], ['row_bar', '4x6-8', { rest: 120 }], ['ohp_db', '3x8-12', { rest: 90 }], ['curl_db', '3x10-12', { ss: 1 }], ['pushdown', '3x10-12', { rest: 60 }]] }, { wd: 1, title: 'Низ', rows: [['squat', '4x6-8', { rest: 180 }], ['rdl', '3x8-10', { rest: 120 }], ['leg_curl', '3x10-12', { rest: 90 }], ['calf_stand', '4x10-15', { rest: 60 }]] }, { wd: 3, title: 'Верх', rows: [['bench_db_inc', '4x8-10', { rest: 120 }], ['lat_pull', '4x8-10', { rest: 120 }], ['lateral', '3x12-15', { rest: 60 }], ['face_pull', '3x12-15', { rest: 60 }]] }, { wd: 4, title: 'Низ', rows: [['leg_press', '4x10-12', { rest: 120 }], ['hip_thrust', '3x8-12', { rest: 120 }], ['leg_ext', '3x12-15', { rest: 60 }], ['plank', '3x40s', { rest: 45 }]] }]] }] };
+
   const slDemo = a => a.del ? null : a.min ? { min: a.min, q: a.q, woke: a.woke } : { bed: a.bed, wake: a.wake, min: (tMin(a.wake) - tMin(a.bed) + 1440) % 1440, q: a.q, woke: a.woke };
   const pastOp = (op, a) => {
     const q = pq(a.day), id = Date.now() + Math.random(), at = a.day + 'T' + ({ 'Завтрак': '06', 'Обед': '11', 'Перекус': '14', 'Ужин': '17' }[a.meal] || '11') + ':00:00+00:00', f = q.rows.find(x => x.id === a.id), x = {};
@@ -506,12 +518,18 @@ const Demo = (() => {
   return {
     async call(op, a = {}) {
       await new Promise(r => setTimeout(r, 150));
-      const me = () => ({ role: 'client', isCoach: !Demo.solo, name: 'Тимур', approved: true, sex: 'м', plan: planD(), today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], feed, hide: cx.hide, favs, yesterday, measures, chat, top: [{ name: 'гречка', grams: 150, n: 9 }, { name: 'куриная грудка', grams: 200, n: 8 }, { name: 'творог 5%', grams: 180, n: 6 }, { name: 'банан', grams: 120, n: 5 }], phrases });
+      const me = () => ({ role: 'client', isCoach: !Demo.solo, name: 'Тимур', approved: true, sex: 'м', plan: planD(), max: { ...Demo.max }, today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], feed, hide: cx.hide, favs, yesterday, measures, chat, top: [{ name: 'гречка', grams: 150, n: 9 }, { name: 'куриная грудка', grams: 200, n: 8 }, { name: 'творог 5%', grams: 180, n: 6 }, { name: 'банан', grams: 120, n: 5 }], phrases });
       if (op === 'day_clear' || op === 'day_back') return clrOp(op, a);
       if (a.day && a.day < today && PO.includes(op)) { const x = pastOp(op, a); return op === 'weight' || op === 'measure' ? { ...me(), ...x } : x; }
       if (op === 'coach') return coach();
       if (op.startsWith('pr_') || op.startsWith('c_prog') && op !== 'c_progress') pd();
       if (op === 'pr_list') return plist();
+      if (op === 'lib') return { lib: Demo.lib };
+      if (op === 'prog') return { day: today, plan: planD() };
+      if (op === 'prog_ask') { if (Demo.off) throw Object.assign(new Error('Нет связи'), { code: 'net' }); const p = pd()[1], i = p.weeks[planWeek(p, today).i].days.findIndex(d => d.id === a.did), d = p.weeks[planWeek(p, today).i].days[i]; if (Demo.refuse || !d) throw Object.assign(new Error('Не вышло'), { code: 'plan_old' }); Demo.asks.push({ ...a, day: today, mon: planMon(today), dn: planDay(d, i), t: planText(planMax([d.rows.find(r => a.k ? r.k === a.k : r.name === a.name)], Demo.max)[0]) }); return { plan: planD(), told: 'sent' }; }
+      if (op === 'max_set' || op === 'c_max') { for (const [k, v] of Object.entries(a.max)) if (v) Demo.max[k] = v; else delete Demo.max[k]; return op === 'c_max' ? cplan(a.id) : { plan: planD(), max: { ...Demo.max } }; }
+      if (op === 'my_prog_save' || op === 'my_prog_off') { pd(); if (op === 'my_prog_off') delete P[1]; else { pset(1, a, a.lib ? libPlan(Demo.lib.find(t => t.id === a.lib)) : a.prog); P[1].own = 1; Demo.noplan = false; } return { plan: planD() }; }
+      if (op === 'c_ask') { const x = Demo.asks.find(y => y.id === a.aid); Object.assign(x, { st: a.do === 'apply' ? 'ok' : 'no', re: a.text }); if (a.do === 'apply') { const p = pd()[a.id]; for (const w of p.weeks) for (const d of w.days) d.rows = d.rows.flatMap(r => r.k !== x.k ? [r] : a.act === 'skip' ? [] : a.act === 'less' ? [planLess(r, a.less) || r] : [{ ...r, ...a.to, b: r.b.map(({ kg, pct, ...q }) => q) }]); p.rev++; } return { ...cplan(a.id), told: 'sent' }; }
       if (op === 'pr_save') { const t = PT.find(x => x.id === a.id), n = t || { id: a.id || planId(), rev: 0 }; Object.assign(n, prCopy(a.prog), { rev: n.rev + 1, at: Date.now() }); if (!t) PT.unshift(n); return { ...plist(), id: n.id }; }
       if (op === 'pr_del') { PT.find(x => x.id === a.id).del = 1; return plist(); }
       if (op === 'pr_put') { const t = PT.find(x => x.id === a.id), res = a.cids.map(id => ({ id, name: clients.find(c => c.id === id).name, ok: true, told: pset(id, { start: a.start, tell: a.tell }, { name: t.name, note: t.note, weeks: t.weeks }) })); return { ...plist(), res }; }
@@ -602,6 +620,7 @@ const Demo = (() => {
       if (op === 'cand') { cands.splice(cands.findIndex(x => x.id === a.id), 1); return coach(); }
       return {};
     },
+    ...demoX,
     role: new URLSearchParams(location.search).get('demo') === 'coach' ? 'coach' : 'client', steps: 6420, water: 1250, acts: [], floors: 6,
     wos: [[23, 70, 55, 50, 210], [16, 75, 57.5, 50, 215], [9, 77.5, 60, 55, 225], [4, 80, 60, 55, 230]].map(([n, sq, bp, lp, neu], i) => ({ id: 501 + i, aid: 601 + i, day: day(n), minutes: 60, rest: 'mid', rir: 'some', old: 344, neu: { kcal: neu, lo: Math.round(neu * .14) * 5, hi: Math.round(neu * .26) * 5 }, items: [
       { k: 'squat', name: 'Присед со штангой', sets: Array.from({ length: 4 }, () => ({ kg: sq, reps: 8 })) }, { k: 'bench', name: 'Жим штанги лёжа', sets: [{ kg: bp, reps: 10 }, { kg: bp, reps: 9 }, { kg: bp, reps: 8 }] },
@@ -727,7 +746,7 @@ function todayView(t, opts = {}) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
       <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня, добавляет калорий к норме.</div>'}
-      <div style="height:10px"></div><button class="btn" id="addWo">${woDraft() ? '🏋️ Продолжить силовую' : '🏋️ Силовая по подходам'}</button><div style="height:8px"></div><button class="btn sec" id="addAct">＋ Другая активность</button>
+      <div style="height:10px"></div><button class="btn" id="addWo">${woDraft() ? '🏋️ Продолжить силовую' : '🏋️ Своя силовая'}</button><div style="height:8px"></div><button class="btn sec" id="addAct">＋ Другая активность</button>
       ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}</div>${(t.wos || []).map(w => woCard(w)).join('')}`;
   } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
   return h;
@@ -1180,6 +1199,9 @@ function setsText(it) {
 // Чистые функции без базы. Копия на странице между метками EXLIB: после правки запускать node tools\exlib.mjs
 // Программа: { name, note, weeks: [{ days: [{ id, wd 0…6|null, title, note, rows: [{ k?, name, note, b: [{ s, r, to, sec, kg, rpe }] }] }] }] }
 // b — блок «подходы × повторы × вес»; s нет — «всего повторов» (сколько подходов, решает человек).
+// pct — вес процентом от максимума (максимум упражнения r.of или самого r.k), plus — «столько и больше»: 1×5+.
+// Процент хранится без килограммов: вес считает planMax по максимумам человека (settings max_<id>), поэтому новый максимум сразу меняет всю программу.
+// У строки ещё rest — отдых в секундах, ss — суперсет со следующим упражнением.
 
 const PLAN_MAX = { weeks: 16, days: 7, rows: 20, blocks: 10 };
 const PLAN_WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -1191,15 +1213,25 @@ const planTimed = r => !!exOf(r.k)?.f.includes('t');
 
 // блок: null — неправда или пусто
 function planBlock(x, timed) {
-  const s = plNum(x?.s), r = plNum(x?.r), to = plNum(x?.to), sec = plNum(x?.sec), kg = plNum(x?.kg), rpe = plNum(x?.rpe), int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  const s = plNum(x?.s), r = plNum(x?.r), to = plNum(x?.to), sec = plNum(x?.sec), kg = plNum(x?.kg), rpe = plNum(x?.rpe), pct = plNum(x?.pct), int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
   if (s != null && !int(s, 1, 20)) return null;
   if (sec != null ? !int(sec, 5, 3600) : !int(r, 1, 200)) return null;
   if (timed && sec == null) return null;
   if (to != null && sec == null && !int(to, 1, 200)) return null;
   if (kg != null && !(kg >= 0 && kg <= 600)) return null;
   if (rpe != null && !(rpe >= 1 && rpe <= 10)) return null;
-  return { ...(s != null ? { s } : sec != null ? { s: 1 } : {}), ...(sec != null ? { sec } : { r, ...(to != null && to > r ? { to } : {}) }), ...(kg ? { kg: Math.round(kg * 100) / 100 } : {}), ...(rpe ? { rpe } : {}) };
+  if (pct != null && (sec != null || !(pct >= 20 && pct <= 120))) return null;
+  return { ...(s != null ? { s } : sec != null ? { s: 1 } : {}), ...(sec != null ? { sec } : { r, ...(to != null && to > r ? { to } : {}), ...(x.plus === true || x.plus === 1 ? { plus: 1 } : {}) }), ...(pct ? { pct: Math.round(pct * 10) / 10 } : kg ? { kg: Math.round(kg * 100) / 100 } : {}), ...(rpe ? { rpe } : {}) };
 }
+const plRest = v => { const n = plNum(v); return n >= 15 && n <= 900 ? Math.round(n / 5) * 5 : 0; };
+const restText = s => s % 60 ? s < 60 ? `${s} сек` : `${Math.floor(s / 60)} мин ${s % 60} сек` : `${s / 60} мин`;
+// веса из процентов: max — { ключ упражнения: максимум на один раз }. Шаг 2,5 кг, у гантелей 1 кг
+const planPct = r => (r.b || []).some(x => x.pct) ? r.of || r.k || null : null;
+function planMax(rows, max) {
+  return rows.map(r => { const m = max && +max[planPct(r)], st = exOf(r.k)?.f.includes('d') ? 1 : 2.5; return m > 0 ? { ...r, b: r.b.map(x => x.pct ? { ...x, kg: Math.max(st, Math.round(m * x.pct / 100 / st) * st) } : x) } : r; });
+}
+// каких максимумов не хватает программе
+const planNeed = (p, max) => [...new Set((p.weeks || []).flatMap(w => w.days).flatMap(d => d.rows).map(planPct).filter(k => k && !(max && +max[k] > 0)))];
 // вся программа: { plan } или { error, where }
 function planClean(raw) {
   const name = plLine(raw?.name, 60), weeks = [], ids = new Set();
@@ -1217,7 +1249,7 @@ function planClean(raw) {
         if (!nm || (x.b != null && !Array.isArray(x.b))) return { error: 'plan', where };
         if ((x.b || []).length > PLAN_MAX.blocks) return { error: 'plan_blocks', where: { ...where, name: nm } };
         for (const y of x.b || []) { const v = planBlock(y, !!e && e.f.includes('t')); if (!v) return { error: 'plan', where }; b.push(v); }
-        rows.push({ ...(e ? { k: e.k } : {}), name: nm, ...(plLine(x.note, 200) ? { note: plLine(x.note, 200) } : {}), b });
+        rows.push({ ...(e ? { k: e.k } : {}), name: nm, ...(plLine(x.note, 200) ? { note: plLine(x.note, 200) } : {}), ...(plRest(x.rest) ? { rest: plRest(x.rest) } : {}), ...(x.ss && x !== d.rows.at(-1) ? { ss: 1 } : {}), ...(e && b.some(y => y.pct) && exOf(x.of) && x.of !== e.k ? { of: x.of } : {}), b });
       }
       let id = /^[a-z0-9]{4,16}$/.test(String(d.id || '')) ? String(d.id) : ''; if (!id || ids.has(id)) id = planId(); ids.add(id);
       const wd = Number.isInteger(d.wd) && d.wd >= 0 && d.wd <= 6 ? d.wd : null;
@@ -1233,8 +1265,8 @@ const planDay = (d, i) => [d.wd != null ? PLAN_WD[d.wd] : '', d.title].filter(Bo
 function planText(r) {
   const f = exOf(r.k)?.f || '';
   return (r.b || []).map(x => {
-    const q = x.sec != null ? exSec(x.sec) : `${x.r}${x.to ? '–' + x.to : ''}`;
-    return `${x.s == null ? `${q} повт. всего` : x.s > 1 ? `${x.s}×${q}` : x.sec != null ? q : `1×${q}`}${x.kg ? (f.includes('a') ? ` с помощью ${plF(x.kg)} кг` : f.includes('b') ? ` +${plF(x.kg)} кг` : ` по ${plF(x.kg)} кг`) : ''}${x.rpe ? ` (тяжесть ${plF(x.rpe)} из 10)` : ''}`;
+    const q = x.sec != null ? exSec(x.sec) : `${x.r}${x.to ? '–' + x.to : ''}${x.plus ? '+' : ''}`;
+    return `${x.s == null ? `${q} повт. всего` : x.s > 1 ? `${x.s}×${q}` : x.sec != null ? q : `1×${q}`}${x.kg ? (f.includes('a') ? ` с помощью ${plF(x.kg)} кг` : f.includes('b') ? ` +${plF(x.kg)} кг` : ` по ${plF(x.kg)} кг`) : ''}${x.pct ? x.kg ? ` (${plF(x.pct)}%)` : ` по ${plF(x.pct)}% от максимума${r.of && r.of !== r.k ? ` (${exOf(r.of).n.toLowerCase()})` : ''}` : ''}${x.rpe ? ` (тяжесть ${plF(x.rpe)} из 10)` : ''}`;
   }).join(', ');
 }
 // подходы по плану для журнала силовой
@@ -1255,6 +1287,15 @@ function planDone(rows, items, all) {
   return Math.min(done, all);
 }
 const planMon = day => { const t = Date.parse(day + 'T12:00:00Z'); return new Date(t - (new Date(t).getUTCDay() + 6) % 7 * 864e5).toISOString().slice(0, 10); };
+// меньше объёма: set — минус подход, half — половина подходов, kg — минус 10% веса (в гравитроне — помощи на 10% больше). null — уменьшать нечего
+function planLess(r, how) {
+  const b = (r.b || []).map(x => ({ ...x })); if (!b.length) return null;
+  if (how === 'kg') { if (!b.some(x => x.kg || x.pct)) return null; for (const x of b) { if (x.pct) x.pct = Math.max(20, Math.round((x.pct - 10) * 10) / 10); else if (x.kg && exOf(r.k)?.f.includes('a')) x.kg = Math.ceil(x.kg * 1.1 / 2.5) * 2.5; else if (x.kg) x.kg = x.kg > 25 ? Math.round(x.kg * 0.9 / 2.5) * 2.5 : Math.max(0.5, Math.round(x.kg * 0.9 * 2) / 2); } return { ...r, b }; }
+  if (how === 'half') { if (!b.some(x => x.s > 1)) return null; for (const x of b) if (x.s > 1) x.s = Math.ceil(x.s / 2); return { ...r, b }; }
+  const last = b.findLastIndex ? b.findLastIndex(x => x.s > 1) : b.map(x => x.s > 1).lastIndexOf(true);
+  if (last >= 0) b[last].s--; else if (b.length > 1) b.pop(); else return null;
+  return { ...r, b };
+}
 // какая неделя программы идёт; когда недели кончились, повторяется последняя
 function planWeek(p, day) {
   const mon = planMon(day), n = Math.round((Date.parse(mon) - Date.parse(planMon(p.start))) / 6048e5);
@@ -1314,7 +1355,29 @@ function planTidy(s, notes) {
     .replace(/([xх×*]\s*\d+(?:\s*[-–—]\s*\d+)?)\s*(?:раза?|повт[а-яё]*)\.?(?![а-яё])/gi, '$1')
     .replace(/(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)\s*кг(?![а-яё])/gi, (m, a, b, i, all) => /[xх×*]\s*$|[\d.,]$/i.test(all.slice(0, i)) || plNum(a) >= plNum(b) ? m : (notes.push(`вес ${a}–${b} кг`), `${a} кг`));
 }
+// «5х5 75%» и «1х5+»: проценты и «сколько сможешь» вынимаем до разбора чисел. of — «от приседа»: чей максимум брать
+const PLAN_OF = [[/^присед/, 'squat'], [/^жим/, 'bench'], [/^(?:станов|тяг)/, 'deadlift']];
 function planLine(line) {
+  const src = String(line), cut = src.search(/\/\//), h = cut >= 0 ? src.slice(0, cut) : src, P = [], raw = [], extra = []; let of = null, odd = false;
+  let s = h.replace(/(?:по|от|на|@)?\s*(\d{2,3}(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d{2,3}(?:[.,]\d+)?))?\s*%(?:\s*(?:от\s*)?(?:1\s*пм|пм|макс[а-яё]*)|\s*от\s+([а-яё]+)(?:\s+(?:лежа|лёжа|со штангой|тяги))?)?/gi, (m, v, to, w) => {
+    raw.push(m.trim()); if (to) extra.push(m.trim()); P.push(plNum(v));
+    if (w) { const f = PLAN_OF.find(([r]) => r.test(w.toLowerCase())); if (f) of = f[1]; else { odd = true; extra.push(m.trim()); } } return ' ';
+  });
+  // «5+» — «пять и больше», но «3х8+10 кг» — добавочный вес, а «3х8+дроп» — пометка
+  const PX = /((?:[xх×*]|\sпо)\s*\d+)\+(?=\s*(?:$|[,;.)@]|по\s|рпе|rpe)|\s+\d)/i, plus = PX.exec(s), seg = plus ? s.slice(0, plus.index).split(/[,;]/).length - 1 : -1, segs = s.split(/[,;]/).length;
+  if (plus) { s = s.replace(PX, '$1'); if (PX.test(s)) { odd = true; s = s.replace(new RegExp(PX.source, 'gi'), '$1'); } }
+  const r = planLine0(s + (cut >= 0 ? src.slice(cut) : ''));
+  if (P.length) {
+    const f = r.b.filter(x => x.kg == null && x.sec == null), mid = h.slice(h.indexOf('%') + 1, h.lastIndexOf('%')).replace(/от\s+\S+|затем|потом|далее|подход\S*|повтор\S*|раза?|рпе|rpe|тяжесть/gi, '');
+    if (P.length > 1 && /[а-яё]{3,}/i.test(mid)) odd = true;   // между процентами слова: похоже на второе упражнение в той же строке
+    if (!f.length || P.length > 1 && P.length !== f.length || P.some(v => !(v >= 20 && v <= 120))) { odd = true; extra.push(...raw); }
+    else { f.forEach((x, i) => { x.pct = P.length > 1 ? P[i] : P[0]; delete x.sw; }); if (of) r.of = of; }
+  }
+  if (plus && r.b.length) { const i = r.b.length === segs ? seg : r.b.length - 1; if (r.b.length !== segs && r.b.length > 1) odd = true; if (r.b[i].sec == null) r.b[i].plus = 1; }
+  if (odd) r.odd = true; if (extra.length) r.note = [r.note, ...new Set(extra)].filter(Boolean).join('; ');
+  return r;
+}
+function planLine0(line) {
   const src = String(line).replace(/\s+/g, ' ').replace(/^\s*(?:\d{1,2}[.)]\s+|[-•*–—]\s+)/, '').trim(), cut = src.search(/\/\//), extra = [], body = planTidy(cut >= 0 ? src.slice(0, cut) : src, extra).trim();
   const lo = plPrep(body), b = []; let cur = null, pend = {}, m, rest = '', last = 0, first = -1, odd = false, lead = false; PLAN_RX.lastIndex = 0;
   const put = x => { cur = { ...x, ...pend }; pend = {}; b.push(cur); };
@@ -1400,7 +1463,7 @@ function planParse(text) {
     // «Подтягивания 12х3» — три подхода по 12, а не вес 12; у остальных оставляем вес, но просим проверить
     const b = p.b.map(x => planFix(x.sw && own ? { s: x.r, r: x.kg, ...(x.rpe ? { rpe: x.rpe } : {}) } : x, t));
     if (p.odd || sw && !own || b.some(x => !x)) bad.push(ln);
-    const note = plLine([f?.note, p.note].filter(Boolean).join('; '), 200), r = { ...row, ...(note ? { note } : {}), b: [], ...(f?.guess ? { guess: plLine(p.name, 60) } : {}), ...(f ? {} : { own: true, ...(!p.b.length && !PLAN_OWN(p.name) ? { chk: true } : {}) }) };
+    const note = plLine([f?.note, p.note].filter(Boolean).join('; '), 200), r = { ...row, ...(note ? { note } : {}), ...(p.of && f && p.of !== f.k ? { of: p.of } : {}), b: [], ...(f?.guess ? { guess: plLine(p.name, 60) } : {}), ...(f ? {} : { own: true, ...(!p.b.length && !PLAN_OWN(p.name) ? { chk: true } : {}) }) };
     cur.rows.push(r); add(r, b.filter(Boolean));
   }
   for (const [l, n] of over) bad.push(`${l.name}: больше ${PLAN_MAX.blocks} разных подходов, не влезло: ${n}`);
@@ -1417,6 +1480,30 @@ function planParse(text) {
   return { days: lead ? all.filter(d => (d.week || 0) >= lead).map(({ week, ...d }) => ({ ...d, ...(week - lead ? { week: week - lead } : {}) })) : all, bad: [...new Set(bad)], weeks: last + 1 - lead };
 }
 const planFix = (x, timed) => { const { tot, ...y } = x; if (timed && y.sec == null && y.r) { y.sec = y.r; delete y.r; delete y.to; } return planBlock(tot && y.sec == null ? y : { s: 1, ...y }, timed); };
+// ===== Библиотека готовых программ =====
+// Данные — src/proglib.data.js (собирает tools\proglib.mjs из «Черновики\программы\*.json»). Пишем своими словами; у известных систем указан автор.
+// Краткая запись упражнения: [ключ или название, "5x5@75%, 1x5+@85%", { rest, ss, of, note }].
+// Подходы: 3x8 · 3x8-12 · 3x40s (секунды) · 1x5+ («5 и больше») · all25 (всего повторов) · @75% — от максимума · @r8 — тяжесть 8 из 10.
+
+const LIB_GOAL = { strength: 'Сила', mass: 'Мышцы', base: 'С нуля', fit: 'Форма и здоровье' };
+const LIB_TYPE = { full: 'Всё тело', ul: 'Верх / низ', ppl: 'Жми / тяни / ноги', split: 'Сплит по мышцам', lifts: 'Присед, жим, тяга' };
+const LIB_LEVEL = { 1: 'Новичок', 2: 'Средний', 3: 'Опытный' };
+const LIB_PLACE = { gym: 'Зал', home: 'Дом' };
+// риск перегрузки высокий: видит и прикрепляет только тренер, сам человек выбрать не может
+const LIB_PRO = ['sheiko3', 'smolov_jr', 'gvt'];
+function libBlocks(s) {
+  if (!s) return [];
+  return String(s).split(',').map(x => {
+    const m = /^\s*(?:all(\d+)|(\d+)x(\d+)(?:-(\d+))?(s)?(\+)?)(?:@(?:(\d+(?:\.\d)?)%|r(\d+(?:\.5)?)))?\s*$/.exec(x); if (!m) throw new Error('подходы: ' + x);
+    return { ...(m[1] ? { r: +m[1] } : { s: +m[2], ...(m[5] ? { sec: +m[3] } : { r: +m[3], ...(m[4] ? { to: +m[4] } : {}) }), ...(m[6] ? { plus: 1 } : {}) }), ...(m[7] ? { pct: +m[7] } : {}), ...(m[8] ? { rpe: +m[8] } : {}) };
+  });
+}
+// краткая запись → обычная программа с новыми номерами дней
+function libPlan(t) {
+  const r = planClean({ name: t.name, note: t.prog, weeks: t.weeks.map(w => ({ days: w.map(d => ({ id: planId(), wd: d.wd, title: d.title, note: d.note, rows: d.rows.map(([k, b, x = {}]) => ({ ...(exOf(k) ? { k } : { name: k }), b: libBlocks(b), ...x })) })) })) });
+  if (r.error) throw new Error(`${t.id}: ${r.error} ${JSON.stringify(r.where || {})}`);
+  return r.plan;
+}
 /*/EXLIB*/
 const woKey = () => 'wo_draft_' + (TG?.initDataUnsafe?.user?.id || 'demo');
 const woDraft = () => { try { const d = JSON.parse(localStorage.getItem(woKey()) || 'null'); return d && Array.isArray(d.items) && d.items.length ? d : null; } catch { return null; } };
@@ -1425,9 +1512,11 @@ const woKeep = d => { try { d ? localStorage.setItem(woKey(), JSON.stringify(d))
 const woT = it => !!it.t || !!exOf(it.k)?.f.includes('t'), woNum = v => { const t = String(v ?? '').replace(/\s/g, '').replace(',', '.'); return t === '' ? null : +t; };
 const woGood = (it, s) => { const q = woNum(woT(it) ? s.sec : s.reps), kg = woNum(s.kg) ?? 0; return (woT(it) ? q >= 5 && q <= 3600 : it.x && q == null || q >= 1 && q <= 200) && kg >= 0 && kg <= 600; };
 const woUnit = it => { const f = exOf(it.k)?.f || ''; return [f.includes('d') ? (it.k === 'crossover' ? 'вес на одной стороне' : 'вес одной гантели') : f.includes('a') ? 'вес — сколько помогает' : f.includes('b') ? 'вес — только добавочный' : f.includes('g') ? 'вес вместе с грифом' : '', f.includes('u') ? 'повторы на каждую сторону' : ''].filter(Boolean).join(', '); };
-const woClean = d => d.items.map(it => ({ k: it.k, name: it.name, sets: it.sets.filter(s => s.ok && woGood(it, s)).map(s => ({ kg: woNum(s.kg) || 0, ...(woT(it) ? { sec: woNum(s.sec) } : woNum(s.reps) == null ? {} : { reps: woNum(s.reps) }) })) })).filter(it => it.sets.length);
+const woClean = d => d.items.map(it => ({ k: it.k, name: it.name, ...(it.was ? { was: it.was } : {}), ...(it.note?.trim() ? { note: it.note } : {}), sets: it.sets.filter(s => s.ok && woGood(it, s)).map(s => ({ kg: woNum(s.kg) || 0, ...(woT(it) ? { sec: woNum(s.sec) } : woNum(s.reps) == null ? {} : { reps: woNum(s.reps) }) })) })).filter(it => it.sets.length);
 const woKind = (k, sets) => ({ ...(!exOf(k)?.f.includes('t') && sets.some(s => s.sec) ? { t: true } : {}), ...(!k && sets.some(s => !s.sec && !s.reps) ? { x: true } : {}) });
 const woSame = (a, b) => a.k ? a.k === b.k : !b.k && a.name.toLowerCase() === b.name.toLowerCase();
+// n — которое по счёту такое же упражнение в дне: тяжёлый присед и лёгкий присед — разные строки плана
+const woNth = rows => { const c = {}; return rows.map(r => { const k = r.k || r.name.toLowerCase(), n = c[k] || 0; c[k] = n + 1; return n ? { ...r, n } : r; }); }, woRow = (it, r) => woSame(it.was || it, r) && (it.n || 0) === (r.n || 0);
 const woLast = (it, not, day) => { for (const w of S.woHist || []) if (w.id !== not && w.day <= day) { const x = w.items.find(y => woSame(it, y)); if (x) return { ...x, day: w.day }; } return null; };
 const woLoad = async () => { if (!S.woHist) S.woHist = (await Api.call('wo_hist')).wos; return S.woHist; };
 const kyDay = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(new Date());
@@ -1441,12 +1530,12 @@ async function freshMe(age) {
     if (r.today.day !== S.data.today.day) { S.data = { ...S.data, ...r }; S.woHist = null; S.gymDay = null; return true; }
     if (JSON.stringify(r.plan) === JSON.stringify(was)) return false;
     S.data.plan = r.plan; S.gymDay = null; return true;
-  } catch { return false; }
+  } catch { return false; } finally { if (askQ().length) askFlush(); }
 }
 const idle = () => !$('#sheetbg').classList.contains('on') && !$('#chat').classList.contains('on') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
 const redraw = async () => { const y = scrollY; await render(); window.scrollTo(0, y); };
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && S.data && await freshMe(6e4) && idle()) redraw(); });
-async function openWo(edit, pl) {
+async function openWo(edit, pl, free) {
   let now = S.data.today.day;
   if (Date.now() - (S.woBusy || 0) < 40000) return Platform.toast('Тренировка ещё сохраняется, подожди немного.');
   if (!edit && !pastDay() && TG?.initData && (pl || now !== kyDay())) {   // приложение висело открытым с вечера или с прошлой недели
@@ -1461,21 +1550,23 @@ async function openWo(edit, pl) {
     }
   }
   const day = edit ? edit.day : pastDay() || now;
-  const fill = (it, ok) => ({ k: it.k || null, name: it.name, ...woKind(it.k, it.sets), sets: it.sets.map(s => ({ kg: s.kg ? String(s.kg).replace('.', ',') : '', reps: s.reps ? String(s.reps) : '', sec: s.sec ? String(s.sec) : '', ok })) });
+  const fill = (it, ok) => ({ k: it.k || null, name: it.name, ...(ok && it.was ? { was: it.was } : {}), ...(ok && it.note ? { note: it.note } : {}), ...woKind(it.k, it.sets), sets: it.sets.map(s => ({ kg: s.kg ? String(s.kg).replace('.', ',') : '', reps: s.reps ? String(s.reps) : '', sec: s.sec ? String(s.sec) : '', ok })) });
   let d = edit ? { id: edit.id, day, items: edit.items.map(it => fill(it, true)), rest: edit.rest, rir: edit.rir, min: edit.minutes } : woDraft();
   const late = d ? Date.parse(day) - Date.parse(d.day) : 0, sameDay = !!d?.plan && !!pl && d.plan.did === pl.did && d.plan.mon === pl.mon;
   if (d && !edit && late && !(sameDay && late > 0 && late <= 864e5)) {   // черновик другого дня: дописать его или начать новый
     if (await Platform.confirm(`Есть незаконченная тренировка за ${dRu(d.day)}. Продолжить её?`)) pl = null; else if (await Platform.confirm('Стереть её и начать новую?')) { d = null; woKeep(null); } else return;
   }
+  if (d && !edit && free && d.plan) { if (!await Platform.confirm(`Есть незаконченная тренировка «${d.plan.title}». Продолжить её?`)) { if (!await Platform.confirm('Стереть её и начать свою?')) return; d = null; woKeep(null); } }
   if (d && !edit && pl && !(d.plan?.did === pl.did && d.plan.mon === pl.mon)) { if (await Platform.confirm(`Есть незаконченная тренировка${d.plan ? ` «${d.plan.title}»` : ''}. Продолжить её?`)) pl = null; else if (await Platform.confirm('Стереть её и начать новую?')) { d = null; woKeep(null); } else return; }
   if (!d && pl) { try { await woLoad(); } catch { /* без истории просто не подставим прошлый вес */ } }
   if (edit?.prog) d.plan = { ...edit.prog, title: edit.prog.dn, pain: edit.pain || '' };
-  const fromPlan = r => { const l = woLast(r, null, day), f = x => x ? String(x).replace('.', ',') : ''; return { k: r.k || null, name: r.name, ...(!exOf(r.k)?.f.includes('t') && r.b?.length && r.b.every(x => x.sec != null) ? { t: true } : {}), ...(!r.k && !r.b?.length ? { x: true } : {}), pl: [planText(r), r.note].filter(Boolean).join(' · '), sets: planSets(r).map((x, j) => { const y = x.kg ? null : l && (l.sets[j] || l.sets.at(-1)); return { kg: f(x.kg || y?.kg), reps: f(x.reps), sec: f(x.sec), ok: false }; }) }; };
-  if (!d && pl) d = { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: pl.rows.map(fromPlan), rest: 'mid', rir: 'some', min: null, plan: { pid: pl.pid, did: pl.did, mon: pl.mon, title: pl.title, rows: planRows(pl), all: planCount(pl), why: '', pain: '', note: '' } };
+  const fromPlan = r => { const l = woLast(r, null, day), f = x => x ? String(x).replace('.', ',') : ''; return { k: r.k || null, name: r.name, ...(!exOf(r.k)?.f.includes('t') && r.b?.length && r.b.every(x => x.sec != null) ? { t: true } : {}), ...(!r.k && !r.b?.length ? { x: true } : {}), pl: [planText(r), r.note].filter(Boolean).join(' · '), ...(r.rest && !r.ss ? { rs: r.rest } : {}), ...(r.ss ? { ss: 1 } : {}), ...(r.n ? { n: r.n } : {}), sig: planText(r) + '|' + (r.note || ''), sets: planSets(r).map((x, j) => { const y = x.kg ? null : l && (l.sets[j] || l.sets.at(-1)); return { kg: f(x.kg || y?.kg), reps: f(x.reps), sec: f(x.sec), ok: false }; }) }; };
+  if (!d && pl) d = { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: woNth(pl.rows).map(fromPlan), rest: 'mid', rir: 'some', min: null, plan: { ...(S.data.plan?.own ? { own: 1 } : {}), pid: pl.pid, did: pl.did, mon: pl.mon, title: pl.title, rows: planRows(pl), all: planCount(pl), why: '', pain: '', note: '' } };
   d = d || { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: [], rest: 'mid', rir: 'some', min: null };
   const sh = $('#sheet'), kg = S.data.today?.kg || 75, h = S.data.settings?.profile?.height || 175;
-  const yest = new Date(Date.parse(now + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); let mode = d.items.length || edit ? 'log' : 'pick', gr = null, q = '', busy = false, dirty = false, part = false;
+  const yest = new Date(Date.parse(now + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); let mode = d.items.length || edit ? 'log' : 'pick', cant = -1, gr = null, q = '', busy = false, dirty = false, part = false;
   const leave = async () => { if (edit && dirty && !busy && !await Platform.confirm('Закрыть без сохранения? Исправления пропадут.')) return; closeSheet(); if (S.tab === 'gym') render(); };
+  const lock = !!d.plan && !d.plan.own && !edit;   // тренировку от тренера не перестраивают: вписывают, что вышло, пишут заметку или просят замену
   const save = () => { if (!edit) woKeep(d.items.length ? d : null); };
   const touch = () => { dirty = true; save(); };
   const auto = () => { const n = d.items.reduce((a, it) => a + it.sets.length, 0), m = d.t0 && d.t1 ? (d.t1 - d.t0) / 6e4 : 0; return Math.min(180, Math.max(10, Math.round((m >= 20 && m <= 200 ? m : n * 3) / 5) * 5)); };
@@ -1515,15 +1606,44 @@ async function openWo(edit, pl) {
     sh.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { Platform.haptic(); d.items = rec[+b.dataset.rep].items.map(it => fill(it, false)); d.t0 = Date.now(); mode = 'log'; save(); draw(); sh.scrollTop = 0; });
     bindList();
   };
+  // тренер поменял программу, пока человек тренируется: сделанные подходы остаются, остальное — по-новому
+  const sync = () => {
+    const p = S.data.plan, x = lock && p?.pid === d.plan.pid && p.mon === d.plan.mon && p.days.find(y => y.id === d.plan.did); if (!x) return false;
+    const had = new Set(), rows = woNth(x.rows), gone = d.plan.gone || [], sigOf = r => planText(r) + '|' + (r.note || ''); let ch = false;
+    const next = rows.flatMap(r => {
+      const g = d.items.filter(y => !had.has(y) && woRow(y, r)), sw = g.find(y => y.was); if (sw) { g.forEach(y => had.add(y)); return g; }   // заменил сам: замена и уже сделанные подходы остаются
+      let it = g[0];
+      if (!it) { it = d.items.find(y => !had.has(y) && y.was && woSame(y, r) && !rows.some(q => woRow(y, q))); if (it) { had.add(it); delete it.was; delete it.n; Object.assign(it, { sig: sigOf(r), pl: [planText(r), r.note].filter(Boolean).join(' · '), ...(r.n ? { n: r.n } : {}) }); ch = true; return [it]; } }   // тренер одобрил замену
+      if (it) had.add(it);
+      if (it && it.sig === sigOf(r)) return [it];
+      if (!it && gone.some(y => woRow(y, r) && y.sig === sigOf(r))) return [];   // сам отказался сегодня, а план не менялся
+      ch = true; const n = fromPlan(r), ok = it ? it.sets.filter(s => s.ok) : []; return [{ ...n, ...(it?.note ? { note: it.note } : {}), sets: [...ok, ...n.sets.slice(ok.length)] }];
+    });
+    const rest = d.items.filter(it => !had.has(it)), keep = rest.filter(it => it.sets.some(s => s.ok)); if (rest.length !== keep.length) ch = true;
+    if (!ch) return false;
+    d.items = [...next, ...keep.map(it => ({ ...it, sets: it.sets.filter(s => s.ok) }))]; Object.assign(d.plan, { rows: planRows(x), all: planCount(x) }); save(); return true;
+  };
+  const askGo = async (it, a) => {
+    const o = it.was || it, req = { id: planId() + planId(), at: Date.now(), pid: d.plan.pid, did: d.plan.did, mon: d.plan.mon, title: d.plan.title, k: o.k || null, name: o.name, ...(it.n ? { n: it.n } : {}), ...a }, help = exOf(it.k)?.f.includes('a');
+    if (a.act === 'swap') { const l = woLast(a.to, null, d.day), left = it.sets.filter(s => !s.ok), done = it.sets.filter(s => s.ok), n = { ...it, k: a.to.k, name: a.to.name, was: { k: o.k || null, name: o.name }, sets: left.map((s, j) => { const y = l && (l.sets[j] || l.sets.at(-1)); return { ...s, kg: y?.kg ? String(y.kg).replace('.', ',') : '', was: false }; }) }, i = d.items.indexOf(it); if (left.length) d.items.splice(i, 1, ...(done.length ? [{ ...it, sets: done }] : []), n); }
+    if (a.act === 'less') { if (a.less === 'kg') it.sets.forEach(s => { const kg = woNum(s.kg); if (!s.ok && kg) s.kg = String(help ? Math.ceil(kg * 1.1 / 2.5) * 2.5 : kg > 25 ? Math.round(kg * 0.9 / 2.5) * 2.5 : Math.round(kg * 0.9 * 2) / 2).replace('.', ','); }); else { let cut = a.less === 'half' ? Math.floor(it.sets.length / 2) : 1; for (let j = it.sets.length - 1; j >= 0 && cut > 0 && it.sets.length > 1; j--) if (!it.sets[j].ok) { it.sets.splice(j, 1); cut--; } } }
+    if (a.act === 'skip') { d.plan.gone = [...(d.plan.gone || []), { k: o.k || null, name: o.name, n: it.n || 0, sig: it.sig }]; it.sets = it.sets.filter(s => s.ok); if (!it.sets.length) d.items = d.items.filter(x => x !== it); }
+    if (a.act !== 'ask' && a.act !== 'swap' && !d.plan.why) d.plan.why = { 'Болит': 'Болит', 'Нет тренажёра': 'Занят тренажёр', 'Слишком тяжело': 'Не хватило сил', 'Нет времени': 'Не хватило времени' }[a.why] || 'Другое'; if (a.pain) d.plan.pain = a.pain;
+    dirty = true; save(); askPut([...askQ(), req]); const res = (await askFlush())[req.id], open = S.woSeq === my && S.leave === leave && $('#sheetbg').classList.contains('on');
+    if (open) { mode = 'log'; draw(); }
+    if (res === 'ok') snack(a.act === 'ask' ? 'Вопрос у тренера' : 'Готово. Тренеру сообщил'); else if (res) Platform.toast('Тренеру не отправилось: эта программа уже заменена. Напиши ему сам.' + (a.act === 'ask' ? '' : ' Тренировка изменена.')); else snack(a.act === 'ask' ? 'Нет связи. Вопрос уйдёт, когда она появится' : 'Готово. Тренеру сообщу, когда появится связь');
+  };
+  const cantView = () => { const it = d.items[cant], p = S.data.plan, o = it.was || it, day = p?.days.find(y => y.id === d.plan.did), row = day && woNth(day.rows).find(r => woRow(it, r)) || { k: o.k, name: o.name, b: [] }; const left = it.sets.filter(s => !s.ok).length; askSheet({ row, rows: (p?.days || []).flatMap(y => y.rows), day: d.items, can: [...(it.sets.some(s => !s.ok && woNum(s.kg)) ? ['kg'] : []), ...(left && it.sets.length > 1 ? ['set'] : []), ...(left > 1 && it.sets.length > 3 ? ['half'] : [])], back: () => { mode = 'log'; draw(); }, send: a => askGo(it, a) }); };
   const seg = (k, l) => `<div class="seg">${l.map(([v, t]) => `<button data-seg="${k}" data-v="${v}" class="${d[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const log = () => {
-    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${d.plan ? esc(d.plan.title) : 'Силовая'}</h1><div class="small muted">${d.day === now ? 'сегодня' : dRu(d.day)}${edit ? ' · исправление' : ' · черновик сохраняется сам'}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>
-      ${d.items.map((it, i) => { const l = woLast(it, d.id, d.day), u = woUnit(it), t = woT(it), e = exOf(it.k); return `<div class="wox"><div class="row"><div class="sp"><b>${esc(it.name)}</b><div class="small muted">${esc([e?.m, u].filter(Boolean).join(' · '))}</div></div><button class="lnk" data-del="${i}" aria-label="Убрать упражнение">✕</button></div>
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${d.plan ? esc(d.plan.title) : 'Силовая'}</h1><div class="small muted">${d.day === now ? 'сегодня' : dRu(d.day)}${edit ? ' · исправление' : ' · черновик сохраняется сам'}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${lock && !d.items.length ? '<div class="card empty">Упражнений на сегодня не осталось. Закрой и нажми «Не получится прийти».</div>' : ''}${lock ? '<div class="note">Программу ведёт тренер. Впиши, что получилось. Если что-то не выходит, нажми «Не могу выполнить».</div>' : ''}
+      ${d.items.map((it, i) => { const l = woLast(it, d.id, d.day), u = woUnit(it), t = woT(it), e = exOf(it.k); return `<div class="wox"><div class="row"><div class="sp"><b>${esc(it.name)}</b><div class="small muted">${esc([e?.m, u].filter(Boolean).join(' · '))}</div></div>${lock ? '' : `<button class="lnk" data-del="${i}" aria-label="Убрать упражнение">✕</button>`}</div>${it.was ? `<div class="small st-warn">Вместо «${esc(it.was.name)}»</div>` : ''}${it.ss ? '<div class="small muted">Без отдыха со следующим упражнением</div>' : ''}
         ${it.pl ? `<div class="wpl">${esc(it.pl)}</div>` : ''}${l ? `<div class="wol">${dShort(l.day)}: ${esc(setsText(l))}</div>` : ''}
         <div class="wos wosh"><span></span><span>кг</span><span>${t ? 'секунды' : 'повторы'}</span><span></span><span></span></div>
-        ${it.sets.map((s, j) => `<div class="wos ${s.ok ? 'ok' : s.was ? 'bad' : ''}" data-row="${i}.${j}"><span>${j + 1}</span><input inputmode="decimal" data-f="kg" value="${esc(s.kg)}" placeholder="0" aria-label="Вес, кг"><input inputmode="numeric" data-f="${t ? 'sec' : 'reps'}" value="${esc(t ? s.sec : s.reps)}" placeholder="—" aria-label="${t ? 'Секунды' : 'Повторы'}"><button data-ok aria-pressed="${!!s.ok}" aria-label="Подход сделан">✓</button><button data-sx aria-label="Убрать подход">✕</button></div>`).join('')}
-        <button class="lnk" data-add="${i}">＋ подход</button></div>`; }).join('')}
-      <button class="btn sec" id="woAdd">＋ Упражнение</button>
+        ${it.sets.map((s, j) => `<div class="wos ${s.ok ? 'ok' : s.was ? 'bad' : ''}" data-row="${i}.${j}"><span>${j + 1}</span><input inputmode="decimal" data-f="kg" value="${esc(s.kg)}" placeholder="0" aria-label="Вес, кг"><input inputmode="numeric" data-f="${t ? 'sec' : 'reps'}" value="${esc(t ? s.sec : s.reps)}" placeholder="—" aria-label="${t ? 'Секунды' : 'Повторы'}"><button data-ok aria-pressed="${!!s.ok}" aria-label="Подход сделан">✓</button>${lock ? '<span></span>' : '<button data-sx aria-label="Убрать подход">✕</button>'}</div>`).join('')}
+        ${it.nt || it.note ? `<textarea class="tarea" data-nt="${i}" rows="1" maxlength="200" aria-label="Заметка к упражнению" placeholder="Заметка к упражнению">${esc(it.note || '')}</textarea>` : ''}
+        <div class="row">${lock ? '' : `<button class="lnk" data-add="${i}" style="min-height:44px">＋ подход</button><span class="sp"></span>`}${it.nt || it.note ? '' : `<button class="lnk" data-no="${i}" style="min-height:44px">Заметка</button>`}${lock && !edit ? `<span class="sp"></span><button class="lnk" data-cant="${i}" style="min-height:44px;color:var(--warn)">Не могу выполнить</button>` : ''}</div></div>`; }).join('')}
+      ${lock ? '' : '<button class="btn sec" id="woAdd">＋ Упражнение</button>'}
       ${d.plan && !edit ? `<div class="small muted" style="margin-top:14px">Когда была</div><div class="seg" style="grid-template-columns:1fr 1fr">${[[now, 'Сегодня'], [yest, 'Вчера']].map(([x, l]) => `<button data-dy="${x}" class="${d.day === x ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
       <div class="row" style="margin-top:16px"><span class="sp">Сколько длилась</span><b class="actk" id="woMin">${mins()} мин</b></div>
       <input type="range" id="woR" class="grange" min="10" max="180" step="5" value="${Math.min(180, mins())}">
@@ -1532,13 +1652,15 @@ async function openWo(edit, pl) {
       ${d.plan ? `<div id="woWhy" hidden><div class="small muted">Почему не всё?</div><div class="chips">${PWHY2.map(x => `<button data-wy="${x}" class="${d.plan.why === x ? 'on' : ''}">${x}</button>`).join('')}</div></div><label class="small muted" for="woPain">Что-то болело? Тренер узнает сразу</label><input class="inp" id="woPain" maxlength="200" placeholder="Если нет, оставь пустым" value="${esc(d.plan.pain || '')}"><label class="small muted" for="woNote">Комментарий тренеру</label><textarea class="tarea" id="woNote" rows="2" maxlength="300">${esc(d.plan.note || '')}</textarea>` : ''}
       <div class="card" style="background:var(--bg2);margin:10px 0" id="woOut"></div>
       <button class="lnk" id="woAll" style="padding:12px 0;min-height:44px" hidden>Отметить все подходы сделанными</button><button class="btn" id="save"></button>${edit ? '' : '<div style="height:8px"></div><button class="btn sec" id="woDrop">Стереть черновик</button>'}`;
-    $('#cancel').onclick = leave; $('#woAdd').onclick = () => { mode = 'pick'; q = ''; draw(); sh.scrollTop = 0; };
+    $('#cancel').onclick = leave; { const b = $('#woAdd'); if (b) b.onclick = () => { mode = 'pick'; q = ''; draw(); sh.scrollTop = 0; }; }
+    sh.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { d.items[+b.dataset.no].nt = true; draw(); sh.querySelector(`[data-nt="${b.dataset.no}"]`)?.focus(); }); sh.querySelectorAll('[data-nt]').forEach(e => e.oninput = () => { d.items[+e.dataset.nt].note = e.value; touch(); });
+    sh.querySelectorAll('[data-cant]').forEach(b => b.onclick = () => { Platform.haptic(); cant = +b.dataset.cant; mode = 'cant'; draw(); });
     sh.querySelectorAll('[data-row]').forEach(r => {
       const [i, j] = r.dataset.row.split('.').map(Number), it = d.items[i], s = it.sets[j], ok = r.querySelector('[data-ok]');
       const mark = v => { s.ok = v; if (v && !s.was) d.t1 = Date.now(); r.classList.toggle('ok', v); ok.setAttribute('aria-pressed', v); };
       r.querySelectorAll('input').forEach(el => { el.oninput = () => { s[el.dataset.f] = el.value; dirty = true; const g = woGood(it, s); if (s.ok && !g) { mark(false); s.was = true; } else if (s.was && g) { mark(true); s.was = false; } r.classList.toggle('bad', !!s.was); save(); foot(); }; el.onfocus = () => el.select(); });
-      ok.onclick = () => { if (!s.ok && !woGood(it, s)) { r.classList.add('bad'); s.was = false; save(); foot(); return; } mark(!s.ok); s.was = false; dirty = true; Platform.haptic(s.ok ? 'medium' : undefined); save(); foot(); };
-      r.querySelector('[data-sx]').onclick = () => { it.sets.splice(j, 1); if (!it.sets.length) d.items.splice(i, 1); if (!d.items.length) mode = 'pick'; touch(); draw(); };
+      ok.onclick = () => { if (!s.ok && !woGood(it, s)) { r.classList.add('bad'); s.was = false; save(); foot(); return; } mark(!s.ok); s.was = false; dirty = true; Platform.haptic(s.ok ? 'medium' : undefined); save(); foot(); if (s.ok && it.rs && !edit && it.sets.some(x => !x.ok)) restStart(it.rs); };
+      const sx = r.querySelector('[data-sx]'); if (sx) sx.onclick = () => { it.sets.splice(j, 1); if (!it.sets.length) d.items.splice(i, 1); if (!d.items.length) mode = 'pick'; touch(); draw(); };
     });
     sh.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const it = d.items[+b.dataset.add], n = it.sets.length, prev = it.sets.at(-1), l = woLast(it, d.id, d.day)?.sets[n]; it.sets.push(prev.kg || prev.reps || prev.sec ? { ...prev, ok: false, was: false } : l ? { ...fill({ name: '', sets: [l] }, false).sets[0] } : { kg: '', reps: '', sec: '', ok: false }); Platform.haptic(); touch(); draw(); });
     sh.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const it = d.items[+b.dataset.del]; if (it.sets.some(s => s.ok) && !await Platform.confirm(`Убрать «${it.name}» со всеми подходами?`)) return; d.items = d.items.filter(x => x !== it); if (!d.items.length) mode = 'pick'; touch(); draw(); });
@@ -1558,14 +1680,25 @@ async function openWo(edit, pl) {
       if (busy) return; busy = true; S.woBusy = Date.now(); foot();
       const mine = $('#save'), kids = [...sh.children]; kids.forEach(x => x.inert = true);
       const a = { items: woClean(d), minutes: mins(), rest: d.rest, rir: d.rir, day: d.day, ...(d.plan ? { prog: { pid: d.plan.pid, did: d.plan.did, mon: d.plan.mon, title: d.plan.title || '', why: part ? d.plan.why || '' : '', pain: d.plan.pain || '', note: d.plan.note || '' } } : {}), ...(same ? { same: same.id } : {}), ...(edit ? { id: d.id } : { uid: d.uid }) };
+      if (askQ().length) await askFlush();
       const ok = await act('wo_save', a, true); busy = false; S.woBusy = 0; kids.forEach(x => x.inert = false);
       const here = mine.isConnected && $('#sheetbg').classList.contains('on');
       if (ok) { if (!edit && woDraft()?.uid === d.uid) woKeep(null); S.woHist = null; if (d.plan) S.gymDay = null; if (here) closeSheet(); snack(edit ? '🏋️ Тренировка исправлена' : '🏋️ Тренировка записана'); render(); } else if (here) foot();
     };
     foot();
   };
-  const draw = () => { const y = sh.scrollTop; mode === 'pick' ? pick() : log(); sh.scrollTop = y; };
+  const draw = () => { const y = sh.scrollTop; mode === 'pick' && !lock ? pick() : mode === 'cant' && d.items[cant] ? cantView() : log(); sh.scrollTop = y; };
   const my = S.woSeq = (S.woSeq || 0) + 1, had = !!S.woHist;
+  sync(); if (lock && !edit) {   // пока открыта тренировка от тренера, следим за его правками
+    clearInterval(S.woPoll); askFlush();
+    const poll = async () => {
+      if (S.woSeq !== my || !$('#sheetbg').classList.contains('on')) return clearInterval(S.woPoll);
+      if (document.visibilityState !== 'visible' || busy || mode !== 'log') return;
+      const t = document.activeElement?.tagName; if (sh.contains(document.activeElement) && (t === 'INPUT' || t === 'TEXTAREA')) return;
+      try { if (askQ().length) await askFlush(); const was = S.data.plan, r = await Api.call('prog'); if (S.woSeq !== my || busy || mode !== 'log' || S.data.plan !== was || r.day !== S.data.today.day) return; S.data.plan = r.plan; } catch { return; }
+      const a = document.activeElement?.tagName; if (sh.contains(document.activeElement) && (a === 'INPUT' || a === 'TEXTAREA')) return; if (sync()) { draw(); snack('Тренер изменил тренировку'); }
+    }; S.woPoll = setInterval(poll, Demo.poll || 20000);
+  }
   $('#sheetbg').classList.add('on'); S.leave = leave; sh.scrollTop = 0; draw();   // подходы видны сразу, история подтянется сама
   if (had) return;
   try { await woLoad(); } catch { return; /* без истории журнал тоже работает */ }
@@ -1575,7 +1708,7 @@ async function openWo(edit, pl) {
 const delActQ = (t, id) => (t.wos || []).some(w => w.aid === id) ? 'Удалить силовую вместе со всеми подходами?' : 'Удалить эту запись активности?';
 // карточка записанной тренировки: подходы и оба расчёта
 const woCard = (w, ro) => `<div class="card woc"><div class="row"><div class="sp"><b>🏋️ ${w.prog ? esc(w.prog.dn) : 'Силовая'}</b><div class="small muted">${w.minutes ? N(w.minutes) + ' мин · ' : ''}${(n => `${n} ${plural(n, 'подход', 'подхода', 'подходов')}`)(w.items.reduce((a, x) => a + x.sets.length, 0))}</div></div>${ro ? '' : `<button class="lnk" data-woe="${w.id}">Изменить</button><button class="lnk" data-wod="${w.id}" aria-label="Удалить тренировку" style="margin-left:12px;color:var(--hint)">✕</button>`}</div>
-  ${w.items.map(it => `<div class="woi"><span>${esc(it.name)}</span><b>${esc(setsText(it))}</b></div>`).join('')}
+  ${w.items.map(it => `<div class="woi"><span>${esc(it.name)}${it.was ? `<small class="st-warn" style="display:block">вместо «${esc(it.was.name)}»</small>` : ''}${it.note ? `<small class="muted" style="display:block">«${esc(it.note)}»</small>` : ''}</span><b>${esc(setsText(it))}</b></div>`).join('')}
   ${!ro ? (w.old != null ? `<div class="small muted" style="margin-top:8px">Расход ≈ ${N(w.old)} ккал</div>` : '') : w.neu ? `<div class="small muted" style="margin-top:8px">Расход: по упражнениям ≈ ${N(w.neu.kcal)} ккал (${N(w.neu.lo)}–${N(w.neu.hi)}), прежний расчёт ${N(w.old)}. В норму идёт прежний.</div>` : ''}</div>`;
 const bindWo = wos => { document.querySelectorAll('[data-wod]').forEach(b => b.onclick = async () => { const w = (wos || []).find(x => x.id === +b.dataset.wod); if (w && await Platform.confirm('Удалить силовую вместе со всеми подходами?')) { await act('wo_del', { id: w.id, day: w.day }); S.woHist = null; } }); document.querySelectorAll('[data-woe]').forEach(b => b.onclick = () => { const w = (wos || []).find(x => x.id === +b.dataset.woe); if (w) openWo(w); }); };
 // «Прогресс»: рост по упражнениям; тренеру — ещё сравнение расчётов
@@ -2792,13 +2925,142 @@ function coachView(d) {
 
 const APP_GOAL_RU = { cut: '🔥 Похудеть', bulk: '💪 Набрать массу', form: '🏃 Подтянуть форму', health: '❤️ Здоровье' };
 const dq = (ic, n) => `<span class="${n >= 5 ? 'st-ok' : n >= 3 ? '' : 'st-warn'}">${ic} ${n}/7</span>`;
+/* ---------- Инфографика программ: мышцы, объём, время ---------- */
+const MUS_L = { chest: 'Грудь', lat: 'Широчайшие', mid: 'Середина спины', trap: 'Трапеция', low: 'Поясница', delt: 'Плечи спереди и сбоку', rdelt: 'Задняя дельта', bi: 'Бицепс', tri: 'Трицепс', fore: 'Предплечья', abs: 'Пресс', obl: 'Косые', quad: 'Перед бедра', ham: 'Зад бедра', glute: 'Ягодицы', add: 'Приводящие', calf: 'Икры', shin: 'Голень спереди' };
+const MUS_T = { 'квадрицепс': 'quad', 'ягодицы': 'glute', 'большая ягодичная': 'glute', 'средняя ягодичная': 'glute', 'приводящие': 'add', 'задняя поверхность бедра': 'ham', 'разгибатели спины': 'low', 'икры': 'calf', 'икроножная': 'calf', 'камбаловидная': 'calf', 'передняя большеберцовая': 'shin', 'кор': 'abs', 'прямая мышца живота': 'abs', 'глубокие мышцы живота': 'abs', 'сгибатели бедра': 'quad', 'косые': 'obl', 'широчайшие': 'lat', 'середина спины': 'mid', 'трапеция': 'trap', 'верх трапеции': 'trap', 'предплечья': 'fore', 'плечелучевая': 'fore', 'плечевая': 'bi', 'бицепс': 'bi', 'трицепс': 'tri', 'большая грудная': 'chest', 'верх груди': 'chest', 'низ груди': 'chest', 'грудь': 'chest', 'передняя дельта': 'delt', 'средняя дельта': 'delt', 'передняя и средняя дельта': 'delt', 'плечи': 'delt', 'задняя дельта': 'rdelt', 'вращатели плеча': 'rdelt' };
+const GR_COL = { 'Ноги': 'steps', 'Ягодицы': 'floors', 'Спина': 'acc', 'Грудь': 'over', 'Плечи': 'warn', 'Руки': 'prot', 'Кор': 'sleep' };
+const musOf = s => [...new Set(String(s || '').split(', ').map(x => MUS_T[x]).filter(Boolean))];
+// подходы на мышцу: главная — целиком, помогающая — половина
+function musVol(days) { const v = {}; for (const d of days) for (const r of d.rows) { const e = exOf(r.k); if (!e) continue; const n = r.b?.length ? planSets(r).length : 0, a = musOf(e.m); for (const k of a) v[k] = (v[k] || 0) + n; for (const k of musOf(e.m2)) if (!a.includes(k)) v[k] = (v[k] || 0) + n / 2; } return v; }
+const dayMin = d => { const t = d.rows.reduce((a, r, i) => a + planSets(r).length * ((r.ss || d.rows[i - 1]?.ss ? 30 : r.rest || 110) + (r.b?.[0]?.sec || 40)), 0); return Math.max(15, Math.round((t / 60 + 8) / 5) * 5); };
+function bodyMap(v, h = 170) {
+  const mx = Math.max(6, ...Object.values(v)), f = k => { const n = v[k] || 0; return n ? `color-mix(in srgb,var(--acc) ${Math.round(22 + 78 * Math.min(1, n / mx))}%,var(--bg2))` : 'color-mix(in srgb,var(--hint) 26%,var(--bg2))'; };
+  const p = (k, d) => `<path d="${d}" fill="${f(k)}"/>`, e = (k, x, y, a, b, r = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f(k)}" transform="rotate(${r} ${x} ${y})"/>`;
+  const front = p('trap', 'M51 27L57 28L67 33L51 34Z') + e('delt', 74, 42, 8, 9.5, -20) + p('chest', 'M51 36C60 34 68 37 69 45C67 53 58 55 51 52Z') + e('bi', 79.5, 61, 4.6, 10, -8) + e('fore', 85, 84, 4.2, 13, -8) + p('abs', 'M51 56H57Q60 57 60 61V84Q58 92 51 94Z') + p('obl', 'M62 56C67 56 68 61 66 71C65 79 65 85 62 89Z') + p('quad', 'M55 99C62 95 69 98 70 110C70 125 67 137 62 145C57 141 55 127 55 113Z') + p('add', 'M51 98L53.500 100V128Q51 120 51 98Z') + e('shin', 60.5, 168, 4.4, 17, 2);
+  const back = p('trap', 'M51 25L57 28L68 34L58 45L51 57Z') + e('rdelt', 74, 42, 8, 9.500, -20) + p('mid', 'M51 60L58 48L63 49L57 66L51 72Z') + p('lat', 'M65 48C70 50 70 57 68 64C65 73 60 78 55 80L59 66Z') + e('tri', 79.5, 61, 4.6, 10.500, -8) + e('fore', 85, 84, 4.2, 13, -8) + p('low', 'M51 75L56 82L60 80L61 91L51 95Z') + p('glute', 'M51 98C60 93 69 97 69 107C68 116 57 118 51 113Z') + p('ham', 'M54 119C60 118 68 116 69 122C69 137 65 145 61 148C56 144 54 132 54 119Z') + p('calf', 'M56 152C62 148 67 154 66 164C65 174 62 181 59 183C56 175 55 162 56 152Z');
+  const fig = (x, s) => `<g transform="translate(${x} 0)"><circle cx="50" cy="14" r="8.5" fill="color-mix(in srgb,var(--hint) 26%,var(--bg2))"/>${s}<g transform="translate(100 0) scale(-1 1)">${s}</g></g>`;
+  return `<svg class="bmap" viewBox="6 2 188 186" style="height:${h}px" role="img" aria-label="Какие мышцы работают">${fig(0, front)}${fig(100, back)}</svg>`;
+}
+// полоски «подходов на мышцу за неделю»; ориентир 10–20 — для роста, не обязанность
+function musBars(v, n = 8) {
+  const L = Object.entries(v).filter(([k, x]) => x >= 1 && k !== 'shin').sort((a, b) => b[1] - a[1]), top = Math.max(24, ...L.map(x => x[1]));
+  return `<div class="mbars">${L.slice(0, n).map(([k, x]) => `<div class="mbar"><span>${MUS_L[k]}</span><div><u style="left:${10 / top * 100}%;width:${10 / top * 100}%"></u><i style="width:${x / top * 100}%;background:var(--${x > 22 ? 'over' : x < 6 ? 'low' : 'acc'})"></i></div><b>${F1(x)}</b></div>`).join('')}</div>`;
+}
+const weekDots = days => `<div class="wdots">${PLAN_WD.map((l, i) => `<span class="${days.some(d => d.wd === i) ? 'on' : ''}">${l}</span>`).join('')}</div>`;
+const planStat = days => { const s = days.reduce((a, d) => a + planCount(d), 0), m = days.map(dayMin); return `${days.length} ${plural(days.length, 'тренировка', 'тренировки', 'тренировок')} · ${s} ${plural(s, 'подход', 'подхода', 'подходов')} · ${Math.min(...m) === Math.max(...m) ? '' : Math.min(...m) + '–'}${Math.max(...m)} мин`; };
+// чем заменить: те же главные мышцы; сначала то, что уже есть в программе человека
+function exLike(k, rows, skip = []) {
+  const e = exOf(k); if (!e) return []; const a = musOf(e.m), b = musOf(e.m2), t = e.f.includes('t'), mine = new Set(rows.map(r => r.k));
+  return EX.filter(x => x.k !== k && !skip.includes(x.k) && x.f.includes('t') === t).map(x => { const m = musOf(x.m), hit = m.filter(y => a.includes(y)).length; return { x, mine: mine.has(x.k), s: hit * 3 / Math.max(a.length, m.length) + (x.g === e.g ? 1 : 0) + musOf(x.m2).filter(y => b.includes(y)).length * 0.3 + (mine.has(x.k) ? 0.7 : 0) + (hit ? 0 : -5) }; }).filter(y => y.s > 1.4).sort((p, q) => q.s - p.s).slice(0, 6);
+}
+// просьбы и слова о боли, которые ещё не ушли: лежат отдельно от черновика тренировки, чтобы не пропасть вместе с ним
+const askKey = () => 'ask_q_' + (TG?.initDataUnsafe?.user?.id || 'demo'), askQ = () => { try { return (JSON.parse(localStorage.getItem(askKey()) || '[]') || []).filter(a => Date.now() - (a.at || 0) < 7 * 864e5); } catch { return []; } }, askPut = L => { try { L.length ? localStorage.setItem(askKey(), JSON.stringify(L)) : localStorage.removeItem(askKey()); } catch {} };
+async function askFlush() {   // { id: 'ok' | код отказа }; без связи и при сбое сервера просьба остаётся в очереди
+  if (S.askBusy) return S.askBusy; const run = async () => { const out = {}; for (const a of askQ()) { try { const r = await Api.call('prog_ask', a); if (r.plan !== undefined && S.data) S.data.plan = r.plan; out[a.id] = 'ok'; } catch (e) { if (!['plan_old', 'ask', 'op', 'why', 'pain'].includes(e.code)) break; out[a.id] = e.code; } askPut(askQ().filter(x => x.id !== a.id)); } return out; };
+  try { return await (S.askBusy = run()); } finally { S.askBusy = null; }
+}
+/* ---------- «Не могу выполнить»: человек меняет только сегодняшнюю тренировку, программу — тренер ---------- */
+const ASK_WHY = ['Болит', 'Нет тренажёра', 'Слишком тяжело', 'Не знаю технику', 'Нет времени', 'Другое'], LESS_L = { set: 'На подход меньше', kg: 'Вес на 10% меньше', half: 'Половина подходов' }, lessL = (h, k) => h === 'kg' && exOf(k)?.f.includes('a') ? 'Помощь на 10% больше' : LESS_L[h];
+const askLine = x => x.act === 'swap' ? `${x.name} → ${x.to.name}` : x.act === 'less' ? `${x.name}: ${lessL(x.less, x.k).toLowerCase()}` : x.act === 'skip' ? `${x.name}: не делает` : `${x.name}: ${x.note}`;
+function askSheet(o) {   // o: row, rows (вся программа недели), day (строки этого дня), can — какие варианты уменьшения возможны, back, send(ask)
+  const sh = $('#sheet'), st = { why: '', pain: '', act: '', to: null, less: '', note: '' }, like = exLike(o.row.k, o.rows, o.day.map(r => r.k).filter(Boolean)); let busy = false;
+  const need = () => st.why === 'Болит' && !st.pain.trim() ? 'Напиши, что болит' : st.act === 'ask' ? !st.note.trim() && 'Напиши вопрос' : !st.why ? 'Выбери причину' : st.why === 'Болит' && !st.pain.trim() ? 'Напиши, что болит' : !st.act ? 'Выбери, что сделать' : st.act === 'swap' && !st.to ? 'Выбери замену' : st.act === 'less' && !st.less ? 'Выбери, на сколько меньше' : '';
+  const foot = () => { const n = need(), b = $('#save'); b.disabled = !!n || busy; b.textContent = busy ? 'Отправляю…' : n || (st.act === 'ask' ? 'Спросить тренера' : 'Сделать так сегодня'); };
+  const draw = () => {
+    const y = sh.scrollTop, opt = (a, t, s) => `<button class="exr ${st.act === a ? 'on' : ''}" data-aa="${a}" aria-pressed="${st.act === a}"><span class="sp"><b>${t}</b><small>${s}</small></span><i>${st.act === a ? '✓' : '›'}</i></button>`;
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Не могу выполнить</h1><div class="small muted">${esc(o.row.name)} · ${esc(planText(o.row))}</div></div><button class="xbtn" id="cancel" aria-label="Назад">‹</button></div>
+      <div class="small muted" style="margin-top:12px">Почему</div><div class="chips" style="margin-top:6px">${ASK_WHY.map(x => `<button data-aw="${x}" class="${st.why === x ? 'on' : ''}" aria-pressed="${st.why === x}">${x}</button>`).join('')}</div>
+      ${st.why === 'Болит' ? `<label class="small muted" for="aP">Что болит? Тренер узнает сразу</label><input class="inp" id="aP" maxlength="200" placeholder="Например: колено внизу приседа" value="${esc(st.pain)}"><div class="note st-warn">Через боль не продолжай. Если больно и в замене, остановись.</div>` : ''}
+      <div class="small muted" style="margin:12px 0 6px">Что сделать сегодня</div>
+      ${like.length ? opt('swap', 'Заменить упражнение', 'на похожее, те же мышцы') : ''}${st.act === 'swap' ? `<div class="asub">${like.map(({ x, mine }) => `<button class="exr ${st.to?.k === x.k ? 'on' : ''}" data-at="${x.k}"><span class="sp"><b>${esc(x.n)}</b><small>${mine ? 'уже есть в твоей программе' : esc(x.m)}</small></span><i>${st.to?.k === x.k ? '✓' : '＋'}</i></button>`).join('')}</div>` : ''}
+      ${o.can.length ? opt('less', 'Сделать меньше', 'убавить вес или подходы') : ''}${st.act === 'less' ? `<div class="chips asub">${o.can.map(k => `<button data-al="${k}" class="${st.less === k ? 'on' : ''}">${lessL(k, o.row.k)}</button>`).join('')}</div>` : ''}
+      ${opt('skip', 'Сегодня не делать', 'остальные упражнения останутся')}${opt('ask', 'Спросить тренера', 'тренировка пока не меняется')}
+      <textarea class="tarea" id="aN" rows="2" maxlength="300" aria-label="Пара слов тренеру" placeholder="${st.act === 'ask' ? 'Твой вопрос' : 'Пара слов тренеру, если хочешь'}">${esc(st.note)}</textarea>
+      <div class="small muted" style="margin-bottom:10px">Меняется только сегодняшняя тренировка. Тренер увидит причину и решит, менять ли программу.</div><button class="btn" id="save"></button>`;
+    sh.scrollTop = y; foot(); $('#cancel').onclick = o.back;
+    const each = (s, f) => sh.querySelectorAll(s).forEach(b => b.onclick = () => { Platform.haptic(); f(b); draw(); });
+    each('[data-aw]', b => { st.why = b.dataset.aw; }); each('[data-aa]', b => { st.act = b.dataset.aa; }); each('[data-at]', b => { st.to = { k: b.dataset.at, name: exOf(b.dataset.at).n }; }); each('[data-al]', b => { st.less = b.dataset.al; });
+    const p = $('#aP'); if (p) p.oninput = e => { st.pain = e.target.value; foot(); }; $('#aN').oninput = e => { st.note = e.target.value; foot(); };
+    $('#save').onclick = async () => { if (busy || need()) return; busy = true; foot(); await o.send({ why: st.act === 'ask' && !st.why ? '' : st.why, pain: st.why === 'Болит' ? st.pain : '', act: st.act, note: st.note, ...(st.act === 'swap' ? { to: st.to } : {}), ...(st.act === 'less' ? { less: st.less } : {}) }); };
+  };
+  sh.scrollTop = 0; draw();
+}
+// таймер отдыха: полоска поверх журнала
+function restStart(sec) {
+  let b = $('#restBar'); if (!b) { b = document.createElement('div'); b.id = 'restBar'; document.body.appendChild(b); } clearInterval(S.restT); const end = Date.now() + sec * 1000; b.className = 'on';
+  const stop = () => { clearInterval(S.restT); b.className = ''; }, tick = () => { const l = Math.ceil((end - Date.now()) / 1000); if (l <= 0 || !$('#sheetbg').classList.contains('on')) { if (l <= 0 && l > -3) { Platform.haptic('heavy'); snack('Отдых закончился'); } return stop(); } b.querySelector('b').textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, '0')}`; b.querySelector('i').style.width = l / sec * 100 + '%'; };
+  b.innerHTML = '<i></i><span>Отдых <b></b></span><button>Пропустить</button>'; b.querySelector('button').onclick = stop; tick(); S.restT = setInterval(tick, 500);
+}
+/* ---------- Максимумы на один раз ---------- */
+function openMax(o) {   // keys — какие нужны, max — что есть, est — прикидка по журналу, save(max)
+  const sh = $('#sheet'), v = Object.fromEntries(o.keys.map(k => [k, o.max?.[k] ? String(o.max[k]).replace('.', ',') : ''])); let calc = null, busy = false;
+  const draw = () => {
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Максимумы</h1><div class="small muted">Вес, который ${o.coach ? 'человек поднимет' : 'ты поднимешь'} на один раз. От него считаются рабочие веса.</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>
+      ${o.keys.map(k => `<div class="wox"><div class="row"><label class="sp" for="mx_${k}"><b>${esc(exOf(k).n)}</b></label><input class="inp mxi" id="mx_${k}" data-mx="${k}" inputmode="decimal" placeholder="кг" value="${esc(v[k])}"></div>${o.est?.[k] ? `<button class="lnk" data-me="${k}" style="min-height:44px">По журналу ≈ ${F1(o.est[k])} кг, подставить</button>` : ''}
+        ${calc === k ? `<div class="row small" style="gap:8px"><input class="inp" id="cK" inputmode="decimal" placeholder="вес, кг"><span>на</span><input class="inp" id="cR" inputmode="numeric" placeholder="раз"><button class="btn sec" id="cGo" style="width:auto">Посчитать</button></div>` : `<button class="lnk" data-mc="${k}" style="min-height:44px">Не знаю максимум</button>`}</div>`).join('')}
+      <div class="note">Специально проверять максимум не нужно. Возьми вес, который уверенно поднимается 3–8 раз, приложение прикинет само.</div>${o.keys.some(k => o.max?.[k]) ? '<div class="small muted" style="margin:10px 0 6px">Вес идёт легко? Прибавь ко всем максимумам</div><div class="chips" style="margin-top:0"><button data-mu="2.5">+2,5 кг</button><button data-mu="5">+5 кг</button><button data-mu="-10">−10%</button></div>' : ''}<button class="btn" id="save">Сохранить</button>`;
+    sh.querySelectorAll('[data-mu]').forEach(b => b.onclick = () => { const x = +b.dataset.mu; for (const k of o.keys) { const n = woNum(v[k]); if (n) v[k] = String(x < 0 ? Math.max(2.5, Math.round(n * 0.9 / 2.5) * 2.5) : n + x).replace('.', ','); } Platform.haptic(); draw(); });
+    $('#cancel').onclick = o.back || closeSheet; sh.querySelectorAll('[data-mx]').forEach(e => e.oninput = () => { v[e.dataset.mx] = e.value; });
+    sh.querySelectorAll('[data-me]').forEach(b => b.onclick = () => { v[b.dataset.me] = String(o.est[b.dataset.me]).replace('.', ','); draw(); }); sh.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { calc = b.dataset.mc; draw(); $('#cK').focus(); });
+    const g = $('#cGo'); if (g) g.onclick = () => { const kg = woNum($('#cK').value), n = woNum($('#cR').value); if (!(kg > 0 && kg <= 600 && n >= 1 && n <= 12)) return Platform.toast('Впиши вес и сколько раз, от 1 до 12.'); v[calc] = String(Math.round((n === 1 ? kg : kg * (1 + n / 30)) / 2.5) * 2.5).replace('.', ','); calc = null; draw(); };
+    $('#save').onclick = async () => { if (busy) return; if (calc && $('#cK')?.value.trim()) { $('#cGo').click(); if (calc) return; } const m = {}; for (const k of o.keys) { const x = woNum(v[k]); if (v[k].trim() && !(x >= 2.5 && x <= 600)) return Platform.toast(`${exOf(k).n}: впиши вес числом.`); m[k] = v[k].trim() ? x : null; } busy = true; $('#save').disabled = true; try { await o.save(m); } catch (e) { busy = false; if ($('#save')) $('#save').disabled = false; cErr(e); } };
+  };
+  $('#sheetbg').classList.add('on'); S.leave = o.back || closeSheet; sh.scrollTop = 0; draw();
+}
+/* ---------- Библиотека готовых программ ---------- */
+const libLoad = async () => S.lib ||= (await Api.call('lib')).lib;
+const libTags = t => [t.days + ' ' + plural(t.days, 'день', 'дня', 'дней'), LIB_TYPE[t.type], t.level.map(l => LIB_LEVEL[l].toLowerCase()).join(', '), t.place === 'home' ? 'дома' : '', `≈ ${t.min} мин`].filter(Boolean);
+// o: put(t) — взять, putL — подпись кнопки, more — вторая кнопка [подпись, действие]
+async function openLib(o) {
+  const sh = $('#sheet'), f = S.libF ||= { goal: '', days: 0, level: 0, type: '', place: '' }; let one = null, wk = 0, top = 0;
+  sh.innerHTML = '<div class="empty">Загружаю…</div>'; $('#sheetbg').classList.add('on'); S.leave = closeSheet;
+  let L; try { L = await libLoad(); } catch (e) { closeSheet(); return cErr(e); } if (!$('#sheetbg').classList.contains('on')) return;
+  const chips = (k, l) => `<div class="pchips agr">${l.map(([v, t]) => `<button data-lf="${k}" data-v="${v}" class="${String(f[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const list = () => {
+    const ok = L.filter(t => (!f.goal || t.goal === f.goal) && (!f.days || t.days === +f.days) && (!f.level || t.level.includes(+f.level)) && (!f.type || t.type === f.type) && (!f.place || t.place === f.place)), types = Object.entries(LIB_TYPE).filter(([k]) => L.some(t => t.type === k));
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Готовые программы</h1><div class="small muted">Выбери цель и сколько дней готов заниматься</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>
+      ${chips('goal', [['', 'Любая цель'], ...Object.entries(LIB_GOAL)])}${chips('days', [[0, 'Дней: все'], ...[...new Set(L.map(t => t.days))].sort().map(n => [n, n + ' ' + plural(n, 'день', 'дня', 'дней')])])}${chips('level', [[0, 'Любой уровень'], ...Object.entries(LIB_LEVEL)])}${chips('type', [['', 'Любой вид'], ...types])}${L.some(t => t.place === 'home') ? chips('place', [['', 'Где угодно'], ...Object.entries(LIB_PLACE)]) : ''}
+      <div class="small muted" style="margin:4px 0 8px">Подходит: ${ok.length}</div>${ok.map(t => { const d = libPlan(t).weeks[0].days; return `<button class="card libc" data-lb="${t.id}"><div class="sp"><b>${esc(t.name)}</b><div class="ltags">${libTags(t).map(x => `<span>${esc(x)}</span>`).join('')}</div><small>${esc(t.about)}</small></div>${bodyMap(musVol(d), 84)}</button>`; }).join('') || `<div class="empty small">${L.length ? 'Такого сочетания нет. Убери один из фильтров.' : 'Готовых программ пока нет.'}</div>`}`;
+    $('#cancel').onclick = closeSheet; sh.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => { f[b.dataset.lf] = b.dataset.v; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => { top = sh.scrollTop; one = L.find(t => t.id === b.dataset.lb); wk = 0; Platform.haptic(); draw(); sh.scrollTop = 0; });
+  };
+  const card = () => {
+    const t = one, p = libPlan(t), days = p.weeks[wk].days, need = planNeed(p, {});
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${esc(t.name)}</h1><div class="small muted">${LIB_GOAL[t.goal]}${t.by ? ' · ' + esc(t.by) : ''}</div></div><button class="xbtn" id="cancel" aria-label="Назад">‹</button></div><div class="ltags" style="margin:10px 0">${libTags(t).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <p style="margin:0 0 8px">${esc(t.about)}</p><div class="note"><b>Кому подходит.</b> ${esc(t.who)}</div><div class="note"><b>Как прибавлять.</b> ${esc(t.prog)}</div>${need.length ? `<div class="note">Веса считаются от максимумов: ${need.map(k => esc(exOf(k).n.toLowerCase())).join(', ')}.</div>` : ''}
+      <button class="btn" id="lPut" style="margin-top:6px">${o.putL}</button>${o.more ? `<div style="height:8px"></div><button class="btn sec" id="lMore">${o.more[0]}</button>` : ''}
+      <div class="card gstat">${bodyMap(musVol(days))}<div class="small muted" style="text-align:center">${planStat(days)}</div>${weekDots(days)}<div class="small muted" style="margin-top:10px">Подходов на мышцу за неделю. Полоса — ориентир для роста, 10–20</div>${musBars(musVol(days))}</div>
+      ${p.weeks.length > 1 ? `<div class="pchips agr">${p.weeks.map((_, i) => `<button data-lw="${i}" class="${i === wk ? 'on' : ''}">Неделя ${i + 1}</button>`).join('')}</div>` : ''}${days.map((d, j) => `<div class="card"><div class="row"><b class="sp">${esc(planDay(d, j))}</b><span class="small muted">≈ ${dayMin(d)} мин</span></div>${d.note ? `<div class="small muted">${esc(d.note)}</div>` : ''}${plRows(d.rows)}</div>`).join('')}
+      ${t.src.length ? `<details class="small muted"><summary>Откуда взято</summary>${t.src.filter(u => /^https:/.test(u)).map(u => `<div style="overflow-wrap:anywhere;padding:6px 0">${esc(u)}</div>`).join('')}</details>` : ''}`;
+    $('#cancel').onclick = () => { one = null; draw(); sh.scrollTop = top; }; sh.querySelectorAll('[data-lw]').forEach(b => b.onclick = () => { wk = +b.dataset.lw; draw(); }); $('#lPut').onclick = () => o.put(t, p); if (o.more) $('#lMore').onclick = () => o.more[1](t, p);
+  };
+  const draw = () => { const x = [...sh.querySelectorAll('.agr')].map(e => e.scrollLeft), y = sh.scrollTop; one ? card() : list(); sh.scrollTop = y; sh.querySelectorAll('.agr').forEach((e, i) => { e.scrollLeft = x[i] || 0; }); S.leave = () => one ? $('#cancel').click() : closeSheet(); };
+  draw();
+}
+/* ---------- Своя программа подопечного: выбрать или написать, пока нет программы тренера ---------- */
+const canLib = () => !hid('lib') && (!S.data.plan || S.data.plan.own);
+const maxKeys = p => [...new Set([...(p?.need || []), ...Object.keys(p?.max || {})])];
+const askMax = (p, first) => openMax({ keys: first ? p.need : maxKeys(p), max: p.max, est: p.est, save: async m => { const r = await Api.call('max_set', { max: m }); S.data.plan = r.plan; S.data.max = r.max; closeSheet(); snack(S.data.plan?.need ? 'Сохранил. Без максимума вес пока в процентах' : 'Веса посчитаны'); render(); } });
+const libMine = () => openLib({ putL: 'Заниматься по ней', more: ['Изменить под себя', (t, p) => openPlan({ key: 'self', self: true, start: planMon(S.data.today.day), day: S.data.today.day, prog: p, pid: null, rev: S.data.plan?.prog?.rev || 0 })], put: async t => {
+  const old = S.data.plan; if (old && !await Platform.confirm(`Сейчас у тебя «${old.name}». Заменить её на «${t.name}»? Записанные тренировки останутся.`)) return; const b = $('#lPut'); if (b.disabled) return; b.disabled = true; if (Math.min(...t.level) > 1 && !await Platform.confirm(`${Math.min(...t.level) === 3 ? 'Это тяжёлая программа для опытных.' : 'Программа не для новичков.'} ${t.who} Подходит тебе?`)) { b.disabled = false; return; } S.libSid = S.libSid?.id === t.id ? S.libSid : { id: t.id, sid: planId() + planId() };
+  try { S.data.plan = (await Api.call('my_prog_save', { lib: t.id, start: planMon(S.data.today.day), sid: S.libSid.sid, rev: old?.prog?.rev || 0 })).plan; S.libSid = null; S.gymDay = null; closeSheet(); S.tab = 'gym'; render(); window.scrollTo(0, 0); if (S.data.plan?.need) askMax(S.data.plan, true); else snack('🏋️ Программа готова'); } catch (e) { b.disabled = false; cErr(e); } } });
+const gymOwn = p => `<h2>${p && !p.own ? 'Своя тренировка' : 'Что ещё можно'}</h2><div class="card list">
+    <div class="it" data-go="free"><i class="gic">✍️</i><div class="sp"><div class="nm">Записать свою тренировку</div><div class="small muted">${p && !p.own ? 'Отдельно от программы тренера' : 'Любые упражнения и подходы'}</div></div><span class="muted">›</span></div>
+    ${canLib() ? `<div class="it" data-go="lib"><i class="gic">📚</i><div class="sp"><div class="nm">${p ? 'Выбрать другую программу' : 'Выбрать готовую программу'}</div><div class="small muted">Под цель, дни и уровень</div></div><span class="muted">›</span></div>
+    <div class="it" data-go="edit"><i class="gic">🛠</i><div class="sp"><div class="nm">${p ? 'Изменить программу' : prDraft('self') ? 'Продолжить свою программу' : 'Написать свою программу'}</div><div class="small muted">По дням и неделям</div></div><span class="muted">›</span></div>${p ? '<div class="it" data-go="off"><i class="gic">🏁</i><div class="sp"><div class="nm">Закончить программу</div><div class="small muted">Записанные тренировки останутся</div></div></div>' : ''}` : ''}</div>`;
+function bindOwn(p) {
+  const F = { free: () => openWo(null, null, true), lib: libMine, max: () => askMax(p), edit: () => openPlan({ key: 'self', self: true, day: S.data.today.day, start: p?.start || planMon(S.data.today.day), prog: p?.prog || null, pid: p?.pid || null, rev: p?.prog?.rev || 0 }),
+    off: async () => { if (!await Platform.confirm(`Закончить «${p.name}»? Записанные тренировки останутся.`)) return; try { S.data.plan = (await Api.call('my_prog_off', { rev: p.prog.rev })).plan; render(); } catch (e) { cErr(e); } } };
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { Platform.haptic(); F[b.dataset.go](); });
+}
+const gymEmpty = () => `<h1>Тренировки</h1><div class="card dempty"><b>Программы пока нет</b><span class="muted small">${canLib() ? 'Её может составить тренер. Или выбери готовую сам: подскажу по цели, дням и уровню.' : 'Её составит тренер.'}</span>${canLib() ? '<button class="btn" data-go="lib">Подобрать программу</button>' : ''}</div>${gymOwn(null)}`;
 /* ---------- Программы: экран подопечного «Мои тренировки» ---------- */
 const PST = { done: ['✅', 'Сделано', 'st-ok'], part: ['🟡', 'Сделано не всё', 'st-warn'], skip: ['⏭', 'Пропуск', 'muted'] };
 const PWHY = ['Заболел', 'Нет времени', 'Устал', 'Болит', 'Уехал', 'Другое'], PWHY2 = ['Не хватило сил', 'Не хватило времени', 'Занят тренажёр', 'Болит', 'Другое'];
 const wdNow = () => (new Date(S.data.today.day + 'T12:00:00Z').getUTCDay() + 6) % 7;
 // какую тренировку предложить: сегодняшнюю по плану, иначе первую несделанную
 const planNext = p => { if (!p || p.before) return -1; const left = p.days.map((d, i) => i).filter(i => !p.marks[p.days[i].id]); const t = left.find(i => p.days[i].wd === wdNow()); return t ?? left[0] ?? -1; };
-const plRows = rows => rows.map(r => `<div class="plr"><span>${esc(r.name)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</span><b>${esc(r.t ?? planText(r)) || '—'}</b></div>`).join('');
+const plRows = rows => rows.map((r, i) => `<div class="plr ${r.ss || rows[i - 1]?.ss ? 'ss' : ''}"><span>${esc(r.name)}${r.ss ? '<em>без отдыха со следующим</em>' : r.rest ? `<em>отдых ${restText(r.rest)}</em>` : ''}${r.note ? `<small>${esc(r.note)}</small>` : ''}</span><b>${esc(r.t ?? planText(r)) || '—'}</b></div>`).join('');
 function planCard() {   // на «Сегодня»
   const p = S.data.plan, i = planNext(p); if (i < 0) return '';
   const d = p.days[i], now = d.wd === wdNow(); if (d.wd != null && !now) return '';
@@ -2811,14 +3073,15 @@ function gymView(p) {
     const m = p.marks[d.id], open = i === sel, st = m ? PST[m.st] : null, mine = dr?.plan && dr.plan.did === d.id && dr.plan.mon === p.mon;
     const sub = st ? `<span class="${st[2]}">${st[1]}${m.st === 'part' ? ': ' + m.done + ' из ' + m.all + ' подходов' : ''}</span> · ${dRu(m.day)}` : mine ? '<span class="st-warn">Начата, не сохранена</span>' : p.before ? '' : d.wd === wdNow() ? '<span class="st-ok">Сегодня</span>' : `${d.rows.length} ${plural(d.rows.length, 'упражнение', 'упражнения', 'упражнений')}`;
     return `<div class="card gday ${open ? 'on' : ''}"><button class="gh" data-gd="${i}" aria-expanded="${open}"><i>${st ? st[0] : '🏋️'}</i><span class="sp"><b>${esc(planDay(d, i))}</b><small>${sub}</small></span><u>${open ? '⌃' : '⌄'}</u></button>
-      ${open ? `${d.note ? `<div class="note">💬 ${esc(d.note)}</div>` : ''}${plRows(d.rows)}${m && (m.why || m.note || m.pain || m.before) ? `<div class="note">${[m.before ? 'перед этим болело: ' + m.before : '', m.why === 'Болит' && m.pain ? '' : m.why, m.pain ? 'болело: ' + m.pain : '', m.note].filter(Boolean).map(esc).join('. ')}</div>` : ''}
+      ${open ? `<div class="small muted" style="margin:4px 0">${planCount(d)} ${plural(planCount(d), 'подход', 'подхода', 'подходов')} · ≈ ${dayMin(d)} мин</div>${bodyMap(musVol([d]), 120)}${d.note ? `<div class="note">💬 ${esc(d.note)}</div>` : ''}${plRows(d.rows)}${(p.asks || []).filter(x => x.did === d.id).map(x => `<div class="note">🔁 ${esc(askLine(x))}. ${x.st === 'ok' ? '<b class="st-ok">Тренер изменил программу</b>' : x.st === 'no' ? '<b>Тренер оставил как есть</b>' : 'Ждём ответа тренера'}${x.re ? `: ${esc(x.re)}` : ''}</div>`).join('')}${m && (m.why || m.note || m.pain || m.before) ? `<div class="note">${[m.before ? 'перед этим болело: ' + m.before : '', m.why === 'Болит' && m.pain ? '' : m.why, m.pain ? 'болело: ' + m.pain : '', m.note].filter(Boolean).map(esc).join('. ')}</div>` : ''}
         ${p.before ? '' : m && m.st !== 'skip' ? `<button class="btn sec" data-gw="${m.id}" style="margin-top:12px">Посмотреть и исправить</button>` : `<button class="btn" data-gs="${i}" style="margin-top:12px">${mine ? 'Продолжить' : 'Начать тренировку'}</button>${m ? `<button class="btn sec" data-gu="${i}" style="margin-top:8px">Убрать отметку о пропуске</button>` : mine ? '' : `<button class="btn sec" data-gx="${i}" style="margin-top:8px">Не получится прийти</button>`}`}` : ''}</div>`;
   };
-  return `<h1>Мои тренировки</h1><div class="card"><div class="row"><div class="sp"><b>${esc(p.name)}</b><div class="small muted">${p.before ? 'Начинаем ' + dRu(p.start) : p.weeks > 1 ? `Неделя ${p.week} из ${p.weeks}${p.over ? ', повторяем последнюю' : ''}` : 'Каждую неделю одинаково'}</div></div>${p.before ? '' : `<b class="gcnt">${cnt}<small> из ${p.days.length}</small></b>`}</div>
-    ${p.before ? '' : `<div class="gbar">${p.days.map(d => `<i class="${p.marks[d.id]?.st || ''}"></i>`).join('')}</div>`}${p.note ? `<div class="note" style="white-space:pre-wrap">💬 ${esc(p.note)}</div>` : ''}${p.next ? `<div class="note">С ${dRu(p.next.start)} новая программа: ${esc(p.next.name)}</div>` : ''}</div>
-    <h2>${p.before ? 'Первая неделя' : 'На этой неделе'}</h2>${p.days.map(card).join('')}${!p.before && next < 0 ? '<div class="note">На этой неделе всё отмечено. Новая откроется в понедельник.</div>' : ''}`;
+  return `<h1>Мои тренировки</h1><div class="card"><div class="small muted">${p.own ? 'Своя программа' : 'Программа от тренера'}</div><div class="row"><div class="sp"><b>${esc(p.name)}</b><div class="small muted">${p.before ? 'Начинаем ' + dRu(p.start) : p.weeks > 1 ? `Неделя ${p.week} из ${p.weeks}${p.over ? ', повторяем последнюю' : ''}` : 'Каждую неделю одинаково'}</div></div>${p.before ? '' : `<b class="gcnt">${cnt}<small> из ${p.days.length}</small></b>`}</div>
+    ${p.before ? '' : `<div class="gbar">${p.days.map(d => `<i class="${p.marks[d.id]?.st || ''}"></i>`).join('')}</div>`}${p.note ? `<div class="note" style="white-space:pre-wrap">💬 ${esc(p.note)}</div>` : ''}${p.next ? `<div class="note">С ${dRu(p.next.start)} новая программа: ${esc(p.next.name)}</div>` : ''}${p.need ? `<button class="btn" data-go="max" style="margin-top:12px">Вписать максимумы: посчитаю веса</button>` : maxKeys(p).length ? '<button class="lnk" data-go="max" style="min-height:44px">Мои максимумы</button>' : ''}</div>
+    <h2>${p.before ? 'Первая неделя' : 'На этой неделе'}</h2>${p.days.map(card).join('')}${!p.before && next < 0 ? '<div class="note">На этой неделе всё отмечено. Новая откроется в понедельник.</div>' : ''}${gymOwn(p)}`;
 }
 function bindGym(p) {
+  bindOwn(p);
   document.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { const i = +b.dataset.gd, y = scrollY; S.gymDay = (S.gymDay ?? planNext(p)) === i ? -1 : i; Platform.haptic(); render(); window.scrollTo(0, y); });
   document.querySelectorAll('[data-gs]').forEach(b => b.onclick = () => { const d = p.days[+b.dataset.gs]; Platform.haptic(); openWo(null, { pid: p.pid, did: d.id, mon: p.mon, title: planDay(d, +b.dataset.gs), rows: d.rows }); });
   document.querySelectorAll('[data-gx]').forEach(b => b.onclick = () => openSkip(p, +b.dataset.gx));
@@ -2851,17 +3114,17 @@ async function progsTab(app, demo) {
   const head = demo + '<h1>Программы</h1>';
   if (!S.prl) { app.innerHTML = head + '<div class="empty">Загружаю…</div>'; try { S.prl = await Api.call('pr_list'); } catch (e) { if (S.tab === 'progs') { app.innerHTML = head + `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div><button class="btn sec" id="prRe">Попробовать ещё раз</button>`; $('#prRe').onclick = render; } return; } if (S.tab !== 'progs' || S.viewing) return; }
   const { tpls, on } = S.prl, st = p => p.before ? `начнётся ${dRu(p.start)}` : `${p.weeks > 1 ? `неделя ${p.week} из ${p.weeks}${p.over ? ', закончилась' : ''} · ` : ''}сделано ${p.ok} из ${p.days}${p.skip ? `, пропущено ${p.skip}` : ''}${p.next ? `<br>с ${dRu(p.next.start)} новая: ${esc(p.next.name)}` : ''}`;
-  app.innerHTML = head + `<button class="btn" id="prNew">${prDraft('new') ? 'Продолжить новую программу' : '＋ Новая программа'}</button>
-    <h2>У подопечных</h2><div class="card list">${on.map(c => `<div class="it" data-pc="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div><div class="small muted">${c.plan ? `${esc(c.plan.name)}<br>${st(c.plan)}` : 'программы нет'}</div></div><span class="${c.plan ? 'muted' : 'st-ok small'}">${c.plan ? '›' : 'Написать'}</span></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
-    <h2>Заготовки</h2>${tpls.length ? `<div class="card list">${tpls.map(t => `<div class="it" data-pt="${t.id}"><div class="sp"><div class="nm">${esc(t.name)}</div><div class="small muted">${prSize(t)}</div></div><span class="muted">›</span></div>`).join('')}</div>` : '<div class="card small muted">Здесь будут программы, которые можно прикрепить сразу нескольким людям. Напиши новую или сохрани сюда программу подопечного.</div>'}`;
-  $('#prNew').onclick = () => openPlan({ key: 'new' });
+  app.innerHTML = head + `<button class="btn" id="prNew">${prDraft('new') ? 'Продолжить новую программу' : '＋ Новая программа'}</button><button class="card libc" id="prLib" style="margin-top:10px"><i class="gic">📚</i><div class="sp"><b>Готовые программы</b><small>Популярные схемы под силу, мышцы, новичков и дом. Прикрепи или возьми за основу</small></div><span class="muted">›</span></button>
+    <h2>У подопечных</h2><div class="card list">${on.map(c => `<div class="it" data-pc="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div><div class="small muted">${c.plan ? `${esc(c.plan.name)}<br>${st(c.plan)}` : 'программы нет'}${c.plan?.own ? '<br>выбрал сам' : ''}${c.plan?.need ? '<br><span class="st-warn">впиши максимумы: веса пока в процентах</span>' : ''}${c.asks ? `<br><span class="st-warn">🔁 ${c.asks} ${plural(c.asks, 'просьба', 'просьбы', 'просьб')} по программе</span>` : ''}</div></div><span class="${c.plan ? 'muted' : 'st-ok small'}">${c.plan ? '›' : 'Написать'}</span></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
+    <h2>Мои заготовки</h2>${tpls.length ? `<div class="card list">${tpls.map(t => `<div class="it" data-pt="${t.id}"><div class="sp"><div class="nm">${esc(t.name)}</div><div class="small muted">${prSize(t)}</div></div><span class="muted">›</span></div>`).join('')}</div>` : '<div class="card small muted">Здесь будут программы, которые можно прикрепить сразу нескольким людям. Напиши новую или сохрани сюда программу подопечного.</div>'}`;
+  $('#prNew').onclick = () => openPlan({ key: 'new' }); $('#prLib').onclick = () => openLib({ putL: 'Прикрепить подопечным', put: t => openPut({ ...libPlan(t), id: 'lib:' + t.id }), more: ['Взять за основу и изменить', (t, p) => openPlan({ key: 'new', prog: p })] });
   app.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => openTpl(tpls.find(t => t.id === b.dataset.pt)));
   app.querySelectorAll('[data-pc]').forEach(b => b.onclick = async () => { Platform.haptic(); b.style.opacity = .5; const id = +b.dataset.pc, my = S.openSeq = (S.openSeq || 0) + 1; try { const v = await Api.call('client', { id }); if (my !== S.openSeq) return; S.viewingId = id; S.viewing = v; S.ctab = 'plan'; S.cday = S.chist = S.cprog = S.cplan = S.ringDay = null; S.per = 7; render(); window.scrollTo(0, 0); } catch (e) { cErr(e); } finally { b.style.opacity = ''; } });
 }
 const plWeeks = p => p.weeks.map((w, i) => `${p.weeks.length > 1 ? `<h2>Неделя ${i + 1}</h2>` : ''}${w.days.map((d, j) => `<div class="card"><b>${esc(planDay(d, j))}</b>${d.note ? `<div class="small muted">${esc(d.note)}</div>` : ''}${plRows(d.rows)}</div>`).join('')}`).join('');
 function openTpl(t) {
   const sh = $('#sheet');
-  sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${esc(t.name)}</h1><div class="small muted">${prSize(t)}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${t.note ? `<div class="note" style="white-space:pre-wrap">${esc(t.note)}</div>` : ''}
+  sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${esc(t.name)}</h1><div class="small muted">${prSize(t)}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${t.note ? `<div class="note" style="white-space:pre-wrap">${esc(t.note)}</div>` : ''}<div class="card gstat">${bodyMap(musVol(t.weeks[0].days), 140)}<div class="small muted" style="text-align:center">${planStat(t.weeks[0].days)}</div>${weekDots(t.weeks[0].days)}</div>
     <button class="btn" id="tPut" style="margin-top:12px">Прикрепить подопечным</button><div class="grid2" style="margin:8px 0"><button class="btn sec" id="tEd">Изменить</button><button class="btn sec" id="tCp">Сделать копию</button></div><div class="tprev">${plWeeks(t)}</div><button class="btn danger" id="tDel">Удалить заготовку</button>`;
   $('#sheetbg').classList.add('on'); sh.scrollTop = 0; $('#cancel').onclick = closeSheet; $('#tPut').onclick = () => openPut(t); $('#tEd').onclick = () => openPlan({ key: 't_' + t.id, id: t.id, rev: t.rev, prog: t });
   $('#tCp').onclick = () => openPlan({ key: 'new', prog: { ...prFresh(t), name: (t.name + ' (копия)').slice(0, 60) } });
@@ -2871,10 +3134,10 @@ const startSeg = (day, v) => { const a = planMon(day), b = planMon(new Date(Date
 function openPut(t) {
   const sh = $('#sheet'), on = S.prl.on, sel = new Set(), sent = []; let sid = planId() + planId(), start = planMon(S.prl.day), tell = true, busy = false;
   const draw = () => {
-    const y = sh.scrollTop, over = on.filter(c => sel.has(c.id) && c.plan);
+    const y = sh.scrollTop, over = on.filter(c => sel.has(c.id) && c.plan), need = planNeed(t, {});
     sh.innerHTML = `<h1 style="margin:0">Кому прикрепить</h1><div class="small muted">${esc(t.name)}</div><div style="margin:10px 0">${on.map(c => `<button class="exr ${sel.has(c.id) ? 'on' : ''}" data-c="${c.id}" aria-pressed="${sel.has(c.id)}"><span class="sp"><b>${esc(c.name || 'id' + c.id)}</b><small>${c.plan ? 'сейчас: ' + esc(c.plan.name) : 'программы нет'}</small></span><i>${sel.has(c.id) ? '✓' : '＋'}</i></button>`).join('')}</div>
       <div class="small muted">Когда начинаем</div>${startSeg(S.prl.day, start)}<div class="row" style="padding:6px 0"><span class="sp">Сообщить в Telegram</span><label class="sw"><input type="checkbox" id="pTell" ${tell ? 'checked' : ''}><span></span></label></div>
-      ${over.length ? `<div class="note">Заменю программу: ${over.map(c => esc(c.name)).join(', ')}. Прежняя останется в прошлых программах.</div>` : ''}<button class="btn" id="save" ${!sel.size || busy ? 'disabled' : ''}>${busy ? 'Прикрепляю…' : sel.size ? `Прикрепить: ${sel.size}` : 'Выбери людей'}</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+      ${need.length ? `<div class="note">Веса считаются от максимумов: ${need.map(k => esc(exOf(k).n.toLowerCase())).join(', ')}. Впишешь их у человека во вкладке «Программа», или он впишет сам.</div>` : ''}${over.length ? `<div class="note">Заменю программу: ${over.map(c => esc(c.name)).join(', ')}. Прежняя останется в прошлых программах.</div>` : ''}<button class="btn" id="save" ${!sel.size || busy ? 'disabled' : ''}>${busy ? 'Прикрепляю…' : sel.size ? `Прикрепить: ${sel.size}` : 'Выбери людей'}</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
     sh.scrollTop = y; $('#cancel').onclick = closeSheet; $('#pTell').onchange = e => { tell = e.target.checked; sid = planId() + planId(); };
     sh.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const id = +b.dataset.c; sid = planId() + planId(); sel.has(id) ? sel.delete(id) : sel.add(id); Platform.haptic(); draw(); }); sh.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { start = b.dataset.st; sid = planId() + planId(); draw(); });
     $('#save').onclick = async () => { if (busy) return; busy = true; const last = sent.slice(-10); sent.push(sid); draw(); const mine = $('#save');
@@ -2888,14 +3151,14 @@ function openPut(t) {
 // вкладка «Программа» у подопечного
 async function planTab(app, head, bindHead, id, still) {
   if (S.cplan?.id !== id) { app.innerHTML = head + '<div class="empty">Загружаю…</div>'; bindHead(); try { const r = await Api.call('c_prog', { id }); if (!still()) return; S.cplan = { ...r, id }; } catch { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить программу.</div>'; bindHead(); } return; } }
-  const { prog: p, marks, arc, sees, day, now } = S.cplan, tid = planId(), tsid = planId() + planId(), key = 'c_' + id, dr = prDraft(key), w = p && planWeek(p, day), wi = p ? Math.min(S.cweek?.pid === p.pid ? S.cweek.i : w.i, p.weeks.length - 1) : 0;
+  const { prog: p, marks, arc, sees, day, now, asks = [], max = {}, est = {} } = S.cplan, pk = p ? [...new Set([...planNeed(p, {})])] : [], news = asks.filter(x => !x.st), olds = asks.filter(x => x.st).slice(0, 5), pdays = p ? p.weeks[Math.min(S.cweek?.pid === p.pid ? S.cweek.i : planWeek(p, day).i, p.weeks.length - 1)].days : [], tid = planId(), tsid = planId() + planId(), key = 'c_' + id, dr = prDraft(key), w = p && planWeek(p, day), wi = p ? Math.min(S.cweek?.pid === p.pid ? S.cweek.i : w.i, p.weeks.length - 1) : 0;
   const mk = m => { const st = PST[m.st] || PST.done; return `<details class="card gmark"><summary><i>${st[0]}</i><span class="sp"><b>${esc(m.dn || '')}</b><small>${dRu(m.day)} · <span class="${st[2]}">${st[1].toLowerCase()}${m.st === 'part' ? `, ${m.done} из ${m.all}` : ''}</span>${m.why && !(m.why === 'Болит' && m.pain) ? ' · ' + esc(m.why) : ''}</small>${m.pain ? `<small class="st-warn">Болит: ${esc(m.pain)}</small>` : ''}${m.before ? `<small class="st-warn">Перед этим болело: ${esc(m.before)}</small>` : ''}${m.note ? `<small>«${esc(m.note)}»</small>` : ''}</span><u>⌄</u></summary>
-      ${(m.rows || []).map(r => { const f = (m.items || []).filter(x => woSame(r, x)); return `<div class="plr"><span>${esc(r.name)}<small>план: ${esc(r.t) || 'без подходов'}</small></span><b class="${f.length ? '' : 'muted'}">${f.length ? esc(f.map(setsText).join(', ')) : 'не делал'}</b></div>`; }).join('')}${(m.items || []).filter(x => !(m.rows || []).some(r => woSame(r, x))).map(x => `<div class="plr"><span>${esc(x.name)}<small>не по плану</small></span><b>${esc(setsText(x))}</b></div>`).join('')}
+      ${(m.rows || []).map(r => { const f = (m.items || []).filter(x => woSame(x.was || x, r)); return `<div class="plr"><span>${esc(r.name)}<small>план: ${esc(r.t) || 'без подходов'}</small></span><b class="${f.length ? '' : 'muted'}">${f.length ? f.map(x => (x.was ? esc(x.name) + ': ' : '') + esc(setsText(x)) + (x.note ? `<small class="muted" style="display:block;font-weight:400">«${esc(x.note)}»</small>` : '')).join(', ') : 'не делал'}</b></div>`; }).join('')}${(m.items || []).filter(x => !(m.rows || []).some(r => woSame(x.was || x, r))).map(x => `<div class="plr"><span>${esc(x.name)}<small>не по плану</small></span><b>${esc(setsText(x))}</b></div>`).join('')}
       ${m.rir ? `<div class="small muted" style="margin-top:6px">${m.minutes ? N(m.minutes) + ' мин · ' : ''}в запасе повторов: ${{ many: '4 и больше', some: '2–3', none: '0–1' }[m.rir]}</div>` : ''}</details>`; };
-  app.innerHTML = head + (sees ? '' : '<div class="note">Сейчас программу увидишь только ты. У человека обычная версия, там программ ещё нет: появятся после твоего «одобряю».</div>') + (p ? `<div class="card"><b>${esc(p.name)}</b><div class="small muted">${prSize(p)} · ${w.before ? 'начнётся ' + dRu(p.start) : 'с ' + dRu(p.start)}${w.over ? '' : p.weeks.length > 1 && !w.before ? ` · идёт неделя ${w.i + 1}` : ''}</div>${now ? `<div class="note">До ${dRu(p.start)} человек занимается ${now.pid === p.pid ? 'по прежней версии' : `по прежней программе «${esc(now.name)}»`}.</div>` : ''}${w.over ? '<div class="note st-warn">Недели закончились, повторяется последняя. Пора написать продолжение: добавь недели, и первая новая не пропустится.</div>' : ''}${p.note ? `<div class="note" style="white-space:pre-wrap">${esc(p.note)}</div>` : ''}<button class="btn" id="pEd" style="margin-top:12px">${dr ? 'Продолжить правку' : 'Изменить программу'}</button><div class="grid2" style="margin-top:8px"><button class="btn sec" id="pTpl">В заготовки</button><button class="btn sec" id="pNew">Другая программа</button></div></div>
-      ${p.weeks.length > 1 ? `<div class="pchips agr">${p.weeks.map((_, i) => `<button data-cw="${i}" class="${i === wi ? 'on' : ''}">Неделя ${i + 1}</button>`).join('')}</div>` : ''}${p.weeks[wi].days.map((d, j) => `<div class="card"><b>${esc(planDay(d, j))}</b>${d.note ? `<div class="small muted">${esc(d.note)}</div>` : ''}${plRows(d.rows)}</div>`).join('')}<button class="btn sec" id="pOff">Снять программу</button>`
+  app.innerHTML = head + (sees ? '' : '<div class="note">Сейчас программу увидишь только ты. У человека обычная версия, там программ ещё нет: появятся после твоего «одобряю».</div>') + (news.length ? `<h2>Просит по программе</h2>${news.map(x => askCard(x, p)).join('')}` : '') + (p ? `<div class="card">${p.own ? '<div class="small muted">Человек выбрал сам. Изменишь — станет программой от тренера</div>' : ''}<b>${esc(p.name)}</b><div class="small muted">${prSize(p)} · ${w.before ? 'начнётся ' + dRu(p.start) : 'с ' + dRu(p.start)}${w.over ? '' : p.weeks.length > 1 && !w.before ? ` · идёт неделя ${w.i + 1}` : ''}</div>${now ? `<div class="note">До ${dRu(p.start)} человек занимается ${now.pid === p.pid ? 'по прежней версии' : `по прежней программе «${esc(now.name)}»`}.</div>` : ''}${w.over ? '<div class="note st-warn">Недели закончились, повторяется последняя. Пора написать продолжение: добавь недели, и первая новая не пропустится.</div>' : ''}${p.note ? `<div class="note" style="white-space:pre-wrap">${esc(p.note)}</div>` : ''}<button class="btn" id="pEd" style="margin-top:12px">${dr ? 'Продолжить правку' : 'Изменить программу'}</button><div class="grid2" style="margin-top:8px"><button class="btn sec" id="pTpl">В заготовки</button><button class="btn sec" id="pNew">Другая программа</button></div>${pk.length ? `<button class="btn ${pk.some(k => !max[k]) ? '' : 'sec'}" id="pMax" style="margin-top:8px">${pk.some(k => !max[k]) ? 'Вписать максимумы' : 'Максимумы: ' + pk.slice(0, 3).map(k => F1(max[k])).join(' / ') + ' кг'}</button>` : ''}<div class="card gstat">${bodyMap(musVol(pdays))}<div class="small muted" style="text-align:center">${planStat(pdays)}</div>${weekDots(pdays)}${musBars(musVol(pdays), 6)}</div></div>
+      ${p.weeks.length > 1 ? `<div class="pchips agr">${p.weeks.map((_, i) => `<button data-cw="${i}" class="${i === wi ? 'on' : ''}">Неделя ${i + 1}</button>`).join('')}</div>` : ''}${p.weeks[wi].days.map((d, j) => `<div class="card"><b>${esc(planDay(d, j))}</b>${d.note ? `<div class="small muted">${esc(d.note)}</div>` : ''}${plRows(planMax(d.rows, max))}</div>`).join('')}<button class="btn sec" id="pOff">Снять программу</button>`
       : `<div class="card dempty"><b>Программы пока нет</b><span class="muted small">Напиши с нуля или возьми готовую и поправь под человека.</span><button class="btn" id="pEd">${dr ? 'Продолжить программу' : 'Написать программу'}</button><button class="btn sec" id="pNew">Взять готовую</button></div>`)
-    + (marks.length ? `<h2>Как выполняет</h2>${marks.slice(0, S.cmore ? 60 : 8).map(mk).join('')}${marks.length > 8 && !S.cmore ? '<button class="btn sec" id="pMore">Показать раньше</button>' : ''}` : p ? '<h2>Как выполняет</h2><div class="card small muted">Отметок пока нет.</div>' : '')
+    + (olds.length ? `<details class="small"><summary class="muted" style="padding:12px 4px">Прошлые просьбы</summary>${olds.map(x => askCard(x, p)).join('')}</details>` : '') + (marks.length ? `<h2>Как выполняет</h2>${marks.slice(0, S.cmore ? 60 : 8).map(mk).join('')}${marks.length > 8 && !S.cmore ? '<button class="btn sec" id="pMore">Показать раньше</button>' : ''}` : p ? '<h2>Как выполняет</h2><div class="card small muted">Отметок пока нет.</div>' : '')
     + (arc.length ? `<h2>Прошлые программы</h2><div class="card list">${arc.map((a, i) => `<div class="it" data-arc="${i}"><div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">с ${dRu(a.start)} · ${prSize(a)}</div></div><span class="muted">›</span></div>`).join('')}</div>` : '');
   bindHead();
   const base = { key, cid: id, pid: p?.pid, rev: p?.rev || 0, start: p?.start || planMon(day), day };
@@ -2905,6 +3168,8 @@ async function planTab(app, head, bindHead, id, still) {
   app.querySelectorAll('[data-cw]').forEach(b => b.onclick = () => { const x = b.parentElement.scrollLeft; S.cweek = { pid: p.pid, i: +b.dataset.cw }; Platform.haptic(); render(); const a = app.querySelector('.agr'); if (a) a.scrollLeft = x; });
   const on = (q, f) => { const b = $(q); if (b) b.onclick = f; };
   on('#pMore', () => { S.cmore = true; render(); });
+  app.querySelectorAll('[data-ar]').forEach(b => b.onclick = () => { Platform.haptic(); askAnswer(asks.find(x => x.id === b.dataset.ar), true); }); app.querySelectorAll('[data-an]').forEach(b => b.onclick = () => { Platform.haptic(); askAnswer(asks.find(x => x.id === b.dataset.an), false); });
+  on('#pMax', () => openMax({ coach: true, keys: pk, max, est, save: async m => { const r = await Api.call('c_max', { id, max: m }); if (S.viewingId === id) S.cplan = { ...r, id }; S.prl = null; closeSheet(); snack('Веса в программе посчитаны'); render(); } }));
   on('#pTpl', async () => { const b = $('#pTpl'); b.disabled = true; try { S.prl = await Api.call('pr_save', { id: tid, prog: prFresh(p), sid: tsid }); snack('📋 Сохранил в заготовки'); } catch (e) { cErr(e); } b.disabled = false; });
   on('#pOff', async () => { if (!await Platform.confirm(now ? `Убрать «${p.name}»? Она ещё не началась. Человек продолжит заниматься по прежней: «${now.name}».` : 'Снять программу? Человек перестанет её видеть. Сама программа и все отметки останутся у тебя.')) return; try { const r = await Api.call('c_prog_off', { id, rev: p.rev }); S.cplan = { ...r, id }; S.prl = null; render(); } catch (e) { if (e.code === 'stale') { S.cplan = null; render(); } cErr(e); } });
 }
@@ -2912,15 +3177,15 @@ async function openTake(base) {   // новая программа челове�
   const sh = $('#sheet'); sh.innerHTML = '<div class="empty">Загружаю…</div>'; $('#sheetbg').classList.add('on'); S.leave = closeSheet; const my = S.takeSeq = (S.takeSeq || 0) + 1, live = () => my === S.takeSeq && S.viewingId === base.cid && $('#sheetbg').classList.contains('on');
   try { S.prl = await Api.call('pr_list'); } catch (e) { if (live()) closeSheet(); return cErr(e); } if (!live()) return;
   const { tpls, on } = S.prl, oth = on.filter(c => c.plan && c.id !== base.cid), go = p => openPlan({ ...base, pid: null, start: planMon(base.day), prog: p });
-  sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">Новая программа</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${base.pid ? '<div class="note">Нынешняя программа уйдёт в прошлые, когда сохранишь новую.</div>' : ''}<button class="exr" id="tk0"><span class="sp"><b>С чистого листа</b></span><i>＋</i></button>
+  sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">Новая программа</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${base.pid ? '<div class="note">Нынешняя программа уйдёт в прошлые, когда сохранишь новую.</div>' : ''}<button class="exr" id="tk0"><span class="sp"><b>С чистого листа</b></span><i>＋</i></button><button class="exr" id="tkL"><span class="sp"><b>Из готовых программ</b><small>популярные схемы под цель</small></span><i>›</i></button>
     ${tpls.length ? `<div class="small muted" style="margin-top:12px">Из заготовок</div>${tpls.map((t, i) => `<button class="exr" data-tk="${i}"><span class="sp"><b>${esc(t.name)}</b><small>${prSize(t)}</small></span><i>›</i></button>`).join('')}` : ''}${oth.length ? `<div class="small muted" style="margin-top:12px">Как у другого подопечного</div>${oth.map(c => `<button class="exr" data-to="${c.id}"><span class="sp"><b>${esc(c.plan.name)}</b><small>${esc(c.name)}</small></span><i>›</i></button>`).join('')}` : ''}`;
-  $('#cancel').onclick = closeSheet; $('#tk0').onclick = () => go(null); sh.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => go(prFresh(tpls[+b.dataset.tk])));
+  $('#cancel').onclick = closeSheet; $('#tk0').onclick = () => go(null); $('#tkL').onclick = () => openLib({ putL: 'Взять и поправить под человека', put: (t, x) => { if (S.viewingId === base.cid) go(x); } }); sh.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => go(prFresh(tpls[+b.dataset.tk])));
   sh.querySelectorAll('[data-to]').forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await Api.call('c_prog', { id: +b.dataset.to }); if (live() && r.prog) go(prFresh(r.prog)); } catch (e) { cErr(e); b.disabled = false; } });
 }
 // Редактор программы. o: key — под каким именем хранить черновик, cid — кому (нет — заготовка), prog — что правим, pid/rev — какая версия
 async function openPlan(o) {
   // наша версия: тот же номер или сохранение дошло, а ответ потерялся (sent — номера наших попыток)
-  const sh = $('#sheet'), own = x => !!o.prog?.sid && (x.sent || []).includes(o.prog.sid), same = x => own(x) || !!x.tid || (x.pid || null) === (o.pid || null) && (x.rev || 0) === (o.rev || 0); let d = prDraft(o.key), txt = d?.txt || '', mode = 'main', ri = -1, q = '', gr = '', busy = false, dirty = false, add = null;
+  const sh = $('#sheet'), own = x => !!o.prog?.sid && (x.sent || []).includes(o.prog.sid), same = x => own(x) || !!x.tid || (x.pid || null) === (o.pid || null) && (x.rev || 0) === (o.rev || 0); let d = prDraft(o.key), txt = d?.txt || '', mode = 'main', ri = -1, q = '', gr = '', busy = false, dirty = false, add = null, info = false, G = { how: 'kg', n: 1, load: false }; const undo = [], mx = o.cid ? S.cplan?.max || {} : o.self ? S.data.max || {} : {};
   if (d) {
     const ask = same(d) ? 'Есть несохранённая программа. Продолжить её?' : o.id ? 'Есть несохранённые правки, но заготовку с тех пор изменили. Продолжить их? Сохранятся отдельной заготовкой, нынешняя останется.' : `Есть несохранённая программа, начатая раньше.${o.rev ? ' Продолжить её? Сохранится как новая, а нынешняя уйдёт в прошлые.' : ' Продолжить её?'}`;
     const cont = await Platform.confirm(ask); if (!cont) { if (!await Platform.confirm('Стереть несохранённое и начать заново?')) return; prKeep(o.key, null); d = null; txt = ''; }
@@ -2929,29 +3194,33 @@ async function openPlan(o) {
     else if (!same(d)) { if (o.id) d.tid = planId(); else { d.pid = null; d.rev = o.rev || 0; } }
   }
   // новую программу начали писать на прошлой неделе: старая дата начала съела бы первую неделю
-  if (d && o.cid && !d.pid && d.start < planMon(o.day)) d.start = planMon(o.day);
+  if (d && (o.cid || o.self) && !d.pid && d.start < planMon(o.day)) d.start = planMon(o.day);
   if (d) dirty = true; else d = { ...prCopy(o.prog ? { name: o.prog.name, note: o.prog.note || '', weeks: o.prog.weeks } : prNew()), pid: o.pid || null, rev: o.rev || 0, start: o.start, tell: !o.pid, w: 0, i: 0 };
   d.sid = d.sid || planId() + planId(); if (!o.cid && !o.id && !d.tid) d.tid = planId();   // номер новой заготовки придумываем здесь: повтор не создаст вторую
-  const keep = () => { dirty = true; d.sid = planId() + planId(); prKeep(o.key, d); }, W = () => d.weeks[d.w], D = () => W().days[d.i], go = (m, top = true) => { mode = m; draw(); if (top) sh.scrollTop = 0; };
+  let snap = null, snapAt = 0; const shot = () => JSON.stringify({ name: d.name, note: d.note, weeks: d.weeks, txt: txt || '' });
+  const back1 = () => { if (!undo.length) return; Object.assign(d, JSON.parse(undo.pop())); txt = d.txt || ''; if (!txt) delete d.txt; d.w = Math.min(d.w, d.weeks.length - 1); d.i = Math.min(d.i, d.weeks[d.w].days.length - 1); snap = shot(); d.sid = planId() + planId(); prKeep(o.key, d); draw(); snack('Вернул как было'); };
+  const keep = () => { const s = shot(); if (snap && s !== snap) { if (Date.now() - snapAt > 1200) undo.push(snap); if (undo.length > 30) undo.shift(); snapAt = Date.now(); const u = $('#pUndo'); if (u) u.disabled = false; } snap = s; dirty = true; d.sid = planId() + planId(); prKeep(o.key, d); }, W = () => d.weeks[d.w], D = () => W().days[d.i], go = (m, top = true) => { mode = m; draw(); if (top) sh.scrollTop = 0; };
   const leave = () => { if (busy) return; closeSheet(); if (dirty) { snack('✏️ Черновик сохранён'); render(); } };
   const hdr = (t, sub, back) => `<div class="row"><div class="sp"><h1 style="margin:0">${t}</h1>${sub ? `<div class="small muted">${sub}</div>` : ''}</div><button class="xbtn" id="cancel" aria-label="${back ? 'Назад' : 'Закрыть'}">${back ? '‹' : '✕'}</button></div>`;
   const main = () => {
-    d.w = Math.min(d.w, d.weeks.length - 1); d.i = Math.min(d.i, W().days.length - 1); const x = D(), who = o.cid ? esc(S.viewing?.name || '') : 'Заготовка';
-    sh.innerHTML = hdr(o.cid ? 'Программа' : o.id && !d.tid ? 'Правка заготовки' : 'Новая программа', who + ' · черновик сохраняется сам')
+    d.w = Math.min(d.w, d.weeks.length - 1); d.i = Math.min(d.i, W().days.length - 1); const x = D(), who = o.cid ? esc(S.viewing?.name || '') : o.self ? 'Своя программа' : 'Заготовка', wv = musVol(W().days), ws = d.weeks.map(w => w.days.reduce((a, y) => a + planCount(y), 0)), wm = Math.max(...ws, 1); snap ||= shot();
+    sh.innerHTML = hdr(o.cid || o.self ? 'Программа' : o.id && !d.tid ? 'Правка заготовки' : 'Новая программа', who + ' · черновик сохраняется сам')
       + `<input class="inp" id="pName" maxlength="60" aria-label="Название программы" placeholder="Название, например «Сила, 3 дня»" value="${esc(d.name)}">
       <div class="pchips agr">${d.weeks.map((_, i) => `<button data-w="${i}" class="${i === d.w ? 'on' : ''}">Неделя ${i + 1}</button>`).join('')}${d.weeks.length < PLAN_MAX.weeks ? '<button id="wAdd">＋ Неделя</button>' : ''}</div>
-      ${d.weeks.length > 1 ? `<div class="row small" style="margin:-4px 0 8px"><span class="sp muted">После последней недели она повторяется.</span><button class="lnk" id="wDel">Убрать неделю ${d.w + 1}</button></div>` : ''}
+      ${d.weeks.length > 1 ? `<div class="row small" style="margin:-4px 0 8px"><span class="sp muted">После последней недели она повторяется.</span><button class="lnk" id="wDel" style="min-height:44px">Убрать неделю ${d.w + 1}</button></div>` : ''}
+      <div class="card gstat" style="margin:0 0 12px"><button class="row" id="pInf" aria-expanded="${info}" style="width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;min-height:44px"><span class="sp"><b>Неделя ${d.w + 1} в цифрах</b><small class="muted" style="display:block">${ws[d.w] ? planStat(W().days) : 'Добавь упражнения, и покажу нагрузку'}</small></span>${ws[d.w] ? `<span class="muted">${info ? '⌃' : '⌄'}</span>` : ''}</button>${ws[d.w] ? `${info ? bodyMap(wv) : `<div>${bodyMap(wv, 110)}</div>`}${info ? `${weekDots(W().days)}<div class="small muted" style="margin-top:10px">Подходов на мышцу. Светлая полоса — ориентир для роста, 10–20</div>${musBars(wv, 12)}${d.weeks.length > 1 ? `<div class="small muted" style="margin-top:12px">Подходов по неделям</div><div class="gmini">${ws.map((n, i) => `<button data-w="${i}" class="${i === d.w ? 'on' : ''}" aria-label="Неделя ${i + 1}: ${n}"><i style="height:${Math.max(6, n / wm * 100)}%"></i></button>`).join('')}</div>` : ''}` : ''}` : ''}</div>
       <div class="pchips agr">${W().days.map((y, i) => `<button data-i="${i}" class="${i === d.i ? 'on' : ''}">${esc(planDay(y, i))}</button>`).join('')}${W().days.length < PLAN_MAX.days ? '<button id="dAdd">＋ День</button>' : ''}</div>
       <div class="wox"><div class="pday"><select class="inp" id="dWd" aria-label="День недели"><option value="">Любой день</option>${PLAN_WD.map((l, i) => `<option value="${i}" ${x.wd === i ? 'selected' : ''}>${l}</option>`).join('')}</select><input class="inp" id="dT" maxlength="40" aria-label="Название дня" placeholder="Что тренируем: ноги, верх…" value="${esc(x.title)}"></div>
-        ${x.rows.map((r, i) => `<button class="exr pex" data-r="${i}"><span class="sp"><b>${esc(r.name)}</b><small class="${r.b.length ? 'plt' : 'st-warn'}">${esc(planText(r)) || 'без подходов'}</small>${r.note ? `<small>${esc(r.note)}</small>` : ''}${r.guess ? `<small class="st-warn">Проверь: ты написал «${esc(r.guess)}»</small>` : ''}</span><i>›</i></button>`).join('') || '<div class="empty small">Упражнений пока нет</div>'}
+        ${x.rows.map((r, i) => `<button class="exr pex" data-r="${i}" style="--gc:var(--${GR_COL[exOf(r.k)?.g] || 'sep'})"><span class="sp"><b>${esc(r.name)}</b><small class="${r.b.length ? 'plt' : 'st-warn'}">${esc(planText(planMax([r], mx)[0])) || 'без подходов'}</small>${r.ss && i < x.rows.length - 1 ? '<small>⛓ без отдыха со следующим</small>' : r.rest ? `<small>отдых ${restText(r.rest)}</small>` : ''}${r.note ? `<small>${esc(r.note)}</small>` : ''}${r.guess ? `<small class="st-warn">Проверь: ты написал «${esc(r.guess)}»</small>` : ''}</span><i>›</i></button>`).join('') || '<div class="empty small">Упражнений пока нет</div>'}
         <div class="grid2" style="margin-top:10px"><button class="btn sec" id="rAdd">＋ Упражнение</button><button class="btn sec" id="rTxt">${txt.trim() ? '✍️ Дописать текст' : '✍️ Текстом'}</button></div>
-        <textarea class="tarea" id="dN" rows="2" maxlength="500" aria-label="Пометка к дню" placeholder="Пометка к этому дню">${esc(x.note || '')}</textarea><div class="row"><button class="lnk sp" id="dCp" style="text-align:left">Копировать день</button><button class="lnk" id="dDel">Удалить день</button></div></div>
+        <textarea class="tarea" id="dN" rows="2" maxlength="500" aria-label="Пометка к дню" placeholder="Пометка к этому дню">${esc(x.note || '')}</textarea><div class="row"><button class="lnk sp" id="dCp" style="text-align:left">Копировать день</button><button class="lnk" id="dDel">Удалить день</button></div>${d.weeks.length > 1 && x.rows.length ? '<button class="lnk" id="dAll" style="min-height:44px">Сделать таким же во всех неделях</button>' : ''}</div>
       <textarea class="tarea" id="pNote" rows="2" maxlength="1000" aria-label="Пояснение ко всей программе" placeholder="Пояснение ко всей программе">${esc(d.note)}</textarea>
-      ${o.cid ? `<div class="small muted">Когда начинаем</div>${startSeg(o.day, d.start)}<div class="row" style="padding:6px 0"><span class="sp">Сообщить в Telegram</span><label class="sw"><input type="checkbox" id="pTell" ${d.tell ? 'checked' : ''}><span></span></label></div>` : ''}
-      <button class="btn" id="save" ${busy ? 'disabled' : ''}>${busy ? 'Сохраняю…' : o.cid ? 'Сохранить и прикрепить' : 'Сохранить заготовку'}</button><div style="height:8px"></div><button class="btn sec" id="pDrop">Отменить правки</button>`;
+      ${o.self ? `<div class="small muted">Когда начинаем</div>${startSeg(o.day, d.start)}` : ''}${o.cid ? `<div class="small muted">Когда начинаем</div>${startSeg(o.day, d.start)}<div class="row" style="padding:6px 0"><span class="sp">Сообщить в Telegram</span><label class="sw"><input type="checkbox" id="pTell" ${d.tell ? 'checked' : ''}><span></span></label></div>` : ''}
+      <button class="btn" id="save" ${busy ? 'disabled' : ''}>${busy ? 'Сохраняю…' : o.cid ? 'Сохранить и прикрепить' : o.self ? 'Сохранить' : 'Сохранить заготовку'}</button><div class="grid2" style="margin-top:8px"><button class="btn sec" id="pUndo" ${undo.length ? '' : 'disabled'}>↶ Шаг назад</button><button class="btn sec" id="pDrop">Отменить всё</button></div>`;
     const on = (s, f) => { const b = $(s); if (b) b.onclick = () => { Platform.haptic(); f(); }; }, each = (s, f) => sh.querySelectorAll(s).forEach(b => b.onclick = () => { Platform.haptic(); f(b); });
     on('#cancel', leave); each('[data-w]', b => { d.w = +b.dataset.w; d.i = 0; draw(); }); each('[data-i]', b => { d.i = +b.dataset.i; draw(); }); each('[data-r]', b => { ri = +b.dataset.r; go('row'); }); each('[data-st]', b => { d.start = b.dataset.st; keep(); draw(); });
-    on('#wAdd', () => { d.weeks.push({ days: prCopy(d.weeks.at(-1).days).map(y => ({ ...y, id: planId() })) }); d.w = d.weeks.length - 1; keep(); draw(); snack(`Неделя ${d.w + 1} — копия прошлой, поправь веса`); });
+    on('#wAdd', () => go('grow')); on('#pInf', () => { info = !info; draw(); }); on('#pUndo', back1);
+    on('#dAll', async () => { const me = prCopy(x), i = d.i; if (!await Platform.confirm(`Поставить «${planDay(x, d.i)}» на это же место во всех неделях? Веса и подходы там тоже станут такими.`)) return; d.weeks.forEach((w, k) => { if (k !== d.w && w.days[i]) w.days[i] = { ...prCopy(me), id: w.days[i].id }; }); keep(); draw(); snack('Готово'); });
     on('#wDel', async () => { if (await Platform.confirm(`Убрать неделю ${d.w + 1} со всеми тренировками?`)) { d.weeks.splice(d.w, 1); keep(); draw(); } });
     on('#dAdd', () => { W().days.push({ id: planId(), wd: null, title: '', rows: [] }); d.i = W().days.length - 1; keep(); draw(); });
     on('#dCp', () => { if (W().days.length >= PLAN_MAX.days) return Platform.toast('В неделе уже 7 тренировок.'); W().days.splice(d.i + 1, 0, { ...prCopy(D()), id: planId(), wd: null }); d.i++; keep(); draw(); snack('Скопировал день. Выбери день недели'); });
@@ -2968,30 +3237,34 @@ async function openPlan(o) {
     if (txt.trim() && !await Platform.confirm('Есть текст, который ты ещё не добавил в программу. Сохранить без него?')) return go('text');
     if (busy) return; busy = true; draw(); const mine = $('#save'), last = (d.sent || []).filter(x => x !== d.sid); d.sent = [...last, d.sid].slice(-10); prKeep(o.key, d); sh.inert = true;
     try {
-      const r = o.cid ? await Api.call('c_prog_save', { id: o.cid, prog: c.plan, pid: d.pid, rev: d.rev, start: d.start, tell: d.tell, sid: d.sid, last }) : await Api.call('pr_save', { id: d.tid || o.id, prog: c.plan, rev: d.tid ? 0 : d.rev, sid: d.sid, last });
-      prKeep(o.key, null); if (o.cid) { if (S.viewingId === o.cid) S.cplan = { ...r, id: o.cid }; S.prl = null; } else S.prl = r;
+      const r = o.self ? await Api.call('my_prog_save', { prog: c.plan, pid: d.pid, rev: d.rev, start: d.start, sid: d.sid, last }) : o.cid ? await Api.call('c_prog_save', { id: o.cid, prog: c.plan, pid: d.pid, rev: d.rev, start: d.start, tell: d.tell, sid: d.sid, last }) : await Api.call('pr_save', { id: d.tid || o.id, prog: c.plan, rev: d.tid ? 0 : d.rev, sid: d.sid, last });
+      prKeep(o.key, null); if (o.self) { S.data.plan = r.plan; S.gymDay = null; S.tab = 'gym'; } else if (o.cid) { if (S.viewingId === o.cid) S.cplan = { ...r, id: o.cid }; S.prl = null; } else S.prl = r;
       sh.inert = false; busy = false; if ($('#save') === mine) closeSheet(); const more = r.more ? ` Неделя ${r.more.wk} ${r.more.from === 'now' ? 'идёт уже на этой неделе' : 'начнётся со следующей недели'}.` : '';
       if (more || r.told && r.told !== 'sent') Platform.toast((TOLD[r.told] || 'Сохранил') + '.' + more); else snack('🏋️ ' + (TOLD[r.told] || 'Сохранил')); render();
     } catch (e) { sh.inert = false; busy = false; if (e.code === 'stale') { S.cplan = S.prl = null; if ($('#save') === mine) closeSheet(); render(); return cErr(e); } if ($('#save') === mine) draw(); cErr(e); }
   };
   const row = () => {
-    const r = D().rows[ri]; if (!r) return go('main'); const t = planTimed(r), rpe = [...new Set(r.b.map(x => x.rpe || 0))], bs = r.b.map(x => ({ s: x.s ?? '', q: t || x.sec != null ? x.sec : x.r + (x.to ? '–' + x.to : ''), kg: x.kg ? plF(x.kg) : '', sec: x.sec != null, rpe: x.rpe }));
+    const r = D().rows[ri]; if (!r) return go('main'); const t = planTimed(r), rpe = [...new Set(r.b.map(x => x.rpe || 0))], bs = r.b.map(x => ({ s: x.s ?? '', q: t || x.sec != null ? x.sec : x.r + (x.to ? '–' + x.to : ''), kg: x.pct ? plF(x.pct) : x.kg ? plF(x.kg) : '', sec: x.sec != null, rpe: x.rpe, plus: x.plus, pm: !!x.pct }));
     if (!bs.length) bs.push({ s: 3, q: t ? 30 : 10, kg: '', sec: t });
-    const val = x => { const m = String(x.q).replace(/\s/g, '').match(/^(\d+)(?:[-–—](\d+))?$/); return m && planBlock({ s: x.s === '' ? null : x.s, ...(t || x.sec ? { sec: m[2] ? null : m[1] } : { r: m[1], to: m[2] }), kg: x.kg, rpe: x.rpe }, t); };
+    const val = x => { const m = String(x.q).replace(/\s/g, '').match(/^(\d+)(?:[-–—](\d+))?$/); return m && planBlock({ s: x.s === '' ? null : x.s, ...(t || x.sec ? { sec: m[2] ? null : m[1] } : { r: m[1], to: m[2], plus: x.plus ? 1 : 0 }), ...(x.pm ? { pct: x.kg } : { kg: x.kg }), rpe: x.rpe }, t); };
     let note = r.note || '', pr = rpe.length === 1 ? rpe[0] : null;
-    const chk = () => { let ok = true; sh.querySelectorAll('[data-b]').forEach(el => { const v = val(bs[+el.dataset.b]); el.classList.toggle('bad', !v); if (!v) ok = false; }); $('#rOk').disabled = !ok; $('#rPrev').textContent = ok ? planText({ k: r.k, b: bs.map(val) }) : 'Проверь числа в отмеченной строке'; return ok; };
+    const chk = () => { let ok = true; sh.querySelectorAll('[data-b]').forEach(el => { const v = val(bs[+el.dataset.b]); el.classList.toggle('bad', !v); if (!v) ok = false; }); $('#rOk').disabled = !ok; $('#rPrev').textContent = ok ? planText(planMax([{ ...r, b: bs.map(val) }], mx)[0]) : 'Проверь числа в отмеченной строке'; return ok; };
     const put = () => { r.b = bs.map(val); r.note = note; delete r.guess; keep(); };
     const paint = () => {
-      const unit = woUnit(r);
+      const unit = woUnit(r), pm = bs.every(x => x.pm), mix = !pm && bs.some(x => x.pm);
       sh.innerHTML = hdr(esc(r.name), esc(exOf(r.k)?.m || 'своё упражнение'), true) + `<button class="lnk" id="rCh" style="min-height:44px">Заменить упражнение</button>
-        <div class="plb plh"><span>подходы</span><span>${t || bs.every(x => x.sec) ? 'секунды' : 'повторы'}</span><span>кг</span><span></span></div>${bs.map((x, i) => `<div class="plb" data-b="${i}"><input inputmode="numeric" data-f="s" value="${esc(x.s)}" placeholder="всего" aria-label="Подходы"><input data-f="q" value="${esc(x.q)}" placeholder="8–12" aria-label="${x.sec ? 'Секунды' : 'Повторы'}"><input inputmode="decimal" data-f="kg" value="${esc(x.kg)}" placeholder="—" aria-label="Вес, кг"><button data-bx="${i}" aria-label="Убрать строку">✕</button></div>`).join('')}
+        <div class="plb plh"><span>подходы</span><span>${t || bs.every(x => x.sec) ? 'секунды' : 'повторы'}</span><span>${pm ? '% макс.' : mix ? 'кг или %' : 'кг'}</span><span></span></div>${bs.map((x, i) => `<div class="plb" data-b="${i}"><input inputmode="numeric" data-f="s" value="${esc(x.s)}" placeholder="всего" aria-label="Подходы"><input data-f="q" value="${esc(x.q)}" placeholder="8–12" aria-label="${x.sec ? 'Секунды' : 'Повторы'}"><span class="pcw ${x.pm ? 'on' : ''}"><input inputmode="decimal" data-f="kg" value="${esc(x.kg)}" placeholder="—" aria-label="${x.pm ? 'Процент от максимума' : 'Вес, кг'}"></span><button data-bx="${i}" aria-label="Убрать строку">✕</button></div>`).join('')}
         ${bs.length < PLAN_MAX.blocks ? '<button class="lnk" id="bAdd" style="min-height:44px">＋ другой вес или повторы</button>' : ''}<div class="note" id="rPrev" style="margin-top:0"></div><div class="small muted" style="margin:6px 0">${unit ? esc(unit[0].toUpperCase() + unit.slice(1)) + '. ' : ''}Вес можно не писать: человек увидит свой прошлый. Подходы пустые — значит «столько повторов всего».</div>
+        ${t ? '' : `<div class="chips" style="margin:8px 0">${r.k ? `<button data-pm2 class="${pm ? 'on' : ''}" aria-pressed="${pm}">Вес в процентах</button>` : ''}<button data-pl class="${bs.at(-1).plus ? 'on' : ''}" aria-pressed="${!!bs.at(-1).plus}">Последний подход «и больше»</button></div>`}<div class="small muted">Отдых между подходами</div><div class="pchips agr" style="margin-top:6px">${[0, 60, 90, 120, 180, 240].map(v => `<button data-rs="${v}" class="${(r.rest || 0) === v ? 'on' : ''}">${v ? restText(v) : 'не важно'}</button>`).join('')}</div>${ri < D().rows.length - 1 ? `<div class="chips" style="margin:4px 0"><button data-ss class="${r.ss ? 'on' : ''}" aria-pressed="${!!r.ss}">⛓ Без отдыха со следующим: ${esc(D().rows[ri + 1].name)}</button></div>` : ''}
         <div class="small muted" style="margin-top:12px">Тяжесть из 10</div><div class="pchips agr" style="margin-top:6px">${[0, 6, 7, 8, 9, 10].map(v => `<button data-rp="${v}" class="${pr === v ? 'on' : ''}">${v || 'не важно'}</button>`).join('')}</div>
         <textarea class="tarea" id="rN" rows="2" maxlength="200" aria-label="Пометка к упражнению" placeholder="Пометка: техника, темп, отдых">${esc(note)}</textarea><button class="btn" id="rOk">Готово</button><div class="grid2" style="margin:8px 0"><button class="btn sec" id="rUp" ${ri ? '' : 'disabled'}>↑ Выше</button><button class="btn sec" id="rDn" ${ri < D().rows.length - 1 ? '' : 'disabled'}>↓ Ниже</button></div><button class="btn danger" id="rDel">Убрать упражнение</button>`;
-      sh.querySelectorAll('[data-b] input').forEach(el => { el.onfocus = () => el.select(); el.oninput = () => { bs[+el.parentElement.dataset.b][el.dataset.f] = el.value.trim(); if (chk()) put(); }; });
+      sh.querySelectorAll('[data-b] input').forEach(el => { el.onfocus = () => el.select(); el.oninput = () => { { const x = bs[+el.closest('[data-b]').dataset.b]; x[el.dataset.f] = el.value.trim(); if (el.dataset.f === 'kg') delete x.o; } if (chk()) put(); }; });
       sh.querySelectorAll('[data-bx]').forEach(b => b.onclick = () => { bs.splice(+b.dataset.bx, 1); if (!bs.length) { r.b = []; r.note = note; keep(); return go('main'); } paint(); if (chk()) put(); });
       const ad = $('#bAdd'); if (ad) ad.onclick = () => { bs.push({ ...bs.at(-1) }); paint(); if (chk()) put(); };
       sh.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { pr = +b.dataset.rp; bs.forEach(x => { x.rpe = pr || null; }); Platform.haptic(); const y = sh.scrollTop; paint(); sh.scrollTop = y; if (chk()) put(); });
+      { const re = f => { Platform.haptic(); f(); const y = sh.scrollTop; paint(); sh.scrollTop = y; if (chk()) put(); }, a = sh.querySelector('[data-pm2]'), b = sh.querySelector('[data-pl]'), c = sh.querySelector('[data-ss]'), m = +mx[r.of || r.k];
+        if (a) a.onclick = () => re(() => { const to = !bs.every(x => x.pm); bs.forEach(x => { if (x.pm === to) return; const n = woNum(x.kg), was = x.kg; x.kg = x.o ?? (!n || !m ? '' : plF(to ? Math.round(n / m * 200) / 2 : Math.round(n * m / 100 / 2.5) * 2.5)); x.o = was; x.pm = to; }); }); if (b) b.onclick = () => re(() => { bs.at(-1).plus = !bs.at(-1).plus; }); if (c) c.onclick = () => re(() => { if (r.ss) delete r.ss; else r.ss = 1; });
+        sh.querySelectorAll('[data-rs]').forEach(z => z.onclick = () => re(() => { if (+z.dataset.rs) r.rest = +z.dataset.rs; else delete r.rest; })); }
       $('#rN').oninput = e => { note = r.note = e.target.value; keep(); };
       const back = () => { if (chk()) put(); go('main', false); }; $('#cancel').onclick = back; $('#rOk').onclick = back; $('#rCh').onclick = () => { q = ''; go('pick'); };
       const mv = k => { if (chk()) put(); const L = D().rows; [L[ri], L[ri + k]] = [L[ri + k], L[ri]]; ri += k; keep(); Platform.haptic(); paint(); chk(); snack(`Теперь ${ri + 1}-е в списке`); }; $('#rUp').onclick = () => mv(-1); $('#rDn').onclick = () => mv(1);
@@ -3001,12 +3274,19 @@ async function openPlan(o) {
   };
   const pick = () => {
     const hit = e => !q.trim() || q.toLowerCase().replace(/ё/g, 'е').split(/\s+/).every(w => `${e.n} ${e.m} ${e.m2 || ''} ${e.g}`.toLowerCase().replace(/ё/g, 'е').includes(w));
-    const set = x => { const L = D().rows; if (ri >= 0 && L[ri]) { const was = planTimed(L[ri]), r = { ...L[ri], ...x }; if (!x.k) delete r.k; delete r.guess; delete r.own; if (was !== planTimed(r)) r.b = []; L[ri] = r; } else { L.push({ ...x, b: [] }); ri = L.length - 1; } keep(); go('row'); };
+    const set = x => { const L = D().rows; if (ri >= 0 && L[ri]) { const was = planTimed(L[ri]), r = { ...L[ri], ...x }; if (!x.k) delete r.k; delete r.guess; delete r.own; if (x.k !== L[ri].k) { delete r.of; r.b = r.b.map(({ pct, ...y }) => y); } if (was !== planTimed(r)) r.b = []; L[ri] = r; } else { L.push({ ...x, b: [] }); ri = L.length - 1; } keep(); go('row'); };
     const list = () => { const f = q.trim() ? exFind(q) : null, L = EX.filter(e => (!gr || e.g === gr) && (hit(e) || e.k === f?.k)); return L.map(e => `<button class="exr" data-ex="${e.k}"><span class="sp"><b>${esc(e.n)}</b><small>${esc(e.m)}</small></span><i>＋</i></button>`).join('') + (q.trim() && !L.some(e => e.n.toLowerCase() === q.trim().toLowerCase()) ? `<button class="exr" id="pOwn"><span class="sp"><b>${esc(q.trim().slice(0, 60))}</b><small>своё упражнение</small></span><i>＋</i></button>` : '') || '<div class="empty small">Ничего не нашёл</div>'; };
     const bindL = () => { sh.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => set({ k: b.dataset.ex, name: exOf(b.dataset.ex).n })); const w = $('#pOwn'); if (w) w.onclick = () => set({ name: q.replace(/[<>&]/g, '').trim().slice(0, 60) }); };
     sh.innerHTML = hdr(ri >= 0 ? 'Заменить упражнение' : 'Добавить упражнение', '', true) + `<input class="inp" id="pQ" aria-label="Поиск упражнения" placeholder="Найти упражнение или мышцу" value="${esc(q)}"><div class="pchips agr" style="margin:4px 0 10px">${[['', 'Все'], ...EX_GROUPS.map(g => [g, g])].map(([k, l]) => `<button data-gr="${k}" class="${gr === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="pL">${list()}</div>`;
     $('#cancel').onclick = () => go(ri >= 0 ? 'row' : 'main', false); $('#pQ').oninput = e => { q = e.target.value; $('#pL').innerHTML = list(); bindL(); };
     sh.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { gr = b.dataset.gr; const x = b.parentElement.scrollLeft; draw(); sh.querySelector('.agr').scrollLeft = x; }); bindL();
+  };
+  const grow = () => {
+    const room = PLAN_MAX.weeks - d.weeks.length; G.n = Math.max(1, Math.min(G.n, room));
+    sh.innerHTML = hdr('Следующие недели', `Беру за основу неделю ${d.weeks.length}`, true) + `${Object.entries(GROW).map(([k, [t, s]]) => `<button class="exr ${G.how === k ? 'on' : ''}" data-gh="${k}" aria-pressed="${G.how === k}"><span class="sp"><b>${t}</b><small>${s}</small></span><i>${G.how === k ? '✓' : ''}</i></button>`).join('')}
+      ${G.how === 'load' ? '' : `<div class="small muted" style="margin-top:12px">Сколько недель добавить</div><div class="stepper"><button data-gn="-1">−</button><input readonly value="${G.n}" aria-label="Недель"><button data-gn="1">+</button></div>${G.n >= 3 ? `<div class="row" style="padding:6px 0"><span class="sp">Последняя неделя — разгрузочная</span><label class="sw"><input type="checkbox" id="gL" ${G.load ? 'checked' : ''}><span></span></label></div>` : ''}`}<button class="btn" id="gOk">Добавить${G.how === 'load' || G.n === 1 ? ' неделю' : `: ${G.n} ${plural(G.n, 'неделя', 'недели', 'недель')}`}</button>`;
+    $('#cancel').onclick = () => go('main', false); sh.querySelectorAll('[data-gh]').forEach(b => b.onclick = () => { G.how = b.dataset.gh; Platform.haptic(); draw(); }); sh.querySelectorAll('[data-gn]').forEach(b => b.onclick = () => { G.n = Math.max(1, Math.min(room, G.n + +b.dataset.gn)); Platform.haptic(); draw(); }); const l = $('#gL'); if (l) l.onchange = e => { G.load = e.target.checked; };
+    $('#gOk').onclick = () => { const n = G.how === 'load' ? 1 : G.n; let base = d.weeks.at(-1).days; for (let i = 0; i < n; i++) { const rest = G.load && n >= 3 && i === n - 1, days = growDays(base, rest ? 'load' : G.how); d.weeks.push({ days }); if (!rest) base = days; } d.w = d.weeks.length - 1; d.i = 0; keep(); Platform.haptic('medium'); go('main'); snack(n > 1 ? `Добавил недель: ${n}. Проверь веса` : `Неделя ${d.w + 1} готова. Проверь веса`); };
   };
   const text = () => {
     const empty = !D().rows.length;
@@ -3030,12 +3310,46 @@ async function openPlan(o) {
       txt = ''; delete d.txt; keep(); Platform.haptic('medium'); go('main');
     };
   };
-  const draw = () => { const y = sh.scrollTop, x = [...sh.querySelectorAll('.agr')].map(e => e.scrollLeft); ({ main, row, pick, text })[mode](); sh.scrollTop = y; if (mode === 'main') sh.querySelectorAll('.agr').forEach((e, i) => { e.scrollLeft = x[i] || 0; const on = e.querySelector('.on'); if (on && (on.offsetLeft < e.scrollLeft || on.offsetLeft + on.offsetWidth > e.scrollLeft + e.clientWidth)) e.scrollLeft = on.offsetLeft - 12; }); };
+  const draw = () => { const y = sh.scrollTop, x = [...sh.querySelectorAll('.agr')].map(e => e.scrollLeft); ({ main, row, pick, text, grow })[mode](); sh.scrollTop = y; if (mode === 'main') sh.querySelectorAll('.agr').forEach((e, i) => { e.scrollLeft = x[i] || 0; const on = e.querySelector('.on'); if (on && (on.offsetLeft < e.scrollLeft || on.offsetLeft + on.offsetWidth > e.scrollLeft + e.clientWidth)) e.scrollLeft = on.offsetLeft - 12; }); };
   sh.inert = false; $('#sheetbg').classList.add('on'); S.leave = () => { if (busy) return; if (mode === 'main') leave(); else $('#cancel').click(); }; go('main');
 }
 
+/* ---------- Тренер: просьбы подопечного по программе ---------- */
+const askCard = (x, p) => { const old = !p || p.pid !== x.pid; return `<div class="card askc ${x.st || ''}"><div class="row"><b class="sp">${esc(askLine(x))}</b><span class="small muted">${dShort(x.day)}</span></div><div class="small muted">${esc(x.dn)}${x.t ? ` · по плану ${esc(x.t)}` : ''}</div>${x.pain ? `<div class="small st-warn">Болит: ${esc(x.pain)}</div>` : x.why ? `<div class="small">Причина: ${esc(x.why.toLowerCase())}</div>` : ''}${x.note && x.act !== 'ask' ? `<div class="small">«${esc(x.note)}»</div>` : ''}
+  ${x.st ? `<div class="small muted" style="margin-top:6px">${x.st === 'ok' ? '✅ Программа изменена' : 'Оставил как было'}${x.re ? `: «${esc(x.re)}»` : ''}</div>` : `<div class="grid2" style="margin-top:10px">${old ? '' : `<button class="btn" data-ar="${x.id}">Изменить программу</button>`}<button class="btn sec" data-an="${x.id}">${x.act === 'ask' || old ? 'Ответить' : 'Оставить как есть'}</button></div>`}</div>`; };
+function askAnswer(x, yes) {   // выбор: что именно поменять и на какой срок
+  const sh = $('#sheet'), id = S.viewingId, p = S.cplan.prog, one = !p || p.weeks.length === 1 || planWeek(p, S.cplan.day).i === p.weeks.length - 1, rows = p ? p.weeks[0].days.flatMap(d => d.rows) : [], like = exLike(x.k, rows), st = { act: x.act === 'ask' ? (like.length ? 'swap' : 'less') : x.act, to: x.to || null, less: x.less || 'set', scope: 'all', text: '' }, sid = planId() + planId(); let busy = false;
+  const L = [...(x.to ? [{ x: { ...x.to, n: x.to.name, m: 'как попросил человек' } }] : []), ...like.filter(y => y.x.k !== x.to?.k)];
+  const draw = () => {
+    const y = sh.scrollTop, ok = !yes || st.act !== 'swap' || st.to;
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">${yes ? 'Изменить программу' : 'Ответить'}</h1><div class="small muted">${esc(askLine(x))}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>
+      ${yes ? `<div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${[['swap', 'Заменить'], ['less', 'Меньше'], ['skip', 'Убрать']].map(([k, l]) => `<button data-sa="${k}" class="${st.act === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${st.act === 'swap' ? L.map(({ x: e, mine }) => `<button class="exr ${st.to && (st.to.k || st.to.name) === (e.k || e.n) ? 'on' : ''}" data-at="${esc(e.k || '')}" data-nm="${esc(e.n)}"><span class="sp"><b>${esc(e.n)}</b><small>${mine ? 'уже есть в программе' : esc(e.m)}</small></span><i>${st.to && (st.to.k || st.to.name) === (e.k || e.n) ? '✓' : '＋'}</i></button>`).join('') + '<div class="small muted">Подходы и повторы останутся, вес человек подберёт сам. Другое упражнение — через «Изменить программу».</div>' : ''}
+      ${st.act === 'less' ? `<div class="chips">${Object.entries(LESS_L).map(([k, l]) => `<button data-al="${k}" class="${st.less === k ? 'on' : ''}">${lessL(k, x.k)}</button>`).join('')}</div>` : ''}
+      ${one ? `<div class="note">${p?.weeks.length === 1 ? 'Программа из одной недели' : 'Идёт последняя неделя, дальше она повторяется'}, поэтому изменится насовсем.</div>` : `<div class="seg" style="grid-template-columns:1fr 1fr;margin-top:10px">${[['week', 'Только эта неделя'], ['all', 'До конца программы']].map(([k, l]) => `<button data-sc="${k}" class="${st.scope === k ? 'on' : ''}">${l}</button>`).join('')}</div>`}` : ''}
+      <textarea class="tarea" id="aT" rows="2" maxlength="500" aria-label="Ответ человеку" placeholder="${yes ? 'Пара слов человеку, если нужно' : 'Что ответить'}">${esc(st.text)}</textarea><button class="btn" id="save" ${ok && !busy ? '' : 'disabled'}>${busy ? 'Сохраняю…' : yes ? 'Изменить и сообщить' : 'Ответить'}</button>`;
+    sh.scrollTop = y; $('#cancel').onclick = closeSheet; $('#aT').oninput = e => { st.text = e.target.value; };
+    sh.querySelectorAll('[data-sa]').forEach(b => b.onclick = () => { st.act = b.dataset.sa; Platform.haptic(); draw(); }); sh.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { st.scope = b.dataset.sc; Platform.haptic(); draw(); }); sh.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { st.less = b.dataset.al; Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { st.to = { ...(b.dataset.at ? { k: b.dataset.at } : {}), name: b.dataset.nm }; Platform.haptic(); draw(); });
+    $('#save').onclick = async () => { if (busy) return; busy = true; draw(); const mine = $('#save');
+      try { const r = await Api.call('c_ask', { id, aid: x.id, do: yes ? 'apply' : 'no', text: st.text, sid, rev: p?.rev, ...(yes ? { act: st.act, scope: st.scope, ...(st.act === 'swap' ? { to: st.to } : {}), ...(st.act === 'less' ? { less: st.less } : {}) } : {}) }); if (S.viewingId === id) S.cplan = { ...r, id }; S.prl = null; if ($('#save') === mine) closeSheet(); if (r.told && r.told !== 'sent') Platform.toast(TOLD[r.told] || 'Сохранил'); else snack('Сохранил, человеку сообщил'); reloadCoach(true).catch(() => {}); render(); }
+      catch (e) { busy = false; if ($('#save') === mine) draw(); if (e.code !== 'stale') return cErr(e); S.cplan = null; if ($('#save') === mine) closeSheet(); render(); Platform.toast('Программу успели изменить в другом окне. Открой просьбу ещё раз.'); } };
+  };
+  $('#sheetbg').classList.add('on'); S.leave = closeSheet; sh.scrollTop = 0; draw();
+}
+/* ---------- Редактор: прогрессия по неделям ---------- */
+const GROW = { copy: ['Так же', 'веса поправлю сам'], kg: ['+2,5 кг', 'к каждому весу, гантели +1 кг, проценты +2,5'], rep: ['+1 повтор', 'в каждом подходе'], set: ['+1 подход', 'в первых двух упражнениях дня'], load: ['Разгрузка', 'вес на 10% меньше, подходов вдвое меньше'] };
+function growDays(days, how) {
+  return prCopy(days).map(d => ({ ...d, id: planId(), rows: d.rows.map((r, i) => {
+    if (how === 'load') return planLess(planLess(r, 'half') || r, 'kg') || planLess(r, 'half') || r;
+    const st = exOf(r.k)?.f.includes('d') ? 1 : exOf(r.k)?.f.includes('a') ? -2.5 : 2.5; r.b.forEach((x, j) => {
+      if (how === 'kg') { if (x.pct) x.pct = Math.min(120, x.pct + 2.5); else if (x.kg) x.kg = Math.max(0, x.kg + st); }
+      if (how === 'rep' && x.r && x.sec == null) { x.r++; if (x.to) x.to++; } if (how === 'rep' && x.sec) x.sec = Math.min(3600, x.sec + 5);
+      if (how === 'set' && i < 2 && j === r.b.length - 1 && x.s && x.s < 20) x.s++;
+    }); return r; }) }));
+}
 /* ---------- Экран тренера: один подопечный ---------- */
-const CERR = { low: 'Норма ниже безопасного минимума.', minor: 'Подопечному меньше 18 — дефицит ставить нельзя.', macros: 'Калории не сходятся с БЖУ.', send: 'Telegram не принял сообщение: возможно, человек остановил бота.', stale: 'Программу уже изменили в другом окне. Твои правки сохранены в черновике: открой программу ещё раз.', plan_blocks: 'У одного упражнения больше 10 разных подходов.', plan_old: 'Этой заготовки уже нет.' };
+const CERR = { low: 'Норма ниже безопасного минимума.', minor: 'Подопечному меньше 18 — дефицит ставить нельзя.', macros: 'Калории не сходятся с БЖУ.', send: 'Telegram не принял сообщение: возможно, человек остановил бота.', stale: 'Программу уже изменили в другом окне. Твои правки сохранены в черновике: открой программу ещё раз.', plan_blocks: 'У одного упражнения больше 10 разных подходов.', plan_old: 'Эта программа уже изменилась. Закрой и открой её ещё раз.', ask_none: 'Этого упражнения в программе уже нет или уменьшать нечего.', coach_prog: 'Программу ведёт тренер, свою поверх поставить нельзя.', max: 'Проверь вес: число от 2,5 до 600 кг.' };
 const cErr = e => Platform.toast(CERR[e.code || e.message] || 'Не получилось: ' + e.message);
 async function cCall(op, a = {}, ok) {   // ответ «весь подопечный» или «один день»
   const id = S.viewingId;
@@ -3160,7 +3474,7 @@ function openCoachFood(r, day) {
   $('#cancel').onclick = closeSheet; $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}» из дневника подопечного? Вернуть нельзя.`)) { closeSheet(); cCall('c_food', { row: r.id, day, del: true }, '🗑 Удалено'); } };
   $('#sheetbg').classList.add('on');
 }
-const ATT_IC = { gym: '🏋️', pain: '🔴', low: '🔵', fast: '🟠', silent: '💤', sleep: '😴', stall: '⚖️', ask: '✋' };
+const ATT_IC = { swap: '🔁', gym: '🏋️', pain: '🔴', low: '🔵', fast: '🟠', silent: '💤', sleep: '😴', stall: '⚖️', ask: '✋' };
 function attCard(act) {
   const L = act.filter(c => (c.att || []).length); if (!L.length) return act.length ? '<div class="card small">✅ Сегодня всё спокойно: внимания никто не требует.</div>' : '';
   return `<h2>Кому нужно внимание</h2><div class="card list">${L.map(c => `<div class="it" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div>${c.att.map(a => `<div class="small">${ATT_IC[a.k] || '•'} ${esc(a.t)}</div>`).join('')}</div><span class="muted">›</span></div>`).join('')}</div>`;
@@ -3198,8 +3512,8 @@ async function render() {
     return;
   }
   const fab = $('#fab'); fab.hidden = !(S.tab === 'today' || S.tab === 'food') || !(d.today && d.today.norm !== undefined); fab.onclick = openChat;
-  tabs([['today', 'Сегодня', 'today'], ['food', 'Дневник', 'food'], ...(d.plan ? [['gym', 'Тренировки', 'gym']] : []), ['weight', 'Прогресс', 'weight'], ...(hid('ach') ? [] : [['ach', 'Успехи', 'ach']]), ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'gym']] : [])]);
-  if (S.tab === 'gym') { if (d.plan) { app.innerHTML = demo + gymView(d.plan); bindGym(d.plan); freshMe(6e4).then(ch => { if (ch && S.tab === 'gym' && idle()) redraw(); }); return; } S.tab = 'today'; return render(); }
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Дневник', 'food'], ['gym', 'Тренировки', 'gym'], ['weight', 'Прогресс', 'weight'], ...(hid('ach') ? [] : [['ach', 'Успехи', 'ach']]), ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'gym']] : [])]);
+  if (S.tab === 'gym') { if (d.plan) { app.innerHTML = demo + gymView(d.plan); bindGym(d.plan); freshMe(6e4).then(ch => { if (ch && S.tab === 'gym' && idle()) redraw(); }); return; } app.innerHTML = demo + gymEmpty(); bindOwn(null); freshMe(6e4).then(ch => { if (ch && S.tab === 'gym' && idle()) redraw(); }); return; }
   if (S.tab === 'progs') return S.viewing ? showClient(app, demo) : progsTab(app, demo);
   if (S.tab === 'ach') {
     if (!S.gam) { app.innerHTML = demo + '<h1>Успехи</h1><div class="empty">Считаю…</div>'; try { S.gam = await Api.call('gam'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } if (S.tab !== 'ach') return; }

@@ -2038,17 +2038,20 @@ const FOOD_CAT = { meat: 'Мясо и птица', fish: 'Рыба', dairy: 'М�
 // порядок важен: «сок яблочный» — напиток, «пирог с мясом» — готовое блюдо, «масло сливочное» — масла
 const B = '(^|[^а-яa-zіїєґ])', CAT_RX = [
   ['drink', 'сок(?!о)|нектар(?!ин)|компот|морс([^а-я]|$)|чай|кофе|капучино|латте|американо|какао|кола|лимонад|газировк|вода|водк|вин[оа]([^а-я]|$)|виски|коньяк|пиво|энергетик|red bull|ред булл|пепси|фанта|спрайт|квас|напиток|смузи|коктейл|молоко (миндал|овсян|кокос|соев)'],
+  ['grain', 'хлеб|чиабатт|баранк|сушк[аи]|бублик|лаваш'],
+  ['veg', 'икра (кабач|баклаж|овощ)|кабачковая икра|баклажанная икра'],
+  ['sweet', 'рахат|лукум'],
   ['egg', 'яйц[оа]|яичный|яичн(ая|ые) смес|желток|egg'],
   ['veg', 'сельдерей|салат листов|салат айсберг|томатная паста|кабачок|кабачк'],
   ['dish', 'борщ|суп|щи|солянк|окрошк|бульон|салат|плов|пицц|бургер|шаурм|роллы|суши|пельмен|вареник|голубц|котлет|тефтел|биточ|рагу|гуляш|жаркое|запеканк|омлет|яичниц|паста (карбон|болон|с )|лазань|сэндвич|бутерброд|хот ?дог|картофель фри|фри|пюре|каша|блин|оладь|сырник|драник|пирог|пирожок|чебурек|самса|хинкал|хачапури|наггетс|винегрет|оливье|шашлык|перец фарш'],
   ['sweet', 'шоколад|конфет|печень[ея]|зефир|zefir|мармелад|пастил|вафл|торт|пирожн|кекс|маффин|пряник|халв|варень|джем|повидл|м[её]д([^а-я]|$)|медов|сахар|мороженое|батончик|снежок|крекер|круассан|булочк|пончик|нутелл|сгущ[её]нк|чипс|попкорн|желе|ирис|драже|сникерс|марс|твикс|баунти|oreo|chocolate|wafer|cookie|cake|candy'],
-  ['nut', 'орех|миндал|арахис|кешью|фундук|фисташк|пекан|кунжут|сем[ея]ч|сем[ея]н|масло|паста (арахис|ореx|ореш)|майонез|сало|спред|маргарин|оливки|маслин|чиа|лён|льнян'],
+  ['nut', 'орех|миндал|арахис|кешью|фундук|фисташк|пекан|кунжут|сем[ея]ч|сем[ея]н|масло|паста (арахис|ореx|ореш)|майонез|сало|спред|маргарин|оливки|маслин|чиа([^а-я]|$)|лён|льнян'],
   ['fish', 'рыба|лосос|с[её]мг|форел|тун[еец]|тунец|треск|минтай|хек|скумбри|сельд|селёдк|селедк|сайр|шпрот|окун|судак|щук|карп|дорад|сибас|горбуш|кет[аы]|камбал|пангасиус|тиляпи|креветк|кальмар|мидии|икра|краб|осьминог|salmon|tuna'],
-  ['meat', 'мяс|говяд|свин|баран|телят|кролик|кур(иц|ин|ятин|ы)|цыпл|индей|утк|утин|гус[ья]|фарш|филе|грудк|бедр[оа]|окорок|голен|крыл|печен[ьи] (кур|гов|свин)|печень|сердц|язык|ветчин|колбас|сосис|сардельк|бекон|балык|буженин|салями|паштет|карбонад|вырезк|стейк|chicken|beef|pork'],
+  ['meat', 'мяс|говяд|свин|баран(?!к)|телят|кролик|кур(иц|ин|ятин|ы)|цыпл|индей|утк|утин|гус[ья]|фарш|филе|грудк|бедр[оа]|окорок|голен|крыл|печен[ьи] (кур|гов|свин)|печень|сердц|язык|ветчин|колбас|сосис|сардельк|бекон|балык|буженин|салями|паштет|карбонад|вырезк|стейк|chicken|beef|pork'],
     ['dairy', 'молок|кефир|йогурт|творог|творож|сметан|сливк|сыр(?!о[йе]|ая|ые|ую)|ряженк|простокваш|айран|мацони|скир|протеин|казеин|сыворот|моцарелл|фет[аы]([^а-я]|$)|пармезан|рикотт|брынз|yogurt|cheese|milk|whey'],
   ['grain', 'рис|греч|овся|геркулес|хлопья|мюсли|гранол|перлов|ячнев|пшен|булгур|кускус|киноа|кус-кус|манк|манн|кукурузн(ая|ой) круп|полб|макарон|спагетти|лапш|вермишел|паста|мука|тесто|хлеб|батон|лаваш|тост|сухар|хлебц|багет|питa|пита|тортиль|чечевиц|нут|фасол|горох|маш|соя|тофу|бобы|отруб|bread|rice|oat'],
   ['fruit', 'яблок|банан|апельсин|мандарин|груш|виноград|персик|нектарин|абрикос|слив[аы]|киви|ананас|манго|гранат|хурм|арбуз|дын[яь]|лимон|лайм|грейпфрут|помело|клубник|малин|черник|голубик|ежевик|смородин|вишн|черешн|клюкв|крыжовник|ягод|фрукт|изюм|кураг|чернослив|финик|инжир|авокадо'],
-  ['veg', 'огур|помидор|томат|капуст|броккол|морков|св[её]кл|картоф|картош|батат|лук|чеснок|перец|баклажан|кабачк|цук[ик]ни|тыкв|шпинат|салат лист|зелен|укроп|петрушк|редис|редьк|сельдере|спарж|гриб|шампин|кукуруз|горошек|руккол|овощ|стручк|кимчи|соус']
+  ['veg', 'огур|помидор|томат|капуст|броккол|морков|св[её]кл|картоф|картош|батат|лук(?!ум)|чеснок|перец|баклажан|кабачк|цук[ик]ни|тыкв|шпинат|салат лист|зелен|укроп|петрушк|редис|редьк|сельдере|спарж|гриб|шампин|кукуруз|горошек|руккол|овощ|стручк|кимчи|соус']
 ].map(([k, s]) => [k, new RegExp(B + '(' + s + ')')]);
 function catOf(name) { const t = String(name || '').toLowerCase().replace(/\s*в собственном соку/, ''); for (const [k, rx] of CAT_RX) if (rx.test(t)) return k; return null; }
 // ===== Список покупок по рациону: чистый расчёт, без ИИ. Копия на странице — tools\exlib.mjs =====
@@ -2875,9 +2878,10 @@ const yMeal = () => { const now = groupMeals(S.data.today.rows || []).map(g => g
 // ---------- Штрих-код ----------
 // Камера открывается сама и ищет код на ходу. Телефон умеет читать коды — берём его, нет (iPhone) — свой распознаватель, он грузится только здесь.
 const SC_BASE = BETA ? 'scan/' : 'beta/scan/', eanOk = s => { if (!/^(\d{8}|\d{12}|\d{13})$/.test(s)) return false; const d = [...s].map(Number), c = d.pop(); return (10 - d.reverse().reduce((a, x, i) => a + x * (i % 2 ? 1 : 3), 0) % 10) % 10 === c; };
-let scDet = null;
-async function scDetector() {
-  if (scDet) return scDet; const formats = ['ean_13', 'ean_8', 'upc_a'];
+let scDet = null, scWait = null;
+const cut45 = s => String(s || '').length > 45 ? String(s).slice(0, 44) + '…' : String(s || '');   // вопрос в Telegram — не длиннее 256 знаков
+const scDetector = () => scDet ? Promise.resolve(scDet) : scWait ||= scLoad().finally(() => { scWait = null; });   // одна загрузка на всех
+async function scLoad() { const formats = ['ean_13', 'ean_8', 'upc_a'];
   try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('ean_13')) return scDet = new BarcodeDetector({ formats: formats }); } catch { /* возьмём свой */ }
   if (!window.BarcodeDetectionAPI) await new Promise((ok, no) => { const e = document.createElement('script'); e.src = SC_BASE + 'bd.js'; e.onload = ok; e.onerror = () => { e.remove(); no(new Error('net')); }; document.head.appendChild(e); });
   const A = window.BarcodeDetectionAPI; await A.prepareZXingModule({ overrides: { locateFile: (f, p) => f.endsWith('.wasm') ? new URL(SC_BASE + 'zxing_reader.wasm', document.baseURI).href : p + f }, fireImmediately: true });
@@ -2906,8 +2910,8 @@ async function scanCode() {
 // запасной путь: снять фото
 function scanPhoto() {
   let i = $('#bcFile'); if (!i) { i = document.createElement('input'); i.type = 'file'; i.id = 'bcFile'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.hidden = true; document.body.appendChild(i); } i.value = '';
-  i.onchange = async () => { const f = i.files[0]; if (!f) return; const at = chDay(), my = S.bcSeq = (S.bcSeq || 0) + 1, sh = $('#sheet'), on = () => my === S.bcSeq && $('#bcX') && $('#sheetbg').classList.contains('on'); S.leave = null; sh.innerHTML = '<div class="empty" id="bcX">Читаю код…</div>'; $('#sheetbg').classList.add('on'); sh.scrollTop = 0;
-    let code = null, photo = null; try { const q = await (await scDetector()).detect(await createImageBitmap(f)); code = q.map(x => String(x.rawValue || '')).find(eanOk) || null; } catch { /* прочитает сервер */ }
+  i.onchange = async () => { const f = i.files[0]; if (!f) return; const at = chDay(), my = S.bcSeq = (S.bcSeq || 0) + 1, sh = $('#sheet'), on = () => my === S.bcSeq && $('#bcX') && $('#sheetbg').classList.contains('on'); S.leave = null; sh.innerHTML = '<div class="empty" id="bcX">Читаю код…</div><button class="btn sec" id="cancel">Закрыть</button>'; $('#cancel').onclick = closeSheet; $('#sheetbg').classList.add('on'); sh.scrollTop = 0;
+    let code = null, photo = null; try { const q = await (await Promise.race([scDetector(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))])).detect(await createImageBitmap(f)); code = q.map(x => String(x.rawValue || '')).find(eanOk) || null; } catch { /* прочитает сервер */ }
     if (!code) try { photo = await shrink(f); } catch { if (on()) codeErr('Фото не открылось. Сними ещё раз или введи цифры.', {}, at); return; } if (on()) codeFind(code ? { code } : { photo }, at); };
   i.click();
 }
@@ -4258,7 +4262,7 @@ async function openEx(k, name, o = {}) {   // o.id — подопечный, к�
 }
 // маленькое окно с одной строкой поверх всего: вернёт текст или null
 function askLineTx(title, ph, val, max, o = {}) {
-  return new Promise(ok => { const b = document.createElement('div'); b.className = 'minibg'; b.innerHTML = `<div class="mini"><b>${esc(title)}</b><textarea class="tarea" rows="${o.num ? 1 : 3}"${o.num ? ' inputmode="numeric"' : ''} maxlength="${max}" placeholder="${esc(ph)}">${esc(val)}</textarea><div class="grid2"><button class="btn sec" data-n>Отмена</button><button class="btn" data-y>${o.btn || 'Сохранить'}</button></div></div>`; document.body.appendChild(b); const t = b.querySelector('textarea'), end = v => { b.remove(); ok(v); }; b._end = async () => { if (t.value.trim() === val || await Platform.confirm('Закрыть без сохранения?')) end(null); }; t.focus(); b.querySelector('[data-n]').onclick = () => end(null); b.querySelector('[data-y]').onclick = () => end(t.value.trim()); b.onclick = e => { if (e.target === b && t.value.trim() === val) end(null); }; });
+  return new Promise(ok => { const b = document.createElement('div'); b.className = 'minibg'; b.innerHTML = `<div class="mini"><b>${esc(title)}</b><textarea class="tarea" rows="${o.num ? 1 : 3}"${o.num ? ' inputmode="numeric"' : ''} maxlength="${max}" placeholder="${esc(ph)}">${esc(val)}</textarea><div class="grid2"><button class="btn sec" data-n>Отмена</button><button class="btn" data-y>${o.btn || 'Сохранить'}</button></div></div>`; document.body.appendChild(b); const t = b.querySelector('textarea'), end = v => { b.remove(); ok(v); }; const v0 = o.num ? '' : val; b._end = async () => { if (t.value.trim() === v0 || await Platform.confirm('Закрыть без сохранения?')) end(null); }; t.focus(); b.querySelector('[data-n]').onclick = () => end(null); b.querySelector('[data-y]').onclick = () => end(t.value.trim()); b.onclick = e => { if (e.target === b && t.value.trim() === v0) end(null); }; });
 }
 /* ---------- Уровень: короткий опрос ---------- */
 const LVQ = [['Сколько занимаешься силовыми без долгих перерывов?', ['Меньше полугода', 'От полугода до двух лет', 'От двух до пяти лет', 'Больше пяти лет']], ['Как часто получается прибавить вес в приседе или жиме?', ['Почти каждую тренировку', 'Раз в неделю или две', 'Раз в месяц или реже', 'Пару раз в год']], ['Как у тебя с техникой приседа, жима и тяги?', ['Ещё учусь', 'Делаю уверенно', 'Веду дневник и знаю свои максимумы', 'Выступаю или готовлюсь к соревнованиям']]];
@@ -4898,7 +4902,7 @@ function bindCoach(app) {
   const setC = r => { if (S.data.role === 'coach') S.data = r; else S.coach = r; Platform.haptic('medium'); render(); };
   app.querySelectorAll('[data-tr]').forEach(b => b.onclick = async e => { e.stopPropagation(); const c = coachData().clients.find(x => x.id === +b.dataset.tr); try { setC(await Api.call('train_mark', { id: +b.dataset.tr, on: !(c && c.trained) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
   const ta = $('#trAll'); if (ta) ta.onclick = async () => { if (await Platform.confirm('Отметить тренировку сегодня всем активным подопечным?')) setC(await Api.call('train_mark', { all: true })); };
-  app.querySelectorAll('[data-cok],[data-cno]').forEach(b => b.onclick = async () => { const ok = !!b.dataset.cok; try { const id = +(b.dataset.cok || b.dataset.cno), x = (coachData()?.cands || []).find(y => y.id === id); if (!ok && !await Platform.confirm(`Не добавлять «${x?.name || 'продукт'}» в общую базу?`)) return; const code = ok && x?.busy ? await Platform.confirm(`На этом штрих-коде у всех сейчас «${x.busy}». Поставить вместо него «${x.name}»?\nНажмёшь «Отмена» — продукт добавится в базу, а код останется прежним.`) : false; setC(await Api.call('cand', { id, ok, ...(code ? { code: true } : {}), ...(x ? { kcal: x.kcal, p: x.p, f: x.f, c: x.c } : {}) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
+  app.querySelectorAll('[data-cok],[data-cno]').forEach(b => b.onclick = async () => { const ok = !!b.dataset.cok; try { const id = +(b.dataset.cok || b.dataset.cno), x = (coachData()?.cands || []).find(y => y.id === id); if (!ok && !await Platform.confirm(`Не добавлять «${x?.name || 'продукт'}» в общую базу?`)) return; const code = ok && x?.busy ? await Platform.confirm(`На этом штрих-коде у всех сейчас «${cut45(x.busy)}». Поставить вместо него «${cut45(x.name)}»?\nНажмёшь «Отмена» — продукт добавится в базу, а код останется прежним.`) : false; setC(await Api.call('cand', { id, ok, ...(code ? { code: true } : {}), ...(x ? { kcal: x.kcal, p: x.p, f: x.f, c: x.c } : {}) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
   const cl = $('#copyLink'); if (cl) cl.onclick = () => Platform.copy(coachData().link);
   bindCoachExtras();
 }

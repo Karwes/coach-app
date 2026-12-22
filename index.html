@@ -1058,7 +1058,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
-    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 27${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 27${BETA ? ' · тест' : ''}</div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
@@ -2242,7 +2242,6 @@ async function render() {
     const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
     $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { await Api.call('to_coach', { text: t }); Platform.toast('Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } });
     $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
-    { let n = 0; $('#ver').onclick = () => { if (++n < 5) return; n = 0; $('#verBox').innerHTML = `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Только для проверки обновлений. Откроется, если твой аккаунт добавлен тренером.</div><div style="height:8px"></div><button class="btn sec" id="${BETA ? 'toMain' : 'toBeta'}">${BETA ? '← Обычная версия' : 'Открыть тест-версию'}</button></div>`; bindBeta(); }; }
     $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { await Api.call('delete_req'); Platform.toast('Запрос отправлен тренеру.'); } };
     document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);

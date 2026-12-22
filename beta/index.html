@@ -11,7 +11,7 @@
 :root{ /* Стиль «Тёмный спортивный» (выбран тренером 20.12.2026) — всегда тёмный, не зависит от темы Telegram */
   --page:#0C0D11;--bg:#0C0D11;--bg2:#20232C;--card:#16181F;--tx:#F2F4F8;--text:#F2F4F8;--hint:#868B9A;--sep:#262933;
   --acc:#B6FF3B;--acctx:#0C0D11;--good:#B6FF3B;--warn:#FFC53D;--bad:#FF3D7F;--over:#FF8A3D;--low:#3D9BFF;
-  --eat:#FF8A3D;--norm:#B6FF3B;--burn:#FF3D7F;--steps:#3DD6FF;--water:#3D9BFF;--floors:#C77DFF;--prot:#FF5FA2;
+  --eat:#FF8A3D;--norm:#B6FF3B;--burn:#FF3D7F;--steps:#3DD6FF;--water:#3D9BFF;--floors:#C77DFF;--sleep:#9A95FF;--prot:#FF5FA2;
   --p:#FF5FA2;--f:#FFC53D;--c:#3DFFB0;
   --fh:Montserrat,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;--fb:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
@@ -79,6 +79,7 @@ ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0}
 .sbar .ex{position:absolute;top:0;bottom:0;background:var(--good);border-radius:7px}
 .sbar .tk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.55}
 .sbar .tl{position:absolute;top:18px;font-size:11px;color:var(--hint);white-space:nowrap;transform:translateX(-50%)}
+.slt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}.slt label{display:block;font-size:13px;color:var(--hint);margin-bottom:6px}.slt input{width:100%;min-width:0;height:52px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:700 22px var(--fb);text-align:center;-webkit-appearance:none;appearance:none}.slt .pm{display:flex;gap:8px;margin-top:8px}.slt .pm button{flex:1;height:44px;border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}.sldur{text-align:center;font:800 30px var(--fh);margin:14px 0 2px;color:var(--sleep)}.slq button{min-height:44px;flex:1}
 button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .glasses{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.glasses span{font-size:20px;line-height:1}.glasses span.off{filter:grayscale(1);opacity:.25}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.quick button{border:0;border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}.quick button:last-child{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
@@ -425,7 +426,7 @@ const Demo = (() => {
   const cands = [{ id: 3, name: 'йогурт греческий 5%', kcal: 92, p: 8, f: 5, c: 3.8, n: 1, clients: [2], ask: true, who: 'Аня', was: null }, { id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
   const view = () => clrOf(today, view0()), view0 = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
+    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов → +220 ккал'],
       split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
       burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, factorPct: 75, goalMult: 0.9, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
@@ -433,7 +434,7 @@ const Demo = (() => {
   let phrases = ['кофе с молоком 300 мл'], fidN = 3;
   let feed = [{ fid: 'f1', t: 'task', day: today, text: '10 000 шагов', done: false, at: Date.now() }, { fid: 'f2', t: 'comment', day: today, meal: 'Завтрак', text: 'Отличный завтрак, добавь ещё белка', at: Date.now() }];
   const cx = { note: 'Болит левое плечо, жим пока не давать', hide: [], nopt: { weigh: true, evening: true, back: true }, normNow: { kcal: 2200, p: 180, f: 70, c: 212, fixed: false, min: 1500, minor: false }, auto: { kcal: 2200, p: 180, f: 70, c: 212, tdee: 2610 },
-    hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', quests: 'Задания дня', period: 'Итог в жире и весе', ach: 'Вкладка «Успехи»' } };
+    hideKinds: { calc: 'Калькулятор «Прикинуть»', water: 'Вода', floors: 'Этажи', sleep: 'Сон', quests: 'Задания дня', period: 'Итог в жире и весе', ach: 'Вкладка «Успехи»' } };
   const mkP = () => { const D = (wd, title, t) => ({ id: planId(), wd, title, rows: planParse(t).days[0].rows.map(({ guess, own, ...r }) => r) }), w = k => ({ days: [D(0, 'Ноги', `Присед ${95 + k * 5}х4х6\nЖим ногами 4х12 по 120\nРумынская тяга 3х10 по 60\nРазгибание ног 3х15 рпе 8\nПланка 3х40 сек`), D(2, 'Верх', `Жим лёжа ${70 + k * 2.5}х4х6 // лопатки сведены\nТяга в наклоне 4х8 по 60\nПодтягивания 25 раз\nМолитва 3х15 по 30`), D(4, 'Всё тело', 'Становая 100х3х5\nЖим гантелей сидя 4х8-12 по 18\nБолгарские выпады 3х10 по 12\nМолотки 3х12 по 12')] }); return { name: 'Сила и масса, 3 дня', note: 'Разминка 10 минут перед каждой тренировкой.', weeks: [w(0), w(1), w(2)] }; };
   let P = null, PT = null; const pd = () => { if (!P) { P = { 1: { ...mkP(), pid: 'demoplan', rev: 1, start: planMon(day(7)) } }; PT = [{ ...mkP(), id: 'tpl00001', rev: 1, at: 1 }, { ...prFresh(mkP()), name: 'Новичок, всё тело', weeks: prFresh(mkP()).weeks.slice(0, 1), id: 'tpl00002', rev: 1, at: 0 }]; } return P; };
   const PM = {}, arcs = {}, planD = () => { const p = pd()[1]; if (!p || Demo.noplan) return null; const w = planWeek(p, today); return { pid: p.pid, name: p.name, note: p.note, start: p.start, week: w.i + 1, weeks: p.weeks.length, before: w.before, over: w.over, mon: w.mon, days: p.weeks[w.i].days, marks: PM }; };
@@ -441,15 +442,16 @@ const Demo = (() => {
   const cplan = id => { const p = pd()[id] || null, W = p && p.weeks[0].days; return { prog: p, arc: arcs[id] || [], sees: id === 1, day: today, marks: id === 1 && p ? [mk0(W[2], 3, { st: 'skip', done: 0, why: 'Заболел', note: 'температура, вернусь в понедельник', minutes: null, rir: null, items: null }), mk0(W[1], 5, { st: 'part', done: 9, why: 'Болит', pain: 'плечо в жиме', items: [{ k: 'bench', name: 'Жим штанги лёжа', sets: Array(2).fill({ kg: 70, reps: 6 }) }, { k: 'row_bar', name: 'Тяга штанги в наклоне', sets: Array(4).fill({ kg: 60, reps: 8 }) }, { k: 'crunch_cable', name: 'Скручивания в блоке', sets: Array(3).fill({ kg: 30, reps: 15 }) }] }), mk0(W[0], 7, { st: 'done', done: planCount(W[0]), items: W[0].rows.map(r => ({ k: r.k, name: r.name, sets: planSets(r).map(s => ({ ...s, ...(s.sec ? {} : { reps: s.reps || 10 }) })) })) })] : [] }; };
   const plist = () => ({ day: today, tpls: PT.filter(t => !t.del), on: clients.filter(c => c.status === 'active').map(c => { const p = pd()[c.id], w = p && planWeek(p, today); return { id: c.id, name: c.name, sees: c.id === 1, plan: p ? { name: p.name, week: w.i + 1, weeks: p.weeks.length, before: w.before, over: w.over, start: p.start, days: p.weeks[w.i].days.length, ok: c.id === 1 ? Object.values(PM).filter(m => m.st !== 'skip').length : 0, skip: 0 } : null }; }) });
   const pset = (id, a, prog) => { const cur = pd()[id]; if (cur && a.pid !== cur.pid) arcs[id] = [cur, ...(arcs[id] || [])]; P[id] = { ...prCopy(prog), pid: cur && a.pid === cur.pid ? cur.pid : planId(), rev: (cur?.rev || 0) + 1, start: a.start || planMon(today) }; return a.tell ? (id === 1 ? 'sent' : 'later') : null; };
-  const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'weight', 'measure', 'again', 'fav_use'], pst = {};
+  const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'sleep', 'weight', 'measure', 'again', 'fav_use'], pst = {};
   const pq = d => pst[d] ??= { rows: Array.from({ length: 35 }, (_, n) => day(n)).findIndex(x => x === d) % 9 === 3 ? [] : [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: d + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: d + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 250, kcal: 283, p: 59, f: 5, c: 1, at: d + 'T16:40:00Z' }], steps: null, water: 0, floors: 0, weight: null, acts: [] };
-  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return clrOf(d, { ...v, day: d, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts], wos: Demo.wos.filter(w => w.day === d) }); };
+  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return clrOf(d, { ...v, day: d, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(q.sleep ? { v: q.sleep } : {}) }, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts], wos: Demo.wos.filter(w => w.day === d) }); };
   const trash = {}, clrOf = (d, v) => { const t = trash[d], s = { food: v.rows.length, water: v.water?.ml || 0, steps: v.acts.some(a => a.kind === 'steps' && !a.phone), floors: !!v.floors, train: v.acts.filter(a => a.kind === 'session').length }; return { ...v, clr: s.food || s.water || s.steps || s.floors || s.train ? s : null, back: t ? { ...t.s, until: new Date(Date.parse(S.data.today.day) + 7 * 864e5).toISOString().slice(0, 10) } : null }; };
   const clrOp = (op, a) => {   // очистка дня и возврат
     const td = a.day === today, q = td ? null : pq(a.day), out = () => td ? { today: view(), plan: planD() } : { view: pv(a.day), plan: planD() };
     if (op === 'day_clear') { const s = (td ? view() : pv(a.day)).clr; trash[a.day] = td ? { s, rows, fl: Demo.floors, wa: Demo.water, ac: Demo.acts, wo: Demo.wos } : { s, q: { ...q }, wo: Demo.wos }; if (td) { rows = []; Demo.floors = 0; Demo.water = 0; Demo.acts = []; } else Object.assign(q, { rows: [], steps: null, floors: 0, water: 0, acts: [] }); Demo.wos = Demo.wos.filter(w => w.day !== a.day); return out(); }
     const t = trash[a.day]; delete trash[a.day]; if (td) { rows = t.rows; Demo.floors = t.fl; Demo.water = t.wa; Demo.acts = t.ac; } else Object.assign(q, t.q); Demo.wos = t.wo; return out();
   };
+  const slDemo = a => a.del ? null : a.min ? { min: a.min, q: a.q, woke: a.woke } : { bed: a.bed, wake: a.wake, min: (tMin(a.wake) - tMin(a.bed) + 1440) % 1440, q: a.q, woke: a.woke };
   const pastOp = (op, a) => {
     const q = pq(a.day), id = Date.now() + Math.random(), at = a.day + 'T' + ({ 'Завтрак': '06', 'Обед': '11', 'Перекус': '14', 'Ужин': '17' }[a.meal] || '11') + ':00:00+00:00', f = q.rows.find(x => x.id === a.id), x = {};
     if (op === 'food_del') q.rows = q.rows.filter(r => r !== f); if (op === 'food_edit') Object.assign(f, a.name ? { name: a.name } : {});
@@ -457,6 +459,7 @@ const Demo = (() => {
     if (op === 'again') q.rows.push({ ...f, id }); if (op === 'fav_use') q.rows.push({ ...favs[a.i], id, at });
     if (op === 'add') q.rows.push({ id, name: a.name, grams: a.grams, kcal: Math.round(a.grams * 1.2), p: 10, f: 3, c: 8, at });
     if (op === 'steps') q.steps = a.steps; if (op === 'floors') q.floors = a.floors; if (op === 'water') q.water = a.add != null ? q.water + a.add : a.set; if (op === 'weight') q.weight = a.kg;
+    if (op === 'sleep') q.sleep = slDemo(a);
     if (op === 'act_add') q.acts.push({ id, kind: 'session', name: a.name, minutes: a.minutes }); if (op === 'act_del') q.acts = q.acts.filter(r => r.id !== a.id);
     if (op === 'measure') measures.push({ ...a });
     if (op === 'say') { const it = { id, name: a.photo ? 'омлет из 2 яиц' : (a.text || 'банан').split(/[,и]/)[0].trim().slice(0, 40), grams: 150, kcal: 150, p: 12, f: 8, c: 15, at }; q.rows.push(it); const v = pv(a.day); Object.assign(x, { reply: '', kb: [], card: { items: [it], add: { kcal: 150 }, day: { kcal: v.eat.kcal, norm: v.norm.kcal } } }); }
@@ -467,7 +470,7 @@ const Demo = (() => {
     return { n, from: day(n), to: day(1), short: false, counted: ok.length, partial: 0, level: low ? 'low' : 'good', eaten: ok.length * 2350 - bal, burned: ok.length * 2350, bal, perDay: Math.round(bal / (ok.length || 1)), keep: false, minor: false, strength: Math.round(n / 7 * 3), strengthWeek: 3, protOk: true, goal: bulk ? 'bulk' : 'cut', tissue: low ? null : { dir: bulk ? 'up' : 'down', kg: sum, fat, water: wat, muscle: m }, scale: low || n < 5 ? null : { d: bulk ? sum + 0.4 : -sum - 0.6, t: bulk ? sum : -sum, span: n - 2, rest: bulk ? 0.4 : -0.6 }, calm: !bulk, days: L }; };
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
   const yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10), yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: yd + 'T06:30:00Z' }, { id: 103, name: 'кофе с молоком', grams: 250, kcal: 95, p: 5, f: 4, c: 9, at: yd + 'T06:35:00Z' }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: yd + 'T11:10:00Z' }, { id: 104, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: yd + 'T16:40:00Z' }];
-  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000, 'b'], ['steps15k', '🚀', '15 000 за день', 11200, 15000, 's'], ['steps20k', '🌠', '20 000 за день', 11200, 20000, 'g'], ['fl50', '🪜', '50 этажей за неделю', 50, 50, 'b'], ['qd10', '🎯', 'Задания дня ×10', 4, 10, 'b'], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
+  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000, 'b'], ['steps15k', '🚀', '15 000 за день', 11200, 15000, 's'], ['steps20k', '🌠', '20 000 за день', 11200, 20000, 'g'], ['fl50', '🪜', '50 этажей за неделю', 50, 50, 'b'], ['qd10', '🎯', 'Задания дня ×10', 4, 10, 'b'], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['sleep7', '🌙', 'Сон: 7 дней', 7, 7], ['slreg5', '⏰', 'Режим: 5 ночей', 6, 5, 'b'], ['slh195', '🚀', 'До Луны и обратно', 142, 195], ['slh3600', '🐻', 'Медвежья спячка', 142, 3600], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
   let lbOn = false, lbNick = 'Тим';
   const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
   const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
@@ -485,6 +488,7 @@ const Demo = (() => {
       weekExtra: [], workoutsWeek: 2, streak: 8, mult: 1.1, nextMult: { at: 30, mult: 1.2 },
       records: [{ day: day(0), t: 'Рекорд этажей за 30 дней: 12' }, { day: day(3), t: 'Рекорд шагов за 30 дней: 12 400' }], recordsToday: [] },
     water: { goal: 2450, today: Demo.water, week: 11.5, month: 31.2, total: 64.8, total_: { eq: '≈ 6,5 × ведро', next: { name: 'ванна', at: 150, pct: 43 } } },
+    sleep: { need: 420, n7: 6, avg7: 438, bed7: 1420, month: 142.5, total: 142.5, nights: 19, reg: 6, ok: 3, total_: { eq: '≈ 5,9 × полные сутки', next: { name: 'полёт «Аполлона-11» на Луну и обратно', at: 195, pct: 73 } } },
     eaten: { week: 9800, month: 41200, total: 131000, monthEq: '≈ 0,5 месяца питания взрослого', total_: { eq: '≈ 1,7 × месяц питания взрослого', next: { name: 'целая свинья', at: 175000, pct: 75 } } },
     board: lbOn ? [{ place: 1, nick: 'Аня', weekPts: 150, weekSteps: 52000 }, { place: 2, nick: lbNick, weekPts: 120, weekSteps: 41200, me: true }] : [] });
   const TOT = { km: 812, water: 412, kcal: 1480000, water_: { eq: '≈ 2,1 × бочка', next: { name: 'куб воды', at: 1000, pct: 41 } }, kcal_: { eq: '≈ 1,6 × год питания одного человека', next: { name: 'тонна риса', at: 3600000, pct: 41 } }, ocean: '0,000000000000000031', path: [[1000, 'куб воды'], [10000, 'автоцистерна'], [60000, 'железнодорожная цистерна'], [375000, 'бассейн 25 м'], [1e6, 'миллион литров'], [2.5e6, 'олимпийский бассейн'], [2.4e7, 'самый большой аквариум США'], [3.2e8, 'нефтяной супертанкер'], [2.6e9, 'пирамида Хеопса, налитая водой'], [7.4e12, 'озеро Лох-Несс'], [3.5e13, 'водохранилище Мид у плотины Гувера'], [8.9e13, 'Женевское озеро'], [2.9e14, 'Азовское море'], [2.36e16, 'Байкал'], [7.8e16, 'Каспийское море'], [5.47e20, 'Чёрное море'], [1.335e21, 'Мировой океан']].map(([at, name]) => ({ at, name, done: 412 >= at, pct: 412 / at * 100 >= 1 ? String(Math.round(412 / at * 100)) : (412 / at * 100).toFixed(Math.max(1, -Math.floor(Math.log10(412 / at * 100)) + 1)).replace('.', ',') })) , hpath: [[27, 'Потёмкинская лестница'], [100, 'стометровая высотка'], [330, 'Эйфелева башня'], [828, 'Бурдж-Халифа'], [2061, 'Говерла'], [4806, 'Монблан'], [8849, 'Эверест'], [42195, 'марафон вверх'], [100000, 'граница космоса'], [408000, 'орбита МКС']].map(([at, name]) => ({ at, name, done: 186 >= at, pct: 186 / at * 100 >= 1 ? String(Math.round(186 / at * 100)) : (186 / at * 100).toFixed(2).replace('.', ',') })), floors: 62, heightM: 186 };
@@ -518,6 +522,7 @@ const Demo = (() => {
       if (op === 'prog_unskip') { delete PM[a.did]; return { plan: planD() }; }
       if (op === 'me') return Demo.role === 'coach' ? coach() : me();
       if (op === 'gam') return gam();
+      if (op === 'sleep') { Demo.sleep = slDemo(a); return { today: view() }; }
       if (op === 'water') { Demo.water = Math.max(0, a.add != null ? Demo.water + a.add : a.set); return { today: view() }; }
       if (op === 'lb') { lbOn = !!a.on; if (a.nick != null) lbNick = a.nick; return gam(); }
       if (op === 'weight') { weights.push({ day: today, kg: a.kg }); return me(); }
@@ -590,7 +595,7 @@ const Demo = (() => {
       if (op === 'wo_del') { const w = Demo.wos.find(x => x.id === a.id); if (w.prog) { delete PM[w.prog.did]; setTimeout(() => { S.data.plan = planD(); }); } Demo.wos = Demo.wos.filter(x => x !== w); if (w.day !== today) return { view: pv(w.day) }; Demo.acts = Demo.acts.filter(x => x.id !== w.aid); return { today: view() }; }
       if (op === 'rings') { Demo.rings = a.rings; return { rings: a.rings }; }
       if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, rings: Demo.rings || null, hide: cx.hide || [], measures,
-        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, n: 2100 + (i % 3) * 180, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), t: i % 3 === 0 ? 1 : 0 }; }) }; }
+        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, n: 2100 + (i % 3) * 180, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), ...(i % 5 === 4 ? {} : { sl: Math.round(430 + Math.sin(i * 1.9) * 65), sb: tStr(1420 + Math.sin(i * 2.3) * 40) }), t: i % 3 === 0 ? 1 : 0 }; }) }; }
       if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
       if (op === 'profile_req' || op === 'to_coach' || op === 'export' || op === 'delete_req') return { ok: true };
       if (op === 'train_mark') { const ids = a.all ? clients.filter(c => c.status === 'active').map(c => c.id) : [a.id]; clients.forEach(c => { if (ids.includes(c.id)) c.trained = a.on !== false; }); return coach(); }
@@ -644,6 +649,7 @@ const MI = {
   steps: '<path d="M5 17.5c-.6-3.5.4-8 3-8.4 2.4-.4 3.1 2.6 2.6 5.3-.4 2-1.6 3.1-3.1 3.1z"/><path d="M5.3 19.5c.2 1.1 1 1.8 2 1.7 1-.1 1.6-.9 1.5-2"/><path d="M14 13.5c-.5-3.5.6-7.9 3.2-8.2 2.4-.3 3 2.7 2.4 5.4-.4 1.9-1.7 2.9-3.2 2.8z"/><path d="M14.3 15.6c.2 1.1 1.1 1.7 2.1 1.6 1-.1 1.5-1 1.4-2"/>',
   water: '<path d="M12 3c3.2 4.2 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 2.8-6.8 6-11z"/>',
   floors: '<path d="M3 20h5v-4h4v-4h4V8h5"/>',
+  sleep: '<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>',
   prot: '<path d="M5 13.5C4 9.5 7 5 12 5s8.2 3.2 7.2 7.2c-.6 2.6-2.8 3.8-4.8 3.8-1.6 0-2.2 1-3.1 2.4C10 20.4 6.2 19.6 5 16.5z"/><circle cx="14" cy="10.5" r="1.6"/>',
   act: '<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',
   map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
@@ -715,7 +721,8 @@ function todayView(t, opts = {}) {
   if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
   h += balanceCard(t, opts);
   if (opts.edit) h += planCard();
-  if (opts.edit) h = feedCard(t) + h + nudges(t) + (hid('quests') ? '' : questsMini()) + (hid('floors') ? stepsBlock(t).split('<!--fl-->')[0] : stepsBlock(t)) + (hid('water') ? '' : waterBlock(t));
+  const slUp = !hid('sleep') && !t.sleep?.v && kyivHour(Date.now()) < 14;   // утром, пока сон не записан, — повыше
+  if (opts.edit) h = feedCard(t) + h + nudges(t) + (slUp ? sleepBlock(t) : '') + (hid('quests') ? '' : questsMini()) + (hid('floors') ? stepsBlock(t).split('<!--fl-->')[0] : stepsBlock(t)) + (hid('water') ? '' : waterBlock(t)) + (hid('sleep') || slUp ? '' : sleepBlock(t));
   if (opts.edit) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
@@ -825,6 +832,36 @@ function waterBlock(t) {
     <div class="cells">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'f' : w.ml - i * 250 >= 125 && i === on ? 'h' : ''}"></i>`).join('')}</div>${w.ml > n * 250 ? `<div class="small muted">ещё +${L(w.ml - n * 250)} л сверх нормы</div>` : ''}
     <div class="quick q3 wq"><button data-w="250">+250 мл</button><button data-w="500">+500 мл</button><button data-w="set">Своё</button></div>
     <div class="small muted">«Своё» — вписать итог или исправить. Чай и кофе без сахара тоже считаются.${w.ml > 4000 ? '<br><b class="st-warn">Больше 4 л в день не нужно — в зачёт идёт не больше 4 л.</b>' : ''}</div></div>`;
+}
+// ---------- сон: день — утро, когда проснулся ----------
+const durT = m => { m = Math.round(m); const h = Math.floor(m / 60), x = m % 60; return [h ? h + ' ч' : '', x || !h ? x + ' мин' : ''].filter(Boolean).join(' '); };
+const tMin = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; }, tStr = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const tDiff = (a, b) => { const d = Math.abs(a - b) % 1440; return Math.min(d, 1440 - d); };
+function tAvg(L) { let x = 0, y = 0; for (const m of L) { const a = m / 1440 * 2 * Math.PI; x += Math.cos(a); y += Math.sin(a); } return !L.length || Math.hypot(x, y) / L.length < 0.1 ? null : Math.round((Math.atan2(y, x) / (2 * Math.PI) * 1440 + 1440) % 1440) % 1440; }
+const SLQ = { 1: 'плохо', 2: 'нормально', 3: 'хорошо' };
+function sleepBlock(t) {
+  const s = t.sleep; if (!s) return '';
+  const v = s.v; if (!v) return `<h2>Сон</h2><div class="card"><div class="row">${ico('sleep')}<div class="sp"><b>Как спал этой ночью?</b><div class="small muted">Во сколько лёг и встал</div></div></div><div style="height:12px"></div><button class="btn sec" data-sleep>Записать сон</button></div>`;
+  const ok = v.min >= s.need;
+  return `<h2>Сон</h2><div class="card"><div class="row">${ico('sleep')}<div class="sp"><span class="stbig">${durT(v.min)}</span><div class="small muted">${[v.bed ? `${v.bed} → ${v.wake}` : '', v.q ? 'спал ' + SLQ[v.q] : '', v.woke ? 'просыпался' : ''].filter(Boolean).join(' · ')}</div></div><button class="lnk" data-sleep>Изменить</button></div>
+    <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, v.min / s.need * 100)}%;background:var(--sleep)"></i></div>
+    <div class="small muted" style="margin-top:8px">${ok ? `<span class="st-ok">${s.need / 60} часов есть ✅</span>` : v.min >= s.need - 60 ? `До ${s.need / 60} часов не хватило ${durT(s.need - v.min)}.` : 'Короткая ночь, такое бывает. Сегодня не гонись за рекордами и попробуй лечь пораньше.'}</div></div>`;
+}
+function openSleep(v) {
+  const s = v.sleep || {}, sh = $('#sheet'), day = pastDay(), was = s.v; let bed = was?.bed || (was ? tStr(tMin(s.last?.wake || '07:00') - was.min) : s.last?.bed) || '23:00', wake = was?.wake || s.last?.wake || '07:00', q = was?.q || 0, woke = !!was?.woke, busy = false, noT = !!was && !was.bed;   // noT — записана только длительность: время не придумываем
+  const min = () => { if (noT) return was.min; const a = tMin(bed), b = tMin(wake); return a == null || b == null ? null : (b - a + 1440) % 1440; }, good = () => min() >= 60 && min() <= 960;
+  const upd = () => { const m = min(); $('#slDur').textContent = good() ? durT(m) : '—'; $('#slBad').textContent = noT ? 'Время не указано. Если помнишь, впиши.' : good() ? (m > 720 ? 'Больше 12 часов. Проверь время.' : '') : 'Так не выходит: проверь, во сколько лёг и встал.'; $('#save').disabled = !good(); $('#slB').value = noT ? '' : bed; $('#slW').value = noT ? '' : wake; };
+  const col = (id, l, k) => `<div><label for="${id}">${l}</label><input type="time" id="${id}"><div class="pm"><button data-sm="${k}-15" aria-label="${l}: на 15 минут раньше">−15</button><button data-sm="${k}+15" aria-label="${l}: на 15 минут позже">+15</button></div></div>`;
+  sh.innerHTML = `<b>Сон в ночь на ${dRu(v.day)}</b><div class="slt">${col('slB', 'Лёг', 'b')}${col('slW', 'Встал', 'w')}</div><div class="sldur" id="slDur" aria-live="polite"></div><div class="small st-warn" id="slBad" style="text-align:center;min-height:20px"></div>
+    <div class="small muted">Как спал? Можно не отмечать.</div><div class="chips slq">${[1, 2, 3].map(k => `<button data-sq="${k}">${SLQ[k][0].toUpperCase() + SLQ[k].slice(1)}</button>`).join('')}</div><div class="chips slq" style="margin-top:0"><button id="slWoke">Просыпался ночью</button></div>
+    <button class="btn" id="save">Сохранить</button>${was ? '<div style="height:8px"></div><button class="btn danger" id="slDel">Удалить запись</button>' : ''}<div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+  const marks = () => { sh.querySelectorAll('[data-sq]').forEach(b => { const on = +b.dataset.sq === q; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('#slWoke').classList.toggle('on', woke); $('#slWoke').setAttribute('aria-pressed', woke); };
+  $('#slB').oninput = e => { if (e.target.value) { noT = false; bed = e.target.value.slice(0, 5); upd(); } }; $('#slW').oninput = e => { if (e.target.value) { noT = false; wake = e.target.value.slice(0, 5); upd(); } };
+  sh.querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const k = b.dataset.sm[0], d = +b.dataset.sm.slice(1); noT = false; if (k === 'b') bed = tStr(tMin(bed) + d); else wake = tStr(tMin(wake) + d); Platform.haptic(); upd(); });
+  sh.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { q = q === +b.dataset.sq ? 0 : +b.dataset.sq; Platform.haptic(); marks(); }); $('#slWoke').onclick = () => { woke = !woke; Platform.haptic(); marks(); };
+  $('#cancel').onclick = closeSheet; const go = async a => { if (busy) return; busy = true; closeSheet(); await act('sleep', { ...a, day }); };
+  $('#save').onclick = () => go({ ...(noT ? { min: was.min } : { bed, wake }), ...(q ? { q } : {}), ...(woke ? { woke } : {}) }); if (was) $('#slDel').onclick = async () => { if (await Platform.confirm('Удалить запись о сне?')) go({ del: true }); };
+  upd(); marks(); $('#sheetbg').classList.add('on');
 }
 function openWater(ml) {
   let v = ml || 0; const sh = $('#sheet');
@@ -1588,6 +1625,7 @@ function bindToday(t) {
   const se = $('#stepsEdit'); if (se) se.onclick = () => openStepsEdit(t);
   document.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.fl === 'set' ? openFloors(t.floors) : act('floors', { floors: (t.floors || 0) + +b.dataset.fl }); });
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.q === 'set' ? openSteps(t.steps) : setSteps(t, (t.steps || 0) + +b.dataset.q); });
+  document.querySelectorAll('[data-sleep]').forEach(b => b.onclick = () => { Platform.haptic(); openSleep(t); });
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { Platform.haptic(); b.dataset.w === 'set' ? openWater(t.water?.ml) : act('water', { add: +b.dataset.w }); });
   const sl = $('#sl'); if (sl) sl.oninput = e => { S.slide = +e.target.value; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); };
   document.querySelectorAll('[data-burn]').forEach(b => b.onclick = () => { const r = rawK(t, t.stepKcal); if (!r || !sl) return; S.slide = Math.min(SL_MAX, Math.ceil(+b.dataset.burn / r / 100) * 100); Platform.haptic(); sl.step = 100; sl.value = S.slide; $('#slv').textContent = N(S.slide); $('#slr').innerHTML = slideText(t); });
@@ -2147,20 +2185,20 @@ const clearBlock = v => !v.back && !v.clr ? '' : `<div style="padding:16px 0 88p
 function bindClear(v) {
   const go = async (b, op, t) => { b.disabled = true; if (await act(op, { day: v.day })) { S.woHist = null; snack(t); window.scrollTo(0, 0); } else b.disabled = false; };
   const c = $('#dClr'), k = $('#dBack'), phone = (v.acts || []).some(a => a.phone), coach = (v.acts || []).some(a => a.coach);
-  if (c) c.onclick = async () => { if (await Platform.confirm(`Очистить ${dRu(v.day)}?\nУберу: ${clrList(v.clr)}.\nОстанутся вес, замеры${phone ? ', шаги с телефона' : ''}${coach ? ', отметка тренера' : ''}.${v.back ? '\nЭтот день ты уже очищал. «Вернуть» вернёт всё вместе: и прошлые записи, и эти.' : ''}`)) go(c, 'day_clear', 'День очищен. Вернуть можно внизу'); };
+  if (c) c.onclick = async () => { if (await Platform.confirm(`Очистить ${dRu(v.day)}?\nУберу: ${clrList(v.clr)}.\nОстанутся вес, сон, замеры${phone ? ', шаги с телефона' : ''}${coach ? ', отметка тренера' : ''}.${v.back ? '\nЭтот день ты уже очищал. «Вернуть» вернёт всё вместе: и прошлые записи, и эти.' : ''}`)) go(c, 'day_clear', 'День очищен. Вернуть можно внизу'); };
   if (k) k.onclick = () => go(k, 'day_back', '↩ Записи вернулись');
 }
 // остальное за прошедший день: шаги, этажи, вода, вес, замеры, активность
 function pastExtras(v) {
   const row = (k, ic, l, val, col) => `<div class="it tap" data-px="${k}">${ico(ic, col, 1)}<div class="sp"><div class="nm">${l}</div></div><b class="${val ? '' : 'muted'}">${val || 'вписать'}</b><span class="muted">›</span></div>`;
   const ses = (v.acts || []).filter(a => a.kind === 'session'), ms = (S.data.measures || []).find(m => m.day === v.day);
-  return `<h2>Ещё за ${dRu(v.day)}</h2><div class="card"><div class="list">${row('steps', 'steps', 'Шаги', v.stepsDef || v.steps == null ? '' : N(v.steps))}${hid('floors') ? '' : row('floors', 'floors', 'Этажи', v.floors ? N(v.floors) : '')}${hid('water') ? '' : row('water', 'water', 'Вода', v.water?.ml ? F1(v.water.ml / 1000) + ' л' : '')}${row('weight', 'weight', 'Вес', v.weight ? F1(v.weight) + ' кг' : '', 'acc')}${row('meas', 'tape', 'Замеры', ms ? 'есть' : '', 'norm')}
+  return `<h2>Ещё за ${dRu(v.day)}</h2><div class="card"><div class="list">${row('steps', 'steps', 'Шаги', v.stepsDef || v.steps == null ? '' : N(v.steps))}${hid('floors') ? '' : row('floors', 'floors', 'Этажи', v.floors ? N(v.floors) : '')}${hid('water') ? '' : row('water', 'water', 'Вода', v.water?.ml ? F1(v.water.ml / 1000) + ' л' : '')}${hid('sleep') || !v.sleep ? '' : row('sleep', 'sleep', 'Сон', v.sleep.v ? durT(v.sleep.v.min) : '')}${row('weight', 'weight', 'Вес', v.weight ? F1(v.weight) + ' кг' : '', 'acc')}${row('meas', 'tape', 'Замеры', ms ? 'есть' : '', 'norm')}
     ${ses.map(a => `<div class="it">${ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${a.minutes ? N(a.minutes) + ' мин' : ''}</div></div><button class="lnk" data-pxd="${a.id}" aria-label="Удалить">✕</button></div>`).join('')}</div>
     <div style="height:10px"></div><button class="btn sec" data-px="wo">🏋️ Силовая по подходам</button><div style="height:8px"></div><button class="btn sec" data-px="act">＋ Другая активность</button></div>${(v.wos || []).map(w => woCard(w)).join('')}`;
 }
 function bindPast(v) {
   const last = (S.data.weights || []).filter(w => w.day <= v.day).at(-1) || (S.data.weights || [])[0];
-  const go = { steps: () => openSteps(v.stepsDef ? 0 : v.steps), floors: () => openFloors(v.floors), water: () => openWater(v.water?.ml), weight: () => openWeight(v.weight || last?.kg), act: openAct, wo: () => openWo(), meas: () => openMeasure((S.data.measures || []).filter(m => m.day <= v.day).reduce((a, m) => ({ ...a, ...m }), {})) };
+  const go = { sleep: () => openSleep(v), steps: () => openSteps(v.stepsDef ? 0 : v.steps), floors: () => openFloors(v.floors), water: () => openWater(v.water?.ml), weight: () => openWeight(v.weight || last?.kg), act: openAct, wo: () => openWo(), meas: () => openMeasure((S.data.measures || []).filter(m => m.day <= v.day).reduce((a, m) => ({ ...a, ...m }), {})) };
   document.querySelectorAll('[data-px]').forEach(b => b.onclick = () => { Platform.haptic(); go[b.dataset.px](); });
   bindWo(v.wos);
   document.querySelectorAll('[data-pxd]').forEach(b => b.onclick = async () => { if (await Platform.confirm(delActQ(v, +b.dataset.pxd))) { await act('act_del', { id: +b.dataset.pxd }); S.woHist = null; } });
@@ -2293,6 +2331,7 @@ const RINGS = {
   water: { n: 'Вода', d: 'от твоей цели', col: 'water', hide: 'water', v: (x, P) => part(x.wa, P.waterGoal), s: (x, P) => `${F1((x.wa || 0) / 1000)} из ${F1(P.waterGoal / 1000)} л` },
   train: { n: 'Тренировка', d: 'была в этот день или нет', col: 'burn', v: x => x.t ? 1 : 0, s: x => x.t ? 'была' : 'не было' },
   floors: { n: 'Этажи', d: 'полный круг — 10 этажей', col: 'floors', hide: 'floors', v: x => part(x.fl, 10), s: x => x.fl ? `${x.fl} ${plural(x.fl, 'этаж', 'этажа', 'этажей')}` : 'нет записей' },
+  sleep: { n: 'Сон', d: 'полный круг — 7 часов, подросткам 8', col: 'sleep', hide: 'sleep', v: (x, P) => part(x.sl, P.sleepNeed || 420), s: x => x.sl ? durT(x.sl) : 'нет записи' },
   log: { n: 'Еда записана', d: 'есть хоть одна запись', col: 'eat', v: x => x.i > 0 ? 1 : 0, s: x => x.i > 0 ? 'да' : 'нет' }
 };
 const RING_BASE = ['food', 'move', 'habit'], RING_COLS = ['eat', 'acc', 'water', 'burn', 'steps', 'floors'];
@@ -2365,6 +2404,7 @@ function progressView(P, per, ro) {
   const sd = cur.filter(x => x.s != null), sAvg = avgOf(sd.map(x => x.s)), sPrev = avgOf(prev.filter(x => x.s != null).map(x => x.s));
   const sHit = sd.filter(x => x.s >= P.stepGoal).length, sTot = sd.reduce((a, x) => a + x.s, 0);
   const wad = cur.filter(x => x.wa > 0), waAvg = avgOf(wad.map(x => x.wa)), waHit = wad.filter(x => x.wa >= P.waterGoal).length;
+  const sld = cur.filter(x => x.sl), slAvg = avgOf(sld.map(x => x.sl)), sNeed = P.sleepNeed || 420, slOk = sld.filter(x => x.sl >= sNeed).length, beds = sld.map(x => tMin(x.sb)).filter(m => m != null), bedA = beds.length >= 3 ? tAvg(beds) : null, bedD = bedA == null ? null : Math.round(avgOf(beds.map(m => tDiff(m, bedA))) / 5) * 5;
   const pct = (a, b) => a != null && b ? Math.round((a - b) / b * 100) : null;
   const sP = pct(sAvg, sPrev), kD = kAvg != null && kPrev != null ? Math.round(kAvg - kPrev) : null;
   const idx = Math.max(0, PSTOPS.indexOf(per));
@@ -2392,7 +2432,10 @@ function progressView(P, per, ro) {
     <div id="woProg"></div>
     <h2>Вода</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${waAvg != null ? F1(waAvg / 1000) : '—'}<small> л/день</small></div><div class="small muted">цель ${F1(P.waterGoal / 1000)} л</div></div></div>
       <div class="drops">${Array.from({ length: 10 }, (_, i) => `<i class="${waAvg != null && i < Math.round(Math.min(1, waAvg / P.waterGoal) * 10) ? 'f' : ''}"></i>`).join('')}</div>
-      ${barsChart(bucketBy(cur, 'wa', size).map(v => ({ ...v, v: v.v / 1000 })), { ref: P.waterGoal / 1000, refLbl: F1(P.waterGoal / 1000) + ' л', color: () => 'var(--water)' })}</div>`;
+      ${barsChart(bucketBy(cur, 'wa', size).map(v => ({ ...v, v: v.v / 1000 })), { ref: P.waterGoal / 1000, refLbl: F1(P.waterGoal / 1000) + ' л', color: () => 'var(--water)' })}</div>
+    ${(ro ? (P.hide || []).includes('sleep') : hid('sleep')) ? '' : `<h2>Сон</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${slAvg != null ? durT(slAvg) : '—'}</div><div class="small muted">${sld.length ? `в среднем за ночь · записано ${sld.length} из ${n}` : 'Пока нет записей. Сон записывается на экране «Сегодня».'}</div></div>${slOk ? `<span class="dpill st-ok">${sNeed / 60}+ часов: ${slOk} ${plural(slOk, 'ночь', 'ночи', 'ночей')}</span>` : ''}</div>
+      ${sld.length ? barsChart(bucketBy(cur, 'sl', size).map(v => ({ ...v, v: v.v / 60 })), { ref: sNeed / 60, refLbl: sNeed / 60 + ' ч', color: v => v.v * 60 >= sNeed ? 'var(--sleep)' : 'color-mix(in srgb,var(--sleep) 45%,var(--bg2))' }) : ''}
+      ${bedA != null ? `<div class="small" style="margin-top:8px">Обычно ложишься около <b>${tStr(Math.round(bedA / 5) * 5)}</b>${bedD < 5 ? ', почти минута в минуту' : `, разброс ±${durT(bedD)}`}${bedD <= 45 ? '. <span class="st-ok">Ровный режим</span>' : ''}</div>` : ''}</div>`}`;
   const ms = P.measures || [], keys = ['waist', 'hips', 'chest', 'arm', 'thigh', 'neck'].filter(k => ms.filter(m => m[k]).length >= 2);
   if (keys.length) h += `<h2>Замеры</h2><div class="card">${keys.map(k => { const pts = ms.filter(m => m[k]).map(m => ({ x: Date.parse(m.day) / 864e5, y: m[k], d: m.day })), dd = pts.at(-1).y - pts[0].y;
     return `<div class="row"><div class="sp"><b>${MEAS_RU[k]}</b></div><span class="small ${dd < 0 ? 'st-ok' : 'muted'}">${F1(pts[0].y)} → ${F1(pts.at(-1).y)} см (${sgn(dd)}${F1(Math.abs(dd))})</span></div>${lineChart(pts, null, { col: 'var(--c)' })}`; }).join('<div style="height:10px"></div>')}</div>`;
@@ -2533,6 +2576,7 @@ function measureView(ms) {
 /* ---------- Успехи ---------- */
 function bar(pct, col = 'var(--acc)') { return `<div class="bar"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${col}"></i></div>`; }
 function achView(g) {
+  if (hid('sleep')) g = { ...g, totals: g.totals && { ...g.totals, sleep: 0 }, achievements: g.achievements.filter(a => a.done || !/^sl/.test(a.id)), bonus: g.bonus && { ...g.bonus, week: (g.bonus.week || []).filter(q => q.id !== 'wsleep') } };
   const lvlPct = g.nextLevel ? (g.points - g.levelFrom) / (g.nextLevel.at - g.levelFrom) * 100 : 100;
   const R = 40, C = 2 * Math.PI * R;
   let h = `<div class="thead"><div><h1>Успехи</h1><div class="d">Очки, серии и достижения</div></div></div>
@@ -2542,6 +2586,7 @@ function achView(g) {
         <div class="lweek">+${N(g.weekPts)} за неделю</div>${g.bonus && g.bonus.mult > 1 ? `<span class="multc">×${F1(g.bonus.mult)} за серию</span>` : ''}</div></div>
     ${bonusView(g)}
     <details class="hint"><summary>За что дают очки</summary><div class="small muted"><b>Каждый день:</b> записал еду +10, день в норме +10, белок закрыт +5, взвесился +5, вписал шаги +5, цель по шагам +10, вода +5, тренировка +15.<br>
+      ${hid('sleep') ? '' : '<b>Сон:</b> записал +5, проспал 7 часов и больше (подросткам 8) +5, лёг в своё обычное время +5. За короткую ночь ничего не отнимаю.<br>'}
       <b>Сверх плана:</b> шаги 125% цели +5, 150% цели +10 (выше 25 000 шагов бонус не растёт); 10+ этажей +5, 25+ этажей +10; 3 тренировки за неделю +20, 4 и больше +30.<br>
       <b>Задания:</b> каждое задание дня +5, все три +10; задание недели +25.<br><b>Рекорды:</b> лучший день по шагам или этажам за 30 дней +10, рекорд в упражнении +10.<br>
       <b>Серия:</b> 7 дней подряд с записями еды — все очки дня ×1,1, 30 дней — ×1,2.<br>Очков за недоедание и за вес не бывает.</div></details>
@@ -2561,6 +2606,10 @@ function achView(g) {
   if (wt) h += `<h2>Вода</h2><div class="trio"><div class="card"><div class="v">${F1(wt.week)}</div><div class="small muted">л за неделю</div></div>
       <div class="card"><div class="v">${F1(wt.month)}</div><div class="small muted">л за месяц</div></div><div class="card"><div class="v">💧 ${g.streak.water || 0}</div><div class="small muted">дней в норме</div></div></div>
     ${wt.total ? `<div class="card small">Всего выпито <b>${F1(wt.total)} л</b>${wt.total_.eq ? ` — это ${esc(wt.total_.eq)}` : ''}.${wt.total_.next ? `<br>До «${esc(wt.total_.next.name)}» — ${wt.total_.next.pct}%${bar(wt.total_.next.pct, 'var(--p)')}` : ''}</div>` : ''}`;
+  const sl = g.sleep;
+  if (sl && !hid('sleep')) h += `<h2>Сон</h2>` + (sl.nights ? `<div class="trio"><div class="card"><div class="v">${sl.avg7 != null ? durT(sl.avg7).replace(' мин', 'м').replace(' ч', 'ч') : '—'}</div><div class="small muted">в среднем за неделю</div></div>
+      <div class="card"><div class="v">${F1(sl.month)}</div><div class="small muted">часов за 30 дней</div></div><div class="card"><div class="v">⏰ ${sl.reg}</div><div class="small muted">ночей в своё время</div></div></div>
+    <div class="card small">Всего проспал <b>${F1(sl.total)} ч</b>${sl.total_.eq ? ` — это ${esc(sl.total_.eq)}` : ''}.${sl.total_.next ? `<br>До «${esc(sl.total_.next.name)}» — ${sl.total_.next.pct}%${bar(sl.total_.next.pct, 'var(--sleep)')}` : ''}</div>` : '<div class="card small muted">Запиши первую ночь на экране «Сегодня», и здесь появятся твои часы.</div>');
   const ea = g.eaten;
   if (ea && ea.total) h += `<h2>Съедено за всё время</h2><div class="card small"><b>${N(ea.total)} ккал</b>${ea.total_.eq ? ` — это ${esc(ea.total_.eq)}` : ''}${ea.monthEq ? `<br>За этот месяц: ${N(ea.month)} ккал (${esc(ea.monthEq)})` : ''}${ea.total_.next ? `<br>До «${esc(ea.total_.next.name)}» — ${ea.total_.next.pct}%${bar(ea.total_.next.pct, 'var(--warn)')}` : ''}</div>`;
   const t = g.train;
@@ -2605,6 +2654,7 @@ function totalsCard(T) {
     <div style="margin:6px 0 10px"><b>👟 ${N(T.km)} км</b> <span class="small muted">пройдено</span></div>
     ${row('💧', N(T.water), 'л воды', T.path ? { eq: T.water_.eq } : T.water_, 'var(--p)')}
     ${T.path ? pathView(T.path) : T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${T.ocean}% Мирового океана. Работаем дальше.</div>` : ''}
+    ${T.sleep ? row('😴', N(T.sleep), 'ч сна', T.sleep_, 'var(--sleep)') : ''}
     ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}
     ${T.hpath ? `<div style="margin:6px 0 4px"><b>🪜 ${N(T.floors || 0)} этажей</b> <span class="small muted">пешком — это ${N(T.heightM || 0)} м вверх</span></div>${pathView(T.hpath, { t: '⛰ Маршрут вверх', end: '🛰', more: 'горы…', col: 'var(--good)', fin: '🛰 Добрались до орбиты МКС!' })}` : ''}</div>`;
 }
@@ -3110,7 +3160,7 @@ function openCoachFood(r, day) {
   $('#cancel').onclick = closeSheet; $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}» из дневника подопечного? Вернуть нельзя.`)) { closeSheet(); cCall('c_food', { row: r.id, day, del: true }, '🗑 Удалено'); } };
   $('#sheetbg').classList.add('on');
 }
-const ATT_IC = { gym: '🏋️', pain: '🔴', low: '🔵', fast: '🟠', silent: '💤', stall: '⚖️', ask: '✋' };
+const ATT_IC = { gym: '🏋️', pain: '🔴', low: '🔵', fast: '🟠', silent: '💤', sleep: '😴', stall: '⚖️', ask: '✋' };
 function attCard(act) {
   const L = act.filter(c => (c.att || []).length); if (!L.length) return act.length ? '<div class="card small">✅ Сегодня всё спокойно: внимания никто не требует.</div>' : '';
   return `<h2>Кому нужно внимание</h2><div class="card list">${L.map(c => `<div class="it" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div>${c.att.map(a => `<div class="small">${ATT_IC[a.k] || '•'} ${esc(a.t)}</div>`).join('')}</div><span class="muted">›</span></div>`).join('')}</div>`;

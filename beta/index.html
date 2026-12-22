@@ -323,6 +323,7 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .rmc{text-align:center;display:grid;gap:2px;margin-top:14px}.rmc>b{font:800 40px/1.15 var(--fh);color:var(--acc)}.rmg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 12px}.rm7{grid-template-columns:repeat(7,1fr)}@media(max-width:374px){.rm7{grid-template-columns:repeat(4,1fr)}}.rmg button{border:2px solid transparent;border-radius:12px;background:var(--bg2);color:var(--tx);font:600 16px var(--fb);min-height:44px;padding:0;cursor:pointer}.rmg .on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg2))}.rmt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.rmt th{font-weight:500;font-size:13px;color:var(--hint)}.rmt td,.rmt th{padding:9px 6px;border-bottom:1px solid var(--sep);text-align:right}.rmt td:first-child,.rmt th:first-child{text-align:left}.rmt td:nth-child(2){font-weight:700}.wfr.rmw{grid-template-columns:1fr 48px 96px 48px}#rmK{width:100%;margin:0;text-align:center;font-weight:700}
 .fpic{position:relative;flex:none;width:44px;height:44px;border-radius:13px;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden}.fpic i{font-style:normal;font-size:25px;line-height:1}.fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.fpic.big{width:100%;height:190px;border-radius:18px}.fpic.big i{font-size:96px}.sheet .fpic{background:var(--bg2)}.mact{font-size:13px;color:var(--hint)}.mact b{color:var(--tx);font-weight:600}.ftabs{display:flex;gap:8px;padding:10px 12px;background:var(--card)}.ftabs button{flex:1;min-width:0;min-height:46px;border:0;border-radius:23px;background:var(--bg2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.ftabs button i{font-style:normal;margin-right:5px}.ftabs .on{background:var(--acc);color:var(--acctx)}.rhero{position:relative}.rhero .xbtn{position:absolute;right:8px;top:8px;z-index:2}.kb4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:10px 0}.kb4 b{display:block;font-size:17px}.kb4 span{font-size:12px;color:var(--hint)}.rsteps{padding-left:0;list-style:none;counter-reset:s}.rsteps li{counter-increment:s;position:relative;padding:0 0 14px 40px;margin:0;line-height:1.45}.rsteps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acctx);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
 .dacts button:active{transform:scale(.97)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.seg3 button{font:inherit;min-height:44px;border-radius:12px;background:var(--bg2);color:inherit;font-weight:700;border:2px solid transparent}.seg3 button.on{border-color:var(--acc)}.shr{font:inherit;border:0;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;background:none;color:inherit;text-align:left;border-bottom:1px solid var(--sep)}.shr i{flex:none;width:24px;height:24px;border:2px solid var(--hint);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#0C0D11}.shr.on i{background:var(--acc);border-color:var(--acc)}.shr.on span,.shr.on b{opacity:.55;text-decoration:line-through}.shr b{white-space:nowrap}
 .tapfx{animation:tapfx .32s ease-out}@keyframes tapfx{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 85%,transparent)}35%{box-shadow:0 0 0 3px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
 .dacts button.tapfx:not(.pri){background:color-mix(in srgb,var(--acc) 30%,var(--card))}
 #scan{position:fixed;inset:0;z-index:95;background:#000;display:flex;flex-direction:column}#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#scan .sc-t,#scan .sc-b{position:relative;z-index:1;padding:14px 16px;background:rgba(0,0,0,.62)}#scan .sc-t{display:flex;align-items:center;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px))}#scan .sc-m{position:relative;flex:1;display:grid;place-items:center}#scan .sc-f{width:min(82vw,360px);aspect-ratio:1.7;border-radius:18px;box-shadow:0 0 0 3px var(--acc),0 0 0 100vmax rgba(0,0,0,.35);position:relative;overflow:hidden}#scan .sc-f::after{content:'';position:absolute;left:8%;right:8%;height:2px;background:var(--acc);top:50%;animation:scl 1.8s ease-in-out infinite}@keyframes scl{0%,100%{top:18%}50%{top:82%}}#scan .sc-b{display:grid;gap:8px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}@media(prefers-reduced-motion:reduce){.tapfx,#scan .sc-f::after{animation:none}}
@@ -586,7 +587,7 @@ const Demo = (() => {
   return {
     async call(op, a = {}) {
       await new Promise(r => setTimeout(r, 150));
-      const me = () => ({ role: 'client', isCoach: !Demo.solo, name: 'Тимур', approved: true, sex: 'м', cmenu: Demo.cmenu || null, warm: Demo.warm || null, plan: planD(), max: { ...Demo.max }, lvl: Demo.lvl, today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], feed, hide: cx.hide, favs, yesterday, measures, chat, top: [{ name: 'гречка', grams: 150, n: 9 }, { name: 'куриная грудка', grams: 200, n: 8 }, { name: 'творог 5%', grams: 180, n: 6 }, { name: 'банан', grams: 120, n: 5 }], phrases });
+      const me = () => ({ role: 'client', priv: Demo.priv || 0, isCoach: !Demo.solo, name: 'Тимур', approved: true, sex: 'м', cmenu: Demo.cmenu || null, warm: Demo.warm || null, plan: planD(), max: { ...Demo.max }, lvl: Demo.lvl, today: view(), weights, history, settings, fat: 18, fats: [9, 13, 18, 24, 30, 37], feed, hide: cx.hide, favs, yesterday, measures, chat, top: [{ name: 'гречка', grams: 150, n: 9 }, { name: 'куриная грудка', grams: 200, n: 8 }, { name: 'творог 5%', grams: 180, n: 6 }, { name: 'банан', grams: 120, n: 5 }], phrases });
       if (op === 'day_clear' || op === 'day_back') return clrOp(op, a);
       if (a.day && a.day < today && PO.includes(op)) { const x = pastOp(op, a); return op === 'weight' || op === 'measure' ? { ...me(), ...x } : x; }
       if (op === 'coach') return coach();
@@ -633,6 +634,7 @@ const Demo = (() => {
       if (op === 'prog_unskip') { delete PM[a.did]; return { plan: planD() }; }
       if (op === 'me') return Demo.role === 'coach' ? coach() : me();
       if (op === 'gam') return gam();
+      if (op === 'priv_ok') { Demo.priv = 1; return { priv: 1 }; }
       if (op === 'code_new') { if (a.p * 4 + a.f * 9 + a.c * 4 < a.kcal * 0.5 && !a.force) return { ask: { odd: Math.round(a.p * 4 + a.f * 9 + a.c * 4) } }; return { food: { name: a.name.toLowerCase(), kcal: a.kcal, p: a.p, f: a.f, c: a.c, g: a.g || 100, cat: a.cat, user: 'me' }, code: a.code, shared: true }; }
       if (op === 'barcode') { if (Demo.bc) throw Object.assign(new Error('нет'), { code: Demo.bc, data: { code: a.code || '4820000000000' } }); return { food: { name: 'печенье овсяное', kcal: 437, p: 6.5, f: 14.4, c: 71.8, g: 50 }, code: '4820000000000' }; }
       if (op === 'my_foods' || op === 'c_foods') { const F = [['овсянка', 60, 352, 12, 6, 60, 'Завтрак'], ['яйцо куриное', 110, 157, 13, 11, 1, 'Завтрак'], ['банан', 120, 96, 1.5, .5, 21, 'Завтрак'], ['творог 5%', 180, 121, 17, 5, 2, 'Перекус'], ['яблоко', 180, 47, .4, .4, 10, 'Перекус'], ['гречка сухая', 80, 329, 13, 3, 62, 'Обед'], ['куриная грудка', 200, 113, 24, 2, .4, 'Обед'], ['салат овощной', 200, 60, 1, 4, 5, 'Обед'], ['борщ', 350, 55, 3, 2, 6, 'Обед'], ['рыба запечённая', 180, 140, 22, 5, 0, 'Ужин'], ['картофель', 250, 77, 2, .4, 16, 'Ужин'], ['сыр', 30, 350, 26, 27, 0, 'Завтрак'], ['орехи', 30, 654, 15, 65, 7, 'Перекус']]; return Demo.few ? { list: [], days: 2 } : { days: 20, list: F.map((f, i) => ({ n: f[0], g: f[1], q: { kcal: f[2], p: f[3], f: f[4], c: f[5] }, d: 12 - i % 5, m: { [f[6]]: 9 } })) }; }
@@ -713,7 +715,7 @@ const Demo = (() => {
       if (op === 'rings') { Demo.rings = a.rings; return { rings: a.rings }; }
       if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, rings: Demo.rings || null, hide: cx.hide || [], measures,
         days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, n: 2100 + (i % 3) * 180, b: 2390 + (i % 3) * 180, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), ...(i % 5 === 4 ? {} : { sl: Math.round(430 + Math.sin(i * 1.9) * 65), sb: tStr(1420 + Math.sin(i * 2.3) * 40) }), t: i % 3 === 0 ? 1 : 0 }; }) }; }
-      if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
+      if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.nlim ? { notifLimit: a.nlim } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
       if (op === 'profile_req' || op === 'to_coach' || op === 'export' || op === 'delete_req') return { ok: true };
       if (op === 'train_mark') { const ids = a.all ? clients.filter(c => c.status === 'active').map(c => c.id) : [a.id]; clients.forEach(c => { if (ids.includes(c.id)) c.trained = a.on !== false; }); return coach(); }
       if (op === 'cand') { cands.splice(cands.findIndex(x => x.id === a.id), 1); return coach(); }
@@ -2049,6 +2051,42 @@ const B = '(^|[^а-яa-zіїєґ])', CAT_RX = [
   ['veg', 'огур|помидор|томат|капуст|броккол|морков|св[её]кл|картоф|картош|батат|лук|чеснок|перец|баклажан|кабачк|цук[ик]ни|тыкв|шпинат|салат лист|зелен|укроп|петрушк|редис|редьк|сельдере|спарж|гриб|шампин|кукуруз|горошек|руккол|овощ|стручк|кимчи|соус']
 ].map(([k, s]) => [k, new RegExp(B + '(' + s + ')')]);
 function catOf(name) { const t = String(name || '').toLowerCase().replace(/\s*в собственном соку/, ''); for (const [k, rx] of CAT_RX) if (rx.test(t)) return k; return null; }
+// ===== Список покупок по рациону: чистый расчёт, без ИИ. Копия на странице — tools\exlib.mjs =====
+
+// готовое переводим в то, что продают: крупа при варке впитывает воду, мясо и рыба ужариваются
+const COOKED = [[/^(гречк|гречневая каша|греча)/, 'гречка сухая', 0.38], [/^рис бур/, 'рис бурый сухой', 0.4], [/^рис/, 'рис белый сухой', 0.36], [/^макарон|^паста|^спагетти/, 'макароны сухие', 0.42], [/^чечевиц/, 'чечевица сухая', 0.4], [/^овсян/, 'овсяные хлопья сухие', 0.2], [/^булгур/, 'булгур сухой', 0.36], [/^картоф/, 'картофель', 1.05]];
+const isCooked = n => /вар[её]н|отвар|на воде|запеч|тушен|тушён|жарен|на гриле/.test(n), HOME = /^(соль|специи|корица|сода|разрыхлитель|дрожжи|ванильный|уксус|желатин|эритрит)/, SHOP_ORDER = ['meat', 'fish', 'egg', 'dairy', 'grain', 'veg', 'fruit', 'nut', 'sweet', 'drink', 'dish'];
+function shopRaw(name, g) {
+  const n = String(name || '').toLowerCase().trim(); if (!isCooked(n)) return [n, g];
+  for (const [rx, to, k] of COOKED) if (rx.test(n)) return [to, g * k];
+  const c = catOf(n); if (c === 'meat' || c === 'fish') return [n.replace(/\s*(отварн|вар[её]н|запеч[её]нн?|туш[её]н|жарен)[а-яё]*(\s+на гриле)?|\s*на гриле/g, '').trim(), g / 0.7];
+  return [n, g];
+}
+// menu — рацион на день, days — на сколько дней. Ответ: [{ cat, items: [{ n, g, pc? }] }], «проверь дома» — cat 'home'
+function shopList(menu, days, REC, ING) {
+  const m = new Map(), by = Object.values(ING).reduce((a, x) => (a[x.n] = x, a), {}), add = (n0, g0) => { const [n1, g] = shopRaw(n0, g0); if (!(g > 0) || !n0 || n1 === 'вода') return; const n = n1.replace(/\s+сыр(ая|ой|ое|ые|ого)$/, ''); m.set(n, (m.get(n) || 0) + g * days); };
+  for (const x of (menu || []).flatMap(y => y.items || [])) {
+    const t = x.id ? REC.find(r => r.id === x.id) : null;
+    if (t) for (const [k, g] of t.ing) { if (ING[k]) add(ING[k].n, g * (x.por || 1) / t.srv); } else { const v = menuItem(x, REC, ING); add(v.name, v.g); }
+  }
+  const G = {}; for (const [n, g] of m) { const i = by[n], pc = i?.pc && (i.u === 'шт' || i.u === 'зубчик') && i.pc >= 15 ? Math.ceil(g / i.pc - 0.05) : 0; (G[HOME.test(n) ? 'home' : catOf(n) || 'other'] ??= []).push({ n, g: Math.ceil(g / (g > 100 ? 10 : 5)) * (g > 100 ? 10 : 5), ...(pc ? { pc } : {}) }); }
+  return [...SHOP_ORDER, 'other', 'home'].filter(k => G[k]).map(cat => ({ cat, items: G[cat].sort((a, b) => b.g - a.g) }));
+}
+const shopAmt = x => (x.g >= 1000 ? String(Math.ceil(x.g / 100) / 10).replace('.', ',') + ' кг' : x.g + ' г') + (x.pc ? `, ${x.pc} шт` : '');
+// ===== Как хранятся данные человека. Копия на странице — tools\exlib.mjs =====
+// ЧЕРНОВИК: пока тренер не одобрит (PRIV_OK), в обычной версии текста и согласия нет. Поменялся смысл текста — увеличить PRIV_V: люди подтвердят заново.
+// Писать только то, что приложение делает на самом деле.
+const PRIV_OK = false, PRIV_V = 1;
+const PRIV = [
+  ['Кто отвечает', ['Твой тренер. Вопрос о данных можно задать кнопкой «Написать тренеру» в настройках.']],
+  ['Что храним', ['Имя и номер аккаунта Telegram. Анкету: пол, возраст, рост, вес, процент жира, цель.', 'То, что записываешь сам: еду, воду, шаги, сон, вес, замеры, тренировки, максимумы, заметки и боль. Переписку с ботом в приложении: последние 60 сообщений.', 'Вес, замеры, боль и сон говорят о здоровье, поэтому просим отдельное согласие.']],
+  ['Зачем', ['Чтобы считать норму и прогресс, а тренер видел, как идут дела, и вовремя поправил план. Рекламы нет, данные не продаём.']],
+  ['Кто видит', ['Тренер видит всё, что записано выше.', 'Другие подопечные видят тебя, только если ты сам вошёл в рейтинг: имя и показатели рейтинга. Общая цель команды складывается без имён.', 'Продукты и рецепты, которыми ты поделился, видят все, но без твоего имени.']],
+  ['Искусственный интеллект', ['Фразу, фото или голосовое, где нужен разбор, получает Google Gemini. Вместе с ними уходит список еды за этот день. Имя, вес и анкету с твоими сообщениями не отправляем.', 'Когда тренер сам пишет боту о норме, в Gemini уходят его текст и имена подопечных.', 'Если ИИ занят, фото или голосовое ждёт в нашей базе до разбора, потом стирается.', 'Мы пользуемся бесплатным доступом. По условиям Google такие тексты, фото и голос могут использовать для улучшения сервисов, и их могут просматривать сотрудники. Не отправляй туда документы, лица и диагнозы.', 'Без ИИ работают список продуктов, рецепты, избранное и сканер штрих-кода: картинка с камеры остаётся в телефоне, наружу уходят только цифры кода.']],
+  ['Где лежит', ['База хранится на серверах Supabase в Германии. Тренер может хранить копию на своём компьютере. Сообщения боту проходят через Telegram.']],
+  ['Сколько храним и как удалить', ['Пока ты занимаешься. В настройках можно выгрузить всё файлом или попросить удалить. Удаляет тренер вручную, после этого вернуть данные нельзя.', 'Согласие можно забрать в любой момент: попроси удалить данные.']],
+  ['Если тебе нет 18', ['Покажи этот текст родителям. Начинать можно с их согласия.']]
+];
 /*/EXLIB*/
 const woKey = () => 'wo_draft_' + (TG?.initDataUnsafe?.user?.id || 'demo');
 const woDraft = () => { try { const d = JSON.parse(localStorage.getItem(woKey()) || 'null'); return d && Array.isArray(d.items) && d.items.length ? d : null; } catch { return null; } };
@@ -2378,6 +2416,8 @@ async function openMus(name, bas) {
 }
 function openLearn(id) {   // поверх всего, чтобы можно было открыть и во время тренировки
   const x = learnFor().find(y => y.id === id); if (!x) return; const v = Object.fromEntries((x.ctl || []).map(c => [c[0], c[5]])); if (id === 'protein' && S.data?.today?.kg) v.w = Math.min(140, Math.max(40, Math.round(S.data.today.kg)));
+  if (id === 'deficit') { const t = S.data?.today, k = t?.burn && t?.norm ? Math.round((t.burn - t.norm.kcal) / 50) * 50 : 0; if (k >= 100) v.d = Math.min(700, k); }   // свой дефицит: расход минус норма
+  if (id === 'pct') { let b = null; for (const w of S.woHist || []) for (const it of w.items || []) if (exOf(it.k)?.f.includes('g')) for (const s of it.sets || []) if (s.kg >= 20 && s.kg <= 250 && s.reps >= 1 && s.reps <= 10 && (!b || s.kg * (1 + s.reps / 30) > b.m)) b = { m: s.kg * (1 + s.reps / 30), k: s.kg, n: s.reps }; if (b) { v.k = Math.round(b.k / 2.5) * 2.5; v.n = b.n; } }   // свой лучший подход со штангой
   document.querySelector('#lrn')?.remove(); const el = document.createElement('div'); el.id = 'lrn'; el.className = 'minibg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', x.t);
   const L = learnFor(), nx = L[(L.indexOf(x) + 1) % L.length], out = () => { const o = el.querySelector('#lrO'); if (o) o.innerHTML = x.calc(v).map(([a, b, t]) => `<div><span>${esc(a)}</span><b class="${t ? 'st-' + t : ''}">${esc(b)}</b></div>`).join(''); };
   el.innerHTML = `<div class="mini lrc"><div class="row"><span style="font-size:34px;line-height:1">${x.e}</span><b class="sp lrt">${esc(x.t)}</b><button class="xbtn" id="lrX" aria-label="Закрыть">✕</button></div><p class="lrl">${esc(x.lead)}</p>${x.bar ? `<div class="lrb">${x.bar.map(([n, l]) => `<div><i style="height:${Math.max(3, n)}px"></i><b>${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}%</b><small>${esc(l)}</small></div>`).join('')}</div>` : ''}${(x.ctl || []).map(([k, l, a, z, s, , u]) => `<label class="lrs"><span>${esc(l)}<b data-lv="${k}">${F1(v[k])} ${u}</b></span><input type="range" class="grange" data-lc="${k}" data-u="${u}" min="${a}" max="${z}" step="${s}" value="${v[k]}"></label>`).join('')}${x.calc ? '<div class="lro" id="lrO"></div>' : ''}${x.p.map(t => `<p>${esc(t)}</p>`).join('')}<div class="note"><b>Что с этим делать.</b> ${esc(x.end)}</div>${x.src.length ? `<details class="small muted"><summary style="padding:10px 0">Откуда это</summary>${x.src.map(u => `<div style="overflow-wrap:anywhere;padding:3px 0">${esc(u)}</div>`).join('')}</details>` : ''}<button class="btn sec" id="lrN">Дальше: ${esc(nx.t)}</button></div>`;
@@ -2588,9 +2628,9 @@ function settingsView(d) {
       <div class="small muted">Сколько съедено и сколько можно ещё — вверху чата, обновляется само.</div></div>
       <label class="sw"><input type="checkbox" id="live" ${s.live ? 'checked' : ''}><span></span></label></div></div>
     <h2 ${HERO_OK || BETA ? '' : 'hidden'}>Помощник</h2><div class="card" ${HERO_OK || BETA ? '' : 'hidden'}><div class="row" style="gap:12px"><img src="${DN_BASE}hi.webp" alt="" width="56" height="56" style="object-fit:contain" onerror="this.remove()"><div class="sp"><b>Рекс</b><div class="small muted">Подсказывает в приложении. В Telegram сам не пишет.</div></div><label class="sw"><input type="checkbox" id="dnSw" aria-label="Показывать помощника" ${dnOff() ? '' : 'checked'}><span></span></label></div></div>
-    <h2>Уведомления</h2><div class="card"><div class="row"><div class="sp"><b>Все напоминания</b><div class="small muted">Бот сам пишет не больше ${s.notifLimit === 1 || !s.notifLimit ? '1 раза' : s.notifLimit + ' раз'} в день. Напоминания выключены — включи, если нужны. Ответы на твои сообщения приходят всегда.</div></div>
+    <h2>Уведомления</h2><div class="card"><div class="row"><div class="sp"><b>Бот пишет сам</b><div class="small muted">${s.remindOff ? 'Всё выключено. Включи и выбери, что нужно.' : 'Что именно присылать, выбери ниже.'} Ответы на твои сообщения и сообщения тренера приходят всегда.</div></div>
       <label class="sw"><input type="checkbox" id="rem" ${s.remindOff ? '' : 'checked'}><span></span></label></div>
-      ${s.remindOff ? '' : `<div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>
+      ${s.remindOff ? '' : `<div style="margin-top:12px">Сколько раз в день, не больше</div><div class="seg3" role="group" aria-label="Сколько раз в день">${[1, 2, 3].map(n => `<button data-nl="${n}" class="${(s.notifLimit || 1) === n ? 'on' : ''}" aria-pressed="${(s.notifLimit || 1) === n}">${n}</button>`).join('')}</div><div class="row" style="margin-top:12px"><span class="sp muted">Напомнить взвеситься в</span><select id="remh">${hours}</select></div>
       <div class="row" style="margin-top:10px"><span class="sp muted">Вечерний вопрос (еда и шаги) в</span><select id="eveh">${[18, 19, 20, 21, 22, 23].map(h => `<option value="${h}" ${h === (s.eveHour || 21) ? 'selected' : ''}>${h}:00</option>`).join('')}</select></div>
       ${Object.entries(s.notifKinds || {}).map(([k, l]) => `<div class="row" style="margin-top:10px"><span class="sp">${esc(l)}</span><label class="sw"><input type="checkbox" data-nk="${k}" ${(s.nopt || {})[k] ? '' : 'checked'}><span></span></label></div>`).join('')}`}</div>
     <h2>Мои цели</h2><div class="card">
@@ -2604,7 +2644,7 @@ function settingsView(d) {
       ${s.profile.pendingReq ? '<div class="note">⏳ Изменения у тренера на подтверждении.</div>' : '<div style="height:10px"></div><button class="btn sec" id="profReq">Изменить данные</button><div class="small muted" style="margin-top:6px">Изменения вступят в силу после подтверждения тренером — от них зависит норма.</div>'}</div>` : ''}
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
-    <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
+    <h2>Мои данные в боте</h2><div class="card">${PRIV_OK || BETA ? '<button class="btn sec" id="privB">🔒 Как хранятся мои данные</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
     <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 28${BETA ? ' · тест' : ''}</div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
@@ -3057,6 +3097,19 @@ function menuView() {
     ${mine && M.length < MS.meals ? `<div class="small muted" style="margin-bottom:8px">Приёмов ${M.length}: для остальных в дневнике пока нет еды, калории разделил между этими.</div>` : ''}${menuCards(M)}${to || CAT.ro ? '' : '<div class="card"><b>Понравился рацион?</b><div id="mRate"></div></div>'}
     <div class="note" style="padding-bottom:20px">Меню собирает расчёт, это пример дня, а не назначение. При болезнях, беременности и аллергии сначала спроси врача.</div>`;
 }
+/* ---------- Список покупок ---------- */
+// отметки живут в телефоне: { menu, days, done: [названия] }
+const shKey = () => 'shop_' + (TG?.initDataUnsafe?.user?.id || 'demo'), shGet = () => { try { return JSON.parse(localStorage.getItem(shKey()) || 'null'); } catch { return null; } }, shPut = x => { try { localStorage.setItem(shKey(), JSON.stringify(x)); } catch { /* не страшно */ } };
+function openShop(menu) {
+  const slim = menu.map(m => ({ name: m.name, items: prCopy(m.items) })), was = shGet(), same = was && JSON.stringify(was.menu) === JSON.stringify(slim), st = same ? was : { menu: slim, days: 3, done: [] }, sh = $('#sheet'); shPut(st);
+  const NAME = { ...FOOD_CAT, dish: 'Готовое', other: 'Прочее', home: 'Проверь дома' };
+  const draw = () => { const L = shopList(st.menu, st.days, S.rec.rec, S.rec.ing), all = L.flatMap(g => g.items), left = all.filter(x => !st.done.includes(x.n)).length;
+    sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Список покупок</h1><div class="small muted">${left ? `Осталось купить: ${left} из ${all.length}` : 'Всё куплено'}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div><div class="small muted" style="margin-top:10px">На сколько дней</div><div class="seg3">${[1, 3, 7].map(n => `<button data-sd="${n}" class="${st.days === n ? 'on' : ''}" aria-pressed="${st.days === n}">${n === 1 ? '1 день' : n === 3 ? '3 дня' : '7 дней'}</button>`).join('')}</div>${L.map(g => `<b style="display:block;margin:16px 0 2px">${NAME[g.cat]}</b>${g.items.map(x => { const on = st.done.includes(x.n); return `<button class="shr ${on ? 'on' : ''}" data-sx="${esc(x.n)}" role="checkbox" aria-checked="${on}"><i>${on ? '✓' : ''}</i><span class="sp">${esc(x.n)}</span><b>${shopAmt(x)}</b></button>`; }).join('')}`).join('')}<div class="small muted" style="margin:12px 0">Крупы и макароны сухие, мясо и рыба сырые. Вес с округлением вверх.</div><button class="btn" id="shC">Переслать список</button>`;
+    $('#cancel').onclick = closeSheet; sh.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => { st.days = +b.dataset.sd; shPut(st); Platform.haptic(); draw(); });
+    sh.querySelectorAll('[data-sx]').forEach(b => b.onclick = () => { const n = b.dataset.sx; st.done = st.done.includes(n) ? st.done.filter(x => x !== n) : [...st.done, n]; shPut(st); Platform.haptic(); draw(); });
+    $('#shC').onclick = async () => { const t = 'Список покупок\n' + L.map(g => { const I = g.items.filter(x => !st.done.includes(x.n)); return I.length ? `\n${NAME[g.cat]}\n${I.map(x => `– ${x.n}: ${shopAmt(x)}`).join('\n')}` : ''; }).filter(Boolean).join('\n'); try { if (navigator.share) return await navigator.share({ text: t }); await navigator.clipboard.writeText(t); Platform.toast('Скопировал. Вставь в любой чат.'); } catch (e) { if (e.name === 'AbortError') return; try { await navigator.clipboard.writeText(t); Platform.toast('Скопировал. Вставь в любой чат.'); } catch { Platform.toast('Не получилось скопировать.'); } } }; };
+  $('#sheetbg').classList.add('on'); S.leave = closeSheet; sh.scrollTop = 0; draw();
+}
 /* ---------- Составить свой рацион ---------- */
 // OW.cur — что собираем: { id?, name, menu: [{ name, items }] }. Черновик хранится в телефоне, готовое — на сервере
 const OW = { list: null, cur: null }, owKey = () => 'own_menu_' + (CAT.to ? 'c' + CAT.to.id : TG?.initDataUnsafe?.user?.id || 'demo'), owKeep = () => { try { OW.cur ? localStorage.setItem(owKey(), JSON.stringify(OW.cur)) : localStorage.removeItem(owKey()); } catch { /* не страшно */ } };
@@ -3136,6 +3189,7 @@ function bindMenu(box, redraw) {
   box.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { MS.top = S.tops[+b.dataset.mt] || null; Platform.haptic(); redraw(); });
   { const q = $('#mRate'), menu = MS.menu, k = JSON.stringify(menu); if (q) starBox(q, S.mrate?.k === k ? S.mrate.v : null, async v => { await Api.call('menu_rate', { menu: menu.map(m => ({ name: m.name, items: m.items.map(({ q, g0, ...x }) => ({ ...x, ...(MS.src === 'coach' && x.n ? { cm: 1 } : {}) })) })), ...v }); S.mrate = { k, v }; S.tops = null; }, 'На 4–5 звёзд — сохраню в «Лучшие».'); }
   box.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { const k = b.dataset.mm, v = b.dataset.v; if (k === 'no') MS.no = MS.no.includes(v) ? MS.no.filter(x => x !== v) : [...MS.no, v]; else MS[k] = k === 'goal' ? v : +v; if (k === 'kcal') MS.own = +v !== menuBase().kcal; MS.keep = MS.part = null; MS.ban = []; Platform.haptic(); redraw(); });
+  if (!CAT.to && !CAT.ro && MS.menu?.some(m => m.items.length)) { const a = document.createElement('button'); a.className = 'lnk'; a.id = 'mShop'; a.style.minHeight = '44px'; a.textContent = '🛒 Список покупок'; const M0 = MS.menu; a.onclick = () => openShop(M0); ($('#mAll') || $('#owSave'))?.closest('.grid2')?.after(a) ?? ($('#mAll') || $('#owSave'))?.after(a); }
   if ($('#mOther')) $('#mOther').onclick = () => { MS.seed++; MS.keep = MS.part = null; MS.ban = []; Platform.haptic(); redraw(true); };
   const all = $('#mAll'); if (all) all.onclick = async () => { const eat = dayV(pastDay())?.rows?.length; if (!await Platform.confirm(`Записать всё меню за ${forDay()}?${eat ? ' В этом дне уже есть записи, меню добавится к ним.' : ''}`)) return; all.disabled = true; await recAdd(MS.menu.flatMap((_, i) => flat(i)), 'Меню записано'); all.disabled = false; };
   box.querySelectorAll('[data-ma]').forEach(b => b.onclick = async () => { b.disabled = true; if (await recAdd(flat(+b.dataset.ma), MS.menu[+b.dataset.ma].name + ' записан')) b.textContent = 'Записано ✓'; else b.disabled = false; });
@@ -3948,6 +4002,13 @@ function bindCoachExtras() {
 // переключатель тестера: виден только тем, кого тренер добавил в тестеры. Метка в памяти телефона ставится, когда тест-версия открылась
 const tstMark = on => { try { on ? localStorage.setItem('tester', '1') : localStorage.removeItem('tester'); } catch { /* не страшно */ } };
 const isTester = () => { try { return !!S.data?.tester || localStorage.getItem('tester') === '1'; } catch { return false; } };
+const privRow = () => (PRIV_OK || BETA) && (S.data?.priv || 0) < PRIV_V ? `<button class="card tap tstr" id="privR"><i>🔒</i><span class="sp"><b>Как хранятся твои данные</b><small>Прочитай и подтверди согласие, это один раз</small></span><span class="muted">›</span></button>` : '';
+function openPriv() {
+  const sh = $('#sheet'), need = (S.data?.priv || 0) < PRIV_V; let busy = false;
+  sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">Твои данные</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${PRIV_OK ? '' : '<div class="note st-warn">Черновик: ждёт одобрения тренера.</div>'}${PRIV.map(([t, L]) => `<b style="display:block;margin:16px 0 4px">${t}</b>${L.map(x => `<p style="margin:0 0 8px;line-height:1.5">${esc(x)}</p>`).join('')}`).join('')}${need ? '<button class="btn" id="save" style="margin-top:10px">Согласен</button><div style="height:8px"></div><button class="btn sec" id="cancel2">Позже</button>' : '<div class="small muted" style="margin-top:10px">Согласие ты уже дал.</div>'}`;
+  $('#sheetbg').classList.add('on'); S.leave = closeSheet; sh.scrollTop = 0; sh.querySelectorAll('#cancel,#cancel2').forEach(b => b.onclick = closeSheet);
+  const y = $('#save'); if (y) y.onclick = async () => { if (busy) return; busy = true; y.disabled = true; try { S.data.priv = (await Api.call('priv_ok', { v: PRIV_V })).priv; closeSheet(); snack('🔒 Спасибо, записал'); render(); } catch (e) { busy = false; y.disabled = false; cErr(e); } };
+}
 const tstRow = () => !isTester() ? '' : `<button class="card tap tstr" id="${BETA ? 'toMain' : 'toBeta'}"><i>🧪</i><span class="sp"><b>${BETA ? 'Ты в тест-версии' : 'Тест-версия'}</b><small>${BETA ? 'Вернуться в обычную' : 'Открыть новые изменения'}</small></span><span class="muted">›</span></button>`;
 function betaCard() {
   return BETA ? `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Здесь новые изменения до выкладки. Подопечные новых экранов не видят. Но данные настоящие: норма, задания и сообщения уходят живым людям — пробуй на своём втором аккаунте.</div><div style="height:8px"></div><button class="btn sec" id="toMain">← Обычная версия</button></div>`
@@ -3956,6 +4017,7 @@ function betaCard() {
 function bindBeta() {
   const go = path => { const q = new URLSearchParams(location.search); q.set('v', Date.now()); location.href = path + '?' + q + location.hash; };   // v — чтобы Telegram не показал старую копию страницы
   const b = $('#toBeta'); if (b) b.onclick = () => go(location.pathname.replace(/\/?(index\.html)?$/, '/') + 'beta/');
+  { const p = $('#privR'); if (p) p.onclick = () => { Platform.haptic(); openPriv(); }; }
   const m = $('#toMain'); if (m) m.onclick = () => go(location.pathname.replace(/beta\/?(index\.html)?$/, ''));
 }
 function coachView(d) {
@@ -4749,7 +4811,7 @@ async function showClient(app, demo) {
   app.querySelectorAll('[data-fdel]').forEach(b => b.onclick = async () => { if (await Platform.confirm('Удалить задание?')) cCall('c_feed_del', { fid: b.dataset.fdel }); });
   $('#cNote').onclick = () => openText('Моя заметка', 'Видишь только ты.', t => cCall('c_note', { text: t }, '🔒 Сохранил'), { val: v.note, btn: 'Сохранить', empty: true, max: 2000 });
   const M = { norm: openNorm, goals: openGoals, task: openTask, msg: () => openText('Сообщение подопечному', 'Придёт в Telegram от бота с подписью «Тренер».', t => cCall('c_msg', { text: t }, '✉️ Отправлено')),
-    nopt: () => openChecks('Уведомления', 'Что бот присылает этому человеку. Не больше одного сообщения в день.', set.notifKinds || {}, k => !(v.nopt || {})[k], on => cCall('c_nopt', { nopt: Object.fromEntries(Object.keys(on).map(k => [k, !on[k]])) }, '🔔 Сохранил')),
+    nopt: () => openChecks('Уведомления', `Что бот присылает этому человеку. ${(set.notifLimit || 1) === 1 ? 'Не больше одного сообщения' : 'Не больше ' + set.notifLimit + ' сообщений'} в день, число выбирает сам человек.`, set.notifKinds || {}, k => !(v.nopt || {})[k], on => cCall('c_nopt', { nopt: Object.fromEntries(Object.keys(on).map(k => [k, !on[k]])) }, '🔔 Сохранил')),
     vis: () => openChecks('Что видит на экране', 'Сними галочку, чтобы убрать блок у этого человека. Данные не удаляются.', v.hideKinds || {}, k => !(v.hide || []).includes(k), on => cCall('c_vis', { hide: Object.keys(on).filter(k => !on[k]) }, '👁 Сохранил')) };
   M.menu = () => openCoachMenu(id, v); app.querySelectorAll('[data-man]').forEach(b => b.onclick = () => { Platform.haptic(); M[b.dataset.man](); });
 }
@@ -4877,7 +4939,7 @@ async function render0() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') { app.innerHTML = demo + tstRow() + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${balLine(d.history, t.day)}${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
+  if (S.tab === 'today') { app.innerHTML = demo + tstRow() + privRow() + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${balLine(d.history, t.day)}${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
   if (S.tab === 'food') {
     await foodTab(app, demo, d);
   }
@@ -4892,12 +4954,14 @@ async function render0() {
     const rh = $('#remh'); if (rh) rh.onchange = e => { const el = e.target, h = +el.value; keep(el, 'remind', { hour: h }, () => { S.data.settings.remindHour = h; if (S.tab === 'set') render(); }, () => { el.value = S.data.settings.remindHour; }); };
     const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; S.prog = null; Platform.haptic(); render(); } catch (e) { if (S.tab === 'set') render(); Platform.toast('Настройка не сохранилась: ' + e.message); } };
     const eh = $('#eveh'); if (eh) eh.onchange = e => prefs({ eveHour: +e.target.value });
+    document.querySelectorAll('[data-nl]').forEach(b => b.onclick = () => prefs({ nlim: +b.dataset.nl }));
     document.querySelectorAll('[data-nk]').forEach(b => b.onchange = () => { const off = {}; document.querySelectorAll('[data-nk]').forEach(x => { off[x.dataset.nk] = !x.checked; }); prefs({ nopt: off }); });
     $('#wgoal').onclick = () => openNum('Своя цель по воде, л в день', 'От 1 до 4 л. Больше 4 л в день не нужно.', (d.settings.waterGoal || 2000) / 1000, 0.25, 1, 4, v => prefs({ wgoal: v == null ? null : Math.round(v * 1000) }), d.settings.waterOwn ? '<button class="btn sec" id="reset">Вернуть по весу</button><div style="height:8px"></div>' : '');
     $('#sgoal').onclick = () => openNum('Своя цель по шагам в день', 'От 2 000 до 30 000.', d.settings.stepGoal || 9000, 500, 2000, 30000, v => prefs({ sgoal: v }), d.settings.stepOwn ? '<button class="btn sec" id="reset">Вернуть по умолчанию</button><div style="height:8px"></div>' : '');
     const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
     $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { const r = await Api.call('to_coach', { text: t }); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); return false; } });
     $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    { const b = $('#privB'); if (b) b.onclick = () => openPriv(); }
     $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { try { const r = await Api.call('delete_req'); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Запрос отправлен тренеру.'); } catch (e) { Platform.toast('Запрос не отправлен: ' + e.message); } } };
     document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);

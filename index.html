@@ -171,6 +171,7 @@ table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6p
 .okbar{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);font-size:13px;padding:8px 12px;border-radius:10px;margin:8px 12px 0}
 .demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
   .beta-card{border:1.5px dashed var(--accent, #7c5cff)}
+  .tstr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:1.5px dashed var(--accent, #7c5cff);color:inherit;font:inherit;text-align:left}.tstr i{font-style:normal;font-size:22px}.tstr b{display:block;font-size:15px}.tstr small{color:var(--hint);font-size:12.5px}
   #betaRib{position:fixed;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(45deg,#ff6b3d 0 10px,#ffb13d 10px 20px);z-index:999;pointer-events:none;font-size:0}
   .chat-hello{margin:18px 6px;padding:18px;border-radius:18px;background:var(--card,#fff);text-align:center;line-height:1.45}
   .chat-hello .ch-h{font-size:19px;font-weight:700;margin-bottom:6px}
@@ -963,6 +964,7 @@ async function setSteps(t, n) {
   S.gam = null; render();
 }
 function bindToday(t) {
+  bindBeta();
   bindFeed();
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
   const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
@@ -2000,6 +2002,10 @@ function bindCoachExtras() {
   document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) { await Api.call('ch_del', { id: b.dataset.chdel }); reloadCoach(); } });
 }
 
+// переключатель тестера: виден только тем, кого тренер добавил в тестеры. Метка в памяти телефона ставится, когда тест-версия открылась
+const tstMark = on => { try { on ? localStorage.setItem('tester', '1') : localStorage.removeItem('tester'); } catch { /* не страшно */ } };
+const isTester = () => { try { return localStorage.getItem('tester') === '1'; } catch { return false; } };
+const tstRow = () => !isTester() ? '' : `<button class="card tap tstr" id="${BETA ? 'toMain' : 'toBeta'}"><i>🧪</i><span class="sp"><b>${BETA ? 'Ты в тест-версии' : 'Тест-версия'}</b><small>${BETA ? 'Вернуться в обычную' : 'Открыть новые изменения'}</small></span><span class="muted">›</span></button>`;
 function betaCard() {
   return BETA ? `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Здесь новые изменения до выкладки. Подопечные новых экранов не видят. Но данные настоящие: норма, задания и сообщения уходят живым людям — пробуй на своём втором аккаунте.</div><div style="height:8px"></div><button class="btn sec" id="toMain">← Обычная версия</button></div>`
     : `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Новые изменения перед выкладкой для всех — посмотреть и одобрить.</div><div style="height:8px"></div><button class="btn sec" id="toBeta">Открыть тест-версию</button></div>`;
@@ -2213,7 +2219,7 @@ async function render() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') { app.innerHTML = demo + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); loadStreak(); }
+  if (S.tab === 'today') { app.innerHTML = demo + tstRow() + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal)}</div>`; bindToday(t); loadStreak(); }
   if (S.tab === 'food') {
     await foodTab(app, demo, d);
   }
@@ -2252,7 +2258,7 @@ async function render() {
   Platform.init();
   try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
   catch (e) {
-    if (e.message === 'beta_only_coach') { $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
+    if (e.message === 'beta_only_coach') { tstMark(false); $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
     $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
 })();
 </script>

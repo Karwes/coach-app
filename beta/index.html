@@ -2324,7 +2324,7 @@ async function openWo(edit, pl, free) { useHit('wo');
       <div class="small muted">Как было в конце подходов? Сколько ещё повторов смог бы</div>${seg('rir', [['many', 'Легко<br>4 и больше'], ['some', 'Тяжело<br>ещё 2–3'], ['none', 'На пределе<br>0–1']])}
       ${d.plan ? `<div id="woWhy" hidden><div class="small muted">Почему не всё?</div><div class="chips">${PWHY2.map(x => `<button data-wy="${x}" class="${d.plan.why === x ? 'on' : ''}">${x}</button>`).join('')}</div></div><label class="small muted" for="woPain">Что-то болело? Тренер узнает сразу</label><input class="inp" id="woPain" maxlength="200" placeholder="Если нет, оставь пустым" value="${esc(d.plan.pain || '')}"><label class="small muted" for="woNote">Комментарий тренеру</label><textarea class="tarea" id="woNote" rows="2" maxlength="300">${esc(d.plan.note || '')}</textarea>` : ''}
       <div class="card" style="background:var(--bg2);margin:10px 0" id="woOut"></div>
-      <button class="lnk" id="woAll" style="padding:12px 0;min-height:44px" hidden>Отметить все подходы сделанными</button><button class="btn" id="save"></button>${edit ? '' : '<div style="height:8px"></div><button class="btn sec" id="woDrop">Стереть черновик</button>'}`;
+      <button class="lnk" id="woAll" style="padding:12px 0;min-height:44px" hidden>Отметить все подходы сделанными</button><button class="btn" id="save"></button>${edit ? '<div style="height:8px"></div><button class="btn danger" id="woKill">Удалить тренировку</button>' : '<div style="height:8px"></div><button class="btn sec" id="woDrop">Стереть черновик</button>'}`;
   const hole1 = it => it.sets.some(s => s.was), okN = it => it.sets.filter(s => s.ok).length, full = it => it.sets.every(s => s.ok);
   const go = to => { at = to; d.at = at; if (woDraft()?.uid === d.uid) save(); draw(); sh.scrollTop = 0; };
   // полоска упражнений сверху
@@ -2388,6 +2388,7 @@ async function openWo(edit, pl, free) { useHit('wo');
     if (!$('#save')) return foot();
     $('#woR').oninput = e => { d.min = +e.target.value; touch(); foot(); };
     $('#woAll').onclick = () => { d.items.forEach(it => it.sets.forEach(s => { if (woGood(it, s)) { if (!s.ok) d.t1 = Date.now(); s.ok = true; s.was = false; } })); Platform.haptic('medium'); touch(); draw(); };
+    { const k = $('#woKill'); if (k) k.onclick = async () => { if (busy || !await Platform.confirm('Удалить тренировку вместе со всеми подходами?')) return; k.disabled = true; if (await act('wo_del', { id: edit.id, day: edit.day }, true)) { S.woHist = null; closeSheet(); snack('Тренировка удалена'); render(); } else k.disabled = false; }; }
     const dr = $('#woDrop'); if (dr) dr.onclick = async () => { if (await Platform.confirm('Стереть эту тренировку? Она ещё не сохранена.')) { woKeep(null); closeSheet(); render(); } };
     $('#save').onclick = async () => {
       if (busy) return;

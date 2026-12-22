@@ -3668,7 +3668,7 @@ function betaCard() {
     : `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Новые изменения перед выкладкой для всех — посмотреть и одобрить.</div><div style="height:8px"></div><button class="btn sec" id="toBeta">Открыть тест-версию</button></div>`;
 }
 function bindBeta() {
-  const go = path => { location.href = path + location.search + location.hash; };
+  const go = path => { const q = new URLSearchParams(location.search); q.set('v', Date.now()); location.href = path + '?' + q + location.hash; };   // v — чтобы Telegram не показал старую копию страницы
   const b = $('#toBeta'); if (b) b.onclick = () => go(location.pathname.replace(/\/?(index\.html)?$/, '/') + 'beta/');
   const m = $('#toMain'); if (m) m.onclick = () => go(location.pathname.replace(/beta\/?(index\.html)?$/, ''));
 }

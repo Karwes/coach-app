@@ -2004,14 +2004,19 @@ function bindCoachExtras() {
 
 // переключатель тестера: виден только тем, кого тренер добавил в тестеры. Метка в памяти телефона ставится, когда тест-версия открылась
 const tstMark = on => { try { on ? localStorage.setItem('tester', '1') : localStorage.removeItem('tester'); } catch { /* не страшно */ } };
-const isTester = () => { try { return localStorage.getItem('tester') === '1'; } catch { return false; } };
+const isTester = () => { try { return !!S.data?.tester || localStorage.getItem('tester') === '1'; } catch { return false; } };
 const tstRow = () => !isTester() ? '' : `<button class="card tap tstr" id="${BETA ? 'toMain' : 'toBeta'}"><i>🧪</i><span class="sp"><b>${BETA ? 'Ты в тест-версии' : 'Тест-версия'}</b><small>${BETA ? 'Вернуться в обычную' : 'Открыть новые изменения'}</small></span><span class="muted">›</span></button>`;
+// тестер ли человек, знает сервер тест-версии: остальным он отвечает отказом. Спрашиваем один раз за открытие, молча
+async function tstAsk() {
+  if (BETA || !Platform.inTelegram || S.data?.role !== 'client') return;
+  try { const r = await fetch(API_MAIN.replace('/bot?', '/bot-beta?'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: Platform.auth(), op: 'tester' }) }), was = isTester(); if (r.ok) S.data.tester = 1; else if (r.status !== 403) return; else delete S.data.tester; tstMark(r.ok); if (isTester() !== was && S.tab === 'today' && !$('#sheetbg').classList.contains('on') && !$('#chat').classList.contains('on')) { const y = scrollY; await render(); window.scrollTo(0, y); } } catch { /* нет связи: останется как было */ }
+}
 function betaCard() {
   return BETA ? `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Здесь новые изменения до выкладки. Подопечные новых экранов не видят. Но данные настоящие: норма, задания и сообщения уходят живым людям — пробуй на своём втором аккаунте.</div><div style="height:8px"></div><button class="btn sec" id="toMain">← Обычная версия</button></div>`
     : `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Новые изменения перед выкладкой для всех — посмотреть и одобрить.</div><div style="height:8px"></div><button class="btn sec" id="toBeta">Открыть тест-версию</button></div>`;
 }
 function bindBeta() {
-  const go = path => { location.href = path + location.search + location.hash; };
+  const go = path => { const q = new URLSearchParams(location.search); q.set('v', Date.now()); location.href = path + '?' + q + location.hash; };   // v — чтобы Telegram не показал старую копию страницы
   const b = $('#toBeta'); if (b) b.onclick = () => go(location.pathname.replace(/\/?(index\.html)?$/, '/') + 'beta/');
   const m = $('#toMain'); if (m) m.onclick = () => go(location.pathname.replace(/beta\/?(index\.html)?$/, ''));
 }
@@ -2256,7 +2261,7 @@ async function render() {
 
 (async () => {
   Platform.init();
-  try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
+  try { S.data = await Api.call('me'); if (S.data.role === 'coach') S.tab = 'coach'; render(); tstAsk(); }
   catch (e) {
     if (e.message === 'beta_only_coach') { tstMark(false); $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
     $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }

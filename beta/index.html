@@ -546,7 +546,7 @@ const Demo = (() => {
   const coach = () => ({ role: 'coach', day: today, clients, challenges, chTypes: CH_T, team, totals: TOT, board: [], cands, link: 'https://t.me/moy_trene_bot?start=c1a2b3c4d5',
     apps: [{ id: 4, name: 'Марина', goal: 'cut', about: 'Узнала от подруги, хожу в зал 2 раза в неделю' }] });
   const weights = Array.from({ length: 30 }, (_, i) => ({ day: day(58 - i * 2), kg: +(86.4 - i * 0.09 + Math.sin(i) * 0.35).toFixed(1) }));
-  const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260), n: 2100 + (i % 3) * 180 })).filter(x => x.kcal);
+  const history = Array.from({ length: 14 }, (_, i) => ({ day: day(13 - i), kcal: i === 13 ? null : Math.round(2150 + Math.sin(i * 1.7) * 260), n: 2100 + (i % 3) * 180, b: 2570 + (i % 3) * 180 })).filter(x => x.kcal);
   const clients = [
     { id: 1, att: [], name: 'Тимур', status: 'active', approved: true, kcal: 2250, protein: 180, today: { kcal: 1056, p: 106 }, days7: 7, lastDay: today, pending: false, g: { streak: 5, weekPts: 120 }, data: { food: 7, steps: 6, weigh: 5, calW: 12, calD: 18 }, trained: true },
     { id: 2, att: [{ k: 'pain', t: 'Боль: колено ныло в приседе' }, { k: 'ask', t: 'Сверка нормы ждёт решения — кнопки в чате' }], name: 'Аня', status: 'active', approved: true, kcal: 1650, protein: 120, today: { kcal: 1720, p: 98 }, days7: 6, lastDay: today, pending: true, g: { streak: 12, weekPts: 150 }, clapped: true, data: { food: 6, steps: 2, weigh: 7, calW: 15, calD: 17 } },
@@ -621,7 +621,7 @@ const Demo = (() => {
       }
       if (op === 'fs') { chat.forEach(m => m.kb = []); chat.push({ role: 'bot', text: '✏️ Исправил: гречка → <b>гречка варёная</b>' }); return { today: view(), chat }; }
       if (op === 'chat_clear') { chat.length = 0; return { chat: [] }; }
-      if (op === 'hist') return { from: day(34), day: today, norm: 2250, protein: 180, days: Array.from({ length: 34 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2250 + Math.sin(i * 1.3) * 330), items: 4, n: 2250 + (i % 3) * 180 })).filter(x => x.kcal) };
+      if (op === 'hist') return { from: day(34), day: today, norm: 2250, protein: 180, days: Array.from({ length: 34 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2250 + Math.sin(i * 1.3) * 330), items: 4, n: 2250 + (i % 3) * 180, b: 2510 + (i % 3) * 180 })).filter(x => x.kcal) };
       if (op === 'day') return { view: pv(a.day) };
       if (op === 'cat') {
         const q = (a.q || '').toLowerCase();
@@ -666,7 +666,7 @@ const Demo = (() => {
       if (op === 'wo_del') { const w = Demo.wos.find(x => x.id === a.id); if (w.prog) { delete PM[w.prog.did]; setTimeout(() => { S.data.plan = planD(); }); } Demo.wos = Demo.wos.filter(x => x !== w); if (w.day !== today) return { view: pv(w.day) }; Demo.acts = Demo.acts.filter(x => x.id !== w.aid); return { today: view() }; }
       if (op === 'rings') { Demo.rings = a.rings; return { rings: a.rings }; }
       if (op === 'progress') { const n = a.days === 'all' ? 75 : Math.min(400, a.days || 90); return { day: today, first: day(74), norm: 2200, protein: 180, goal: 'cut', stepGoal: 9500, waterGoal: 2450, rings: Demo.rings || null, hide: cx.hide || [], measures,
-        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, n: 2100 + (i % 3) * 180, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), ...(i % 5 === 4 ? {} : { sl: Math.round(430 + Math.sin(i * 1.9) * 65), sb: tStr(1420 + Math.sin(i * 2.3) * 40) }), t: i % 3 === 0 ? 1 : 0 }; }) }; }
+        days: Array.from({ length: n }, (_, i) => { const k = n - 1 - i, sk = (i * 7) % 11 === 3; return { d: day(k), k: sk ? 0 : Math.round(2150 + Math.sin(i * 1.3) * 300), p: sk ? 0 : Math.round(160 + Math.sin(i) * 25), i: sk ? 0 : 4, n: 2100 + (i % 3) * 180, b: 2390 + (i % 3) * 180, s: i % 6 === 5 ? null : Math.round(8500 + Math.sin(i * 0.7) * 3500), fl: i % 3 ? null : 4 + (i % 7), w: i % 2 ? null : +(87.2 - i * 0.045 * (90 / n) + Math.sin(i * 1.1) * 0.4).toFixed(1), wa: Math.round(1800 + Math.sin(i) * 500), ...(i % 5 === 4 ? {} : { sl: Math.round(430 + Math.sin(i * 1.9) * 65), sb: tStr(1420 + Math.sin(i * 2.3) * 40) }), t: i % 3 === 0 ? 1 : 0 }; }) }; }
       if (op === 'prefs') { Object.assign(settings, a.nopt ? { nopt: a.nopt } : {}, a.eveHour ? { eveHour: a.eveHour } : {}); if (a.wgoal !== undefined) settings.waterOwn = a.wgoal; if (a.sgoal !== undefined) settings.stepOwn = a.sgoal; return me(); }
       if (op === 'profile_req' || op === 'to_coach' || op === 'export' || op === 'delete_req') return { ok: true };
       if (op === 'train_mark') { const ids = a.all ? clients.filter(c => c.status === 'active').map(c => c.id) : [a.id]; clients.forEach(c => { if (ids.includes(c.id)) c.trained = a.on !== false; }); return coach(); }
@@ -973,7 +973,13 @@ function stepsBlock(t) {
       <input type="range" id="fsl" min="0" max="${FL_MAX}" step="1" value="${S.fslide}" style="accent-color:var(--floors)"><div class="small" id="flr">${fslideText(t)}</div></div>` : ''}</div>`;
 }
 
-const KC_LEG = '<div class="mleg"><span><i style="background:var(--good)"></i>в норме</span><span><i style="background:var(--warn)"></i>больше</span><span><i style="background:var(--low)"></i>меньше</span></div><div class="small muted" style="margin-top:6px">Чёрточка у столбика — норма этого дня с шагами и тренировками.</div>';
+const KC_LEG = '<div class="mleg"><span><i style="background:var(--good)"></i>в норме</span><span><i style="background:var(--warn)"></i>больше плана</span><span><i style="background:var(--over)"></i>больше расхода</span><span><i style="background:var(--low)"></i>меньше</span></div><div class="small muted" style="margin-top:6px">Чёрточка — норма этого дня с шагами и тренировками. Жёлтый — больше плана, но не больше, чем потратил.</div><style>.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}.mleg span{white-space:nowrap}</style>';
+// итог под заголовком: сколько дней был дефицит и какой в среднем. Сегодня не считаем: день не закончен. Полупустые дни — тоже
+function balLine(hist, today) {
+  const age = +(S.data?.settings?.profile?.age ?? 99), goal = S.data?.settings?.profile?.goal, L = (hist || []).filter(x => x.day !== today && x.b && x.n && x.kcal >= x.n * 0.5); if (!L.length || age < 18) return '';
+  const avg = Math.round(L.reduce((a, x) => a + x.b - x.kcal, 0) / L.length / 10) * 10, def = L.filter(x => x.b - x.kcal > 100).length, fit = L.filter(x => kcalSt(x.kcal, x.n, x.b, goal) === 'ok').length, D = n => `${n} из ${L.length} ${plural(L.length, 'дня', 'дней', 'дней')}`;
+  return `<div style="margin-bottom:8px"><b>${goal === 'cut' ? `Дефицит: ${D(def)}` : `По плану: ${D(fit)}`}</b><div class="small muted">В среднем ${Math.abs(avg) <= 100 ? 'ешь столько, сколько тратишь' : avg > 0 ? `на ${N(avg)} ккал в день меньше расхода` : `на ${N(-avg)} ккал в день больше расхода`}. ${hist.some(x => x.day !== today && x.kcal && x.n && x.kcal < x.n * 0.5) ? 'Дни, где записана не вся еда, не считаю.' : 'Без сегодняшнего дня.'}</div></div>`;
+}
 function barChart(hist, norm, today) {   // чёрточка над столбиком — норма этого дня; norm — запасная, для сегодняшнего дня точная
   const nOf = d => d.day === today ? norm : d.n || norm;
   if (!hist || hist.length < 3) return '<div class="empty small">График появится, когда наберётся хотя бы 3 дня записей.</div>';
@@ -981,7 +987,7 @@ function barChart(hist, norm, today) {   // чёрточка над столби
   const y = v => H - 26 - (v / max) * (H - 40);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
   hist.forEach((d, i) => {
-    const x = pad + i * bw + 3, q = nOf(d), st = kcalSt(d.kcal, q), col = st === 'less' && d.day === today ? 'var(--hint)' : DAYC[st];
+    const x = pad + i * bw + 3, q = nOf(d), st = kcalSt(d.kcal, q, d.day === today ? S.data?.today?.burn : d.b, S.data?.settings?.profile?.goal), col = st === 'less' && d.day === today ? 'var(--hint)' : DAYC[st];
     s += `<rect x="${x}" y="${y(d.kcal)}" width="${bw - 6}" height="${H - 26 - y(d.kcal)}" rx="4" fill="${col}" opacity=".85"><title>${dShort(d.day)}: ${N(d.kcal)} ккал${q ? ' из ' + N(q) : ''}</title></rect>`;
     if (q) s += `<line x1="${x - 2}" x2="${x + bw - 4}" y1="${y(q)}" y2="${y(q)}" stroke="var(--tx)" stroke-width="2" opacity=".6"/>`;
     if (i % 2 === hist.length % 2) s += `<text class="tip" x="${x + (bw - 6) / 2}" y="${H - 4}" text-anchor="middle">${dShort(d.day)}</text>`;
@@ -2310,7 +2316,7 @@ function pMeal() {
 }
 const pastBar = (head = true) => { if (!pastDay()) return ''; const m = pMeal(); return `<div class="pbar">${head ? `<div class="pb-t">📅 Записываешь за <b>${dRu(pastDay())}</b></div>` : ''}<div class="pchips">${PMEALS.map(x => `<button data-pm="${x}" class="${x === m ? 'on' : ''}">${x}</button>`).join('')}</div></div>`; };
 const bindPM = el => el.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { pMeal(); S.pm.m = b.dataset.pm; Platform.haptic(); document.querySelectorAll('[data-pm]').forEach(x => x.classList.toggle('on', x.dataset.pm === S.pm.m)); });
-const putHist = (L, v) => { if (!L || !v?.rows || !v.eat) return L; const o = L.filter(x => x.day !== v.day); if (v.rows.length) o.push({ ...(L.find(x => x.day === v.day) || {}), day: v.day, kcal: v.eat.kcal, p: v.eat.p, items: v.rows.length, n: v.norm?.kcal }); return o.sort((a, b) => a.day < b.day ? -1 : 1); };
+const putHist = (L, v) => { if (!L || !v?.rows || !v.eat) return L; const o = L.filter(x => x.day !== v.day); if (v.rows.length) o.push({ ...(L.find(x => x.day === v.day) || {}), day: v.day, kcal: v.eat.kcal, p: v.eat.p, items: v.rows.length, n: v.norm?.kcal, ...(v.burn ? { b: v.burn } : {}) }); return o.sort((a, b) => a.day < b.day ? -1 : 1); };
 function putDay(r) {   // свежий день с сервера — в нужное место
   if (r.today) { S.data.today = r.today; S.data.history = putHist(S.data.history, r.today); if (S.hist) S.hist.days = putHist(S.hist.days, r.today); }
   const v = r.view; if (!v) return;
@@ -2811,18 +2817,19 @@ function openAdd(x) {
 /* ---------- Дневник: лента дней и еда по приёмам ---------- */
 const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 // день против СВОЕЙ нормы (с шагами и тренировками). Границы те же, что у balState: ±5%, но не меньше 80 ккал
-const kcalSt = (kcal, norm) => !kcal ? 'none' : !norm ? 'any' : Math.abs(kcal - norm) <= Math.max(80, norm * 0.05) ? 'ok' : kcal > norm ? 'over' : 'less';
-const DAYC = { none: 'var(--sep)', any: 'var(--c)', ok: 'var(--good)', over: 'var(--warn)', less: 'var(--low)' };
-const dayColor = (kcal, norm) => DAYC[kcalSt(kcal, norm)];
+// burn — расход дня. Больше нормы, но не больше расхода — это 'mid': дефицит остался или день на поддержании, жир не прибавился
+const kcalSt = (kcal, norm, burn, goal) => !kcal ? 'none' : !norm ? 'any' : Math.abs(kcal - norm) <= Math.max(80, norm * 0.05) ? 'ok' : kcal > norm ? burn && goal !== 'bulk' && kcal > burn + 100 ? 'over' : 'mid' : 'less';   // расход неизвестен — не утверждаем, что он превышен; на наборе профицит и есть цель
+const DAYC = { none: 'var(--sep)', any: 'var(--c)', ok: 'var(--good)', mid: 'var(--warn)', over: 'var(--over)', less: 'var(--low)' };
 function daysStrip(d, sel, hist) {
+  const goal = d.settings?.profile?.goal;
   const h = hist || S.hist || { days: [] }, today = d.today.day, map = Object.fromEntries(h.days.map(x => [x.day, x]));
   const norm = d.today.norm?.kcal || h.norm, list = [];
   for (let i = 34; i >= 0; i--) { const dt = new Date(today + 'T12:00:00Z'); dt.setUTCDate(dt.getUTCDate() - i); list.push(dt.toISOString().slice(0, 10)); }
   return `<div class="days" id="days">${list.map(day => { const k = day === today ? d.today.eat.kcal : map[day]?.kcal; const dt = new Date(day + 'T12:00:00Z');
-    const st = kcalSt(k, day === today ? norm : map[day]?.n || h.norm);
-    const col = day === today && st !== 'over' && st !== 'ok' ? 'transparent;border:1.5px solid currentColor;box-sizing:border-box' : DAYC[st];
+    const st = kcalSt(k, day === today ? norm : map[day]?.n || h.norm, day === today ? d.today.burn : map[day]?.b, goal);
+    const col = day === today && st !== 'over' && st !== 'mid' && st !== 'ok' ? 'transparent;border:1.5px solid currentColor;box-sizing:border-box' : DAYC[st];
     return `<button class="dchip ${day === sel ? 'on' : ''}" data-day="${day}">${day === today ? 'сег.' : WD[dt.getUTCDay()]}<b>${dt.getUTCDate()}</b><i style="background:${col}"></i></button>`; }).join('')}</div>
-    <div class="legend"><i style="background:var(--good);margin-left:0"></i>в норме<i style="background:var(--warn)"></i>больше<i style="background:var(--low)"></i>меньше<i style="background:var(--sep)"></i>нет записей</div>`;
+    <div class="legend">${[['good', 'в норме'], ['warn', 'больше плана'], ...(goal === 'bulk' ? [] : [['over', 'больше расхода']]), ['low', 'меньше'], ['sep', 'нет записей']].map(([c, l]) => `<span style="white-space:nowrap;display:inline-block;margin-right:10px"><i style="background:var(--${c});margin-left:0"></i>${l}</span>`).join('')}</div>`;
 }
 
 /* ---------- Дневник (тёмный стиль) ---------- */
@@ -2866,7 +2873,7 @@ function daySummary(v, isToday) {
   if (e.kcal <= 0) pill = ['neu', isToday ? `План ${N(n.kcal)}` : 'Нет записей'];
   else if (Math.abs(left) <= tol) pill = ['ok', 'В норме 👌'];
   else if (left > 0) pill = isToday ? ['ok', `Осталось ${N(left)}`] : ['low', `Меньше на ${N(left)}`];
-  else pill = ['warn', `+${N(-left)} к плану`];
+  else pill = kcalSt(e.kcal, n.kcal, v.burn, (S.viewing || S.data)?.settings?.profile?.goal) === 'over' ? ['over', `Больше расхода на ${N(e.kcal - v.burn)}`] : ['warn', `+${N(-left)} к плану`];
   const pct = Math.min(100, e.kcal / n.kcal * 100), over = e.kcal > n.kcal + tol;
   return `<div class="card dsum">
     <div class="dtop"><div><div class="dbig">${N(e.kcal)}<span> / ${N(n.kcal)}</span></div><div class="small muted">ккал за ${isToday ? 'сегодня' : 'день'}</div></div><span class="dpill st-${pill[0]}">${pill[1]}</span></div>
@@ -3176,7 +3183,7 @@ function progressView(P, per, ro) {
   const nOf = x => x.n || P.norm || 0, inNorm = fd.filter(x => kcalSt(x.k, nOf(x)) === 'ok').length;
   // норма столбика: своего дня, а в неделях и месяцах — средняя по дням с едой
   const kc = size === 1 ? cur : cur.map(x => x.d === today ? { ...x, k: 0, i: 0 } : x);   // недели и месяцы — без сегодняшнего недоеденного дня
-  const nBars = bucketBy(kc.map(x => ({ d: x.d, q: x.i > 0 ? nOf(x) : 0 })), 'q', size).map(x => x.v), kBars = bucketBy(kc, 'k', size).map((v, i) => ({ ...v, n: nBars[i] })), nAvg = avgOf(fd.map(nOf).filter(Boolean));
+  const nBars = bucketBy(kc.map(x => ({ d: x.d, q: x.i > 0 ? nOf(x) : 0 })), 'q', size).map(x => x.v), bBars = bucketBy(kc.map(x => ({ d: x.d, q: x.i > 0 ? x.b || 0 : 0 })), 'q', size).map(x => x.v), kBars = bucketBy(kc, 'k', size).map((v, i) => ({ ...v, n: nBars[i], b: bBars[i] })), nAvg = avgOf(fd.map(nOf).filter(Boolean));
   const sd = cur.filter(x => x.s != null), sAvg = avgOf(sd.map(x => x.s)), sPrev = avgOf(prev.filter(x => x.s != null).map(x => x.s));
   const sHit = sd.filter(x => x.s >= P.stepGoal).length, sTot = sd.reduce((a, x) => a + x.s, 0);
   const wad = cur.filter(x => x.wa > 0), waAvg = avgOf(wad.map(x => x.wa)), waHit = wad.filter(x => x.wa >= P.waterGoal).length;
@@ -3200,7 +3207,7 @@ function progressView(P, per, ro) {
       ${areaChart(wp, tr, 'var(--acc)')}<div class="small muted">Точки — взвешивания, линия — тренд без скачков воды. Смотри на линию.</div>
       ${ro ? '' : '<div style="height:10px"></div><button class="btn sec" id="addW">＋ Записать вес</button>'}</div>
     <h2>Калории</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${kAvg != null ? N(kAvg) : '—'}<small> ккал/день</small></div><div class="small muted">записи ${fd.length} из ${n} ${plural(n, 'дня', 'дней', 'дней')} · ${sizeLbl}</div></div>${P.norm && fd.length ? `<span class="dpill st-ok">в норме ${inNorm}</span>` : ''}</div>
-      ${barsChart(kBars, { lbl: P.norm && nAvg ? Math.round(nAvg) : 0, color: v => { const st = kcalSt(v.v, v.n); return st === 'less' && v.d?.d === today ? 'var(--hint)' : DAYC[st]; } })}
+      ${barsChart(kBars, { lbl: P.norm && nAvg ? Math.round(nAvg) : 0, color: v => { const st = kcalSt(v.v, v.n, v.b, P.goal); return st === 'less' && v.d?.d === today ? 'var(--hint)' : DAYC[st]; } })}
       ${P.norm ? KC_LEG : ''}</div>
     <h2>Шаги${cur.some(x => x.fl) ? ' и этажи' : ''}</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${N(sTot)}<small> шагов</small></div><div class="small muted">≈ ${F1(sTot * 0.75 / 1000)} км за период</div></div>${sd.length ? `<span class="dpill st-ok">цель ${sHit} ${plural(sHit, 'день', 'дня', 'дней')}</span>` : ''}</div>
       ${barsChart(bucketBy(cur, 's', size), { ref: P.stepGoal, refLbl: N(P.stepGoal / 1000) + 'k', color: v => v.v >= P.stepGoal ? 'var(--acc)' : 'var(--steps)' })}
@@ -4330,7 +4337,7 @@ async function render0() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') { app.innerHTML = demo + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
+  if (S.tab === 'today') { app.innerHTML = demo + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${balLine(d.history, t.day)}${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
   if (S.tab === 'food') {
     await foodTab(app, demo, d);
   }

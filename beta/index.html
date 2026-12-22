@@ -1429,6 +1429,8 @@ const jHurt = (j, k) => { const e = exOf(k); return e && 'j' in e ? e.j ? e.j[j]
 const EASY = { mach: 2, cable: 1.5, body: 1, db: 0.5, bar: 0 };
 // мелочь не предлагаем взамен большого упражнения, если мышцы не совпали
 const SMALL = ['calf_stand', 'calf_seat', 'tib_raise', 'adductor', 'abductor', 'wrist', 'ext_rot', 'shrug'];
+// тренер: только опытным. Сами не предлагаем, если их нет в программе человека
+const PRO_EX = ['lunge_bar', 'good_morning'];
 const parts = s => String(s || '').split(', ').map(x => x.replace(/^(большая|средняя) ягодичная$/, 'ягодицы').replace(/^(верх|низ) груди$/, 'большая грудная').replace(/^передняя и средняя дельта$/, 'передняя дельта')).filter(Boolean);
 // rows — программа человека, skip — что уже есть в этом дне. Вернёт [{ k, n, note, mine }]
 function altFor(k, rows = [], skip = [], why = '', pain = '') {
@@ -1438,6 +1440,7 @@ function altFor(k, rows = [], skip = [], why = '', pain = '') {
   for (const x of exAll()) {
     if (x.st && x.st !== 'ok' && why === 'Болит') continue;   // при боли — только проверенное тренером
     if (light && (hardOf(x.k) > hard0 || why === 'Болит' && hardOf(x.k) > 2)) continue;   // больно или тяжело — ничего тяжелее исходного не предлагаем
+    if (PRO_EX.includes(x.k) && (light || !mine.has(x.k))) continue;
     if (x.k === k || skip.includes(x.k) || x.f.includes('t') !== timed) continue;
     const m = parts(x.m), hit = m.filter(y => a.includes(y)).length, q = eqOf(x.k), h = hurt(x.k), near = x.g === e.g || ['Ноги', 'Ягодицы'].includes(x.g) && ['Ноги', 'Ягодицы'].includes(e.g);
     let s = hit * 3 / Math.max(a.length, m.length) + (x.g === e.g ? 1 : 0) + parts(x.m2).filter(y => b.includes(y)).length * 0.3 + (mine.has(x.k) ? 0.7 : 0), note = '';

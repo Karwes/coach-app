@@ -492,6 +492,7 @@ const Platform = {
 /* ============================================================
    2. ДАННЫЕ — запросы к серверу; демо-данные, если открыто не в Telegram
    ============================================================ */
+const dmSt = () => Math.round(Math.max(Demo.steps, 2000) * 0.036), dmFl = () => Math.round(Demo.floors * 2.75), dmTr = () => Demo.acts.reduce((s, a) => s + (a.kind === 'session' ? Math.max(0, Math.round(((SPORT_M[a.type] || 3.5) - 1) * 86 * (a.minutes || 60) / 60)) : 0), 0), dmMove = () => dmSt() + dmFl() + dmTr();   // движение в примере считается так же, как у людей
 const Demo = (() => {
   const today = new Date().toISOString().slice(0, 10);
   const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
@@ -508,9 +509,9 @@ const Demo = (() => {
   const cands = [{ id: 3, name: 'йогурт греческий 5%', kcal: 92, p: 8, f: 5, c: 3.8, n: 1, clients: [2], ask: true, who: 'Аня', was: null }, { id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
   const view = () => clrOf(today, view0()), view0 = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2420, base: 2200, adj: 220, p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: ['🚶 6 420 шагов, 4,8 км → потратил ≈ 323 ккал'],
-      split: { bmr: 1830, bmrErr: 130, pal: 1.3, house: 'обычный быт', houseAsked: true, base: 2200, counted: Math.max(Demo.steps, 2000), steps: Math.round(Math.max(Demo.steps, 2000) * 0.034 / 10) * 10, train: 0, pct: -10, fixed: false },
-      spent: (() => { const st = Math.round(Math.max(Demo.steps, 2000) * 0.05037), fl = Math.round(Demo.floors * 5.185), tr = Math.max(0, 455 - st - fl); return { bmr: 1830, life: 549, steps: st, floors: fl, train: tr, house: 0, cut: 2379 + st + fl + tr - 2720 }; })(), burn: 2720, balance: Math.round(eat.kcal - 2720), plan: 2250 - 2720, stepGoal: 9500, baseSteps: 2000, stride: settings.stride || 74.7, ...(settings.stride ? { strideOwn: 1 } : {}), stepKcal: 0.034, floors: Demo.floors, floorKcal: 3.5, factorPct: 75, goalMult: 0.9, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
+    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2172 + dmMove(), base: 2172, adj: dmMove(), p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: [`🚶 ${N(Demo.steps)} шагов, ${F1(Demo.steps * 0.000747)} км → потратил ≈ ${N(dmSt())} ккал`, ...(Demo.floors ? [`🪜 ${N(Demo.floors)} ${plural(Demo.floors, 'этаж', 'этажа', 'этажей')} пешком → потратил ≈ ${N(dmFl())} ккал`] : [])],
+      split: { bmr: 1830, bmrErr: 130, pal: 1.35, house: 'обычный быт', houseAsked: true, base: 2172, counted: Math.max(Demo.steps, 2000), steps: dmSt(), floors: dmFl(), train: dmTr(), pct: -12, fixed: false },
+      spent: { bmr: 1830, life: 642, steps: dmSt(), floors: dmFl(), train: dmTr(), house: 0, cut: 0 }, burn: 2472 + dmMove(), balance: Math.round(eat.kcal - 2472 - dmMove()), plan: -300, stepGoal: 9500, baseSteps: 2000, stride: settings.stride || 74.7, ...(settings.stride ? { strideOwn: 1 } : {}), stepKcal: 0.036, floors: Demo.floors, floorKcal: 2.75, factorPct: 100, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
   const chat = [{ role: 'me', text: 'гречка 80 г и 2 яйца' }, { role: 'bot', text: '✅ Записал:\n• <b>гречка сухая</b>, 80 г — 274 ккал\n• <b>яйцо куриное</b>, 110 г — 172 ккал\n\n❓ <b>гречка сухая</b> — посчитал как сухую. Если было иначе — нажми кнопку.', kb: [{ text: '🔄 гречка варёная', id: 1 }] }];
   let phrases = ['кофе с молоком 300 мл'], fidN = 3;
@@ -526,7 +527,7 @@ const Demo = (() => {
   const pset = (id, a, prog) => { const cur = pd()[id]; if (cur && a.pid !== cur.pid) arcs[id] = [cur, ...(arcs[id] || [])]; P[id] = { ...prCopy(prog), pid: cur && a.pid === cur.pid ? cur.pid : planId(), rev: (cur?.rev || 0) + 1, start: a.start || planMon(today) }; return a.tell ? (id === 1 ? 'sent' : 'later') : null; };
   const PO = ['food_del', 'food_grams', 'food_edit', 'floors', 'steps', 'act_add', 'act_del', 'say', 'add', 'water', 'sleep', 'weight', 'measure', 'again', 'fav_use'], pst = {};
   const pq = d => pst[d] ??= { rows: Array.from({ length: 35 }, (_, n) => day(n)).findIndex(x => x === d) % 9 === 3 ? [] : [{ id: 1, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: d + 'T06:30:00Z' }, { id: 2, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: d + 'T11:10:00Z' }, { id: 4, name: 'куриная грудка', grams: 250, kcal: 283, p: 59, f: 5, c: 1, at: d + 'T16:40:00Z' }], steps: null, water: 0, floors: 0, weight: null, acts: [] };
-  const pv = d => { const q = pq(d), k = rows; rows = q.rows; const v = view(); rows = k; return clrOf(d, { ...v, day: d, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(q.sleep ? { v: q.sleep } : {}) }, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts], wos: Demo.wos.filter(w => w.day === d) }); };
+  const pv = d => { const q = pq(d), k = [rows, Demo.steps, Demo.floors, Demo.acts]; [rows, Demo.steps, Demo.floors, Demo.acts] = [q.rows, q.steps || 0, q.floors, q.acts]; const v = view(); [rows, Demo.steps, Demo.floors, Demo.acts] = k; return clrOf(d, { ...v, day: d, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(q.sleep ? { v: q.sleep } : {}) }, steps: q.steps ?? 2000, stepsDef: q.steps == null, floors: q.floors, water: { ml: q.water, goal: 2450 }, weight: q.weight, acts: [...(q.steps != null ? [{ id: 9, kind: 'steps', name: 'шаги', steps: q.steps }] : []), ...q.acts], wos: Demo.wos.filter(w => w.day === d) }); };
   const trash = {}, clrOf = (d, v) => { const t = trash[d], s = { food: v.rows.length, water: v.water?.ml || 0, steps: v.acts.some(a => a.kind === 'steps' && !a.phone), floors: !!v.floors, train: v.acts.filter(a => a.kind === 'session').length }; return { ...v, clr: s.food || s.water || s.steps || s.floors || s.train ? s : null, back: t ? { ...t.s, until: new Date(Date.parse(S.data.today.day) + 7 * 864e5).toISOString().slice(0, 10) } : null }; };
   const clrOp = (op, a) => {   // очистка дня и возврат
     const td = a.day === today, q = td ? null : pq(a.day), out = () => td ? { today: view(), plan: planD() } : { view: pv(a.day), plan: planD() };
@@ -546,7 +547,7 @@ const Demo = (() => {
     if (op === 'add') q.rows.push({ id, name: a.name, grams: a.grams, kcal: Math.round(a.grams * 1.2), p: 10, f: 3, c: 8, at });
     if (op === 'steps') q.steps = a.steps; if (op === 'floors') q.floors = a.floors; if (op === 'water') q.water = a.add != null ? q.water + a.add : a.set; if (op === 'weight') q.weight = a.kg;
     if (op === 'sleep') q.sleep = slDemo(a);
-    if (op === 'act_add') q.acts.push({ id, kind: 'session', name: a.name, minutes: a.minutes }); if (op === 'act_del') q.acts = q.acts.filter(r => r.id !== a.id);
+    if (op === 'act_add') q.acts.push({ id, kind: 'session', name: a.name, minutes: a.minutes, type: a.type }); if (op === 'act_del') q.acts = q.acts.filter(r => r.id !== a.id);
     if (op === 'measure') measures.push({ ...a });
     if (op === 'say') { const it = { id, name: a.photo ? 'омлет из 2 яиц' : (a.text || 'банан').split(/[,и]/)[0].trim().slice(0, 40), grams: 150, kcal: 150, p: 12, f: 8, c: 15, at }; q.rows.push(it); const v = pv(a.day); Object.assign(x, { reply: '', kb: [], card: { items: [it], add: { kcal: 150 }, day: { kcal: v.eat.kcal, norm: v.norm.kcal } } }); }
     return { ...x, view: pv(a.day) };
@@ -713,7 +714,7 @@ const Demo = (() => {
       if (op === 'food_edit') { rows = rows.map(r => r.id === a.id ? { ...r, ...(a.name ? { name: a.name } : {}), ...(a.per100 ? Object.fromEntries(['kcal', 'p', 'f', 'c'].map(k => [k, +(a.per100[k] * r.grams / 100).toFixed(k === 'kcal' ? 0 : 1)])) : {}) } : r); return { today: view() }; }
       if (op === 'live') { settings.live = !!a.on; return { ok: true }; }
       if (op === 'steps') { Demo.steps = a.steps; return { today: view() }; }
-      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: a.name, minutes: a.minutes, str: /^strength/.test(a.type) }); return { today: view() }; }
+      if (op === 'act_add') { Demo.acts.push({ id: Date.now(), kind: 'session', name: a.name, minutes: a.minutes, type: a.type, str: /^strength/.test(a.type) }); return { today: view() }; }
       if (op === 'act_del') { Demo.wos = Demo.wos.filter(w => w.aid !== a.id); Demo.acts = Demo.acts.filter(x => x.id !== a.id); return { today: view() }; }
       if (op === 'remind') { if (a.off) settings.remindOff = true; else { settings.remindOff = false; if (a.hour) settings.remindHour = a.hour; } return { ok: true }; }
       if (op === 'steps_link') return { url: 'https://…/functions/v1/bot?s=пример&n=' };
@@ -830,24 +831,24 @@ function flowView(t) {
   const inL = groupMeals(t.rows || []).map(g => ln(esc(g.name), '+' + N(g.kcal))).join('') || ln('<span class="muted">Еды пока нет</span>', '0');
   return `<details class="split flow" ${dOpen('flow')}><summary>Откуда пришли и куда ушли калории</summary>
     <div class="fl-h">Пришли с едой</div>${inL}${ln('Съедено', N(t.eat.kcal), 'tot')}
-    <div class="fl-h">Ушли</div>${ln('Тело в покое', N(s.bmr))}${plus('Быт: работа, дела, дорога', s.life)}${plus(t.stepsDef ? 'Шаги не внесены, считаю 2 000' : t.stepsPartial ? `Шаги: пока ${N(st)}, считаю 2 000` : `Шаги: ${N(t.split?.counted ?? st)}, ${kmOf(t, t.split?.counted ?? st)} км`, s.steps)}${plus(`Этажи: ${N(t.floors || 0)}`, s.floors)}${plus('Тренировки', s.train)}${plus('Домашние дела', s.house)}${s.cut > 0 ? ln('Тело сэкономило на движении', '−' + N(s.cut)) : ''}${ln('Расход за день', N(t.burn), 'tot')}
+    <div class="fl-h">Ушли</div>${ln('Тело в покое', N(s.bmr))}${plus('Быт: работа, дела, дорога', s.life)}${plus(t.stepsDef ? 'Шаги не внесены, считаю 2 000' : t.stepsPartial ? `Шаги: пока ${N(Math.max(0, st - (t.split?.inRun || 0)))}, считаю 2 000` : `Шаги: ${N(t.split?.counted ?? st)}, ${kmOf(t, t.split?.counted ?? st)} км`, s.steps)}${plus(`Этажи: ${N(t.floors || 0)}`, s.floors)}${plus('Тренировки', s.train)}${plus('Домашние дела', s.house)}${s.cut > 0 ? ln('Не засчитано по настройке тренера', '−' + N(s.cut)) : ''}${ln('Расход за день', N(t.burn), 'tot')}
     ${isTeen() || !(t.eat.kcal > 0) ? '' : `<div class="fl-r"><span>${Math.abs(d) <= 100 ? 'Поддержание' : d > 0 ? (past ? 'Дефицит' : 'Дефицит на сейчас') : 'Профицит'}</span><b>${N(Math.abs(d))} ккал</b></div>`}
-    ${s.cut > 0 ? `<div class="small muted" style="margin-top:6px">Чем больше двигаешься, тем больше тело экономит на остальном. Поэтому из расхода на движение вычитаю ${100 - (t.factorPct || 75)}%.</div>` : ''}</details>`;
+    ${s.cut > 0 ? `<div class="small muted" style="margin-top:6px">Тренер задал, что из расхода на движение вычитаем ${100 - (t.factorPct ?? 100)}%.</div>` : ''}</details>`;
 }
 function splitView(t) {
   const n = t.norm, sp = t.split;
   if (!sp) return n.adj ? `<div class="note">Шаги и тренировки сегодня: <b class="st-ok">+${N(n.adj)} ккал</b> к норме</div>` : '';
   const pct = sp.pct ? ` ${sp.pct > 0 ? '+' : '−'}${Math.abs(sp.pct)}%` : '';
   const L = [];
-  if (sp.bmr && !sp.fixed) L.push([`Базовый обмен (организм в покое)`, `≈ ${N(sp.bmr)} ± ${N(sp.bmrErr)}`]);
-  if (sp.pal && !sp.fixed) L.push([`× бытовая активность «${esc(sp.house)}»${sp.houseAsked ? '' : ' <span class="muted">(уточнит бот)</span>'}`, `× ${F1(sp.pal)}`]);
+  if (sp.bmr && !sp.fixed) L.push([sp.kg && t.kg && Math.abs(sp.kg - t.kg) >= 0.5 ? `Тело в покое при ${F1(sp.kg)} кг (вес из анкеты)` : 'Тело в покое', `≈ ${N(sp.bmr)} ± ${N(sp.bmrErr)}`]);
+  if (sp.pal && !sp.fixed) L.push([`× бытовая активность «${esc(sp.house)}»${sp.houseAsked ? '' : ' <span class="muted">(уточнит бот)</span>'}`, `× ${String(sp.pal).replace('.', ',')}`]);
   L.push([sp.fixed ? 'База — задал тренер' : `= база${pct ? `, с целью${pct}` : ''}`, `<b>${N(sp.base)}</b>`]);
-  L.push([t.stepsDef ? '🚶 Шаги не внесены — засчитано 2 000' : t.stepsPartial ? `🚶 Шаги: пока ${N(t.steps)}, днём засчитано 2 000` : `🚶 Шаги: потратил ≈ ${N(t.spent?.steps ?? spentOf(t, sp.counted))}, в норму`, `+${N(sp.steps)}`]);
+  L.push([t.stepsDef ? '🚶 Шаги не внесены, считаю 2 000' : t.stepsPartial ? `🚶 Шаги: пока ${N(Math.max(0, (t.steps || 0) - (sp.inRun || 0)))}, считаю 2 000` : `🚶 Шаги: ${N(sp.counted)}${(t.factorPct ?? 100) < 100 ? `, ≈ ${N(t.spent?.steps ?? 0)} ккал, в норму ${t.factorPct}%` : ''}`, `+${N(sp.steps)}`]); if (sp.floors) L.push([`🪜 Этажи: ${N(t.floors || 0)}`, `+${N(sp.floors)}`]);
   if (sp.train) L.push(['🏋️ Тренировки и тяжёлые дела', `+${N(sp.train)}`]);
-  L.push(['Норма сегодня', `<b>${N(n.kcal)}</b>`]);
+  L.push([t.day === S.data.today.day ? 'Норма сегодня' : 'Норма за день', `<b>${N(n.kcal)}</b>`]);
   return `<details class="split" ${dOpen('norm')}><summary>Из чего норма: ${N(sp.base)} + ${N(n.adj)} за движение</summary>
     ${L.map(([a, b], i) => `<div class="ln${i === L.length - 1 ? ' tot' : ''}"><span>${a}</span><span>${b}</span></div>`).join('')}
-    <div class="small muted" style="margin-top:6px">В норму идёт ${t.factorPct || 75}% расхода на движение${pct ? ' и та же цель' + pct : ''}. Раз в неделю бот сверяет вес и питание и при необходимости поправляет базу.</div></details>`;
+    <div class="small muted" style="margin-top:6px">${sp.pct ? `${sp.pct < 0 ? 'Сушка' : 'Набор'} меняет только базу. ` : ''}Движение прибавляется ${(t.factorPct ?? 100) === 100 ? 'целиком' : `на ${t.factorPct}%`}. Раз в неделю бот сверяет вес и питание и при необходимости поправляет базу.</div></details>`;
 }
 function macro(lbl, v, n, col) {
   const pct = n ? Math.min(v / n * 100, 100) : 0;
@@ -912,14 +913,14 @@ function balanceCard(t, opts) {
     <div class="tiles">${tile('eat', e, 'съедено')}${tile('norm', n.kcal, 'норма')}${burn != null ? tile('burn', burn, 'расход тела') : tile('norm', Math.max(0, n.kcal - e), 'осталось')}</div>
     ${flowView(t)}${splitView(t)}
     ${opts.edit && !isTeen() ? `<details class="split" ${dOpen('what')}><summary>Что значат эти цифры</summary><div class="small" style="margin-top:6px;line-height:1.45">
-      <b>Норма</b> — сколько съесть сегодня, чтобы идти к цели. В неё уже заложен ${t.plan != null && t.plan < 0 ? 'дефицит' : t.plan > 0 ? 'профицит' : 'баланс'}${t.plan != null && Math.abs(t.plan) >= 50 ? ` ≈ ${N(Math.abs(t.plan))} ккал` : ''}.<br>
+      <b>Норма</b> — сколько съесть ${past ? 'за этот день' : 'сегодня'}, чтобы идти к цели. В неё уже заложен ${t.plan != null && t.plan < 0 ? 'дефицит' : t.plan > 0 ? 'профицит' : 'баланс'}${t.plan != null && Math.abs(t.plan) >= 50 ? ` ≈ ${N(Math.abs(t.plan))} ккал` : ''}.<br>
       <b>Расход тела</b> — сколько тело потратит за весь день: обмен + быт + шаги и тренировки. Растёт, когда ты двигаешься.<br>
       <b>Дефицит</b> = расход − съеденное. Пока съедено меньше расхода, вес идёт вниз, даже если чуть вышел за норму.</div></details>` : ''}</div>`;
 }
 // подсказки «ещё чуть-чуть» — только здесь, не уведомлениями; без «сожги перебор»
 function nudges(t) {
   const L = [], s = t.steps || 0, goal = t.stepGoal || 10000;
-  if (s < goal && goal - s <= 4000 && kyivHour(Date.now()) < 21) { const x = goal - s; L.push(['steps', `До цели <b>${N(x)}</b> шагов — это ≈ ${Math.max(5, Math.round(x / 110))} минут ходьбы и <b>+${N(Math.round(x * (t.stepKcal || 0)))} ккал</b> к норме.`]); }
+  if (s < goal && goal - s <= 4000 && kyivHour(Date.now()) < 21) { const x = goal - s; L.push(['steps', `До цели <b>${N(x)}</b> шагов — это ≈ ${Math.max(5, Math.round(x / 110))} минут ходьбы и <b>≈ ${N(spentOf(t, x))} ккал</b>.`]); }
   if (t.water && !hid('water') && t.water.ml < t.water.goal && t.water.goal - t.water.ml <= 750) L.push(['water', `Ещё <b>${Math.ceil((t.water.goal - t.water.ml) / 250)}</b> ${Math.ceil((t.water.goal - t.water.ml) / 250) === 1 ? 'стакан' : 'стакана'} — и норма воды выпита.`]);
   if (false) L.push(['prot', `Белка пока ${N(t.eat.p)} из ${N(t.norm.p)} г — следующий приём сделай белковым.`]);
   const g = S.gam; if (g && g.journey && g.journey.next && g.journey.next.left <= 5) L.push(['map', `До города ${esc(g.journey.next.name)} осталось ${F1(g.journey.next.left)} км.`]);
@@ -956,7 +957,9 @@ function miniRing(v, goal) {
     <div style="position:absolute;inset:0;display:grid;place-items:center;font:800 18px var(--fh)">${Math.round(pct * 100)}%</div></div>`;
 }
 // «Прикинуть»: сколько калорий тратится на шаги и этажи. Про еду здесь не говорим
-const rawK = (t, k) => { const share = (t.factorPct || 75) / 100 * (t.goalMult || 1); return share > 0 ? (k || 0) / share : k || 0; };   // полный расход на шаг / этаж
+const rawK = (t, k) => k || 0;   // сервер отдаёт полный расход на шаг и этаж
+// шаги бега посчитаны в самом беге: сколько из n пройдено пешком
+const footOf = (t, n) => Math.max(0, n - (t.split?.runAll || 0));
 const SL_MAX = 50000, FL_MAX = 200, BURN_GOALS = [100, 300, 500, 1000];
 const walkTime = x => { const m = Math.round(x / 110 / 5) * 5; return m < 60 ? `${Math.max(5, m)} мин` : `${Math.floor(m / 60)} ч${m % 60 ? ' ' + m % 60 + ' мин' : ''}`; };
 const strideOf = t => (t?.stride || 75) / 100, kmOf = (t, x) => F1(Math.round(x * strideOf(t) / 100) / 10), spentOf = (t, x) => Math.round(x * rawK(t, t.stepKcal));   // шаг по росту или свой
@@ -1028,8 +1031,10 @@ function stepsBlock(t) {
   const bar = `<div class="sbar"><div class="ex" style="left:0;width:${X(s)}%"></div>${t.stepsDef || s < base ? `<div class="in" style="width:${X(base)}%;opacity:.35"></div>` : ''}
       <div class="tk" style="left:${X(base)}%"></div><div class="tl" style="left:${Math.max(12, Math.min(88, X(base)))}%">минимум 2 000</div>
       <div class="tk" style="left:${X(goal)}%;opacity:.25"></div></div>`;
-  const inR = t.split?.inRun || 0, run = inR ? ` Ещё ${N(inR)} посчитаны в беге.` : '', txt = t.stepsDef ? 'Шаги ещё не внесены, пока считаю <b>2 000</b>. Впиши, сколько прошёл: шагами или километрами.'
-    : `<b>${kmOf(t, s)} км</b> · потратил ≈ <b class="st-ok">${N(spentOf(t, Math.max(0, s - inR)))} ккал</b>.${run}${t.stepsPartial ? ' До вечера считаю не меньше 2 000.' : ''}`;
+  const inR = t.split?.inRun || 0, w = Math.max(0, s - inR), minW = Math.max(w, t.split?.counted ?? base), txt = t.stepsDef ? `Шаги ещё не внесены, пока считаю <b>2 000</b>, это ≈ ${N(spentOf(t, base))} ккал. Впиши, сколько прошёл: шагами или километрами.`
+    : t.stepsPartial ? `${inR ? `Пешком ${N(w)}, ` : ''}<b>${kmOf(t, w)} км</b>. До вечера считаю как за ${N(minW)} шагов: ≈ <b class="st-ok">${N(spentOf(t, minW))} ккал</b>.${inR ? ` Остальные ${N(inR)} — бег, он посчитан отдельно.` : ''}`
+    : inR && !w ? 'Все эти шаги — бег, он посчитан отдельно.'
+    : `${inR ? `Пешком ${N(w)}, ` : ''}<b>${kmOf(t, w)} км</b> · потратил ≈ <b class="st-ok">${N(spentOf(t, w))} ккал</b>.${inR ? ` Остальные ${N(inR)} — бег, он посчитан отдельно.` : ''}`;
   return `<h2>Шаги</h2><div class="card"><div class="row tap" id="stepsRow" style="gap:16px">${miniRing(s, goal)}<div class="sp"><div style="display:flex;gap:8px;align-items:center;margin-bottom:2px">${ico('steps', 0, 1)}<b>Шаги</b></div><div><span class="stbig">${N(s)}</span> <span class="muted small">из ${N(goal)}</span></div>
       <div class="small ${toGoal ? 'muted' : 'st-ok'}" style="font-weight:600">${toGoal ? `до цели ${N(toGoal)}` : 'цель дня выполнена ✅'}</div></div></div>
     ${bar}
@@ -1150,7 +1155,7 @@ const SPORTS = [
   ['home', 'labor', '👷', 'Физическая работа', [['labor', 'Средняя', ''], ['labor_hard', 'Тяжёлая', '']]]
 ];
 const SPORT_M = { strength: 3.5, strength_mid: 5, strength_hard: 6, bodyweight: 3, bodyweight_hard: 6.5, circuit_easy: 3.5, circuit_mid: 5, circuit_hard: 7.5, hiit_mid: 7, hiit_hard: 11, elliptical: 5, elliptical_hard: 9, stairmill: 9.3, rower: 5, rower_mid: 7.5, rower_hard: 11, yoga_calm: 2.3, pilates: 2.8, yoga_power: 4,
-  run_easy: 8.5, run_mid: 9.3, run_fast: 11.8, bike_easy: 4.3, bike_mid: 7, bike_hard: 9, spin: 6.8, spin_hard: 9, swim_easy: 5.8, swim_hard: 9.8, rope_slow: 8.3, rope_mid: 11.8, rope_fast: 12.3, walk: 3.5, hike_easy: 5.3, hike_load: 7.8, skate_easy: 5.5, skate_mid: 7, skate_fast: 9, ski_easy: 4.3, ski_mid: 6.3, ski_hard: 8, xc_easy: 6.8, xc_mid: 8.5, xc_hard: 11.3, dance_easy: 3.8, dance_mid: 5, aerobics: 8,
+  run_easy: 8.5, run_mid: 9.3, run_fast: 11.8, bike_easy: 4.3, bike_mid: 7, bike_hard: 9, spin: 6.8, spin_hard: 9, swim_easy: 5.8, swim_hard: 9.8, rope_slow: 8.3, rope_mid: 11.8, rope_fast: 12.3, walk: 3.8, hike_easy: 5.3, hike_load: 7.8, skate_easy: 5.5, skate_mid: 7, skate_fast: 9, ski_easy: 4.3, ski_mid: 6.3, ski_hard: 8, xc_easy: 6.8, xc_mid: 8.5, xc_hard: 11.3, dance_easy: 3.8, dance_mid: 5, aerobics: 8,
   football: 7, football_game: 9.5, basketball: 6, basketball_game: 8, volleyball: 3, volleyball_game: 6, tennis_double: 6, tennis_single: 8, padel: 6, badminton: 5.5, badminton_game: 7, table_tennis: 4, squash: 7.3, hockey: 8, hockey_game: 10, box_bag: 5.8, box_spar: 7.8, box_ring: 12.3, kickbox: 7.3, wrestling: 6, martial_easy: 5.3, martial_mid: 10.3,
   housework: 3.3, housework_hard: 4.3, move_heavy: 5.8, garden_mid: 3.8, dig: 5, dig_hard: 7.3, build: 4, labor: 4.5, labor_hard: 6.5 };
 const RUN_V = [[15, 14.8], [14.5, 13], [13.8, 12.5], [12.9, 12], [12.1, 11.8], [11.3, 11], [10.8, 10.5], [9.7, 9.3], [8.9, 9], [8, 8.5], [6.9, 7.8], [6.4, 6.5], [0, 3.3]];
@@ -1161,7 +1166,7 @@ function strengthT(rest, rir, legs) { const s = (rest === 'short' ? 2 : rest ===
 const STR_RU = { strength: 'обычная силовая', strength_mid: 'тяжёлая силовая', strength_hard: 'очень тяжёлая силовая' };
 const recActs = () => { try { return JSON.parse(localStorage.getItem('rec_acts') || '[]').filter(k => SPORTS.some(s => s[1] === k)); } catch { return []; } };
 function openAct() {
-  const rec = recActs(), kg = S.data.today?.kg || 75, sh = $('#sheet');
+  const rec = recActs(), day = dayV(pastDay()) || S.data.today, kg = day?.kg || 75, inSteps = day?.steps != null && !day.stepsDef, sh = $('#sheet');
   const st = { gr: rec.length ? 'rec' : 'gym', key: rec[0] || 'strength', opt: 0, min: 60, rest: 'mid', rir: 'some', mus: [], km: '' };
   const cur = () => SPORTS.find(s => s[1] === st.key), kmv = () => { const v = parseFloat(String(st.km).replace(',', '.')); return v > 0 ? v : null; };
   const calc = () => {
@@ -1171,7 +1176,7 @@ function openAct() {
     const o = s[4][st.opt] || s[4][0]; return { type: o[0], met: SPORT_M[o[0]], say: o[1].toLowerCase() };
   };
   const seg = (k, list) => `<div class="seg">${list.map(([v, l]) => `<button data-seg="${k}" data-v="${v}" class="${st[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  const out = () => { const r = calc(); return r.bad ? `<div class="small st-warn">${r.bad}</div>` : `<div class="row"><div class="sp"><div class="small muted">${cur()[4] === 'strength' ? 'Тяжесть определил сам' : 'Темп'}</div><b>${r.say}</b></div><div style="text-align:right"><div class="small muted">потратишь</div><b class="actk">≈ ${N(Math.max(0, (r.met - 1) * kg * st.min / 60))} ккал</b></div></div>`; };
+  const out = () => { const r = calc(), x = inSteps && cur()[0] === 'home' ? 0.5 : inSteps && cur()[1] === 'walk' ? 0 : 1, nt = x === 1 ? '' : `<div class="small muted" style="margin-top:6px">${x ? 'Половина уже посчитана в шагах.' : 'Уже посчитано в шагах за этот день.'}</div>`; return r.bad ? `<div class="small st-warn">${r.bad}</div>` : `<div class="row"><div class="sp"><div class="small muted">${cur()[4] === 'strength' ? 'Тяжесть определил сам' : 'Темп'}</div><b>${r.say}</b></div><div style="text-align:right"><div class="small muted">потратишь</div><b class="actk">≈ ${N(Math.max(0, (r.met - 1) * kg * st.min / 60 * x))} ккал</b></div></div>${nt}`; };
   const live = () => { $('#actMin').textContent = `${st.min} мин`; sh.querySelectorAll('[data-min]').forEach(b => b.classList.toggle('on', +b.dataset.min === st.min)); $('#actOut').innerHTML = out(); $('#save').disabled = !!calc().bad; };
   const draw = () => {
     const s = cur(), list = st.gr === 'rec' ? rec.map(k => SPORTS.find(x => x[1] === k)) : SPORTS.filter(x => x[0] === st.gr), top = sh.scrollTop;
@@ -2241,7 +2246,7 @@ async function openWo(edit, pl, free) { useHit('wo');
   }
   if (!d && pl) d = { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: woNth(pl.rows).map(fromPlan), rest: 'mid', rir: 'some', min: null, ...(L => L.length ? { rir: (m => m >= 3.5 ? 'many' : m >= 1.5 ? 'some' : 'none')(L.reduce((a, x) => a + 10 - x, 0) / L.length) } : {})(pl.rows.flatMap(r => (r.b || []).map(x => x.rpe).filter(Boolean))), plan: { ...(S.data.plan?.own ? { own: 1 } : {}), pid: pl.pid, did: pl.did, mon: pl.mon, title: pl.title, rows: planRows(pl), all: planCount(pl), why: '', pain: '', note: '' } };
   d = d || { uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day, t0: Date.now(), items: [], rest: 'mid', rir: 'some', min: null };
-  const sh = $('#sheet'), kg = S.data.today?.kg || 75, h = S.data.settings?.profile?.height || 175;
+  const sh = $('#sheet'), kg = (dayV(pastDay()) || S.data.today)?.kg || 75, h = S.data.settings?.profile?.height || 175;
   const yest = new Date(Date.parse(now + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); let mode = d.items.length || edit ? 'log' : 'pick', cant = -1, gr = null, q = '', busy = false, dirty = false, part = false;
   let list1 = !!edit || localStorage.getItem('wo_view') === 'list', at = d.at ?? d.items.findIndex(it => it.sets.some(s => !s.ok)); if (at === -1) at = d.items.length ? 'end' : 0;
   // разминка: набор тренера на этот день, общий или подобранный. Как только начал отмечать, набор не меняется
@@ -2609,7 +2614,7 @@ function openSteps(cur) {
       <div class="grid2"><button class="btn sec" data-d="-1000">−1000 шагов</button><button class="btn sec" data-d="1000">+1000 шагов</button></div><div class="note" id="stI"></div>
       <button class="btn" id="save">Сохранить</button><button class="lnk" id="stS" style="min-height:44px">Мой шаг: ${F1(t.stride || 75)} см${t.strideOwn ? '' : ', по росту'}. Изменить</button>
       ${!pastDay() && S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
-    const info = () => { const ok = n >= 0 && n <= 150000; $('#save').disabled = !ok; $('#stI').textContent = !ok ? 'Слишком много: до 150 000 шагов.' : n ? `${N(n)} шагов, ${kmOf(t, n)} км. Потратил ≈ ${N(spentOf(t, n))} ккал.` : 'Шаги есть в «Здоровье» или в приложении шагомера.'; };
+    const info = () => { const ok = n >= 0 && n <= 150000; $('#save').disabled = !ok; $('#stI').textContent = !ok ? 'Слишком много: до 150 000 шагов.' : n ? `${N(n)} шагов, ${kmOf(t, n)} км. Потратил ≈ ${N(spentOf(t, footOf(t, n)))} ккал${footOf(t, n) < n ? ' без бега: он посчитан отдельно' : ''}.` : 'Шаги есть в «Здоровье» или в приложении шагомера.'; };
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, Math.min(150000, n + +b.dataset.d)); kmT = null; Platform.haptic(); draw(); });
     $('#stp').oninput = e => { n = Math.round(woNum(e.target.value) || 0); kmT = null; $('#stk').value = km(); info(); };
     $('#stk').oninput = e => { kmT = e.target.value; n = Math.round((woNum(kmT) || 0) / strideOf(t) * 1000 / 10) * 10; $('#stp').value = n || ''; info(); };
@@ -2620,7 +2625,7 @@ function openSteps(cur) {
 }
 // свой шаг: по росту или как намерил
 function openStride(back) {
-  const sh = $('#sheet'), t = S.data.today; let v = t.stride || 75, busy = false; const save = async x => { if (busy) return; busy = true; try { const r = await Api.call('prefs', { stride: x }); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; Platform.haptic('medium'); back(); } catch (e) { busy = false; Platform.toast('Не сохранилось: ' + e.message); } };
+  const sh = $('#sheet'), t = S.data.today; let v = t.stride || 75, busy = false; const save = async x => { if (busy) return; busy = true; const pd = pastDay(); try { const r = await Api.call('prefs', { stride: x }); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; S.dayCache = {}; S.hist = null; if (pd) putDay(await Api.call('day', { day: pd })); render(); Platform.haptic('medium'); back(); } catch (e) { busy = false; Platform.toast('Не сохранилось: ' + e.message); } };
   sh.innerHTML = `<b>Длина моего шага, см</b><div class="small muted">По росту выходит примерная длина. Точнее так: пройди 10 обычных шагов, измерь путь в сантиметрах и раздели на 10.</div><div class="stepper"><button data-d="-1" aria-label="Меньше">−</button><input id="srI" inputmode="decimal" value="${String(v).replace('.', ',')}" aria-label="Длина шага в сантиметрах"><button data-d="1" aria-label="Больше">＋</button></div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div>${t.strideOwn ? '<button class="btn sec" id="srH">Считать по росту</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Назад</button>`;
   sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(40, Math.min(110, Math.round((woNum($('#srI').value) || v) + +b.dataset.d))); $('#srI').value = v; Platform.haptic(); });
   $('#save').onclick = () => { const x = woNum($('#srI').value); if (!(x >= 40 && x <= 110)) return Platform.toast('Шаг: от 40 до 110 см.'); save(x); }; const h = $('#srH'); if (h) h.onclick = () => save(null); $('#cancel').onclick = back; S.leave = back;
@@ -2629,7 +2634,7 @@ async function setSteps(t, n) {
   const pd = pastDay();
   if (pd) { if (!(await act('steps', { steps: n, day: pd }))) return; const v = dayV(pd); if (v && v.steps != null && v.steps !== n) Platform.toast(`Осталось ${N(v.steps)}: за этот день есть другие записи шагов.`); else snack(`👟 Шаги за ${dRu(pd)} записаны`); return; }
   if (!(await act('steps', { steps: n }))) return;
-  { const z = S.data.today; S.flash = n ? `👟 ${N(n)} шагов, ${kmOf(z, n)} км, ≈ ${N(spentOf(z, n))} ккал` : '👟 Шаги убраны'; }
+  { const z = S.data.today, m = z.steps || 0, f = footOf(z, m); S.flash = m !== n ? `👟 Осталось ${N(m)}: за сегодня есть запись больше, например с телефона` : n ? `👟 ${N(n)} шагов, ${kmOf(z, n)} км, ≈ ${N(spentOf(z, f))} ккал${f < m ? ' без бега' : ''}` : '👟 Шаги убраны'; }
   S.gam = null; render();
 }
 function bindToday(t) {

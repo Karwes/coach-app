@@ -189,6 +189,7 @@ table.m{width:100%;border-collapse:collapse;font-size:14px}table.m td{padding:6p
 .okbar{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);font-size:13px;padding:8px 12px;border-radius:10px;margin:8px 12px 0}
 .demo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);font-size:12px;padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center}
   .beta-card{border:1.5px dashed var(--accent, #7c5cff)}
+  .tstr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:1.5px dashed var(--accent, #7c5cff);color:inherit;font:inherit;text-align:left}.tstr i{font-style:normal;font-size:22px}.tstr b{display:block;font-size:15px}.tstr small{color:var(--hint);font-size:12.5px}
   #betaRib{position:fixed;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(45deg,#ff6b3d 0 10px,#ffb13d 10px 20px);z-index:999;pointer-events:none;font-size:0}
   .sok{background:var(--good)!important;color:#0C0D11!important}.sug{flex-wrap:wrap}.sug .sp{flex:1 1 60%}.sug i.sok{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;margin-right:4px}.sug .smore{flex:1 0 100%;min-height:44px;border:0;border-radius:12px;background:var(--card);color:var(--acc);font:700 13.5px var(--fb);cursor:pointer}.sug.done{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--good) 55%,transparent)}
   .sgm{min-height:44px;border:0;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,var(--bg2));color:var(--acc);font:700 14px var(--fb);cursor:pointer}.rst{color:#FFC53D}.stars{display:flex;gap:2px;margin:4px 0 6px}.stars button{width:46px;height:46px;border:0;background:none;color:#3A3F4C;font-size:32px;line-height:1;cursor:pointer;padding:0;transition:transform .15s}.stars button.on{color:#FFC53D}.stars button:active{transform:scale(1.25)}.tmenu{display:grid;gap:4px;width:100%;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -2348,6 +2349,7 @@ async function setSteps(t, n) {
   S.gam = null; render();
 }
 function bindToday(t) {
+  bindBeta();
   bindFeed();
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
   const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
@@ -2450,7 +2452,7 @@ function settingsView(d) {
     <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card"><button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
-    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 28${BETA ? ' · тест' : ''}</div><div id="verBox"></div>
+    <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 28${BETA ? ' · тест' : ''}</div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
       <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
@@ -3657,6 +3659,10 @@ function bindCoachExtras() {
   document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) { await Api.call('ch_del', { id: b.dataset.chdel }); reloadCoach(); } });
 }
 
+// переключатель тестера: виден только тем, кого тренер добавил в тестеры. Метка в памяти телефона ставится, когда тест-версия открылась
+const tstMark = on => { try { on ? localStorage.setItem('tester', '1') : localStorage.removeItem('tester'); } catch { /* не страшно */ } };
+const isTester = () => { try { return !!S.data?.tester || localStorage.getItem('tester') === '1'; } catch { return false; } };
+const tstRow = () => !isTester() ? '' : `<button class="card tap tstr" id="${BETA ? 'toMain' : 'toBeta'}"><i>🧪</i><span class="sp"><b>${BETA ? 'Ты в тест-версии' : 'Тест-версия'}</b><small>${BETA ? 'Вернуться в обычную' : 'Открыть новые изменения'}</small></span><span class="muted">›</span></button>`;
 function betaCard() {
   return BETA ? `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Здесь новые изменения до выкладки. Подопечные новых экранов не видят. Но данные настоящие: норма, задания и сообщения уходят живым людям — пробуй на своём втором аккаунте.</div><div style="height:8px"></div><button class="btn sec" id="toMain">← Обычная версия</button></div>`
     : `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Новые изменения перед выкладкой для всех — посмотреть и одобрить.</div><div style="height:8px"></div><button class="btn sec" id="toBeta">Открыть тест-версию</button></div>`;
@@ -4512,7 +4518,7 @@ async function render0() {
     return;
   }
   const t = d.today;
-  if (S.tab === 'today') { app.innerHTML = demo + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${balLine(d.history, t.day)}${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
+  if (S.tab === 'today') { app.innerHTML = demo + tstRow() + `${todayHead(t.day)}${todayView(t, { edit: true })}<h2>Калории за 2 недели</h2><div class="card">${balLine(d.history, t.day)}${barChart(d.history, t.norm?.kcal, t.day)}</div>`; bindToday(t); loadStreak(); }
   if (S.tab === 'food') {
     await foodTab(app, demo, d);
   }
@@ -4533,7 +4539,6 @@ async function render0() {
     const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
     $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { const r = await Api.call('to_coach', { text: t }); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); return false; } });
     $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
-    { let n = 0; $('#ver').onclick = () => { if (++n < 5) return; n = 0; $('#verBox').innerHTML = `<div class="card beta-card"><b>🧪 Тест-версия</b><div class="small muted">Только для проверки обновлений. Откроется, если твой аккаунт добавлен тренером.</div><div style="height:8px"></div><button class="btn sec" id="${BETA ? 'toMain' : 'toBeta'}">${BETA ? '← Обычная версия' : 'Открыть тест-версию'}</button></div>`; bindBeta(); }; }
     $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { try { const r = await Api.call('delete_req'); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Запрос отправлен тренеру.'); } catch (e) { Platform.toast('Запрос не отправлен: ' + e.message); } } };
     document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
@@ -4552,9 +4557,9 @@ async function render0() {
 
 (async () => {
   Platform.init();
-  try { S.data = await Api.call('me'); S.meAt = Date.now(); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
+  try { S.data = await Api.call('me'); S.meAt = Date.now(); if (BETA && Platform.inTelegram && S.data.role === 'client') tstMark(true); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
   catch (e) {
-    if ((e.code || e.message) === 'beta_only_coach') { $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
+    if ((e.code || e.message) === 'beta_only_coach') { tstMark(false); $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
     $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
 })();
 </script>

@@ -102,6 +102,7 @@ button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .what .small{line-height:1.45}
 #app .pline .pbar{margin:0;background:var(--bg2)}
 .dbal{padding-top:16px;margin-top:8px}.dbal .hero{margin-bottom:8px}.dbal .hero .sp{min-width:0}@media(max-width:350px){.dbal .hero{gap:12px}.dbal .ring{width:112px;height:112px}.dbal .ring svg{width:112px;height:112px}.dbal .ring .in .big{font-size:26px}}.b3r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.b3r b,.b3n b{font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}.b3r b{font-size:22px}.b3r i{font-style:normal;font-size:18px;color:var(--hint);margin-left:8px}button.b3r{border:0}.b3d{border-radius:16px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,var(--bt) 13%,var(--bg2))}.b3n,.b3g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-width:0}.b3n{font-size:16px}.b3n b{font-size:34px;line-height:1.1}.b3g{font-size:14px;margin-top:4px;color:var(--hint)}.b3g b{color:var(--bt);text-align:right}.b3t{margin-top:10px;font-size:14px;line-height:1.45}
+body.ovlock{position:fixed;left:0;right:0;width:100%}
 body.boot:after{content:'Обновляю…';position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;padding:6px 14px;border-radius:999px;background:var(--bg2);color:var(--hint);font-size:13px}
 .flow .fl-h{margin-top:10px;font-size:12px;font-weight:700;color:var(--hint)}.split .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.fl-r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:15px}.fl-r b{font-size:17px}.pastn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px;font-size:14px}.pastn .lnk{min-height:44px}
 details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
@@ -1935,7 +1936,7 @@ const LEARN = [
     ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Белка в день', `${Math.round(v.w * 1.6)}–${Math.round(v.w * 2.2)} г`, 'ok'], ['Это примерно', `${Math.round(v.w * 1.6 / 23)} порций по 100 г курицы`, '']], end: 'Твоя цель по белку стоит на экране «Сегодня». Её задал тренер, ориентируйся на неё.', src: ['https://pubmed.ncbi.nlm.nih.gov/28698222/'] },
   { id: 'rest', e: '⏱', t: 'Зачем отдыхать 2–3 минуты', lead: 'Отдых между тяжёлыми подходами не лень, а часть работы.',
     p: ['Тренированные мужчины 8 недель делали одно и то же, но отдыхали 1 или 3 минуты. У тех, кто отдыхал 3 минуты, сила и мышцы выросли больше.', 'Если отдохнуть мало, в следующем подходе выйдет меньше повторов. Значит, и работы сделано меньше.', 'В лёгких упражнениях на бицепс или махах хватает 1–1,5 минуты.'], end: 'Таймер в приложении включается сам после галочки.', src: ['https://pubmed.ncbi.nlm.nih.gov/26605807/', 'https://pubmed.ncbi.nlm.nih.gov/28641044/'] },
-  { id: 'brace', draft: 1, e: '🫁', t: 'Как держать живот в тяжёлом подходе', lead: 'Плотный живот держит поясницу. Это называют брейсом.',
+  { id: 'brace', e: '🫁', t: 'Как держать живот в тяжёлом подходе', lead: 'Плотный живот держит поясницу. Это называют брейсом.',
     p: ['Попробуй без веса. Положи ладони на бока над тазом и вдохни так, чтобы живот толкнул ладони вперёд, в стороны и назад. Грудь и плечи не поднимаются.', 'Теперь напряги живот, будто сейчас в него легонько стукнут. Не втягивай его. Поясница ровная.', 'В подходе: вдох и напряжение до движения, держишь на самом трудном участке, выдыхаешь ближе к верху. Перед следующим повтором заново.', 'В лёгких подходах и на тренажёрах дыхание не задерживай, просто выдыхай на усилии.'], end: 'Высокое давление, болезни сердца или глаз, грыжа, беременность? Дыхание не задерживай и сначала спроси врача. Закружилась голова: закончи подход и сядь.', src: ['https://pubmed.ncbi.nlm.nih.gov/23222073/'] },
   { id: 'rpe', e: '🎚', t: 'Что такое RPE и запас повторов', lead: 'Это оценка, насколько тяжёлым был подход, от 1 до 10.',
     p: ['Представь: закончил подход. Сколько повторов ты ещё сделал бы с хорошей техникой? Это и есть запас.', 'Запас 2 повтора это RPE 8. Запас 0 это RPE 10, больше не поднять.'],
@@ -2856,11 +2857,20 @@ function vvFit() {
   const v = window.visualViewport, R = document.documentElement; if (!v || Math.abs(v.scale - 1) > 0.05) return; const f = document.activeElement, kb = !!f && /^(INPUT|TEXTAREA)$/.test(f.tagName) && (window.innerHeight - v.height > 90 || v.offsetTop > 1), m = $('#msgs'), low = m && m.scrollHeight - m.scrollTop - m.clientHeight < 60;
   R.style.setProperty('--vvh', kb ? Math.round(v.height) + 'px' : '100%'); R.style.setProperty('--vvt', kb ? Math.round(v.offsetTop) + 'px' : '0px'); R.classList.toggle('kb', kb); if (low) m.scrollTop = m.scrollHeight;
 }
-if (window.visualViewport) { visualViewport.addEventListener('resize', vvFit); visualViewport.addEventListener('scroll', vvFit); document.addEventListener('focusout', () => setTimeout(vvFit, 250)); document.addEventListener('focusin', () => setTimeout(vvFit, 350)); }
+// Айфон двигает экран плавно и о последнем сдвиге может не сообщить. Поэтому, пока открыта клавиатура, сверяемся сами: секунду на каждом кадре, потом три раза в секунду
+function vvWatch() {
+  const v = window.visualViewport; if (!v) return; const till = Date.now() + 1200, my = vvWatch.n = (vvWatch.n || 0) + 1, typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || ''); clearInterval(vvWatch.t);
+  const home = () => { if (document.body.classList.contains('ovlock') && v.offsetTop > 0) window.scrollTo(0, 0); vvFit(); };   // под чатом страница закреплена: возвращаем её в начало, окно встаёт ровно
+  const step = () => { if (my !== vvWatch.n) return; home(); if (Date.now() < till) requestAnimationFrame(step); else if (typing()) vvWatch.t = setInterval(() => { if (typing()) home(); else { clearInterval(vvWatch.t); home(); } }, 330); };
+  step();
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', vvFit); visualViewport.addEventListener('scroll', vvFit); document.addEventListener('focusout', vvWatch); document.addEventListener('focusin', vvWatch); }
 function overlay(id, on) {
   $('#' + id).classList.toggle('on', on);
   const open = $('#chat').classList.contains('on') || $('#catalog').classList.contains('on');
   document.body.style.overflow = open ? 'hidden' : '';
+  // страницу под окном закрепляем, иначе айфон прокручивает её вместе с клавиатурой; место прокрутки возвращаем
+  const B = document.body; if (open && !B.classList.contains('ovlock')) { overlay.y = window.scrollY; B.classList.add('ovlock'); B.style.top = -overlay.y + 'px'; } else if (!open && B.classList.contains('ovlock')) { B.classList.remove('ovlock'); B.style.top = ''; window.scrollTo(0, overlay.y || 0); }
 }
 // плавающий «＋» не нужен, пока на экране большая «Записать еду»: он закрывал соседние кнопки
 const fabSee = 'IntersectionObserver' in window ? new IntersectionObserver(L => { const f = $('#fab'); if (f) f.classList.toggle('off', L.at(-1).isIntersecting); }, { threshold: 0.6 }) : null;

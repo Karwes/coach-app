@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap&subset=cyrillic" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{ /* Стиль «Тёмный спортивный» (выбран тренером 20.12.2026) — всегда тёмный, не зависит от темы Telegram */
-  --page:#0C0D11;--bg:#0C0D11;--bg2:#20232C;--card:#16181F;--tx:#F2F4F8;--text:#F2F4F8;--hint:#868B9A;--sep:#262933;
+  --page:#0C0D11;--bg:#0C0D11;--bg2:#20232C;--card:#16181F;--tx:#F2F4F8;--text:#F2F4F8;--hint:#9399A8;--sep:#262933;
   --acc:#B6FF3B;--acctx:#0C0D11;--good:#B6FF3B;--warn:#FFC53D;--bad:#FF3D7F;--over:#FF8A3D;--low:#3D9BFF;
   --eat:#FF8A3D;--norm:#B6FF3B;--burn:#FF3D7F;--steps:#3DD6FF;--water:#3D9BFF;--floors:#C77DFF;--sleep:#9A95FF;--prot:#FF5FA2;
   --p:#FF5FA2;--f:#FFC53D;--c:#3DFFB0;
@@ -599,15 +599,32 @@ details.hint{margin:-4px 4px 12px}details.hint summary{font-size:13px;color:var(
 /* длина шага в настройках */
 .mdst{margin-top:14px;padding:14px;border-radius:16px;background:var(--bg2)}.mdst .row{gap:12px}.mdst-v{font:800 22px var(--fh);white-space:nowrap;font-variant-numeric:tabular-nums}.mdst-v small{font:600 13px var(--fb);color:var(--hint);margin-left:3px}
 .mdst-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mdst-b .btn{flex:1 1 130px;width:auto;min-height:44px;padding:10px 8px;font-size:14.5px;background:var(--card)}
+/* ревизия перед выкаткой: нижняя строка на узком экране, кнопки не меньше 44, видимый фокус */
+.tabs button{padding:6px 2px}.tabs .tbl{white-space:nowrap}
+.tabs.tbc{justify-content:space-between;gap:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs.tbc::-webkit-scrollbar{display:none}
+.tabs.tbc button{flex:0 0 calc(44px/var(--z,1));min-height:calc(48px/var(--z,1));justify-content:center;border-radius:14px}.tabs.tbc button:not(.on) .tbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tabs.tbc button.on{flex:0 0 auto;padding:4px 3px}
+.back{min-height:44px;display:inline-flex;align-items:center;padding:4px 8px 4px 4px}.ovh .back{margin:0}
+.pchips button,.chips button,#chat .qchips button,.bkb button,.mlk,.wrm summary,select{min-height:44px}.mlk{display:flex;align-items:center}.bchips button,.plus,.ib{height:44px}.plus,.ib{width:44px}.plr[data-xk],.it>[data-cid]{min-height:44px;cursor:pointer}.it>[data-cid]{display:flex;flex-direction:column;justify-content:center}
+.ib.rec{color:#0C0D11}.dhint button{flex:none;width:44px;height:44px;margin:-6px -8px -6px 0}
+.lnk{position:relative}.lnk:after,.sw:before{content:'';position:absolute;inset:-7px -3px}.sw:before{inset:-8px 0}
+.sheet{max-height:calc(90vh/var(--z,1))}.minibg>.mini{max-height:calc(92vh/var(--z,1));overflow-y:auto;overscroll-behavior:contain}.kb .sheet-bg,.kb .minibg{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.kb .sheet,.kb .minibg>.mini{max-height:calc(var(--vvh,100vh)*.96/var(--z,1))}.wpan{min-height:calc(90vh/var(--z,1) - 40px)}.fc-act button,.ch-ex button,.cnote button{min-height:44px}.cnote button{min-width:44px;margin:-10px -8px -10px 0}details.hint summary{min-height:44px;display:flex;align-items:center;gap:6px}
+#snack{white-space:normal;width:max-content;border-radius:20px;text-align:center;line-height:1.35}.fx-t b{overflow-wrap:anywhere}.it[hidden]{display:none}.ghd{flex-wrap:wrap}.ghd h1{flex:1 0 auto}.it>[data-cid]>.row{flex-wrap:wrap;gap:0 8px!important}.it>[data-cid] .nm{flex:1 1 58%;min-width:0;overflow-wrap:anywhere}
+.ggrid button,.ggrid span{white-space:normal;line-height:1.15;overflow-wrap:anywhere}.prg-th>span:not(.ico){flex:none}.prg-th .prg-sp{flex:0 1 48px;min-width:0}.prg-t b small,.lring .lin span,.dc.on small{color:color-mix(in srgb,var(--tx) 76%,transparent)}.heros{grid-template-columns:repeat(auto-fit,minmax(max(80px,30%),1fr))}.prg-t{container-type:inline-size}@container (max-width:110px){.prg-th{font-size:11.5px;gap:4px}}
+.dacts{grid-template-columns:repeat(2,minmax(0,1fr))}.dacts button{min-width:0;flex-wrap:wrap;padding:10px 12px}.dacts button>b{width:min-content;flex:1 1 auto}
+.uz-hp,.uz-ht>small{color:color-mix(in srgb,var(--tx) 72%,transparent)}.fst-c .fst-a,.kdc .fst-a{color:color-mix(in srgb,var(--tx) 74%,transparent)}.lft-b span.w{color:color-mix(in srgb,var(--burn) 58%,var(--tx))}
+.rtool{grid-template-columns:minmax(0,1fr) 46px 46px minmax(0,1fr);gap:6px}.rtool button{min-width:0;padding:0 4px}.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg3 button{min-width:0;padding:4px 2px;overflow-wrap:anywhere}
+@media (max-width:380px){.zbg h1{font-size:21px!important}.zbg .rtool{grid-template-columns:1fr 1fr}.zbg .thead{gap:8px}.zbg .seg3 button{font-size:13px}.zbg .stepper{flex-wrap:wrap}.zbg .stepper input{flex:1 0 100%;order:-1}.zbg .stepper button{flex:1 1 0;min-width:0}}
+@media (max-width:350px){.stepper{gap:6px}.stepper button{min-width:44px;padding:0 5px}.wos,.won .wos,.won.lk .wos{gap:4px}.wfx{font-size:14.5px!important;letter-spacing:-.02em}}.mgrid>*,.grid2>*{min-width:0}.mtile b,.mtile span,.grid2>.btn{overflow-wrap:anywhere}#phEd{min-width:44px;justify-content:center}@media (max-width:380px){.zbg .mtile{padding:12px 10px}.zbg .mtile b{font-size:14px}.zbg .grid2>.btn{min-height:44px;padding:10px 6px;font-size:14px}.zbg .grw{flex-wrap:wrap}.zbg .grw .sp{flex:1 0 100%}.zbg .grw>b{flex:1}.zbg .mtile{padding:12px 8px}.zbg .mtile b{font-size:13px;letter-spacing:-.02em}.zbg .cndr{flex-wrap:wrap}.zbg .cndr>.sp{flex:1 0 100%}}#shDay{margin-bottom:68px!important}.fab:not([hidden]):not(.off)~#snack{bottom:calc(150px + env(safe-area-inset-bottom))}
+.sheet:focus{outline:none}button:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <main id="app"><div class="empty">Загружаю…</div></main>
 <nav class="tabs" id="tabs" hidden></nav>
-<div class="ov" id="chat"></div>
-<div class="ov" id="catalog"></div>
+<div class="ov" id="chat" role="dialog" aria-modal="true" aria-label="Записать"></div>
+<div class="ov" id="catalog" role="dialog" aria-modal="true" aria-label="Еда"></div>
 <button class="fab" id="fab" hidden aria-label="Записать еду">＋</button>
-<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Окно" tabindex="-1"></div></div>
 
 <script>
 /* ============================================================
@@ -658,7 +675,7 @@ const Demo = (() => {
   const cands = [{ id: 3, name: 'йогурт греческий 5%', kcal: 92, p: 8, f: 5, c: 3.8, n: 1, clients: [2], ask: true, who: 'Аня', was: null }, { id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
   const view = () => clrOf(today, view0()), view0 = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows: [...rows], eat, acts: [...(Demo.steps ? [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }] : []), ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2172 + dmMove(), base: 2172, adj: dmMove(), p: 180, f: 70, c: 225 }, steps: Demo.steps || null, stepsDef: !Demo.steps, actLines: [Demo.steps ? `🚶 ${N(Demo.steps)} шагов, ${F1(Demo.steps * (Demo.stride || 74.7) / 1e5)} км → потратил ≈ ${N(dmSt())} ккал` : dmN() ? `🚶 Шаги не внесены, посчитал как ${N(dmN())} → ≈ ${N(dmSt())} ккал` : '🚶 Шаги не внесены', ...(Demo.floors ? [`🪜 ${N(Demo.floors)} ${plural(Demo.floors, 'этаж', 'этажа', 'этажей')} пешком → потратил ≈ ${N(dmFl())} ккал`] : [])],
+    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows: [...rows], eat, acts: [...(Demo.steps ? [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }] : []), ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2172 + dmMove(), base: 2172, adj: dmMove(), p: 180, f: 70, c: 225 }, steps: Demo.steps || null, stepsDef: !Demo.steps, actLines: [Demo.steps ? `🚶 ${N(Demo.steps)} ${plural(Demo.steps, 'шаг', 'шага', 'шагов')}, ${F1(Demo.steps * (Demo.stride || 74.7) / 1e5)} км → потратил ≈ ${N(dmSt())} ккал` : dmN() ? `🚶 Шаги не внесены, посчитал как ${N(dmN())} → ≈ ${N(dmSt())} ккал` : '🚶 Шаги не внесены', ...(Demo.floors ? [`🪜 ${N(Demo.floors)} ${plural(Demo.floors, 'этаж', 'этажа', 'этажей')} пешком → потратил ≈ ${N(dmFl())} ккал`] : [])],
       split: { bmr: 1830, bmrErr: 130, pal: 1.35, house: 'обычный быт', houseAsked: true, base: 2172, counted: dmN(), steps: dmSt(), floors: dmFl(), train: dmTr(), pct: -12, fixed: false, min: 1830 },
       spent: { bmr: 1830, life: 642, steps: dmSt(), floors: dmFl(), train: dmTr(), house: 0, cut: 0 }, burn: 2472 + dmMove(), balance: Math.round(eat.kcal - 2472 - dmMove()), plan: -300, stepGoal: 9500, baseSteps: 0, stride: Demo.stride || 74.7, ...(Demo.stride ? { strideOwn: 1 } : {}), stepKcal: dmK(), floors: Demo.floors, floorKcal: 2.75, factorPct: 100, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
@@ -734,7 +751,7 @@ const Demo = (() => {
     achievements: ACH.map(([id, icon, title, cur, need, tier], i) => ({ ...(cur >= need ? { at: day(i * 7 % 23) } : {}), id, icon, title, desc: title, done: cur >= need, cur: Math.min(cur, need), need, ...(tier ? { tier } : {}) })),
     challenges, chTypes: CH_T, team, lbOn, lbNick, totals: TOT,
     bonus: { today: { pts: 45, raw: 45, mult: 1, parts: [{ t: 'Еда записана', p: 10 }, { t: 'Шаги вписаны', p: 5 }, { t: 'Норма воды', p: 5 }, { t: '10+ этажей', p: 5 }, { t: 'Задания дня: 2 из 3', p: 10 }, { t: 'Рекорд этажей за 30 дней', p: 10 }] },
-      quests: [{ id: 'steplog', t: 'Впиши шаги за день', done: true }, { id: 'water', t: 'Выпей норму воды: 2,5 л', done: true }, { id: 'steps1k', t: 'Пройди 10 500+ шагов — на 1 000 больше цели', done: false }], questPts: 5, questAll: 10,
+      quests: [{ id: 'steplog', t: 'Впиши шаги за день', done: true }, { id: 'water', t: 'Выпей воду за день: 2,5 л', done: true }, { id: 'steps1k', t: 'Пройди 10 500+ шагов — на 1 000 больше цели', done: false }], questPts: 5, questAll: 10,
       week: [{ id: 'wsteps', t: '66 500 шагов за неделю', cur: 41200, need: 66500, done: false, pts: 25 }, { id: 'wfloors', t: '50 этажей пешком за неделю', cur: 50, need: 50, done: true, pts: 25 }, { id: 'wprot', t: 'Белок закрыт 5 дней из 7', cur: 3, need: 5, done: false, pts: 25 }, { id: 'wfood', t: 'Еда записана все 7 дней', cur: 5, need: 7, done: false, pts: 25 }],
       weekExtra: [], workoutsWeek: 2, streak: 5, mult: 1, nextMult: { at: 7, mult: 1.1 },
       records: [{ day: day(0), t: 'Рекорд этажей за 30 дней: 12' }, { day: day(3), t: 'Рекорд шагов за 30 дней: 12 400' }], recordsToday: [] },
@@ -939,7 +956,8 @@ const exSet = L => { EXU.clear(); exReg(L); };
 // что болит сейчас: сервер присылает вместе с ответом
 const pnSet = r => { if (r?.pnow && S.data) S.data.pnow = r.pnow; };
 const NO_NET = 'нет связи. Проверь интернет и попробуй ещё раз.';
-const ERR_RU = { vid_gone: 'этого видео в списке уже нет.', vid_send: 'Telegram не принял видео. Открой чат с ботом и попробуй ещё раз.', vid_none: 'этого видео уже нет.', vid_many: 'на сегодня видео достаточно. Они уже в чате с ботом.', vid_off: 'видео через бота тренер сейчас не смотрит.', next_old: 'появились новые записи, посмотри предложение ещё раз.', next_wait: 'сначала посмотрит тренер.', self_undo: 'план с тех пор уже меняли, отменить нельзя.', self_lock: 'это может отменить только тренер.', duel: 'проверь, что выбрано.', duel_off: 'сначала разреши вызовы.', duel_who: 'этого человека больше нет в списке.', duel_nick: 'впиши ник, хотя бы 2 буквы.', duel_nick_bad: 'этот ник не подходит, выбери другой.', duel_nick_busy: 'такой ник уже занят, выбери другой.', duel_many: 'сразу можно вести только два вызова.', duel_same: 'такой вызов с этим человеком уже есть.', duel_later: 'недавно ответ был «не сейчас». Позови через пару дней.', duel_day: 'на сегодня приглашений достаточно.', duel_full: 'у этого человека уже много приглашений. Попробуй позже.', duel_gone: 'этот вызов уже закрыт.', duel_sum: 'срок уже закончился, считаем итог.', onb_bad: 'проверь ответ и попробуй ещё раз.', onb_chat: 'бот не смог написать тебе. Открой чат с ним и нажми «Старт».', paid_day: 'проверь дату.', teen_fast: 'быстрой сушки до 18 лет нет, выбери медленную или умеренную.', stride: 'шаг должен быть от 40 до 110 см.', coach_many: 'на сегодня сообщений тренеру достаточно. Остальное напиши завтра или ему лично.', coach_var: 'этот вариант выбрал тренер.', nlim: 'выбери от 1 до 3.', warm: 'проверь разминку: нужно хотя бы одно движение, а ссылка на видео начинается с https://.', menu_many: 'уже 15 своих рационов. Удали ненужный.', menu_name: 'такое название не подойдёт.', food_name: 'такое название не подойдёт.', max_have: 'все максимумы уже есть.', ex_mus: 'нужна хотя бы одна главная мышца.', ex_text: 'сначала впиши, как его делать.', ex_own: 'к своему упражнению заметок нет: описание правит тренер.', ex_no: 'не похоже на упражнение. Напиши понятнее: что делаешь и с чем.', ex_limit: 'на сегодня хватит новых упражнений. Продолжим завтра.', ai_busy: 'помощник сейчас занят. Попробуй ещё раз через минуту.', rec: 'заполни название и продукты.', rec_no: 'не похоже на рецепт. Проверь название и продукты.', rec_ing: 'не понял один из продуктов. Напиши его проще и с граммами.', rec_big: 'порция получилась слишком большой. Проверь граммы и число порций.', rec_limit: 'на сегодня хватит новых рецептов. Продолжим завтра.', rec_many: 'у тебя уже 60 своих рецептов. Убери ненужные.', auth: 'приложение открыто слишком давно. Закрой его и открой заново.', server: 'сбой на сервере. Попробуй ещё раз чуть позже.', coach_send: 'сообщение не ушло. Попробуй ещё раз чуть позже или напиши тренеру в Telegram.',
+const MEAS_BAD = 'проверь замеры: от 10 до 250 см.';
+const ERR_RU = { waist: MEAS_BAD, hips: MEAS_BAD, chest: MEAS_BAD, arm: MEAS_BAD, thigh: MEAS_BAD, neck: MEAS_BAD, height: 'проверь рост: от 120 до 230 см.', kg: 'проверь вес: от 30 до 300 кг.', km: 'расстояние не сходится со временем. Проверь числа.', act: 'проверь, сколько длилась: от 5 минут до 10 часов.', sleep: 'проверь, во сколько лёг и встал.', empty: 'здесь пусто, сохранять нечего.', task: 'этого задания уже нет.', fav: 'этого в избранном уже нет.', url: 'нужна ссылка, она начинается с https://', cand: 'этот продукт уже разобран.', vid_gone: 'этого видео в списке уже нет.', vid_send: 'Telegram не принял видео. Открой чат с ботом и попробуй ещё раз.', vid_none: 'этого видео уже нет.', vid_many: 'на сегодня видео достаточно. Они уже в чате с ботом.', vid_off: 'видео через бота тренер сейчас не смотрит.', next_old: 'появились новые записи, посмотри предложение ещё раз.', next_wait: 'сначала посмотрит тренер.', self_undo: 'план с тех пор уже меняли, отменить нельзя.', self_lock: 'это может отменить только тренер.', duel: 'проверь, что выбрано.', duel_off: 'сначала разреши вызовы.', duel_who: 'этого человека больше нет в списке.', duel_nick: 'впиши ник, хотя бы 2 буквы.', duel_nick_bad: 'этот ник не подходит, выбери другой.', duel_nick_busy: 'такой ник уже занят, выбери другой.', duel_many: 'сразу можно вести только два вызова.', duel_same: 'такой вызов с этим человеком уже есть.', duel_later: 'недавно ответ был «не сейчас». Позови через пару дней.', duel_day: 'на сегодня приглашений достаточно.', duel_full: 'у этого человека уже много приглашений. Попробуй позже.', duel_gone: 'этот вызов уже закрыт.', duel_sum: 'срок уже закончился, считаем итог.', onb_bad: 'проверь ответ и попробуй ещё раз.', onb_chat: 'бот не смог написать тебе. Открой чат с ним и нажми «Старт».', paid_day: 'проверь дату.', teen_fast: 'быстрой сушки до 18 лет нет, выбери медленную или умеренную.', stride: 'шаг должен быть от 40 до 110 см.', coach_many: 'на сегодня сообщений тренеру достаточно. Остальное напиши завтра или ему лично.', coach_var: 'этот вариант выбрал тренер.', nlim: 'выбери от 1 до 3.', warm: 'проверь разминку: нужно хотя бы одно движение, а ссылка на видео начинается с https://.', menu_many: 'уже 15 своих рационов. Удали ненужный.', menu_name: 'такое название не подойдёт.', food_name: 'такое название не подойдёт.', max_have: 'все максимумы уже есть.', ex_mus: 'нужна хотя бы одна главная мышца.', ex_text: 'сначала впиши, как его делать.', ex_own: 'к своему упражнению заметок нет: описание правит тренер.', ex_no: 'не похоже на упражнение. Напиши понятнее: что делаешь и с чем.', ex_limit: 'на сегодня хватит новых упражнений. Продолжим завтра.', ai_busy: 'помощник сейчас занят. Попробуй ещё раз через минуту.', rec: 'заполни название и продукты.', rec_no: 'не похоже на рецепт. Проверь название и продукты.', rec_ing: 'не понял один из продуктов. Напиши его проще и с граммами.', rec_big: 'порция получилась слишком большой. Проверь граммы и число порций.', rec_limit: 'на сегодня хватит новых рецептов. Продолжим завтра.', rec_many: 'у тебя уже 60 своих рецептов. Убери ненужные.', auth: 'приложение открыто слишком давно. Закрой его и открой заново.', server: 'сбой на сервере. Попробуй ещё раз чуть позже.', coach_send: 'сообщение не ушло. Попробуй ещё раз чуть позже или напиши тренеру в Telegram.',
   send: 'Telegram сейчас не принимает сообщения. Попробуй чуть позже.', row: 'этой записи уже нет. Закрой приложение и открой заново.', photo: 'фото слишком большое. Пришли поменьше.', voice: 'голосовое слишком длинное. Скажи покороче.', beta_only_coach: 'тест-версия открыта только тренеру и тестерам.',
   client: 'подопечный не найден или закрыт.', food: 'такого продукта уже нет в списке.', kcal: 'проверь КБЖУ.', macros: 'проверь КБЖУ.', grams: 'проверь граммы.', weight: 'проверь вес.', steps: 'проверь число шагов.', floors: 'проверь число этажей.', water: 'проверь, сколько воды.', day: 'за этот день записать нельзя.', pain: 'напиши, что болит.', plan_blocks: 'слишком много разных подходов у одного упражнения.', empty_day: 'в этом дне уже пусто.', gone: 'вернуть уже нечего.', plan_old: 'программа изменилась. Закрой приложение и открой заново.', plan_done: 'эта тренировка уже записана.', stale: 'это уже изменили в другом окне.' };
 const errRu = (code, st) => ERR_RU[code] || (st === 429 ? 'слишком много запросов. Подожди минуту.' : st >= 500 ? ERR_RU.server : 'что-то не сошлось. Закрой приложение и открой заново.');
@@ -983,6 +1001,7 @@ const ICON = {
   set: '<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ach: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   gym: '<path d="M3 12h18M6 7v10M18 7v10M3 9.5v5M21 9.5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  progs: '<path d="M8.5 5H6v15h12V5h-2.5M8.5 3.5h7v3h-7zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   people: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
 // Значки показателей (свой цвет у каждого — одинаковый во всём приложении)
@@ -1006,9 +1025,18 @@ const S = { data: null, tab: 'today', viewing: null, gam: null, slide: 3000, fsl
 
 function tabs(list) {
   const t = $('#tabs'); t.hidden = false;
-  t.innerHTML = list.map(([id, label, ic]) => `<button data-t="${id}" class="${S.tab === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg>${label}${id === 'ach' && S.data?.duelIn && !hid('duel') ? '<i class="tbdot"></i>' : ''}</button>`).join('');
+  t.innerHTML = list.map(([id, label, ic]) => { const on = S.tab === id, ch = id === 'ach' && S.data?.duelIn && !hid('duel'); return `<button data-t="${id}" class="${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg><span class="tbl">${label}</span>${ch ? '<i class="tbdot" role="img" aria-label="Есть новый вызов"></i>' : ''}</button>`; }).join('');
+  tabFit();
   t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.openSeq = (S.openSeq || 0) + 1; if (S.viewing) S.per = null; const was = S.tab; S.tab = b.dataset.t; S.viewing = null; if (S.tab === was || !DAY_TABS.includes(S.tab) || !DAY_TABS.includes(was)) S.selDay = null; Platform.haptic(); useHit(S.tab); render(); };
 }
+
+// подписи не помещаются (узкий экран, крупные буквы) — подпись остаётся у открытой вкладки, у остальных значки; не хватило и на значки — строка листается вбок
+function tabFit() {
+  const t = $('#tabs'); if (!t || t.hidden) return; t.classList.remove('tbc'); if (t.scrollWidth <= t.clientWidth + 1) return;
+  t.classList.add('tbc'); const b = t.querySelector('.on'); if (!b || t.scrollWidth <= t.clientWidth + 1) return;
+  const r = b.getBoundingClientRect(), w = t.getBoundingClientRect(); if (r.left < w.left + 30 || r.right > w.right - 30) t.scrollLeft += r.left + r.width / 2 - w.left - w.width / 2;
+}
+window.addEventListener('resize', tabFit); document.fonts?.ready?.then(tabFit); document.fonts?.addEventListener?.('loadingdone', tabFit);
 
 const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], MNL = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 function loadStreak() {   // серия дней для значка в шапке — не чаще раза в 10 минут
@@ -1129,7 +1157,7 @@ function todayView(t, opts = {}) {
     const acts = t.acts || [];
     const ses = [...new Set(acts.filter(a => a.kind !== 'steps').map(a => a.name))], cont = !past && woDraft();
     h += fold('act', foldEmo('🏋️'), 'Активность', cont ? '<span class="st-warn">Силовая начата, не сохранена</span>' : ses.length ? esc(ses.slice(0, 2).join(', ')) + (ses.length > 2 ? ` и ещё ${ses.length - 2}` : '') : 'Тренировка, бег, уборка', `${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
-      <div class="small muted">${a.kind === 'steps' ? N(a.steps) + ' шагов' : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня.</div>'}
+      <div class="small muted">${a.kind === 'steps' ? `${N(a.steps)} ${plural(a.steps, 'шаг', 'шага', 'шагов')}` : (a.minutes ? N(a.minutes) + ' мин' : '')}</div></div>${a.phone ? '' : '<span class="muted">✕</span>'}</div>`).join('')}</div>` : '<div class="small muted">Пока ничего. Тренировки, бег, уборка — всё, что сверх обычного дня.</div>'}
       <div style="height:10px"></div><button class="btn" id="addWo">${past ? '🏋️ Силовая по подходам' : woDraft() ? '🏋️ Продолжить силовую' : '🏋️ Своя силовая'}</button><div style="height:8px"></div><button class="btn sec" id="addAct">＋ Другая активность</button>
       ${t.actLines && t.actLines.length ? `<div class="note">${t.actLines.map(esc).join('<br>')}</div>` : ''}${(t.wos || []).length ? `<div class="list" style="margin-top:8px">${t.wos.map(w => `<div class="it" data-woe="${w.id}"><i class="gic">🏋️</i><div class="sp"><div class="nm">${w.prog ? esc(w.prog.dn) : 'Силовая'}</div><div class="small muted">${(n => `${w.items.length} ${plural(w.items.length, 'упражнение', 'упражнения', 'упражнений')}, ${n} ${plural(n, 'подход', 'подхода', 'подходов')}`)(w.items.reduce((a, x) => a + x.sets.length, 0))}</div></div><span class="muted">›</span></div>`).join('')}</div>` : ''}`, cont ? ['wo', 'Дальше', 'Продолжить силовую'] : ['act', '＋', 'Добавить активность', 'eat']) + `${calcBlock(t)}${t.eat.kcal > 0 ? '<button class="btn sec" id="shDay" style="margin:0 0 12px">📤 Итог дня картинкой</button>' : ''}`;
   } else if (t.actLines && t.actLines.length) h += `<h2>Активность</h2><div class="card small">${t.actLines.map(esc).join('<br>')}</div>`;
@@ -1189,7 +1217,7 @@ function nudges(t) {
 function openStepsEdit(t) {
   const sh = $('#sheet'), rows = (t.acts || []).filter(a => a.kind === 'steps');
   sh.innerHTML = `<b>Шаги за ${forDay()}</b><div class="small muted" style="margin-bottom:8px">${t.stepsDef ? 'Шаги пока не внесены.' : `Сейчас записано: <b>${N(t.steps || 0)}</b>`}</div>
-    ${rows.length ? `<div class="list">${rows.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${N(a.steps)} шагов</div></div>${a.phone ? '<span class="small muted">с телефона</span>' : `<button class="lnk" data-sdel="${a.id}">Убрать ✕</button>`}</div>`).join('')}</div>` : ''}
+    ${rows.length ? `<div class="list">${rows.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name)}</div><div class="small muted">${N(a.steps)} ${plural(a.steps, 'шаг', 'шага', 'шагов')}</div></div>${a.phone ? '<span class="small muted">с телефона</span>' : `<button class="lnk" data-sdel="${a.id}">Убрать ✕</button>`}</div>`).join('')}</div>` : ''}
     <div style="height:10px"></div><button class="btn" id="sset">✏️ Вписать итог за день</button><div style="height:8px"></div><button class="btn sec" id="cancel">Закрыть</button>`;
   sh.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => { closeSheet(); if (await act('act_del', { id: +b.dataset.sdel })) { S.flash = '🗑 Шаги убраны'; render(); } });
   $('#sset').onclick = () => openSteps(t.steps);
@@ -1205,7 +1233,7 @@ function openFloors(cur) {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, n + +b.dataset.d); draw(); });
     numIn('#flin', x => x >= 0 && x <= 500, x => { n = Math.round(x); });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('floors', { floors: n }); };
+    $('#save').onclick = () => shSave(() => act('floors', { floors: n }));
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -1275,7 +1303,7 @@ function openSleep(v) {
   $('#slB').oninput = e => { if (e.target.value) { noT = false; bed = e.target.value.slice(0, 5); upd(); } }; $('#slW').oninput = e => { if (e.target.value) { noT = false; wake = e.target.value.slice(0, 5); upd(); } };
   sh.querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const k = b.dataset.sm[0], d = +b.dataset.sm.slice(1); noT = false; if (k === 'b') bed = tStr(tMin(bed) + d); else wake = tStr(tMin(wake) + d); Platform.haptic(); upd(); });
   sh.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { q = q === +b.dataset.sq ? 0 : +b.dataset.sq; Platform.haptic(); marks(); }); $('#slWoke').onclick = () => { woke = !woke; Platform.haptic(); marks(); };
-  $('#cancel').onclick = closeSheet; const go = async a => { if (busy) return; busy = true; closeSheet(); await act('sleep', { ...a, day }); };
+  $('#cancel').onclick = closeSheet; const go = async a => { if (busy) return; busy = true; await shSave(() => act('sleep', { ...a, day })); busy = false; };
   $('#save').onclick = () => go({ ...(noT ? { min: was.min } : { bed, wake }), ...(q ? { q } : {}), ...(woke ? { woke } : {}) }); if (was) $('#slDel').onclick = async () => { if (await Platform.confirm('Удалить запись о сне?')) go({ del: true }); };
   upd(); marks(); $('#sheetbg').classList.add('on');
 }
@@ -1287,7 +1315,7 @@ function openWater(ml) {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(0, v + +b.dataset.d); draw(); });
     numIn('#wv', x => x >= 0 && x <= 8000, x => { v = Math.round(x); });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('water', { set: v }); };
+    $('#save').onclick = () => shSave(() => act('water', { set: v }));
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -1457,7 +1485,7 @@ function openAct() {
       const a = { type: r.type, minutes: st.min, intensity: 'mid', name }; if (r.km) a.km = r.km; if (s[4] === 'strength') Object.assign(a, { rest: st.rest, rir: st.rir, muscles: st.mus });
       try { localStorage.setItem('rec_acts', JSON.stringify([st.key, ...rec.filter(x => x !== st.key)].slice(0, 8))); } catch {}
       if (s[4] === 'strength' && (dayV(pastDay())?.wos || []).length && !await Platform.confirm('Силовая за этот день уже записана по подходам. Добавить ещё одну?')) return;
-      closeSheet(); await act('act_add', a);
+      shSave(() => act('act_add', a), 'Записываю…');
     };
   };
   sh.scrollTop = 0; draw(); $('#sheetbg').classList.add('on');
@@ -2303,9 +2331,9 @@ const LEARN = [
     p: ['Тренированные мужчины 8 недель делали одно и то же, но отдыхали 1 или 3 минуты. У тех, кто отдыхал 3 минуты, сила и мышцы выросли больше.', 'Если отдохнуть мало, в следующем подходе выйдет меньше повторов. Значит, и работы сделано меньше.', 'В лёгких упражнениях на бицепс или махах хватает 1–1,5 минуты.'], end: 'Таймер в приложении включается сам после галочки.', src: ['https://pubmed.ncbi.nlm.nih.gov/26605807/', 'https://pubmed.ncbi.nlm.nih.gov/28641044/'] },
   { id: 'brace', e: '🫁', t: 'Как держать живот в тяжёлом подходе', lead: 'Плотный живот держит поясницу. Это называют брейсом.',
     p: ['Попробуй без веса. Положи ладони на бока над тазом и вдохни так, чтобы живот толкнул ладони вперёд, в стороны и назад. Грудь и плечи не поднимаются.', 'Теперь напряги живот, будто сейчас в него легонько стукнут. Не втягивай его. Поясница ровная.', 'В подходе: вдох и напряжение до движения, держишь на самом трудном участке, выдыхаешь ближе к верху. Перед следующим повтором заново.', 'В лёгких подходах и на тренажёрах дыхание не задерживай, просто выдыхай на усилии.'], end: 'Высокое давление, болезни сердца или глаз, грыжа, беременность? Дыхание не задерживай и сначала спроси врача. Закружилась голова: закончи подход и сядь.', src: ['https://pubmed.ncbi.nlm.nih.gov/23222073/'] },
-  { id: 'rpe', e: '🎚', t: 'Что такое RPE и запас повторов', lead: 'Это оценка, насколько тяжёлым был подход, от 1 до 10.',
-    p: ['Представь: закончил подход. Сколько повторов ты ещё сделал бы с хорошей техникой? Это и есть запас.', 'Запас 2 повтора это RPE 8. Запас 0 это RPE 10, больше не поднять.'],
-    ctl: [['r', 'Сколько ещё смог бы', 0, 5, 1, 2, 'повт.']], calc: v => [['Тяжесть', 'RPE ' + (10 - v.r), v.r < 1 ? 'warn' : 'ok'], ['Это значит', ['на пределе, так редко', 'очень тяжело', 'тяжело, но чисто', 'хорошая рабочая нагрузка', 'умеренно', 'разминка или лёгкий день'][v.r], '']], end: 'Сначала все ошибаются на 2–3 повтора. Через месяц получается точнее.', src: [] },
+  { id: 'rpe', e: '🎚', t: 'Что такое запас повторов', lead: 'Это оценка, насколько тяжёлым был подход, от 1 до 10.',
+    p: ['Представь: закончил подход. Сколько повторов ты ещё сделал бы с хорошей техникой? Это и есть запас.', 'Запас 2 повтора это тяжесть 8 из 10. Запас 0 это 10 из 10, больше не поднять.'],
+    ctl: [['r', 'Сколько ещё смог бы', 0, 5, 1, 2, 'повт.']], calc: v => [['Тяжесть', (10 - v.r) + ' из 10', v.r < 1 ? 'warn' : 'ok'], ['Это значит', ['на пределе, так редко', 'очень тяжело', 'тяжело, но чисто', 'хорошая рабочая нагрузка', 'умеренно', 'разминка или лёгкий день'][v.r], '']], end: 'Сначала все ошибаются на 2–3 повтора. Через месяц получается точнее.', src: [] },
   { id: 'pct', e: '🧮', t: 'Проценты и максимум на один раз', lead: 'Чтобы посчитать рабочий вес, предел поднимать не нужно.',
     p: ['Возьми обычный тяжёлый подход: вес и сколько раз. По ним считается примерный максимум на один раз.', 'Дальше программа берёт от него процент: 75% для объёма, 85% для тяжёлого дня.'],
     ctl: [['k', 'Вес в подходе', 20, 250, 2.5, 80, 'кг'], ['n', 'Сколько раз', 1, 10, 1, 5, 'раз'], ['q', 'Процент в программе', 50, 100, 5, 75, '%']], calc: v => { const m = v.n === 1 ? v.k : v.k * (1 + v.n / 30); return [['Примерный максимум', lF(Math.round(m / 2.5) * 2.5) + ' кг', ''], ['Рабочий вес', lF(Math.round(m * v.q / 100 / 2.5) * 2.5) + ' кг', 'ok']]; }, end: 'Больше 10 повторов в расчёт не берём: чем больше раз, тем грубее ошибка.', src: [] }
@@ -2729,14 +2757,25 @@ async function freshMe(age) {
     const r = await Promise.race([Api.call('me'), new Promise((_, no) => setTimeout(() => no(new Error('долго')), 5000))]);
     if (r.role === 'guest' && idle()) { S.data = r; return true; }   // начал анкету заново в чате
     if (r.role !== 'client' || S.data.plan !== was) return false;   // пока ждали, человек сам что-то сохранил — его ответ свежее
-    if (r.today.day !== S.data.today.day) { S.data = { ...S.data, ...r }; S.woHist = null; S.gymDay = null; return true; }
+    if (r.today.day !== S.data.today.day) { S.data = { ...S.data, ...r }; S.woHist = S.gymDay = S.hist = S.prog = S.period = S.gam = S.dayCache = null; return true; }
     if (JSON.stringify(r.plan) === JSON.stringify(was)) return false;
     S.data.plan = r.plan; S.gymDay = null; return true;
   } catch { return false; } finally { if (askQ().length) askFlush(); }
 }
 const idle = () => !$('#sheetbg').classList.contains('on') && !$('#chat').classList.contains('on') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
 const redraw = async () => { const y = scrollY; await render(); window.scrollTo(0, y); };
-document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && S.data && await freshMe(6e4) && idle()) redraw(); });
+// Приложение осталось открытым, а наступил новый день, или вернулись через несколько часов: берём свежее и рисуем, как только человек закончит вводить
+let turnNew = false, turnBusy = false;
+async function dayTurn(back) {
+  if (document.hidden || turnBusy || S.boot || !S.data) return; const k = kyDay(); if (S.turnK !== k) { S.turnK = k; S.turnN = 0; }
+  if (!back && !turnNew && ((S.data.today?.day || S.data.day) !== k) && ++S.turnN > 5 && S.turnN % 10) return; turnBusy = true;   // часы телефона спешат на день: сервер каждые полминуты не дёргаем
+  try {
+    if (S.data.role === 'client' && S.data.today) { if (await freshMe(back ? 6e4 : 1 / 0)) turnNew = true; }
+    if (S.tab === 'coach' && !S.viewing && coachData() && idle() && (coachData().day !== kyDay() || back && Date.now() - (S.coAt || S.meAt || 0) > 3e5)) { const r = await Api.call('coach').catch(() => null); if (r) { S.coAt = Date.now(); if (S.data.role === 'coach') S.data = r; else S.coach = r; turnNew = true; } }
+    if (turnNew && idle() && !document.querySelector('.minibg,#scan,#exc.on,#catalog.on')) { turnNew = false; await redraw(); }
+  } finally { turnBusy = false; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dayTurn(true); }); setInterval(dayTurn, 3e4);
 async function openWo(edit, pl, free) { useHit('wo');
   let now = S.data.today.day;
   if (Date.now() - (S.woBusy || 0) < 40000) return Platform.toast('Тренировка ещё сохраняется, подожди немного.');
@@ -3108,7 +3147,7 @@ function dnReact(op, args = {}, was = {}) {
   if (args.del || args.day && args.day !== S.data.today?.day || op === 'water' && !(S.data.today?.water?.ml > was.w) || op === 'steps' && !(S.data.today?.steps > was.s)) return;   // удалил, исправил вниз или записал прошлый день — молчим
   if (!HERO_PEEK || S.data?.role !== 'client' || dnOff() || $('#chat').classList.contains('on') || Date.now() - (DN.r || 0) < 4000) return; const t = S.data.today, w = t.water, R = {
     water: () => w && [w.ml >= w.goal ? 'cheer' : 'drink', w.ml >= w.goal ? 'Норма воды есть! Дальше просто по жажде.' : `Плюс глоток. Сегодня ${F1(w.ml / 1000)} из ${F1(w.goal / 1000)} л`], sleep: () => ['sleep', 'Сон записал. Хорошего дня!'], weight: () => ['heart', 'Записал. Смотрим на линию за месяц, а не на одну цифру.'],
-    steps: () => t.steps >= t.stepGoal ? ['cheer', `${N(t.steps)} шагов, цель есть!`] : ['walk', 'Шаги записал. Идём дальше!'], menu_add: () => ['eat', 'Записал. Приятного!'], again: () => ['eat', 'Записал ещё раз.'], fav_use: () => ['eat', 'Записал. Приятного!'], add: () => ['eat', 'Записал. Приятного!'] }[op], x = R && R();
+    steps: () => t.steps >= t.stepGoal ? ['cheer', `${N(t.steps)} ${plural(t.steps, 'шаг', 'шага', 'шагов')}, цель есть!`] : ['walk', 'Шаги записал. Идём дальше!'], menu_add: () => ['eat', 'Записал. Приятного!'], again: () => ['eat', 'Записал ещё раз.'], fav_use: () => ['eat', 'Записал. Приятного!'], add: () => ['eat', 'Записал. Приятного!'] }[op], x = R && R();
   if (!x) return; DN.r = Date.now(); setTimeout(() => { if (!$('#sheetbg').classList.contains('on') && !document.querySelector('.minibg')) dnSay(x[0], x[1], null, 3200); }, 350);
 }
 // после каждого экрана: показать у края и, если пора, подсказать
@@ -3166,11 +3205,11 @@ function openSteps(cur) {
       <div class="grid2"><button class="btn sec" data-d="-1000">−1000 шагов</button><button class="btn sec" data-d="1000">+1000 шагов</button></div><div class="note" id="stI"></div>${(t.acts || []).some(a => a.kind === 'steps') ? '<button class="lnk" id="stE" style="min-height:44px">Записи шагов: посмотреть или убрать</button>' : ''}
       <button class="btn" id="save">Сохранить</button><button class="lnk" id="stS" style="min-height:44px">Мой шаг: ${F1(t.stride || 75)} см${t.strideOwn ? '' : ', по росту'}. Изменить</button>
       ${!pastDay() && S.data.settings && S.data.settings.shortcutUrl ? '<button class="btn sec" id="auto">Подключить шаги автоматически</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
-    const info = () => { const ok = n >= 0 && n <= 150000; $('#save').disabled = !ok; $('#stI').textContent = !ok ? 'Слишком много: до 150 000 шагов.' : n ? `${N(n)} шагов, ${kmOf(t, n)} км. Потратил ≈ ${N(spentOf(t, footOf(t, n)))} ккал${footOf(t, n) < n ? ' без бега: он посчитан отдельно' : ''}.` : 'Шаги есть в «Здоровье» или в приложении шагомера.'; };
+    const info = () => { const ok = n >= 0 && n <= 150000; $('#save').disabled = !ok; $('#stI').textContent = !ok ? 'Слишком много: до 150 000 шагов.' : n ? `${N(n)} ${plural(n, 'шаг', 'шага', 'шагов')}, ${kmOf(t, n)} км. Потратил ≈ ${N(spentOf(t, footOf(t, n)))} ккал${footOf(t, n) < n ? ' без бега: он посчитан отдельно' : ''}.` : 'Шаги есть в «Здоровье» или в приложении шагомера.'; };
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { n = Math.max(0, Math.min(150000, n + +b.dataset.d)); kmT = null; Platform.haptic(); draw(); });
     $('#stp').oninput = e => { n = Math.round(woNum(e.target.value) || 0); kmT = null; $('#stk').value = km(); info(); };
     $('#stk').oninput = e => { kmT = e.target.value; n = Math.round((woNum(kmT) || 0) / strideOf(t) * 1000 / 10) * 10; $('#stp').value = n || ''; info(); };
-    $('#cancel').onclick = closeSheet; $('#save').onclick = async () => { closeSheet(); await setSteps(T(), n); }; $('#stS').onclick = () => openStride(() => { kmT = null; openSteps(n); });
+    $('#cancel').onclick = closeSheet; $('#save').onclick = () => shSave(() => setSteps(T(), n)); $('#stS').onclick = () => openStride(() => { kmT = null; openSteps(n); });
     { const b = $('#stE'); if (b) b.onclick = () => openStepsEdit(T()); }
     const au = $('#auto'); if (au) au.onclick = () => { closeSheet(); S.tab = 'set'; render(); }; info();
   };
@@ -3191,11 +3230,11 @@ function openStride(back, lab = 'Назад') {
   $('#save').onclick = () => { const x = woNum($('#srI').value); if (!(x >= 40 && x <= 110)) return Platform.toast('Шаг: от 40 до 110 см.'); save(x); }; const h = $('#srH'); if (h) h.onclick = () => save(null); $('#cancel').onclick = back; S.leave = back;
 }
 async function setSteps(t, n) {
-  const pd = pastDay();
+  const pd = pastDay() || (S.saveDay && S.saveDay < kyDay() ? S.saveDay : null);
   const own = Math.max(0, n - stepsMore(t));   // человек вписал итог: «ещё 2 000» из чата уже внутри него
-  if (pd) { if (!(await act('steps', { steps: own, day: pd }))) return; const v = dayV(pd); if (v && v.steps != null && v.steps !== n) Platform.toast(`Осталось ${N(v.steps)}: за этот день есть другие записи шагов.`); else snack(`👟 Шаги за ${dRu(pd)} записаны`); return; }
-  if (!(await act('steps', { steps: own }))) return;
-  { const z = S.data.today, m = z.steps || 0, f = footOf(z, m); S.flash = m !== n ? `👟 Осталось ${N(m)}: за сегодня есть запись больше, например с телефона` : n ? `👟 ${N(n)} шагов, ${kmOf(z, n)} км, ≈ ${N(spentOf(z, f))} ккал${f < m ? ' без бега' : ''}` : '👟 Шаги убраны'; }
+  if (pd) { if (!(await act('steps', { steps: own, day: pd }))) return false; const v = dayV(pd); if (v && v.steps != null && v.steps !== n) Platform.toast(`Осталось ${N(v.steps)}: за этот день есть другие записи шагов.`); else snack(`👟 Шаги за ${dRu(pd)} записаны`); return; }
+  if (!(await act('steps', { steps: own }))) return false;
+  { const z = S.data.today, m = z.steps || 0, f = footOf(z, m); S.flash = m !== n ? `👟 Осталось ${N(m)}: за сегодня есть запись больше, например с телефона` : n ? `👟 ${N(n)} ${plural(n, 'шаг', 'шага', 'шагов')}, ${kmOf(z, n)} км, ≈ ${N(spentOf(z, f))} ккал${f < m ? ' без бега' : ''}` : '👟 Шаги убраны'; }
   S.gam = null; render();
 }
 const bindDt = () => document.querySelectorAll('details[data-dt]').forEach(x => x.ontoggle = () => { (S.dt ||= {})[x.dataset.dt] = x.open; if (x.dataset.dt === 'flow') $('#b3Why')?.setAttribute('aria-expanded', x.open); });
@@ -3226,6 +3265,37 @@ function numIn(sel, ok, set) {
 }
 function closeSheet() { S.leave = null; $('#sheetbg').classList.remove('on'); }
 $('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') (S.leave || closeSheet)(); };
+// Окно закрываем, только когда запись дошла. Не вышло — введённое на месте, кнопка снова живая. fn вернёт false, если не сохранилось
+async function shSave(fn, lab = 'Сохраняю…') {
+  const sh = $('#sheet'), b = $('#save'); if (!b || b.disabled) return false; const was = b.textContent, L = [...sh.querySelectorAll('button,input,select,textarea')].filter(x => !x.disabled && x.id !== 'cancel');
+  L.forEach(x => { x.disabled = true; }); b.textContent = lab; let ok = false; S.saveDay = S.opDay; S.lateOk = null; try { ok = await fn() !== false; if (ok && S.lateOk) snack('Записал за ' + dRu(S.lateOk)); } catch (e) { Platform.toast('Не получилось: ' + e.message); } S.saveDay = null;
+  if (!b.isConnected || !$('#sheetbg').classList.contains('on')) return ok;   // окно уже закрыли или открыли другое
+  if (ok) closeSheet(); else { L.forEach(x => { x.disabled = false; }); b.textContent = was; } return ok;
+}
+// не загрузилось: говорим почему и даём кнопку
+const errCard = e => `<div class="card empty">Не удалось загрузить: ${esc(e?.message || NO_NET)}<div style="height:12px"></div><button class="btn sec" data-again>Попробовать ещё раз</button></div>`;
+const errBind = f => document.querySelectorAll('[data-again]').forEach(b => b.onclick = () => { b.disabled = true; f(); });
+// Клавиатура: Escape закрывает верхнее окно, Enter и пробел нажимают то, что работает как кнопка
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.isComposing) { const f = topBack(); if (f) { e.preventDefault(); f(); } return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target?.matches?.('[role=button]:not(button)')) { e.preventDefault(); e.target.click(); }
+});
+// Телефон читает экран вслух: значкам и полям без подписи даём имя, нажимаемым строкам — роль кнопки, окну — роль окна
+const NAMES = { '✕': 'Закрыть', '×': 'Закрыть', '−': 'Меньше', '-': 'Меньше', '＋': 'Больше', '+': 'Больше', '‹': 'Назад', '›': 'Дальше', '✎': 'Изменить', '−½': 'На полпорции меньше', '+½': 'На полпорции больше', '🎤': 'Сказать голосом', '➤': 'Отправить' }, wordy = t => /[\p{L}\d]/u.test(t || '');
+function nameAll() {
+  document.querySelectorAll('button:not([aria-label])').forEach(b => { const t = b.textContent.trim(); if (b.title) b.setAttribute('aria-label', b.title); else if (t && !wordy(t) && NAMES[t]) b.setAttribute('aria-label', NAMES[t]); });
+  document.querySelectorAll('input:not([aria-label]):not([type=hidden]):not([type=file]),textarea:not([aria-label]),select:not([aria-label])').forEach(i => {
+    if ([...(i.labels || [])].some(l => wordy(l.textContent))) return; const st = i.closest('.stepper'), w = i.closest('.sheet,.mini,.ov'), near = i.closest('.row')?.querySelector('.sp')?.textContent, prev = (st || i).previousElementSibling?.textContent;
+    const t = [near, wordy(prev) && prev.length < 60 ? prev : '', i.placeholder, w?.querySelector('h1,b')?.textContent].find(x => wordy(x)); if (t) i.setAttribute('aria-label', t.trim().slice(0, 80)); });
+  document.querySelectorAll('div.tap:not([role]),div[data-cid]:not([role]),div[data-id]:not([role]),div[data-tm]:not([role]),div[data-rn]:not([role]),div[data-xk]:not([role])').forEach(d => { if (d.onclick && !d.querySelector('button,input,select')) { d.setAttribute('role', 'button'); d.tabIndex = 0; } });
+  document.querySelectorAll('.minibg:not([role])').forEach(m => { m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); });
+}
+{ let q = 0; new MutationObserver(() => { if (!q) q = setTimeout(() => { q = 0; nameAll(); }, 60); }).observe(document.body, { subtree: true, childList: true }); }
+// Открылось окно — курсор внутрь, закрылось — обратно на кнопку, с которой открыли
+{ const bg = $('#sheetbg'), sh = $('#sheet'); let was = false, from = null; new MutationObserver(() => {
+  const on = bg.classList.contains('on'), a = document.activeElement; if (on === was) return; was = on; if (on) S.opDay = S.data?.today?.day || null;
+  if (on) { if (!sh.contains(a)) { from = a && a !== document.body && !/^(INPUT|TEXTAREA)$/.test(a.tagName) ? a : null; sh.focus({ preventScroll: true }); } return; }
+  if (from?.isConnected && (!a || a === document.body || sh.contains(a))) from.focus({ preventScroll: true }); from = null; }).observe(bg, { attributes: true, attributeFilter: ['class'] }); }
 
 /* ---------- Записи за прошедший день (вкладка «Дневник») ----------
    День берём из ленты: выбран прошедший — все записи идут в него, на экране всегда видно, в какой. */
@@ -3256,21 +3326,27 @@ function putDay(r) {   // свежий день с сервера — в нуж�
   if (ago === 1) S.data.yesterday = v.rows;
 }
 // day в args: дата — за этот день, null — за сегодня, не указан — за день, открытый в «Дневнике»
+// окно открыли до полуночи, а сохранили после: запись идёт в тот день, который человек видел
+const lateDay = () => S.saveDay && S.saveDay < kyDay() ? S.saveDay : null;
 async function dayCall(op, args = {}) {
-  const day = 'day' in args ? args.day : pastDay(), a = { ...args };
+  const day = ('day' in args ? args.day : pastDay()) || lateDay(), a = { ...args }; if (day && day === S.saveDay && lateDay()) S.lateOk = day;
   if (day) { a.day = day; if (['say', 'add', 'fav_use'].includes(op) && !a.meal && day === pastDay()) a.meal = pMeal(); } else delete a.day;
   const r = await Api.call(op, a); putDay(r); if (r.msgs) { if (S.data) S.data.chat = [...(S.data.chat || []), ...r.msgs.map(m => ({ ...m, nw: 1 }))]; delete r.msgs; } if (r.plan !== undefined) S.data.plan = r.plan; S.gam = null; S.prog = null; S.period = null; if (op === 'say') S.woHist = null; return r;
 }
 // один номер на действие, пока оно не удалось: повтор после обрыва второй раз не запишет. Через 10 минут это уже новая порция
 const RID = {}, ridOf = (k, a) => { const i = k + JSON.stringify([a, S.data?.today?.day]); if (!RID[i] || Date.now() - RID[i].at > 6e5) RID[i] = { id: planId() + planId(), at: Date.now() }; return RID[i].id; }, ridOk = (k, a) => { delete RID[k + JSON.stringify([a, S.data?.today?.day])]; };
+const ACT_ON = new Set();
 async function act(op, args, noRender) {   // вернёт true, если сохранилось
+  const once = (op === 'act_add' || op === 'again' || op === 'water' && args.add != null) && !args.rid ? { ...args, day: ('day' in args ? args.day : pastDay()) || lateDay() } : null, ok1 = once && op + JSON.stringify(once), two = once && ACT_ON.has(ok1);   // ответ потерялся — повтор второй раз не запишет. А второе нажатие, пока идёт первое, — это ещё 250 мл. День входит в номер: вчерашняя вода — не повтор сегодняшней
+  if (once) { args = { ...args, rid: two && op !== 'act_add' ? planId() + planId() : ridOf(op, once) }; ACT_ON.add(ok1); }
   let ok = false; const was0 = { k: S.data?.today?.eat?.kcal || 0, w: S.data?.today?.water?.ml || 0, s: S.data?.today?.steps || 0 };
   try {
     const { view, ...r } = await dayCall(op, args);
     if (r.role === 'client') { S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; if (view) putDay({ view }); }
     else if (r.favs) S.data.favs = r.favs;
-    Platform.haptic('medium'); ok = true;
+    Platform.haptic('medium'); ok = true; if (once && !two) ridOk(op, once);
   } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+  if (once && !two) ACT_ON.delete(ok1);
   if (ok) { const n1 = S.data?.today, dk = Math.round((n1?.eat?.kcal || 0) - was0.k), dw = (n1?.water?.ml || 0) - was0.w; if (dk > 0 && /^(add|again|fav_use|menu_add|food_grams|say)$/.test(op)) fly(`+${N(dk)} ккал`); else if (dw > 0 && op === 'water') fly(`+${N(dw)} мл`, 'var(--water)'); }
   if (ok) dnReact(op, args, was0);
   if (!noRender) render();
@@ -3326,7 +3402,7 @@ function openNum(title, hint, val, step, min, max, onSave, extra = '') {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v = Math.max(min, Math.min(max, Math.round(((+v || 0) + +b.dataset.d) * 100) / 100)); draw(); });
     numIn('#nv', x => x >= min && x <= max, x => { v = x; });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = () => { closeSheet(); onSave(v); };
+    $('#save').onclick = () => shSave(() => onSave(v));
     const rs = $('#reset'); if (rs) rs.onclick = () => { closeSheet(); onSave(null); };
   };
   draw(); $('#sheetbg').classList.add('on');
@@ -3343,9 +3419,8 @@ function openProfile(p) {
   $('#save').onclick = async () => {
     const w = +String($('#pw').value).replace(',', '.'), h = +$('#ph').value, hs = +$('#phs').value, tp = $('#pt').value, a = {};
     if (w && Math.abs(w - (p.weight || 0)) >= 0.1) a.weight = w; if (h && h !== p.height) a.height = h; if (hs !== p.house) a.house = hs; if (tp !== p.tempo) a.tempo = tp;
-    closeSheet();
-    if (!Object.keys(a).length) return Platform.toast('Ничего не изменилось.');
-    try { const r = await Api.call('profile_req', a); S.data.settings.profile.pendingReq = true; Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправил тренеру. Как подтвердит — пришлю сообщение.'); render(); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+    if (!Object.keys(a).length) { closeSheet(); return Platform.toast('Ничего не изменилось.'); }
+    shSave(async () => { const r = await Api.call('profile_req', a); S.data.settings.profile.pendingReq = true; Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправил тренеру. Как подтвердит — пришлю сообщение.'); render(); }, 'Отправляю…');
   };
   $('#sheetbg').classList.add('on');
 }
@@ -3373,7 +3448,7 @@ function openText(title, hint, onSend, o = {}) {
 }
 function AUTO_STEPS(s) {
   return `<h2>Шаги с телефона</h2><div class="card"><div class="row"><div class="sp"><b>${s.stepsLinked ? '✅ Шаги приходят' : 'Не подключено'}</b>
-      <div class="small muted">${s.stepsLinked && s.stepsAt ? `Последний раз в ${esc(s.stepsAt)}${s.stepsToday != null ? ', ' + N(s.stepsToday) + ' шагов' : ''}` : 'Шаги приходят в бот сами, бот прибавляет калории за шаги сверх обычного.'}</div></div></div>
+      <div class="small muted">${s.stepsLinked && s.stepsAt ? `Последний раз в ${esc(s.stepsAt)}${s.stepsToday != null ? `, ${N(s.stepsToday)} ${plural(s.stepsToday, 'шаг', 'шага', 'шагов')}` : ''}` : 'Шаги приходят в бот сами, бот прибавляет калории за шаги сверх обычного.'}</div></div></div>
       <div class="chips" id="os"><button data-os="ios" class="${S.os !== 'android' ? 'on' : ''}">iPhone</button><button data-os="android" class="${S.os === 'android' ? 'on' : ''}">Android</button></div>
       ${S.os === 'android' ? `<div class="small">На Android шаги автоматически передаёт только автоматизатор с доступом к Health Connect (например, Tasker с плагином) — это сложно. Проще раз в день ввести итог: нажми карточку «Шаги» на экране «Сегодня» или кнопку ниже.</div>
         <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги вручную</button>`
@@ -3413,7 +3488,7 @@ const LOOK_Z = [[1, 'Обычный'], [1.1, 'Крупнее'], [1.2, 'Круп�
 let lookV = null;
 function look() { if (!lookV) { try { lookV = JSON.parse(localStorage.getItem(lookKey()) || '{}') || {}; } catch { lookV = {}; } } return { z: LOOK_Z.some(x => x[0] === lookV.z) ? lookV.z : 1, c: LOOK_C[lookV.c] ? lookV.c : 'lime', hide: Array.isArray(lookV.hide) ? lookV.hide : [] }; }
 function lookSet(v) { lookV = { ...look(), ...v }; try { localStorage.setItem(lookKey(), JSON.stringify(lookV)); } catch { /* останется до закрытия */ } lookPut(); }
-function lookPut() { const L = look(), R = document.documentElement.style; R.setProperty('--z', L.z); for (const k of ['--acc', '--good', '--norm']) L.c === 'lime' ? R.removeProperty(k) : R.setProperty(k, LOOK_C[L.c][1]); }
+function lookPut() { const L = look(), R = document.documentElement.style; R.setProperty('--z', L.z); for (const k of ['--acc', '--good', '--norm']) L.c === 'lime' ? R.removeProperty(k) : R.setProperty(k, LOOK_C[L.c][1]); document.documentElement.classList.toggle('zbg', L.z > 1); tabFit(); }
 lookPut();
 function openLook() { useHit('look');
   const sh = $('#sheet'), K = { water: 'Вода', floors: 'Этажи', sleep: 'Сон', calc: 'Калькулятор «Прикинуть»', quests: 'Задания дня', period: 'Итог в жире и весе', rec: 'Рецепты и рационы', ach: 'Вкладка «Успехи»' }, off = S.data.hide || [], draw = () => { const L = look(), y = sh.scrollTop;
@@ -3958,7 +4033,7 @@ const CAT = { q: '', f: 'all', sort: 'freq', data: null, ok: '', t: null };
 const CFILT = [['all', 'Все'], ['mine', 'Мои'], ['prot', 'Белковые'], ['low', 'До 100 ккал'], ['lowf', 'Мало жира'], ['lowc', 'Мало углеводов']];
 const CSORT = [['freq', 'Частые'], ['kcal_a', 'Лёгкие'], ['kcal_d', 'Калорийные'], ['p_d', 'Больше белка'], ['sat', 'Сытнее']];
 async function openCatalog(tab, ro) { RF.fit = ''; if (CAT.auto) { CAT.pick = CAT.auto = 0; CAT.f = 'all'; }
-  useHit(typeof tab === 'string' ? tab : 'prod'); CAT.tab = typeof tab === 'string' ? tab : 'prod'; CAT.ro = !!ro; overlay('catalog', true); drawCat(); if (CAT.tab === 'prod' && !CAT.data) await loadCat(); }
+  useHit(typeof tab === 'string' ? tab : 'prod'); CAT.tab = typeof tab === 'string' ? tab : 'prod'; CAT.ro = !!ro; overlay('catalog', true); drawCat(); if (CAT.tab === 'prod' && (!CAT.data || CAT.data.err)) await loadCat(); }
 async function loadCat() {
   const my = CAT.seq = (CAT.seq || 0) + 1; let d; try { d = await Api.call('cat', { q: CAT.q, ...(CAT.cat ? { cat: CAT.cat } : {}) }); } catch (e) { d = { mine: [], base: [], err: e.message }; }
   if (my !== CAT.seq) return; CAT.data = d;   // пришёл ответ на прошлое нажатие — не показываем
@@ -3984,7 +4059,7 @@ function drawCat() {
       const list = () => { $('#rcL').innerHTML = recList(); box.querySelectorAll('[data-rc]').forEach(r => r.onclick = async e => { const t = S.rec.rec.find(x => x.id === r.dataset.rc), q = e.target.closest('[data-rq]'); if (!q) return openRec(t); q.disabled = true; const pd = pastDay(), had = rowIds(pd); if (await recAdd([{ id: t.id, por: 1 }], t.n)) { mkDone('rec', t.id, had, pd); q.className = 'plus sok pop'; q.textContent = '✓'; q.setAttribute('aria-label', 'Записать ещё порцию: ' + t.n); } if (q.isConnected) q.disabled = false; }); };
       const bar = () => { const L = rfOn(); $('#rcF').innerHTML = `⚙ Фильтры${L.length ? ` <b>${L.length}</b>` : ''}`; $('#rcF').classList.toggle('on', !!L.length); $('#rcOn').innerHTML = L.length ? `<div class="rfon">${L.map(([k, v, l]) => `<button data-rfx="${k}" data-v="${v}" aria-label="Убрать: ${l}">${l} ✕</button>`).join('')}</div>` : ''; $('#rcOn').querySelectorAll('[data-rfx]').forEach(b => b.onclick = () => { const k = b.dataset.rfx; if (k === 'tag') RF.tag = RF.tag.filter(x => x !== b.dataset.v); else RF[k] = ''; Platform.haptic(); bar(); list(); }); };
       bar(); list(); $('#rcNew').onclick = () => { Platform.haptic(); openRecNew(); }; $('#rcF').onclick = () => { Platform.haptic(); openRecFilter(() => { bar(); list(); box.scrollTop = 0; }); }; $('#rcQ').oninput = e => { RF.q = e.target.value; list(); };
-    }).catch(() => { if ($('#caList')) $('#caList').innerHTML = '<div class="empty small">Нет связи. Закрой и открой ещё раз.</div>'; }); return;
+    }).catch(e => { if ($('#caList') && CAT.tab === tab) { $('#caList').innerHTML = errCard(e); errBind(drawCat); } }); return;
   }
   el.innerHTML = `<div class="ovh"><button class="back" id="caBack">‹ Назад</button><b class="sp" style="text-align:center">Еда</b><span style="width:70px"></span></div>${top}${pastBar()}
     <div style="padding:10px 14px 4px"><div class="row rtop" style="margin:0"><input class="inp sp" id="caQ" placeholder="Найти продукт" aria-label="Найти продукт" value="${esc(CAT.q)}"><button class="fbtn" id="caF"></button></div><div id="caOn"></div></div>
@@ -4008,10 +4083,11 @@ function openCatFilter() {
   $('#sheetbg').classList.add('on'); S.leave = closeSheet; sh.scrollTop = 0; draw();
 }
 function drawCatList() {
-  const box = $('#caList'); if (!box) return;
+  const box = $('#caList'); if (!box || CAT.tab !== 'prod' || !$('#caOk')) return;   // список пришёл, а открыты уже «Рецепты»: их не затираем
   $('#caOk').innerHTML = CAT.ok ? `<div class="okbar">${CAT.ok}</div>` : '';
   const L = catItems();
   if (!L) { box.innerHTML = '<div class="empty">Загружаю…</div>'; return; }
+  if (!L.length && CAT.data.err) { box.innerHTML = errCard({ message: CAT.data.err }); errBind(() => { CAT.data = null; drawCatList(); loadCat(); }); return; }
   if (!L.length) { box.innerHTML = `<div class="empty small">${CAT.data.err ? 'Не удалось загрузить: ' + esc(CAT.data.err) : CAT.q ? 'Не нашёл. Добавь его сам или напиши в «Записать»: ИИ посчитает.' : 'Пока пусто.'}</div>${CAT.ro ? '' : '<button class="btn sec" id="caNew">＋ Свой продукт</button>'}`; const b = $('#caNew'); if (b) b.onclick = () => openFoodNew(CAT.q, () => { CAT.data = null; loadCat(); }); return; }
   box.innerHTML = (CAT.ro ? '' : '<button class="lnk" id="caNew" style="min-height:44px">＋ Свой продукт</button>') + (CAT.few ? `<div class="note" style="margin:4px 0 8px">Порции меньше ${N(CAT.few)} ккал здесь нет. Вот самые лёгкие, можно взять меньше граммов.</div>` : '') + L.slice(0, 150).map((x, i) => `<div class="catrow" data-ci="${i}">${fpic(x)}<div class="sp"><div class="nm">${esc(x.name)}${x.mine ? ` <span class="pill">${x.n > 1 ? '×' + x.n : 'моё'}</span>` : ''}</div>
       ${(k => macT({ kcal: x.kcal * k, p: x.p * k, f: x.f * k, c: x.c * k }))((x.grams || 100) / 100)}<div class="small muted">${x.piece ? `1 шт, ${N(x.piece)} г` : `${N(x.grams || 100)} г`}${doneT(isDone('cat', x.name))}</div></div><button class="plus ${isDone('cat', x.name) ? 'sok' : ''}" aria-label="${isDone('cat', x.name) ? 'Записать ещё' : 'Записать'}: ${esc(x.name)}">${isDone('cat', x.name) ? '✓' : '＋'}</button></div>`).join('')
@@ -4178,9 +4254,11 @@ function bindFood(d) {
   document.querySelectorAll('[data-yg]').forEach(b => b.onclick = () => openYesterday(gs[+b.dataset.yg]));
 }
 function snack(t) {
-  let el = $('#snack'); if (!el) { el = document.createElement('div'); el.id = 'snack'; document.body.appendChild(el); }
-  el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200);
+  let el = $('#snack'); if (!el) { el = document.createElement('div'); el.id = 'snack'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), Math.max(2200, t.length * 65));
 }
+// связь пропала там, где ответа никто не ждал: молчать нельзя
+window.addEventListener('unhandledrejection', e => { const c = e.reason?.code; if (c === 'net' || c === 'server') { e.preventDefault(); snack('Не получилось: ' + e.reason.message); } });
 // лента дней: одна на «Сегодня» и «Дневник»
 function bindStrip() {
   const ds = $('#days'); if (!ds) return; const on = ds.querySelector('.on'); ds.scrollLeft = 1e5; if (on && on.offsetLeft - ds.offsetLeft < ds.scrollLeft + 8) ds.scrollLeft = on.offsetLeft - ds.offsetLeft - (ds.clientWidth - on.offsetWidth) / 2;   // последняя неделя, а выбранный день раньше — посередине
@@ -4210,7 +4288,7 @@ async function todayPast(app, demo, d) {
   bindToday(v); bind(); $('#toDiary').onclick = () => { S.tab = 'food'; Platform.haptic(); render(); window.scrollTo(0, 0); };
 }
 async function foodTab(app, demo, d) {
-  if (!S.hist) { app.innerHTML = demo + '<h1>Дневник</h1><div class="empty">Загружаю…</div>'; try { S.hist = await Api.call('hist'); } catch { S.hist = { days: [] }; } if (S.tab !== 'food') return; }
+  if (!S.hist || S.hist.bad && Date.now() - S.hist.bad > 2e4) { if (!S.hist) app.innerHTML = demo + '<h1>Дневник</h1><div class="empty">Загружаю…</div>'; try { S.hist = await Api.call('hist'); } catch { S.hist = { days: [], bad: Date.now() }; } if (S.tab !== 'food') return; }   // не загрузилось — спросим ещё раз, а не до закрытия приложения
   const today = d.today.day, sel = S.selDay || today, isToday = sel === today;
   let v = isToday ? d.today : (S.dayCache || {})[sel];
   const dt = new Date(sel + 'T12:00:00Z');
@@ -4221,9 +4299,9 @@ async function foodTab(app, demo, d) {
     v = got ? ((S.dayCache ||= {})[sel] ??= got) : null; $('#fab').hidden = !v; d = S.data;
   }
   app.innerHTML = demo + `<div class="thead"><div><h1>Дневник</h1><div class="d">${isToday ? 'Сегодня, ' : ''}${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div></div></div>${daysStrip(d, sel)}
-    ${v ? daySummary(v, isToday) + waterBlock(v) + (isToday ? '' : `<h2>Дописать этот день</h2>${pastBar(false)}`) + `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><span class="sp"><b>Записать еду</b><span>текстом, голосом или фото</span></span></button><button class="tt" style="--t:var(--low)" id="dCat"><i>📒</i><b>Из списка</b></button><button class="tt" style="--t:var(--warn)" id="dFav"><i>⭐</i><b>Часто ем</b></button>${hid('rec') ? '' : '<button class="tt" style="--t:var(--over)" id="dRec"><i>🍳</i><b>Рецепты</b></button><button class="tt" style="--t:var(--floors)" id="dMenu"><i>🍽</i><b>Рационы</b></button>'}<button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--c)" id="dCode"><i>🔎</i><b>Штрих-код</b></button><button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--prot)" id="dShop" hidden><i>🛒</i><b>Покупки</b></button></div>${S.data.cmenu && Date.now() - S.data.cmenu.at < 21 * 864e5 ? `<button class="card libc" id="dCm"><i class="gic">🍽</i><div class="sp"><b>Рацион от тренера</b><small>${N(S.data.cmenu.kcal)} ккал · белка ${N(S.data.cmenu.p)} г</small></div><span class="muted">›</span></button>` : ''}` + mealNotes(sel, null) + (isToday ? hintOnce('hint_past', 'Забыл записать день? Нажми на него в ленте сверху и допиши еду, шаги, воду или вес.') : '') + (v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — открой приём пищи и нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, true) + (v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Открой приём пищи и нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : '<div class="card empty">Не удалось загрузить день.</div>'}
+    ${v ? daySummary(v, isToday) + waterBlock(v) + (isToday ? '' : `<h2>Дописать этот день</h2>${pastBar(false)}`) + `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><span class="sp"><b>Записать еду</b><span>текстом, голосом или фото</span></span></button><button class="tt" style="--t:var(--low)" id="dCat"><i>📒</i><b>Из списка</b></button><button class="tt" style="--t:var(--warn)" id="dFav"><i>⭐</i><b>Часто ем</b></button>${hid('rec') ? '' : '<button class="tt" style="--t:var(--over)" id="dRec"><i>🍳</i><b>Рецепты</b></button><button class="tt" style="--t:var(--floors)" id="dMenu"><i>🍽</i><b>Рационы</b></button>'}<button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--c)" id="dCode"><i>🔎</i><b>Штрих-код</b></button><button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--prot)" id="dShop" hidden><i>🛒</i><b>Покупки</b></button></div>${S.data.cmenu && Date.now() - S.data.cmenu.at < 21 * 864e5 ? `<button class="card libc" id="dCm"><i class="gic">🍽</i><div class="sp"><b>Рацион от тренера</b><small>${N(S.data.cmenu.kcal)} ккал · белка ${N(S.data.cmenu.p)} г</small></div><span class="muted">›</span></button>` : ''}` + mealNotes(sel, null) + (isToday ? hintOnce('hint_past', 'Забыл записать день? Нажми на него в ленте сверху и допиши еду, шаги, воду или вес.') : '') + (v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — открой приём пищи и нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, true) + (v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Открой приём пищи и нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : errCard()}
     ${isToday ? foodExtras(d) : v ? pastExtras(v) + foodExtras(d, true) : ''}${v ? clearBlock(v) : ''}`;
-  bindStrip();
+  bindStrip(); errBind(() => render());
   app.querySelectorAll('[data-hint] button').forEach(b => b.onclick = () => { const h = b.closest('[data-hint]'); try { localStorage.setItem(h.dataset.hint, '1'); } catch {} h.remove(); });
   if (v) {
     bindMeals(v); app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(v.rows.find(r => r.id === +el.dataset.id)));
@@ -4284,8 +4362,8 @@ function openFoodEdit(r, day = pastDay()) {
   $('#save').onclick = async () => {
     const { v, nm, bad } = chk(); if (bad) return;
     const a = { id: r.id, day }; if (nm !== r.name) a.name = nm; if (Object.keys(was).some(k => v[k] !== was[k])) a.per100 = v;
-    closeSheet(); if (!a.name && !a.per100) return;
-    if (await act('food_edit', a)) snack('✏️ Запомнил — дальше посчитаю так же');
+    if (!a.name && !a.per100) return closeSheet();
+    if (await shSave(() => act('food_edit', a))) snack('✏️ Запомнил — дальше посчитаю так же');
   };
   $('#sheetbg').classList.add('on');
 }
@@ -4309,7 +4387,7 @@ function openFood(r, day = pastDay()) {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { g = Math.max(1, g + +b.dataset.d); Platform.haptic(); draw(); });
     numIn('#gin', x => x >= 1 && x <= 5000, x => { g = Math.round(x); const q = g / r.grams, b = $('#save'); b.disabled = g === r.grams; b.textContent = b.disabled ? 'Порция без изменений' : `Сохранить ${N(g)} г`; $('.gval').textContent = N(g) + ' г'; $('#grng').value = Math.min(g, mx); $('.shead .mk').innerHTML = `${N(r.kcal * q)}<span> ккал</span>`; $('#fdM').innerHTML = macroStrip(r.p * q, r.f * q, r.c * q); });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); if (await act('food_grams', { id: r.id, grams: g, day })) snack('✏️ Порция изменена'); };
+    $('#save').onclick = async () => { if (await shSave(() => act('food_grams', { id: r.id, grams: g, day }))) snack('✏️ Порция изменена'); };
     $('#again').onclick = async () => { closeSheet(); if (await act('again', { id: r.id, day })) snack(`↻ Ещё раз: ${r.name}`); };
     $('#fav').onclick = async () => { closeSheet(); if (await act('fav_add', { id: r.id })) snack('⭐ В избранном — теперь одним нажатием'); };
     $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}»?`)) { closeSheet(); if (await act('food_del', { id: r.id, day })) snack('🗑 Удалено'); } };
@@ -4441,7 +4519,7 @@ function shareDraw(o) {
 }
 async function shareOpen(o) { useHit('share');
   try { await document.fonts?.ready; } catch { /* нарисуем обычным шрифтом */ } const sh = $('#sheet'), c = shareDraw(o), url = c.toDataURL('image/png'), blob = await new Promise(r => c.toBlob(r, 'image/png')), file = blob && typeof File === 'function' ? new File([blob], 'itog.png', { type: 'image/png' }) : null, can = !!(file && navigator.canShare?.({ files: [file] }));
-  sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">${esc(o.title)}</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div><img src="${url}" alt="${esc(o.title)}: ${esc(o.big)} ${esc(o.bigL)}" style="width:100%;border-radius:18px;margin:12px 0;display:block">${can ? '<button class="btn" id="save">Переслать</button>' : ''}<div class="small muted" style="margin-top:8px">Можно зажать картинку пальцем и сохранить. Веса и нормы на ней нет.</div>`;
+  sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">${esc(o.title)}</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div><img src="${url}" alt="${esc(o.title)}: ${esc(o.big)} ${esc(o.bigL)}" style="width:100%;border-radius:18px;margin:12px 0;display:block">${can ? '<button class="btn" id="save">Переслать</button>' : ''}<div class="small muted" style="margin-top:8px">Можно зажать картинку пальцем и сохранить. Веса и плана на ней нет.</div>`;
   $('#sheetbg').classList.add('on'); S.leave = closeSheet; sh.scrollTop = 0; $('#cancel').onclick = closeSheet; if (can) $('#save').onclick = async () => { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') Platform.toast('Не получилось. Зажми картинку и сохрани.'); } };
 }
 function shareDay(t) {
@@ -4585,7 +4663,7 @@ function periodCard(r, per) {
       <div class="note">${t.dir === 'down' ? !r.calm ? 'Это оценка по записям, а не точное измерение.' : (r.strengthWeek >= 1.9 && r.protOk ? 'Силовые и белок есть — мышцы защищены.' : `Чтобы уходил жир, а не мышцы, нужны ${r.strengthWeek >= 1.9 ? '' : 'силовые от 2 раз в неделю'}${r.strengthWeek < 1.9 && !r.protOk ? ' и ' : ''}${r.protOk ? '' : 'больше белка'}.`)
         : t.muscle > 0 ? 'Мышцы — это верхняя граница: точно их по калориям не посчитать.' : 'Силовых меньше 2 в неделю, поэтому весь излишек считаю жиром.'}</div></div>`;
   }
-  else if (!r.keep && r.need && r.counted < r.need) h += `<h2>Во что это превратилось</h2><div class="card"><b>Пока рано считать</b><div class="pneed">${Array.from({ length: r.need }, (_, i) => `<i class="${i < r.counted ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">Чтобы перевести калории в жир и воду, нужно ${r.need} дня, где записана вся еда, а таких ${r.counted}.${r.partial ? ` Ещё ${r.partial} ${plural(r.partial, 'день', 'дня', 'дней')} не считаю: съедено меньше половины плана, похоже, записано не всё.${S.viewing ? '' : ' Если это правда вся еда, нажми «Это всё, что ел» у такого дня выше.'}` : ''} ${r.n < r.need && !r.short ? 'Выбери период длиннее.' : S.viewing ? 'Пропущенные дни подопечный может дописать в «Дневнике».' : 'Пропущенный день можно дописать: «Дневник» → нажми на день в ленте сверху.'}</div></div>`;
+  else if (!r.keep && r.need && r.counted < r.need) h += `<h2>Во что это превратилось</h2><div class="card"><b>Пока рано считать</b><div class="pneed">${Array.from({ length: r.need }, (_, i) => `<i class="${i < r.counted ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">Чтобы перевести калории в жир и воду, нужно ${r.need} ${plural(r.need, 'день', 'дня', 'дней')}, где записана вся еда, а таких ${r.counted}.${r.partial ? ` Ещё ${r.partial} ${plural(r.partial, 'день', 'дня', 'дней')} не считаю: съедено меньше половины плана, похоже, записано не всё.${S.viewing ? '' : ' Если это правда вся еда, нажми «Это всё, что ел» у такого дня выше.'}` : ''} ${r.n < r.need && !r.short ? 'Выбери период длиннее.' : S.viewing ? 'Пропущенные дни подопечный может дописать в «Дневнике».' : 'Пропущенный день можно дописать: «Дневник» → нажми на день в ленте сверху.'}</div></div>`;
   if (r.scale) h += `<h2>Сверка с весами</h2><div class="card">${row('Весы', kgs(r.scale.d))}${row(t.dir === 'down' ? 'Из них жировая ткань' : 'Из них жир и мышцы', kgs(r.scale.t), 'over')}${row('Остальное: вода, соль, еда в животе', kgs(r.scale.rest), 'water')}
       <div class="note">Сравниваю первые и последние взвешивания периода, между ними ≈ ${F1(r.scale.span)} дн. Вода приходит и уходит за 1–3 дня. Одно взвешивание ничего не решает.</div></div>`;
   else if (t) h += `<div class="note" style="margin:0 4px 12px">Чтобы сверить с весами, взвешивайся хотя бы 2 раза в начале и в конце периода и записывай еду почти каждый день.</div>`;
@@ -4685,7 +4763,7 @@ function openWeight(last) {
     sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { kg = Math.round((kg + +b.dataset.d) * 10) / 10; Platform.haptic(); draw(); });
     numIn('#kg', x => x >= 30 && x <= 300, x => { kg = Math.round(x * 10) / 10; $('#save').textContent = `Сохранить ${F1(kg)} кг`; });
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); await act('weight', { kg }); };
+    $('#save').onclick = () => shSave(() => act('weight', { kg }));
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -4699,7 +4777,7 @@ function openMeasure(prev) {
     const v = {};
     for (const [k] of MEAS) { const x = +String($('#m_' + k).value).replace(',', '.'); if (x) v[k] = x; }
     if (!Object.keys(v).length) return Platform.toast('Впиши хотя бы один замер.');
-    closeSheet(); await act('measure', v);
+    shSave(() => act('measure', v));
   };
   $('#sheetbg').classList.add('on');
 }
@@ -5003,7 +5081,7 @@ function totalsCard(T) {
     ${T.path ? pathView(T.path) : T.ocean ? `<div class="small muted" style="margin:-4px 0 10px">🌊 Это ${uzPct(T.ocean)} Мирового океана. Работаем дальше.</div>` : ''}
     ${T.sleep ? row('😴', N(T.sleep), 'ч сна', T.sleep_, 'var(--sleep)') : ''}
     ${row('🍽', N(T.kcal), 'ккал съедено', T.kcal_, 'var(--warn)')}
-    ${T.hpath ? `<div style="margin:6px 0 4px"><b>🪜 ${N(T.floors || 0)} этажей</b> <span class="small muted">пешком — это ${N(T.heightM || 0)} м вверх</span></div>${pathView(T.hpath, { t: '⛰ Маршрут вверх', end: '🛰', more: 'горы…', col: 'var(--good)', fin: '🛰 Добрались до орбиты МКС!' })}` : ''}</div>`;
+    ${T.hpath ? `<div style="margin:6px 0 4px"><b>🪜 ${N(T.floors || 0)} ${plural(T.floors || 0, 'этаж', 'этажа', 'этажей')}</b> <span class="small muted">пешком — это ${N(T.heightM || 0)} м вверх</span></div>${pathView(T.hpath, { t: '⛰ Маршрут вверх', end: '🛰', more: 'горы…', col: 'var(--good)', fin: '🛰 Добрались до орбиты МКС!' })}` : ''}</div>`;
 }
 
 // мини-карточка заданий дня на «Сегодня»
@@ -5040,11 +5118,11 @@ function bindAch(g) {
 
 /* ---------- Тренер: челленджи, командная цель, 👏 ---------- */
 const coachData = () => S.data.role === 'coach' ? S.data : S.coach;
-async function reloadCoach(quiet) { const r = await Api.call('coach'); if (S.data.role === 'coach') S.data = r; else S.coach = r; if (!quiet || !S.viewing) render(); }
+async function reloadCoach(quiet) { const r = await Api.call('coach'); S.coAt = Date.now(); if (S.data.role === 'coach') S.data = r; else S.coach = r; if (!quiet || !S.viewing) render(); }
 function coachExtras(d) {
   const chs = d.challenges || [], tm = d.team;
   return fold('c_ch', foldEmo('⚡'), 'Челленджи', chs.length ? esc(chs.map(c => c.title).join(', ')) : 'сейчас ни одного, можно запустить', `${chs.length ? `<div class="list">${chs.map(c => `<div class="it"><div class="sp"><div class="nm">⚡ ${esc(c.title)}</div>
-      <div class="small muted">${esc(d.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''} · ${c.days} дн. из периода ${dShort(c.start)}–${dShort(c.end)}</div></div><button class="plus" data-chdel="${esc(c.id)}">✕</button></div>`).join('')}</div>` : ''}
+      <div class="small muted">${esc(d.chTypes?.[c.type] || '')}${c.target ? ' ' + N(c.target) + '+' : ''} · ${c.days} дн. из периода ${dShort(c.start)}–${dShort(c.end)}</div></div><button class="plus" data-chdel="${esc(c.id)}" aria-label="Удалить челлендж: ${esc(c.title)}">✕</button></div>`).join('')}</div>` : ''}
     <button class="btn sec" id="chAdd">＋ Новый челлендж для всех</button>`) + `
     ${tm ? `<div class="card tap" id="teamEdit" style="padding:12px 16px"><div class="row"><b class="sp">🗺 ${esc(tm.name)}</b><span class="small">${F1(tm.done)} / ${N(tm.km)} км</span></div>${bar(tm.done / tm.km * 100, 'var(--good)')}
       <div class="small muted" style="margin-top:6px">Командная цель: шаги всех за месяц. Нажми, чтобы поменять</div></div>` : ''}
@@ -5059,8 +5137,9 @@ function openChallenge(d) {
       ${type === 'steps' ? `<div class="small muted">Шагов в день</div><div class="stepper"><button data-tg="-1000">−1000</button><input id="chG" inputmode="numeric" value="${target}"><button data-tg="1000">+1000</button></div>` : ''}
       <div class="small muted">Сколько дней нужно выполнить</div><div class="stepper"><button data-dd="-1">−1</button><input id="chD" inputmode="numeric" value="${days}"><button data-dd="1">+1</button></div>
       <div class="small muted">За какой срок (дней, с сегодня)</div><div class="stepper"><button data-ln="-1">−1</button><input id="chL" inputmode="numeric" value="${len}"><button data-ln="1">+1</button></div>
-      <button class="btn" id="save">Запустить и сообщить всем</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
-    $('#chT').oninput = e => title = e.target.value;
+      <div class="small st-warn" id="chBad" role="status"></div><button class="btn" id="save">Запустить и сообщить всем</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
+    $('#chT').oninput = e => title = e.target.value; const ok = () => target >= 1000 && target <= 100000 && days >= 1 && days <= len && len <= 60, inN = (s, f) => { const i = $(s); if (i) i.oninput = () => { f(Math.round(woNum(i.value) || 0)); $('#save').disabled = !ok(); $('#chBad').textContent = ok() ? '' : days > len ? 'Дней нужно не больше, чем весь срок.' : 'Проверь числа: шагов от 1 000, срок до 60 дней.'; }; };
+    inN('#chG', x => { target = x; }); inN('#chD', x => { days = x; }); inN('#chL', x => { len = x; });
     sh.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { type = b.dataset.ty; draw(); });
     sh.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { target = Math.max(1000, target + +b.dataset.tg); draw(); });
     sh.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { days = Math.max(1, Math.min(60, days + +b.dataset.dd)); len = Math.max(len, days); draw(); });
@@ -5068,9 +5147,7 @@ function openChallenge(d) {
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => {
       if (!title.trim()) return Platform.toast('Напиши название челленджа.');
-      closeSheet();
-      try { await Api.call('ch_add', { title, type, target: type === 'steps' ? target : null, days, len }); Platform.haptic('medium'); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
-      reloadCoach();
+      if (await shSave(async () => { await Api.call('ch_add', { title, type, target: type === 'steps' ? target : null, days, len }); Platform.haptic('medium'); }, 'Запускаю…')) reloadCoach().catch(() => {});
     };
   };
   draw(); $('#sheetbg').classList.add('on');
@@ -5087,7 +5164,7 @@ function openTeam(d) {
     sh.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { km = +b.dataset.tm; name = TEAM.find(x => x[1] === km)[0]; draw(); });
     $('#tmN').oninput = e => name = e.target.value; $('#tmK').onchange = e => { const v = +e.target.value; if (v >= 10) km = v; };
     $('#cancel').onclick = closeSheet;
-    $('#save').onclick = async () => { closeSheet(); try { await Api.call('team_goal', { name, km }); } catch (e) { Platform.toast('Не получилось: ' + e.message); } reloadCoach(); };
+    $('#save').onclick = async () => { const x = woNum($('#tmK').value); if (!(x >= 10 && x <= 20000) || !name.trim()) return Platform.toast('Впиши название и километры, от 10 до 20 000.'); km = Math.round(x); if (await shSave(() => Api.call('team_goal', { name, km }))) reloadCoach().catch(() => {}); };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -5096,7 +5173,7 @@ function bindCoachExtras() {
   coDuels();
   const a = $('#chAdd'); if (a) a.onclick = () => openChallenge(d);
   const t = $('#teamEdit'); if (t) t.onclick = () => openTeam(d);
-  document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) { await Api.call('ch_del', { id: b.dataset.chdel }); reloadCoach(); } });
+  document.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить челлендж?')) try { b.disabled = true; await Api.call('ch_del', { id: b.dataset.chdel }); await reloadCoach(); } catch (x) { b.disabled = false; cErr(x); } });
 }
 
 // переключатель тестера: виден только тем, кого тренер добавил в тестеры. Метка в памяти телефона ставится, когда тест-версия открылась
@@ -5184,7 +5261,7 @@ function openFstCo(id) {
 }
 // пример: ?demo=new — только что прошёл анкету (&start=0 — как было раньше), ?demo=stuck — экран тренера, где новичок застрял
 { const Q = new URLSearchParams(location.search), kd = Q.get('demo'), was = Demo.call;
-  if (kd === 'stuck') { Demo.role = 'coach'; let cs = { d: { weight: 1 }, on: true, msg: startNote('Ира', { weight: 1 }) }, told = false; const mk = () => ({ id: 5, att: told ? [] : [{ k: 'start', t: 'Застрял на старте. Пока не записал: еду, шаги или тренировку', msg: cs.msg }], name: 'Ира', status: 'active', approved: true, kcal: 1700, protein: 110, today: null, days7: 0, lastDay: null, pending: false, g: { streak: 0, weekPts: 5 }, data: { food: 0, steps: 0, weigh: 1, calW: 1, calD: 0 } });
+  if (kd === 'stuck') { Demo.role = 'coach'; let cs = { d: { weight: 1 }, on: true, msg: startNote('Ира', { weight: 1 }) }, told = false; const mk = () => ({ id: 5, att: told ? [] : [{ k: 'start', t: 'Остановка на старте. Осталось записать: еду, шаги или тренировку', msg: cs.msg }], name: 'Ира', status: 'active', approved: true, kcal: 1700, protein: 110, today: null, days7: 0, lastDay: null, pending: false, g: { streak: 0, weekPts: 5 }, data: { food: 0, steps: 0, weigh: 1, calW: 1, calD: 0 } });
     Demo.call = async (op, a = {}) => { if (op === 'c_start') cs = { ...cs, on: !!a.on }; if (op === 'c_msg' && a.start) told = true; let r = await was(op === 'c_start' ? 'c_vis' : op, op === 'c_start' ? { id: a.id, hide: [] } : a); if (r?.role === 'coach') r = { ...r, clients: [mk(), ...r.clients.filter(x => x.id !== 5)] }; return a.id === 5 && r?.role === 'coach_client' ? { ...r, name: 'Ира', start: { ...cs } } : r; }; }
   if (kd === 'new') { Demo.blank(); Object.assign(Demo, { noplan: 1, solo: true, steps: 0, floors: 0, water: 0, wos: [], acts: [], st: Q.get('start') === '0' ? null : { d: {}, h: [] } }); const zero = x => Array.isArray(x) ? x.map(zero) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['need', 'goal', 'at', 'pts', 'questPts', 'questAll', 'mult', 'tier'].includes(k) ? v : typeof v === 'number' ? 0 : k === 'done' ? false : zero(v)])) : x;
     Demo.call = async (op, a = {}) => { Demo.priv ||= PRIV_V; const s = Demo.st; if (op === 'start') { if (s) { if (a.do === 'all') s.off = 1; if (a.do === 'back') delete s.off; if (a.do === 'seen') s.fin = 1; if (a.do === 'hint') s.h = [...new Set([...s.h, a.k])]; } await new Promise(r => setTimeout(r, 80)); return { start: s && prCopy(s) }; }
@@ -5228,13 +5305,13 @@ function coachView(d) {
   return `<div class="thead" style="margin-bottom:10px"><div><h1>Подопечные</h1><div class="d">Активных ${act.length}${empty ? ` · сегодня без записей <b class="st-warn">${empty}</b>` : ' · сегодня записали все'}</div></div></div>${betaCard()}${attCard(act)}
     ${pend ? `<div class="card small" style="padding:10px 16px">⚖️ Калибровка нормы ждёт твоего решения: ${pend} — кнопки в чате с ботом.</div>` : ''}
     ${act.length ? `<div class="row" style="margin:0 4px 8px"><span class="sp small muted">🏋️ — был на тренировке, норма дня вырастет</span><button class="lnk" id="trAll">Отметить всех</button></div>` : ''}
-    <div class="card list" style="padding:4px 16px">${act.map(c => `<div class="it" style="padding:8px 0"><div class="sp" data-cid="${c.id}"><div class="row" style="gap:8px"><div class="nm sp">${esc(c.name || 'id' + c.id)} ${c.pending ? '⚖️' : ''}${c.clapped ? ' 👏' : ''}</div><span class="fx-ch">${st(c)}</span></div>
+    ${act.length > 9 ? `<input class="inp" id="coQ" type="search" autocomplete="off" placeholder="Найти по имени" aria-label="Найти подопечного по имени" value="${esc(S.coQ || '')}" style="margin:0 0 10px"><div class="empty small" id="coNo" hidden>Никого с таким именем нет</div>` : ''}<div class="card list" id="coAll" style="padding:4px 16px">${act.map(c => `<div class="it" style="padding:8px 0" data-cnm="${esc((c.name || 'id' + c.id).toLowerCase())}"><div class="sp" data-cid="${c.id}"><div class="row" style="gap:8px"><div class="nm sp">${esc(c.name || 'id' + c.id)} ${c.pending ? '⚖️' : ''}${c.clapped ? ' 👏' : ''}</div><span class="fx-ch">${st(c)}</span></div>
       <div class="small muted" style="margin-top:2px">${c.g ? `<span class="fx-ch">🔥 ${c.g.streak} · ⭐ ${N(c.g.weekPts)}</span> ` : ''}${c.data ? `<span class="fx-ch">${dq('🍽', c.data.food)} ${dq('👟', c.data.steps)} ${dq('⚖️', c.data.weigh)}</span>${c.data.calW < 8 || c.data.calD < 12 ? ` · до сверки нормы: ${[c.data.calW < 8 ? `${8 - c.data.calW} взвеш.` : '', c.data.calD < 12 ? `${12 - c.data.calD} дн. еды` : ''].filter(Boolean).join(', ')}` : ''}` : ''}</div></div>
       <button class="trb ${c.trained ? 'on' : ''}" data-tr="${c.id}" title="Был на тренировке" aria-label="Был на тренировке: ${esc(c.name || '')}" style="margin:0">🏋️${c.trained ? ' ✓' : ''}</button></div>`).join('') || '<div class="empty">Пока никого</div>'}</div>
     <div class="dacts"><button id="coPw"><i>🏆</i><b>Рейтинг силы</b></button><button id="useB"><i>📊</i><b>Что люди открывают</b></button></div>${(d.recNew || []).length ? fold('c_rec', foldEmo('🍳'), `Новые рецепты: ${d.recNew.length}`, 'ждут твоей проверки', `<div class="list">${d.recNew.map((t, i) => { const p = recPortion(t, t.x); return `<div class="it" data-rn="${i}"><div class="sp"><div class="nm">${t.e} ${esc(t.n)}</div><div class="small muted">${esc(t.who || '')} · ${N(p.kcal)} ккал, белка ${N(p.p)} г в порции</div></div><span class="st-ok small">Проверить</span></div>`; }).join('')}</div>`) : ''}
     ${(d.apps || []).length ? `<h2>Заявки без твоей ссылки</h2><div class="card list" style="padding:4px 16px">${d.apps.map(a => `<div class="it"><div class="sp"><div class="nm">${esc(a.name || '')}</div><div class="small muted">${esc(APP_GOAL_RU[a.goal] || '')}${a.about ? ' · ' + esc(a.about) : ''}</div></div><span class="small muted">кнопки в чате</span></div>`).join('')}</div>` : ''}
     ${other.filter(c => !(d.apps || []).some(a => a.id === c.id)).length ? `<h2>Ожидают</h2><div class="card list">${other.filter(c => !(d.apps || []).some(a => a.id === c.id)).map(c => `<div class="it"><div class="sp nm">${esc(c.name || 'id' + c.id)}</div>${st(c)}</div>`).join('')}</div>` : ''}
-    ${(d.cands || []).length ? fold('c_cand', foldEmo('🥫'), `Новые продукты: ${d.cands.length}`, 'добавить в общую базу или нет', `<div class="list">${d.cands.map(x => `<div class="it"><div class="sp"><div class="nm">${esc(x.name)}</div><div class="small muted">на 100 г: ${N(x.kcal)} ккал · Б ${F1(x.p)} · Ж ${F1(x.f)} · У ${F1(x.c)}${x.ask ? `${x.code ? `<br>Штрих-код ${esc(x.code)}${x.busy ? `, <span class="st-warn">у всех на нём «${esc(x.busy)}»</span>` : ''}` : ''}${x.note ? `<br>«${esc(x.note)}»` : ''}${x.chk ? `<br><span class="${x.chk === 'same' ? 'st-ok' : x.chk === 'far' ? 'st-warn' : ''}">${{ same: x.est ? `Похоже на примерную оценку: ${N(x.web)} ккал` : `Сверил с базами: сходится${x.web != null ? `, там ${N(x.web)} ккал` : ''}`, far: x.est ? `Примерная оценка другая: ${N(x.web)} ккал` : `В базах другое: ${N(x.web)} ккал`, none: 'В базах не нашёл', skip: 'Сверить не получилось' }[x.chk]}</span>` : ''}<br>${x.who ? esc(x.who) + ': ' : ''}запомнено с этикетки или со слов${x.piece ? `. Вес 1 шт — ${N(x.piece)} г` : ''}${x.was != null ? `. <span class="st-warn">Сейчас в базе ${N(x.was)} ккал — заменится у всех</span>` : ''}` : ` · записан ${x.n} раз(а)`}</div></div>
+    ${(d.cands || []).length ? fold('c_cand', foldEmo('🥫'), `Новые продукты: ${d.cands.length}`, 'добавить в общую базу или нет', `<div class="list">${d.cands.map(x => `<div class="it cndr"><div class="sp"><div class="nm">${esc(x.name)}</div><div class="small muted">на 100 г: ${N(x.kcal)} ккал · Б ${F1(x.p)} · Ж ${F1(x.f)} · У ${F1(x.c)}${x.ask ? `${x.code ? `<br>Штрих-код ${esc(x.code)}${x.busy ? `, <span class="st-warn">у всех на нём «${esc(x.busy)}»</span>` : ''}` : ''}${x.note ? `<br>«${esc(x.note)}»` : ''}${x.chk ? `<br><span class="${x.chk === 'same' ? 'st-ok' : x.chk === 'far' ? 'st-warn' : ''}">${{ same: x.est ? `Похоже на примерную оценку: ${N(x.web)} ккал` : `Сверил с базами: сходится${x.web != null ? `, там ${N(x.web)} ккал` : ''}`, far: x.est ? `Примерная оценка другая: ${N(x.web)} ккал` : `В базах другое: ${N(x.web)} ккал`, none: 'В базах не нашёл', skip: 'Сверить не получилось' }[x.chk]}</span>` : ''}<br>${x.who ? esc(x.who) + ': ' : ''}запомнено с этикетки или со слов${x.piece ? `. Вес 1 шт — ${N(x.piece)} г` : ''}${x.was != null ? `. <span class="st-warn">Сейчас в базе ${N(x.was)} ккал — заменится у всех</span>` : ''}` : ` · записан ${x.n} ${plural(x.n, 'раз', 'раза', 'раз')}`}</div></div>
       <button class="lnk" data-cok="${x.id}" style="min-height:44px;white-space:nowrap">✓ В базу</button><button class="lnk" data-cno="${x.id}" aria-label="Не добавлять: ${esc(x.name)}" style="color:var(--hint);margin-left:14px;min-width:44px;min-height:44px">✕</button></div>`).join('')}</div><div class="note">Продукты с этикеток видны пока только тому, кто их добавил, остальные ИИ оценил на глаз. Проверь КБЖУ: после «В базу» продукт станет общим для всех.</div>`) : ''}
     ${d.link ? fold('c_link', foldEmo('🔗'), 'Ссылка-приглашение', 'для новых подопечных', `<div class="small" style="word-break:break-all">${esc(d.link)}</div><div style="height:8px"></div><button class="btn sec" id="copyLink" style="margin-bottom:4px">Скопировать ссылку</button>
       <div class="small muted" style="margin-top:6px">По ней человек сразу попадает к тебе и заполняет анкету. Без ссылки — сначала короткая заявка, и ты решаешь, брать ли его.</div>`, ['link', 'Копия', 'Скопировать ссылку']) : ''}
@@ -5403,7 +5480,7 @@ const rmQ = q => q === 0 ? 'Больше ни одного раза' : q === 0.5
 function openRm() { useHit('rm');
   const sh = $('#sheet'), coach = S.data.role === 'coach', plan = S.data.plan, v = S.rmV ||= { k: 'bench', kg: '', n: 5, q: 1, t: 'n' }; let from = '', busy = false, wos = null; const led = !!plan && !plan.own || !!plan?.next && !plan.next.own, one = () => v.n === 1 && v.q === 0, big = m => one() ? Math.round(m * 2) / 2 : rmR(m);   // led — максимумы ведёт тренер
   const best = k => { let b = null; for (const w of wos || []) if (Date.now() - Date.parse(w.day) < 90 * 864e5) for (const it of w.items) if (it.k === k && !it.was) for (const s of it.sets) { const e = e1rm(s); if (e > (b?.e || 0)) b = { e, kg: s.kg, n: s.reps, day: w.day }; } return b; };
-  const fill = () => { const b = v.k && best(v.k); from = ''; if (v.own) return; if (!b) { if (v.auto) v.kg = ''; v.auto = 0; return; } {  v.auto = 1; v.kg = String(b.kg).replace('.', ','); v.n = b.n; v.q = 0; from = `Взял твой лучший подход за 3 месяца: ${dRu(b.day)}. Если был запас, поправь тяжесть.`; } };
+  const fill = () => { const b = v.k && best(v.k); from = ''; if (v.own) return; if (!b) { if (v.auto) v.kg = ''; v.auto = 0; return; } {  v.auto = 1; v.kg = String(b.kg).replace('.', ','); v.n = b.n; v.q = 0; from = `Взял твой лучший подход за 3 месяца: ${dRu(b.day)}. Если мог сделать ещё, отметь ниже.`; } };
   const res = () => {
     const m = rm1(woNum(v.kg), v.n, 10 - v.q); if (!m || woNum(v.kg) < 2.5) return `<div class="card empty small">${v.kg.trim() ? 'Вес от 2,5 до 600 кг.' : 'Впиши вес, и посчитаю.'}</div>`; if (m > 600) return '<div class="card empty small">Выходит больше 600 кг. Проверь вес и повторы.</div>'; const M = big(m), rough = v.n + v.q > 8;
     const T = v.t === 'n' ? [['Раз', 'До предела', 'С запасом 2'], ...[1, 2, 3, 4, 5, 6, 8, 10].map(n => [n, F1(n === 1 ? M : rmR(rmAt(m, n))) + ' кг', F1(rmR(rmAt(m, n, 2))) + ' кг'])] : [['Процент', 'Вес', 'Примерно раз'], ...[95, 90, 85, 80, 75, 70, 65, 60, 50].map(p => { const n = Math.floor(30 * (100 / p - 1) + 0.01); return [p + '%', F1(rmR(m * p / 100)) + ' кг', n < 1 ? '1' : n > 12 ? 'больше 12' : 'до ' + n]; })];
@@ -5424,7 +5501,7 @@ function openRm() { useHit('rm');
       ${coach ? '' : `<div class="pchips agr">${RM_EX.map(([k, l]) => `<button data-rk="${k}" class="${v.k === k ? 'on' : ''}" aria-pressed="${v.k === k}">${l}</button>`).join('')}</div><div class="small muted" id="rmF">${from}</div>`}
       <div class="wfr rmw"><span>Вес, кг</span><button data-rw="-2.5" aria-label="Меньше: вес">−</button><input class="inp" id="rmK" inputmode="decimal" aria-label="Вес, кг" value="${esc(v.kg)}"><button data-rw="2.5" aria-label="Больше: вес">＋</button></div>
       <div class="small muted">Сколько раз поднял</div><div class="rmg">${Array.from({ length: 10 }, (_, i) => `<button data-rn="${i + 1}" class="${v.n === i + 1 ? 'on' : ''}" aria-pressed="${v.n === i + 1}">${i + 1}</button>`).join('')}</div>
-      <div class="small muted">Насколько было тяжело, RPE</div><div class="rmg rm7">${RM_Q.map(q => `<button data-rq="${q}" class="${v.q === q ? 'on' : ''}" aria-pressed="${v.q === q}" aria-label="RPE ${F1(10 - q)}: ${rmQ(q)}">${F1(10 - q)}</button>`).join('')}</div><div class="small" id="rmH">${rmQ(v.q)}</div><div id="rmO"></div>`;
+      <div class="small muted">${coach ? 'Насколько было тяжело, RPE' : 'Сколько ещё раз смог бы'}</div><div class="rmg rm7">${RM_Q.map(q => `<button data-rq="${q}" class="${v.q === q ? 'on' : ''}" aria-pressed="${v.q === q}" aria-label="${coach ? `RPE ${F1(10 - q)}: ` : ''}${rmQ(q)}">${coach ? F1(10 - q) : q % 1 ? `${q - .5}–${q + .5}` : q}</button>`).join('')}</div><div class="small" id="rmH">${rmQ(v.q)}</div><div id="rmO"></div>`;
     sh.scrollTop = y; upd(); $('#cancel').onclick = closeSheet; const i = $('#rmK'), mine = () => { v.own = 1; v.auto = 0; from = ''; const f = $('#rmF'); if (f) f.textContent = ''; }; i.oninput = () => { v.kg = i.value; mine(); if (!i.value.trim()) v.own = 0; upd(); }; sh.querySelector('.pchips .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
     const on = (a, f) => sh.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = () => { Platform.haptic(); f(b.dataset[a]); draw(); });
     on('rk', k => { v.k = k; fill(); }); on('rn', n => { mine(); v.n = +n; }); on('rq', q => { if (!v.auto) mine(); v.q = +q; }); on('rw', d => { mine(); v.kg = String(Math.max(2.5, Math.min(600, Math.round(((woNum(v.kg) || 0) + +d) * 100) / 100))).replace('.', ','); });
@@ -5649,7 +5726,7 @@ async function openWeek(n) {
   const p = S.data.plan, sh = $('#sheet'), now = p.before ? 0 : (p.grid || []).find(w => w.now)?.n || 1, last = Math.max(p.weeks || 1, now + 1, p.next ? now + 1 : 1); S.leave = closeSheet; const my = S.wkSeq = (S.wkSeq || 0) + 1;
   const top = (t, no = n) => `<div class="row"><button class="xbtn" id="wkP" aria-label="Неделя раньше" ${n > 1 ? '' : 'disabled'}>‹</button><div class="sp" style="text-align:center"><h1 style="margin:0">Неделя ${no}</h1><div class="small muted">${t}</div></div><button class="xbtn" id="wkN" aria-label="Неделя позже" ${n < last ? '' : 'disabled'}>›</button><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>`, bind = () => { $('#cancel').onclick = closeSheet; $('#wkP').onclick = () => openWeek(n - 1); $('#wkN').onclick = () => openWeek(n + 1); };
   if (!$('#sheetbg').classList.contains('on')) { $('#sheetbg').classList.add('on'); sh.scrollTop = 0; } sh.innerHTML = top('загружаю…') + '<div class="empty">Загружаю…</div>'; bind();
-  let r; try { r = await Api.call('prog_week', { n }); } catch (e) { if (S.wkSeq === my && $('#wkN')) sh.innerHTML = top('') + '<div class="card empty small">Не загрузилось. Закрой и открой ещё раз.</div>', bind(); return; } if (S.wkSeq !== my || !$('#wkN')) return;
+  let r; try { r = await Api.call('prog_week', { n }); } catch (e) { if (S.wkSeq === my && $('#wkN')) sh.innerHTML = top('') + errCard(e), bind(), errBind(() => openWeek(n)); return; } if (S.wkSeq !== my || !$('#wkN')) return;
   const kgOf = x => Math.max(0, ...(x?.b || []).map(y => y.kg || 0)), cur = p.days;
   sh.innerHTML = top((r.name ? `новая программа «${esc(r.name)}», ` : '') + (n === now ? 'идёт сейчас' : `с ${dRu(r.mon)}`), r.n) + (r.wait ? '<div class="note st-warn">Часть весов ещё не посчитана: нет максимумов.</div>' : '') + (r.later && r.auto ? '<div class="note">Вес растёт сам. Точные числа появятся, когда закончишь текущую неделю.</div>' : '') + r.days.map((d, i) => `<div class="card" style="background:var(--bg2)"><b>${esc(d.dn)}</b>${plRows(d.rows.map((x, j) => { const o = n === now ? null : cur[i]?.rows[j], a = kgOf(x), b = o && o.k === x.k ? kgOf(o) : 0, hp = exOf(x.k)?.f?.includes('a'); return { ...x, dl: a && b && a !== b && !r.name ? (hp ? b - a : a - b) : 0, ...(hp ? { hp: 1 } : {}) }; }), true)}</div>`).join('') + (n === now || r.name || !now ? '' : '<div class="small muted">Зелёным — на сколько тяжелее, чем на этой неделе.</div>'); bind(); bindXk(sh);
 }
@@ -5804,7 +5881,7 @@ function openPut(t) {
 }
 // вкладка «Программа» у подопечного
 async function planTab(app, head, bindHead, id, still) {
-  if (S.cplan?.id !== id) { app.innerHTML = head + '<div class="empty">Загружаю…</div>'; bindHead(); try { const r = await Api.call('c_prog', { id }); if (!still()) return; S.cplan = { ...r, id }; } catch { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить программу.</div>'; bindHead(); } return; } }
+  if (S.cplan?.id !== id) { app.innerHTML = head + '<div class="empty">Загружаю…</div>'; bindHead(); try { const r = await Api.call('c_prog', { id }); if (!still()) return; S.cplan = { ...r, id }; } catch (e) { if (still()) { app.innerHTML = head + errCard(e); bindHead(); errBind(() => render()); } return; } }
   const { prog: p, marks, arc, sees, day, now, asks = [], max = {}, full = max, coef = {}, est = {}, mxa = 0, grow = [], lvl = null, auto = { on: 0, adds: {}, log: [] } } = S.cplan, pk = p ? mxKeysOf(p, max, coef) : [], news = asks.filter(x => !x.st), olds = asks.filter(x => x.st).slice(0, 5), pdays = p ? p.weeks[Math.min(S.cweek?.pid === p.pid ? S.cweek.i : planWeek(p, day).i, p.weeks.length - 1)].days : [], tid = planId(), tsid = planId() + planId(), key = 'c_' + id, dr = prDraft(key), w = p && planWeek(p, day), wi = p ? Math.min(S.cweek?.pid === p.pid ? S.cweek.i : w.i, p.weeks.length - 1) : 0;
   const nomx = p ? planNeed(p, full).length : 0; const mk = m => { const st = PST[m.st] || PST.done; return `<details class="card gmark"><summary><i>${st[0]}</i><span class="sp"><b>${esc(m.dn || '')}</b><small>${dRu(m.day)} · <span class="${st[2]}">${st[1].toLowerCase()}${m.st === 'part' ? `, ${m.done} из ${m.all}` : ''}</span>${m.why && !(m.why === 'Болит' && m.pain) ? ' · ' + esc(m.why) : ''}</small>${m.pain ? `<small class="st-warn">Болит: ${esc(m.pain)}</small>` : ''}${m.before ? `<small class="st-warn">Перед этим болело: ${esc(m.before)}</small>` : ''}${m.note ? `<small>«${esc(m.note)}»</small>` : ''}</span><u>⌄</u></summary>
       ${(m.rows || []).map(r => { const f = (m.items || []).filter(x => woSame(x.was || x, r)); return `<div class="plr"><span>${esc(r.name)}<small>план: ${esc(r.t) || 'без подходов'}</small></span><b class="${f.length ? '' : 'muted'}">${f.length ? f.map(x => (x.was ? esc(x.name) + ': ' : '') + esc(setsText(x)) + (x.note ? `<small class="muted" style="display:block;font-weight:400">«${esc(x.note)}»</small>` : '')).join(', ') : 'не делал'}</b></div>`; }).join('')}${(m.items || []).filter(x => !(m.rows || []).some(r => woSame(x.was || x, r))).map(x => `<div class="plr"><span>${esc(x.name)}<small>не по плану</small></span><b>${esc(setsText(x))}</b></div>`).join('')}
@@ -6285,8 +6362,8 @@ function openSelfCo(id) {
 const CERR = { roll: 'Проверь откат: выбери причину и упражнения.', roll_wait: 'Программа ещё не началась, откатывать нечего.', grow: 'Рост: от 0 до 3% в неделю.', next_old: 'Появились новые записи, посмотри ещё раз.', low: 'Норма ниже безопасного минимума.', minor: 'Подопечному меньше 18: сушка не сильнее −20%.', macros: 'Калории не сходятся с БЖУ.', send: 'Telegram не принял сообщение: возможно, человек остановил бота.', stale: 'Программу уже изменили в другом окне. Твои правки сохранены в черновике: открой программу ещё раз.', plan_blocks: 'У одного упражнения больше 10 разных подходов.', plan_old: 'Эта программа уже изменилась. Закрой и открой её ещё раз.', ask_none: 'Этого упражнения в программе уже нет или уменьшать нечего.', coach_prog: 'Программу ведёт тренер, свою поверх поставить нельзя.', max: 'Проверь вес: число от 2,5 до 600 кг.' };
 const cErr = e => Platform.toast(CERR[e.code || e.message] || 'Не получилось: ' + e.message);
 async function cCall(op, a = {}, ok) {   // ответ «весь подопечный» или «один день»
-  const id = S.viewingId;
-  try { const r = await Api.call(op, { id, ...a });
+  const id = S.viewingId, once = ['c_msg', 'c_task', 'c_comment'].includes(op) && !a.rid ? [id, a] : null;
+  try { const r = await Api.call(op, { id, ...a, ...(once ? { rid: ridOf(op, once) } : {}) }); if (once) ridOk(op, once);
     if (!S.viewing || S.viewingId !== id) { if (ok) snack(ok); return true; }   // тренер уже открыл другого человека
     if (r.role) { S.viewing = { ...S.viewing, ...r }; S.cday = S.cday && { id, day: S.cday.day }; S.chist = null; } if (r.feed) S.viewing.feed = r.feed; if (r.view) { S.cday = { day: r.view.day, id, view: r.view, log: r.log }; S.chist = null; }
     S.period = null; S.cprog = null; Platform.haptic('medium'); if (ok) snack(ok); render(); return true;
@@ -6304,7 +6381,7 @@ async function showClient(app, demo) {
     const today = v.today.day, sel = S.cday?.id === id ? S.cday.day : today;
     if (!S.chist || S.chist.id !== id || S.cday?.id !== id || !S.cday.view) {
       wait();
-      try { const [h, d] = await Promise.all([S.chist?.id === id ? S.chist : Api.call('c_hist', { id }), S.cday?.id === id && S.cday.view ? null : Api.call('c_day', { id, day: sel })]); if (!still() || (S.cday && S.cday.day !== sel)) return; S.chist = { ...h, id }; if (d) { S.cday = { id, day: sel, view: d.view, log: d.log }; v.feed = d.feed; } } catch (e) { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить день.</div>'; bindHead(); } return; }
+      try { const [h, d] = await Promise.all([S.chist?.id === id ? S.chist : Api.call('c_hist', { id }), S.cday?.id === id && S.cday.view ? null : Api.call('c_day', { id, day: sel })]); if (!still() || (S.cday && S.cday.day !== sel)) return; S.chist = { ...h, id }; if (d) { S.cday = { id, day: sel, view: d.view, log: d.log }; v.feed = d.feed; } } catch (e) { if (still()) { app.innerHTML = head + errCard(e); bindHead(); errBind(() => render()); } return; }
       if (!still()) return;
     }
     const w = S.cday.view, log = S.cday.log || [], dt = new Date(sel + 'T12:00:00Z'), box = (a, b, k) => `<button class="ctile" ${k ? `id="${k}"` : ''}><b>${a}</b><span>${b}</span></button>`;
@@ -6320,13 +6397,13 @@ async function showClient(app, demo) {
     app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openCoachFood(w.rows.find(r => r.id === +el.dataset.id), sel));
     app.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => openText(b.dataset.cm ? `Комментарий: ${esc(b.dataset.cm.toLowerCase())}` : 'Комментарий к дню', 'Человек увидит его в приложении. Отдельного сообщения в Telegram не будет.', t => cCall('c_comment', { day: sel, meal: b.dataset.cm, text: t }, '💬 Комментарий добавлен'), { day: sel,  max: 500 }));
     app.querySelectorAll('[data-fdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await Platform.confirm('Удалить комментарий?')) cCall('c_feed_del', { fid: b.dataset.fdel, day: sel }); });
-    $('#cSteps').onclick = () => openNum('Шаги за день', 'Итог за весь день. Если телефон прислал больше, останется число телефона.', w.steps || 0, 500, 0, 150000, async n => { if (n != null && await cCall('c_steps', { day: sel, steps: n }) && S.viewing && S.viewingId === id && S.cday?.day === sel && S.cday.view && S.cday.view.steps !== n) Platform.toast(`Осталось ${N(S.cday.view.steps)}: в этот день есть другие записи шагов.`); });
+    $('#cSteps').onclick = () => openNum('Шаги за день', 'Итог за весь день. Если телефон прислал больше, останется число телефона.', w.steps || 0, 500, 0, 150000, async n => { if (n == null) return; if (!await cCall('c_steps', { day: sel, steps: n })) return false; if (S.viewing && S.viewingId === id && S.cday?.day === sel && S.cday.view && S.cday.view.steps !== n) Platform.toast(`Осталось ${N(S.cday.view.steps)}: в этот день есть другие записи шагов.`); });
     const cp = $('#clap'); if (cp) cp.onclick = async () => { if (cl && cl.clapped) return; try { await Api.call('clap', { id }); if (cl) cl.clapped = true; Platform.haptic('medium'); } catch (e) { cErr(e); } render(); };
     return;
   }
   if (tab === 'prog') {
     const per = S.per || 7, key = id + ':' + per;
-    if (S.cprog?.key !== key) { wait(); try { S.cprog = { key, d: await Api.call('c_progress', { id, days: per === 'all' ? 'all' : Math.min(1000, Math.max(14, per * 2)) }) }; } catch (e) { if (still()) { app.innerHTML = head + '<div class="card empty">Не удалось загрузить.</div>'; bindHead(); } return; } if (!still() || S.cprog.key !== key) return; }
+    if (S.cprog?.key !== key) { wait(); try { S.cprog = { key, d: await Api.call('c_progress', { id, days: per === 'all' ? 'all' : Math.min(1000, Math.max(14, per * 2)) }) }; } catch (e) { if (still()) { app.innerHTML = head + errCard(e); bindHead(); errBind(() => render()); } return; } if (!still() || S.cprog.key !== key) return; }
     app.innerHTML = head + progressView(S.cprog.d, per, true); bindHead(); bindPer(render); bindRings(S.cprog.d, true); bindPeriod(per); fillWoProg(async () => (await Api.call('c_wo_hist', { id })).wos, true); return;
   }
   if (tab === 'plan') return planTab(app, head, bindHead, id, still);
@@ -6381,7 +6458,7 @@ async function openAiRev(id) {
 }
 function openChecks(title, hint, kinds, isOn, save) {
   const sh = $('#sheet'); sh.innerHTML = `<b>${title}</b><div class="small muted">${hint}</div><div style="margin:10px 0">${Object.entries(kinds).map(([k, l]) => `<div class="row" style="padding:8px 0"><span class="sp">${esc(l)}</span><label class="sw"><input type="checkbox" data-ck="${k}" ${isOn(k) ? 'checked' : ''}><span></span></label></div>`).join('')}</div><button class="btn" id="save">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="cancel">Отмена</button>`;
-  $('#cancel').onclick = closeSheet; $('#save').onclick = () => { const on = {}; sh.querySelectorAll('[data-ck]').forEach(x => { on[x.dataset.ck] = x.checked; }); closeSheet(); save(on); }; $('#sheetbg').classList.add('on');
+  $('#cancel').onclick = closeSheet; $('#save').onclick = () => { const on = {}; sh.querySelectorAll('[data-ck]').forEach(x => { on[x.dataset.ck] = x.checked; }); shSave(() => save(on)); }; $('#sheetbg').classList.add('on');
 }
 function openNorm() {
   const v = S.viewing, n = v.normNow, a = v.auto, sh = $('#sheet');
@@ -6399,7 +6476,7 @@ function openNorm() {
     $('#save').disabled = !!bad; return bad ? null : q;
   };
   sh.querySelectorAll('input').forEach(i => i.oninput = chk); chk(); $('#cancel').onclick = closeSheet;
-  $('#save').onclick = () => { const q = chk(); if (q) { closeSheet(); cCall('c_norm', q, '🎯 Норма изменена, человеку сообщил'); } };
+  $('#save').onclick = () => { const q = chk(); if (q) shSave(() => cCall('c_norm', q, '🎯 Норма изменена, человеку сообщил')); };
   const lw = $('#nmLow'); if (lw) lw.onclick = () => { closeSheet(); cCall('c_norm', { floor: true }, '🎯 Новый план принят, человеку сообщил'); };
   const au = $('#nmAuto'); if (au) au.onclick = () => { closeSheet(); cCall('c_norm', { auto: true }, '🎯 Норма снова по расчёту'); };
   $('#sheetbg').classList.add('on');
@@ -6409,7 +6486,7 @@ const addMon = (d, n) => { const [y, m, dd] = d.split('-').map(Number), last = n
 const paidTxt = (p, day) => !p ? 'не отмечено' : (p.till < day ? 'закончилось ' : '') + dRu(p.till) + (p.till.slice(0, 4) === day.slice(0, 4) ? '' : ' ' + p.till.slice(0, 4));
 function openPaid() {
   const v = S.viewing, id = S.viewingId, day = v.today.day, sh = $('#sheet'); let till = v.paid?.till || '', note = v.paid?.note || '';
-  const save = async a => { closeSheet(); if (await cCall('c_paid', a, a.till ? '💳 Сохранил' : 'Отметку убрал')) reloadCoach(true).then(() => { if (S.viewingId === id && S.viewing && idle()) redraw(); }).catch(() => {}); };
+  const save = async a => { if (await shSave(() => cCall('c_paid', a, a.till ? '💳 Сохранил' : 'Отметку убрал'))) reloadCoach(true).then(() => { if (S.viewingId === id && S.viewing && idle()) redraw(); }).catch(() => {}); };
   const draw = () => {
     sh.innerHTML = `<b>Оплачено до</b><div class="small muted">🔒 Подопечный этого не видит. Доступ не закрывается: за 5 дней до конца я напомню тебе в списке «Кому нужно внимание».</div><input class="inp" type="date" id="pdD" aria-label="Оплачено до" value="${till}"><div class="grid2"><button class="btn sec" data-pdm="1">+1 месяц</button><button class="btn sec" data-pdm="3">+3 месяца</button></div><input class="inp" id="pdN" maxlength="200" placeholder="Заметка, если нужна" value="${esc(note)}"><button class="btn" id="save" ${till ? '' : 'disabled'}>Сохранить</button><div style="height:8px"></div>${v.paid ? '<button class="btn sec" id="pdX">Убрать отметку</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="cancel">Отмена</button>`;
     $('#pdD').onchange = e => { till = e.target.value; $('#save').disabled = !till; }; $('#pdN').oninput = e => { note = e.target.value; };
@@ -6426,7 +6503,7 @@ function openGoals() {
     sh.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { st = Math.max(2000, Math.min(30000, st + +b.dataset.s)); Platform.haptic(); draw(); });
     sh.querySelectorAll('[data-w2]').forEach(b => b.onclick = () => { wa = Math.max(1000, Math.min(4000, wa + +b.dataset.w2)); Platform.haptic(); draw(); });
     $('#cancel').onclick = closeSheet; $('#auto2').onclick = () => { closeSheet(); cCall('c_goals', { sgoal: null, wgoal: null }, 'Цели по расчёту'); };
-    $('#save').onclick = () => { const a = {}; if (st !== s.stepGoal) a.sgoal = st; if (wa !== s.waterGoal) a.wgoal = wa; closeSheet(); if (Object.keys(a).length) cCall('c_goals', a, '👟 Цели сохранены'); };
+    $('#save').onclick = () => { const a = {}; if (st !== s.stepGoal) a.sgoal = st; if (wa !== s.waterGoal) a.wgoal = wa; if (Object.keys(a).length) shSave(() => cCall('c_goals', a, '👟 Цели сохранены')); else closeSheet(); };
   };
   draw(); $('#sheetbg').classList.add('on');
 }
@@ -6454,14 +6531,14 @@ function openCoachFood(r, day) {
   const chk = () => { const v = { kcal: val('kcal'), p: val('p'), f: val('f'), c: val('c') }, g = val('g'), nm = $('#ed_name').value.trim();
     const bad = nm.length < 2 ? 'Впиши название.' : !(g > 0 && g <= 5000) ? 'Порция — от 1 до 5000 г.' : Object.values(v).some(x => x == null || x < 0) || v.kcal > 900 || v.p + v.f + v.c > 101 ? 'Проверь КБЖУ: до 900 ккал и до 100 г БЖУ на 100 г продукта.' : '';
     $('#edOut').innerHTML = bad ? '⚠️ ' + bad : `Выйдет <b>${N(v.kcal * g / 100)} ккал</b>, было ${N(r.kcal)}`; $('#save').disabled = !!bad; return bad ? null : { v, g, nm }; };
-  if (can) { sh.querySelectorAll('input').forEach(i => i.oninput = chk); chk(); $('#save').onclick = () => { const q = chk(); if (!q) return; const a = { row: r.id, day }; if (q.nm !== r.name) a.name = q.nm; if (q.g !== r.grams) a.grams = q.g; if (Object.keys(was).some(k => q.v[k] !== was[k])) a.per100 = q.v; closeSheet(); if (a.name || a.grams || a.per100) cCall('c_food', a, '✏️ Исправил'); }; }
+  if (can) { sh.querySelectorAll('input').forEach(i => i.oninput = chk); chk(); $('#save').onclick = () => { const q = chk(); if (!q) return; const a = { row: r.id, day }; if (q.nm !== r.name) a.name = q.nm; if (q.g !== r.grams) a.grams = q.g; if (Object.keys(was).some(k => q.v[k] !== was[k])) a.per100 = q.v; if (a.name || a.grams || a.per100) shSave(() => cCall('c_food', a, '✏️ Исправил')); else closeSheet(); }; }
   $('#cancel').onclick = closeSheet; $('#del').onclick = async () => { if (await Platform.confirm(`Удалить «${r.name}» из дневника подопечного? Вернуть нельзя.`)) { closeSheet(); cCall('c_food', { row: r.id, day, del: true }, '🗑 Удалено'); } };
   $('#sheetbg').classList.add('on');
 }
 const ATT_IC = { start: '🌱', video: '🎥', floor: '🍽', self: '🤖', next: '📋', paid: '💳', sore: '🔴', stuck: '🏋️', prot: '🥩', swap: '🔁', gym: '🏋️', pain: '🔴', low: '🔵', fast: '🟠', silent: '💤', sleep: '😴', stall: '⚖️', ask: '✋' };
 function attCard(act) {
-  const L = act.filter(c => (c.att || []).length); if (!L.length) return act.length ? '<div class="card small">✅ Сегодня всё спокойно: внимания никто не требует.</div>' : '';
-  return `<h2 style="margin-top:12px">Кому нужно внимание</h2><div class="card list" style="padding:4px 16px">${L.map(c => `<div class="it" style="padding:9px 0" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div>${c.att.slice(0, c.att.length > 3 ? 2 : 3).map(a => `<div class="small">${ATT_IC[a.k] || '•'} ${esc(a.t)}</div>${fstBtn(c.id, a)}`).join('')}${c.att.length > 3 ? `<div class="small muted">и ещё ${c.att.length - 2}</div>` : ''}</div><span class="muted">›</span></div>`).join('')}</div>`;
+  const all = act.filter(c => (c.att || []).length), hurt = c => c.att.some(a => a.k === 'pain') ? 0 : 1, cut = all.length > 9 && !S.attAll, L = cut ? [...all].sort((a, b) => hurt(a) - hurt(b)).slice(0, 8) : all; if (!L.length) return act.length ? '<div class="card small">✅ Сегодня всё спокойно: внимания никто не требует.</div>' : '';
+  return `<h2 style="margin-top:12px">Кому нужно внимание</h2><div class="card list" style="padding:4px 16px">${L.map(c => `<div class="it" style="padding:9px 0" data-cid="${c.id}"><div class="sp"><div class="nm">${esc(c.name || 'id' + c.id)}</div>${c.att.slice(0, c.att.length > 3 ? 2 : 3).map(a => `<div class="small">${ATT_IC[a.k] || '•'} ${esc(a.t)}</div>${fstBtn(c.id, a)}`).join('')}${c.att.length > 3 ? `<div class="small muted">и ещё ${c.att.length - 2}</div>` : ''}</div><span class="muted">›</span></div>`).join('')}${cut ? `<button class="lnk" id="attMore" style="display:block;width:100%;min-height:48px">Показать ещё ${all.length - 8}</button>` : ''}</div>`;
 }
 function openRecCheck(t) {   // тренер смотрит рецепт от человека
   const sh = $('#sheet'), p = recPortion(t, t.x); S.leave = closeSheet;
@@ -6470,6 +6547,8 @@ function openRecCheck(t) {   // тренер смотрит рецепт от ч
   $('#cancel').onclick = closeSheet; $('#save').onclick = () => go('ok'); $('#rnNo').onclick = () => go('no'); $('#sheetbg').classList.add('on'); sh.scrollTop = 0;
 }
 function bindCoach(app) {
+  { const m = $('#attMore'), q = $('#coQ'), f = () => { S.coQ = q.value; const t = q.value.trim().toLowerCase().replace(/ё/g, 'е'); let n = 0; document.querySelectorAll('#coAll [data-cnm]').forEach(e => { e.hidden = !!t && !e.dataset.cnm.replace(/ё/g, 'е').includes(t); if (!e.hidden) n++; }); $('#coNo').hidden = n > 0; $('#coAll').hidden = !n; };
+    if (m) m.onclick = () => { S.attAll = 1; redraw(); }; if (q) { q.oninput = f; if (S.coQ) f(); } }
   app.querySelectorAll('[data-rn]').forEach(b => b.onclick = () => { Platform.haptic(); openRecCheck(S.data.recNew[+b.dataset.rn]); });
   bindBeta(); { const b = $('#coPw'); if (b) b.onclick = () => { Platform.haptic(); openPower(); }; }
   app.querySelectorAll('[data-cid]').forEach(el => el.onclick = async () => { Platform.haptic(); const id = +el.dataset.cid, my = S.openSeq = (S.openSeq || 0) + 1; el.style.opacity = .5;
@@ -6477,7 +6556,7 @@ function bindCoach(app) {
     catch (e) { if (my === S.openSeq) cErr(e); } finally { el.style.opacity = ''; } });   // ответ на старое нажатие не открываем
   const setC = r => { if (S.data.role === 'coach') S.data = r; else S.coach = r; Platform.haptic('medium'); render(); };
   app.querySelectorAll('[data-tr]').forEach(b => b.onclick = async e => { e.stopPropagation(); const c = coachData().clients.find(x => x.id === +b.dataset.tr); try { setC(await Api.call('train_mark', { id: +b.dataset.tr, on: !(c && c.trained) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
-  const ta = $('#trAll'); if (ta) ta.onclick = async () => { if (await Platform.confirm('Отметить тренировку сегодня всем активным подопечным?')) setC(await Api.call('train_mark', { all: true })); };
+  const ta = $('#trAll'); if (ta) ta.onclick = async () => { if (await Platform.confirm('Отметить тренировку сегодня всем активным подопечным?')) try { ta.disabled = true; setC(await Api.call('train_mark', { all: true })); } catch (e) { ta.disabled = false; cErr(e); } };
   app.querySelectorAll('[data-cok],[data-cno]').forEach(b => b.onclick = async () => { const ok = !!b.dataset.cok; try { const id = +(b.dataset.cok || b.dataset.cno), x = (coachData()?.cands || []).find(y => y.id === id); if (!ok && !await Platform.confirm(`Не добавлять «${x?.name || 'продукт'}» в общую базу?`)) return; const code = ok && x?.busy ? await Platform.confirm(`На этом штрих-коде у всех сейчас «${cut45(x.busy)}». Поставить вместо него «${cut45(x.name)}»?\nНажмёшь «Отмена» — продукт добавится в базу, а код останется прежним.`) : false; setC(await Api.call('cand', { id, ok, ...(code ? { code: true } : {}), ...(x ? { kcal: x.kcal, p: x.p, f: x.f, c: x.c } : {}) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
   { const u = $('#useB'); if (u) u.onclick = () => { Platform.haptic(); openUse(); }; }
   const cl = $('#copyLink'); if (cl) { cl.onclick = () => Platform.copy(coachData().link); const nb = document.createElement('button'); nb.className = 'lnk'; nb.id = 'newLink'; nb.style.minHeight = '44px'; nb.textContent = 'Заменить ссылку'; cl.after(nb); nb.onclick = async () => { if (!await Platform.confirm('Сделать новую ссылку? По старой новые люди больше не войдут. Кто уже с тобой, останется.')) return; nb.disabled = true; try { coachData().link = (await Api.call('c_invite_new')).link; render(); snack('Новая ссылка готова'); } catch (e) { nb.disabled = false; Platform.toast('Не получилось: ' + e.message); } }; }
@@ -6553,24 +6632,24 @@ async function render0() {
     return guestView(app, d);
   }
   if (d.role === 'coach') {
-    $('#fab').hidden = true; if (S.tab !== 'progs') S.tab = 'coach'; tabs([['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'gym']]);
+    $('#fab').hidden = true; if (S.tab !== 'progs') S.tab = 'coach'; tabs([['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'progs']]);
     if (S.viewing) return showClient(app, demo);
     if (S.tab === 'progs') return progsTab(app, demo);
     app.innerHTML = demo + coachView(d); bindCoach(app);
     return;
   }
   const fab = $('#fab'); fab.hidden = !(S.tab === 'today' || S.tab === 'food') || !(d.today && d.today.norm !== undefined); fab.onclick = openChat; if (S.tab !== 'food') fab.classList.remove('off');
-  tabs([['today', 'Сегодня', 'today'], ['food', 'Дневник', 'food'], ['gym', 'Тренировки', 'gym'], ['weight', 'Прогресс', 'weight'], ...(hid('ach') ? [] : [['ach', 'Успехи', 'ach']]), ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'gym']] : [])]);
+  tabs([['today', 'Сегодня', 'today'], ['food', 'Дневник', 'food'], ['gym', 'Тренировки', 'gym'], ['weight', 'Прогресс', 'weight'], ...(hid('ach') ? [] : [['ach', 'Успехи', 'ach']]), ['set', 'Настройки', 'set'], ...(d.isCoach ? [['coach', 'Подопечные', 'people'], ['progs', 'Программы', 'progs']] : [])]);
   if (S.tab === 'gym') { if (d.plan) { app.innerHTML = demo + gymView(d.plan); bindGym(d.plan); freshMe(6e4).then(ch => { if (ch && S.tab === 'gym' && idle()) redraw(); }); return; } app.innerHTML = demo + gymEmpty(); bindOwn(null); freshMe(6e4).then(ch => { if (ch && S.tab === 'gym' && idle()) redraw(); }); return; }
   if (S.tab === 'progs') return S.viewing ? showClient(app, demo) : progsTab(app, demo);
   if (S.tab === 'ach') {
     if (S.gam?.day && S.gam.day !== kyDay() && S.gamD !== kyDay()) { S.gamD = kyDay(); S.gam = null; }   // наступил новый день: вчерашние очки и задания не показываем
-    if (!S.gam) { app.innerHTML = demo + '<h1>Успехи</h1><div class="empty">Считаю…</div>'; try { S.gam = await Api.call('gam'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } if (S.tab !== 'ach') return; }
+    if (!S.gam) { app.innerHTML = demo + '<h1>Успехи</h1><div class="empty">Считаю…</div>'; try { S.gam = await Api.call('gam'); } catch (e) { if (S.tab === 'ach') { app.innerHTML = demo + '<h1>Успехи</h1>' + errCard(e); errBind(() => render()); } return; } if (S.tab !== 'ach') return; }
     app.innerHTML = demo + achView(S.gam); bindAch(S.gam);
     return;
   }
   if (S.tab === 'coach') {
-    if (!S.coach) { app.innerHTML = '<div class="empty">Загружаю…</div>'; try { S.coach = await Api.call('coach'); } catch (e) { app.innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}</div>`; return; } }
+    if (!S.coach) { app.innerHTML = '<div class="empty">Загружаю…</div>'; try { S.coach = await Api.call('coach'); S.coAt = Date.now(); } catch (e) { if (S.tab === 'coach') { app.innerHTML = '<h1>Подопечные</h1>' + errCard(e); errBind(() => render()); } return; } if (S.tab !== 'coach') return; }
     if (S.viewing) return showClient(app, demo);
     app.innerHTML = demo + coachView(S.coach); bindCoach(app);
     return;
@@ -6591,7 +6670,7 @@ async function render0() {
     $('#live').onchange = e => { const el = e.target, on = el.checked; keep(el, 'live', { on }, () => { S.data.settings.live = on; if (S.tab === 'set') render(); }, () => { el.checked = !on; }); };
     $('#rem').onchange = e => { const el = e.target, on = el.checked; keep(el, 'remind', on ? {} : { off: true }, () => { S.data.settings.remindOff = !on; if (S.tab === 'set') render(); }, () => { el.checked = !on; }); };
     const rh = $('#remh'); if (rh) rh.onchange = e => { const el = e.target, h = +el.value; keep(el, 'remind', { hour: h }, () => { S.data.settings.remindHour = h; if (S.tab === 'set') render(); }, () => { el.value = S.data.settings.remindHour; }); };
-    const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; S.prog = null; Platform.haptic(); render(); } catch (e) { if (S.tab === 'set') render(); Platform.toast('Настройка не сохранилась: ' + e.message); } };
+    const prefs = async a => { try { const r = await Api.call('prefs', a); S.data = { ...S.data, ...r, isCoach: S.data.isCoach }; S.prog = null; Platform.haptic(); render(); return true; } catch (e) { if (S.tab === 'set') render(); Platform.toast('Настройка не сохранилась: ' + e.message); return false; } };
     const eh = $('#eveh'); if (eh) eh.onchange = e => prefs({ eveHour: +e.target.value });
     document.querySelectorAll('[data-nl]').forEach(b => b.onclick = () => prefs({ nlim: +b.dataset.nl }));
     document.querySelectorAll('[data-nk]').forEach(b => b.onchange = () => { const off = {}; document.querySelectorAll('[data-nk]').forEach(x => { off[x.dataset.nk] = !x.checked; }); prefs({ nopt: off }); });
@@ -6601,11 +6680,11 @@ async function render0() {
     { const b = $('#strB'), h = $('#strH'); if (b) b.onclick = () => { Platform.haptic(); openStride(closeSheet, 'Отмена'); $('#sheetbg').classList.add('on'); };
       if (h) h.onclick = async () => { h.disabled = true; try { await strideSet(null); snack('Длина шага снова по росту'); } catch (e) { h.disabled = false; Platform.toast('Не сохранилось: ' + e.message); } }; }
     const pr = $('#profReq'); if (pr) pr.onclick = () => openProfile(d.settings.profile);
-    $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { const r = await Api.call('to_coach', { text: t }); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); return false; } });
-    $('#exp').onclick = async () => { try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } };
+    $('#toCoach').onclick = () => openText('Сообщение тренеру', 'Тренер получит его в Telegram.', async t => { try { const r = await Api.call('to_coach', { text: t, rid: ridOf('tc', t) }); ridOk('tc', t); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Отправлено тренеру ✅'); } catch (e) { Platform.toast('Не получилось: ' + e.message); return false; } });
+    $('#exp').onclick = async e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; try { await Api.call('export'); Platform.toast('Файл с данными пришёл в чат с ботом 📦'); } catch (x) { Platform.toast('Не получилось: ' + x.message); } b.disabled = false; };
     { const b = $('#lookB'); if (b) b.onclick = () => { Platform.haptic(); openLook(); }; }
     { const b = $('#privB'); if (b) b.onclick = () => openPriv(); }
-    $('#delReq').onclick = async () => { if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { try { const r = await Api.call('delete_req'); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Запрос отправлен тренеру.'); } catch (e) { Platform.toast('Запрос не отправлен: ' + e.message); } } };
+    $('#delReq').onclick = async e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; setTimeout(() => { b.disabled = false; }, 4000); if (await Platform.confirm('Попросить тренера удалить все твои данные (питание, вес, анкету)? Это нельзя будет отменить.')) { try { const r = await Api.call('delete_req'); Platform.toast(r.sent === false ? 'Сохранил, но Telegram сейчас не отвечает. Отправлю тренеру сам чуть позже.' : 'Запрос отправлен тренеру.'); } catch (e) { Platform.toast('Запрос не отправлен: ' + e.message); } } };
     document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { S.os = b.dataset.os; render(); });
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
     const st = $('#steps'); if (st) st.onclick = async () => { const sb = $('#stepsbox'); if (sb?.innerHTML) { sb.innerHTML = ''; st.setAttribute('aria-expanded', 'false'); return; }

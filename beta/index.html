@@ -1923,9 +1923,12 @@ const LEARN = [
   { id: 'waist', e: '📏', t: 'Почему талия уходит медленно', lead: 'Скручивания укрепляют пресс, но жир с живота сами не убирают.', adult: 1,
     p: ['Собрали 13 исследований, больше тысячи человек: упражнения на одно место не убирают жир именно там.', 'Жир уходит со всего тела понемногу. Откуда раньше, а откуда в конце, решает наследственность.', 'Ширина костей таза и рёбер не меняется, поэтому у каждого свой предел талии.'],
     ctl: [['k', 'Ушло килограммов', 1, 15, 1, 5, 'кг']], calc: v => [['Талия уменьшится примерно на', `${lF(v.k * 0.7)}–${lF(v.k)} см`, 'ok']], end: 'Измеряй талию раз в две недели утром, на одном уровне.', src: ['https://doi.org/10.5114/HM.2022.110373', 'https://pubmed.ncbi.nlm.nih.gov/39841962/'] },
-  { id: 'deficit', e: '🔥', t: 'Сколько жира уходит за неделю', lead: 'Дефицит работает, но весы часто этого не показывают.', adult: 1,
+  { id: 'deficit', e: '🔥', t: 'Сколько жира уходит за неделю', lead: 'Дефицит работает, но весы часто этого не показывают.',
     p: ['Килограмм жировой ткани это примерно 7700 ккал. Дальше простая арифметика.', 'За неделю уходит меньше, чем весы прыгают от воды. Поэтому кажется, что ничего не происходит.'],
     ctl: [['d', 'Дефицит в день', 100, 700, 50, 400, 'ккал']], calc: v => { const k = v.d * 7 / 7700; return [['Жира за неделю', '−' + lF(Math.round(k * 100) / 100 < 0.1 ? 0.1 : k) + ' кг', 'ok'], ['А весы могут показать', `от −${lF(k + 1)} до +${lF(Math.max(0, 1 - k))} кг`, 'warn']]; }, end: 'Больший дефицит не лучше: теряются силы и мышцы. Размер дефицита выбирает тренер.', src: [] },
+  { id: 'bulk', e: '💪', t: 'Сколько жира нормально на массе', lead: 'Немного жира на массе прибавляют все. Вопрос в том, сколько.',
+    p: ['Одни спортсмены ели с большим запасом, другие как привыкли, силовые делали одинаково. Вес у первых вырос на 3,9%, у вторых на 1,5%. Мышц прибавилось почти поровну, а жира стало больше на 15% и на 3%.', 'Мышцы растут со своей скоростью. Лишняя еда её почти не ускоряет, она уходит в жир.', 'Спокойный темп: 0,25–0,5% веса в неделю. Новичку ближе к верхней границе, опытному к нижней.'],
+    ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Спокойный темп в месяц', `${lF(v.w * 0.0025 * 4.3)}–${lF(v.w * 0.005 * 4.3)} кг`, 'ok'], ['Всё, что быстрее', 'в основном жир', 'warn']], end: 'Талия растёт быстрее, чем веса в зале? Скажи тренеру: еды, возможно, стоит убавить.', src: ['https://pubmed.ncbi.nlm.nih.gov/23679146/', 'https://pubmed.ncbi.nlm.nih.gov/37914977/', 'https://doi.org/10.3390/sports7070154'] },
   { id: 'protein', e: '🥩', t: 'Зачем столько белка', lead: 'Из белка строятся мышцы, и он дольше других держит сытость.',
     p: ['При силовых тренировках обычно хватает 1,6–2,2 г на килограмм веса в день. Больше уже почти ничего не добавляет.', 'Лучше разделить на 3–5 приёмов, чем съесть всё вечером.'],
     ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Белка в день', `${Math.round(v.w * 1.6)}–${Math.round(v.w * 2.2)} г`, 'ok'], ['Это примерно', `${Math.round(v.w * 1.6 / 23)} порций по 100 г курицы`, '']], end: 'Твоя цель по белку стоит на экране «Сегодня». Её задал тренер, ориентируйся на неё.', src: ['https://pubmed.ncbi.nlm.nih.gov/28698222/'] },
@@ -2378,7 +2381,7 @@ async function openWo(edit, pl, free) { useHit('wo');
       const [i, j] = r.dataset.row.split('.').map(Number), it = d.items[i], s = it.sets[j], ok = r.querySelector('[data-ok]');
       const mark = v => { s.ok = v; if (v && !s.was) d.t1 = Date.now(); r.classList.toggle('ok', v); ok.setAttribute('aria-pressed', v); };
       r.querySelectorAll('input').forEach(el => { el.oninput = () => { s[el.dataset.f] = el.value; dirty = true; const g = woGood(it, s); if (s.ok && !g) { mark(false); s.was = true; } else if (s.was && g) { mark(true); s.was = false; } r.classList.toggle('bad', !!s.was); save(); foot(); }; el.onfocus = () => el.select(); });
-      ok.onclick = () => { if (!s.ok && !woGood(it, s)) { r.classList.add('bad'); s.was = false; save(); foot(); return; } mark(!s.ok); s.was = false; dirty = true; Platform.haptic(s.ok ? 'medium' : undefined); save(); foot(); after(); };
+      ok.onclick = () => { if (!s.ok && !woGood(it, s)) { r.classList.add('bad'); s.was = false; save(); foot(); Platform.haptic(); snack(woT(it) ? 'Сначала впиши секунды, от 5' : 'Сначала впиши, сколько раз сделал'); const q = r.querySelector(`input[data-f="${woT(it) ? 'sec' : 'reps'}"]`); if (q) q.focus(); return; } mark(!s.ok); s.was = false; dirty = true; Platform.haptic(s.ok ? 'medium' : undefined); save(); foot(); after(); };
       const after = () => { if (!s.ok || edit) return;
         const to = hop(i), x = d.items[to], n = x.sets.find(y => !y.ok), [a, z] = chain(i), rs = a === z ? it.rs : to <= i && d.items.slice(a, z + 1).reduce((m, y) => y.rs || m, 0), more = rs && n;   // в связке отдых — после круга, сколько написано у последнего
         S.restStop?.(); if (to !== i && !list1) { go(to); if (!more) snack('Дальше: ' + x.name); }
@@ -2494,7 +2497,7 @@ async function openMus(name, bas) {
   document.body.appendChild(el); el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector('#lrX').onclick = () => el.remove();
 }
 function openLearn(id) { useHit('learn');   // поверх всего, чтобы можно было открыть и во время тренировки
-  const x = learnFor().find(y => y.id === id); if (!x) return; const v = Object.fromEntries((x.ctl || []).map(c => [c[0], c[5]])); if (id === 'protein' && S.data?.today?.kg) v.w = Math.min(140, Math.max(40, Math.round(S.data.today.kg)));
+  const x = learnFor().find(y => y.id === id); if (!x) return; const v = Object.fromEntries((x.ctl || []).map(c => [c[0], c[5]])); if ((id === 'protein' || id === 'bulk') && S.data?.today?.kg) v.w = Math.min(140, Math.max(40, Math.round(S.data.today.kg)));
   if (id === 'deficit') { const t = S.data?.today, k = t?.burn && t?.norm ? Math.round((t.burn - t.norm.kcal) / 50) * 50 : 0; if (k >= 100) v.d = Math.min(700, k); }   // свой дефицит: расход минус норма
   if (id === 'pct') { let b = null; for (const w of S.woHist || []) for (const it of w.items || []) if (exOf(it.k)?.f.includes('g')) for (const s of it.sets || []) if (s.kg >= 20 && s.kg <= 250 && s.reps >= 1 && s.reps <= 10 && (!b || s.kg * (1 + s.reps / 30) > b.m)) b = { m: s.kg * (1 + s.reps / 30), k: s.kg, n: s.reps }; if (b) { v.k = Math.round(b.k / 2.5) * 2.5; v.n = b.n; } }   // свой лучший подход со штангой
   document.querySelector('#lrn')?.remove(); const el = document.createElement('div'); el.id = 'lrn'; el.className = 'minibg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', x.t);
@@ -2808,7 +2811,7 @@ function AUTO_STEPS(s) {
         <button class="btn sec" id="steps">Настроить вручную (без готовой команды)</button><div id="stepsbox"></div>`}</div>`;
 }
 function stepsHelp(url) {
-  return `<div class="code" id="surl">${esc(url)}</div><button class="btn sec" id="copy">Скопировать ссылку</button>
+  return `<div class="code" id="surl">${esc(url)}</div><button class="btn sec" id="copy">Скопировать ссылку</button><button class="lnk" id="slNew" style="min-height:44px">Ссылку увидел кто-то ещё? Заменить</button>
     <h2 style="margin-left:0">iPhone</h2><ol class="small">
     <li>«Команды» → «Автоматизация» → «+» → «Приложение» → Telegram → «Открыто» → «Запускать сразу».</li>
     <li>«Найти образцы здоровья»: тип <b>Шаги</b>, начало — <b>сегодня</b>.</li>
@@ -4271,7 +4274,7 @@ function coachView(d) {
     ${(d.cands || []).length ? `<h2>Новые продукты в общую базу</h2><div class="card list">${d.cands.map(x => `<div class="it"><div class="sp"><div class="nm">${esc(x.name)}</div><div class="small muted">на 100 г: ${N(x.kcal)} ккал · Б ${F1(x.p)} · Ж ${F1(x.f)} · У ${F1(x.c)}${x.ask ? `${x.code ? `<br>Штрих-код ${esc(x.code)}${x.busy ? `, <span class="st-warn">у всех на нём «${esc(x.busy)}»</span>` : ''}` : ''}${x.note ? `<br>«${esc(x.note)}»` : ''}${x.chk ? `<br><span class="${x.chk === 'same' ? 'st-ok' : x.chk === 'far' ? 'st-warn' : ''}">${{ same: `Сверил с базами: сходится${x.web != null ? `, там ${N(x.web)} ккал` : ''}`, far: `В базах другое: ${N(x.web)} ккал`, none: 'В базах не нашёл', skip: 'Сверить не получилось' }[x.chk]}</span>` : ''}<br>${x.who ? esc(x.who) + ': ' : ''}запомнено с этикетки или со слов${x.piece ? `. Вес 1 шт — ${N(x.piece)} г` : ''}${x.was != null ? `. <span class="st-warn">Сейчас в базе ${N(x.was)} ккал — заменится у всех</span>` : ''}` : ` · записан ${x.n} раз(а)`}</div></div>
       <button class="lnk" data-cok="${x.id}" style="min-height:44px;white-space:nowrap">✓ В базу</button><button class="lnk" data-cno="${x.id}" aria-label="Не добавлять: ${esc(x.name)}" style="color:var(--hint);margin-left:14px;min-width:44px;min-height:44px">✕</button></div>`).join('')}</div><div class="note">Продукты с этикеток видны пока только тому, кто их добавил, остальные ИИ оценил на глаз. Проверь КБЖУ: после «В базу» продукт станет общим для всех.</div>` : ''}
     <button class="card tap row" id="useB" style="width:100%;border:0;color:inherit;font:inherit;text-align:left"><span style="font-size:24px">📊</span><span class="sp"><b>Как пользуются приложением</b><small class="muted" style="display:block">Какие разделы открывают за 2 недели</small></span><span class="muted">›</span></button>
-    ${d.link ? `<h2>Ссылка для новых подопечных</h2><div class="card"><div class="small" style="word-break:break-all">${esc(d.link)}</div><div style="height:8px"></div><button class="btn sec" id="copyLink">Скопировать ссылку</button>
+    ${d.link ? `<h2>Ссылка для новых подопечных</h2><div class="card"><div class="small" style="word-break:break-all">${esc(d.link)}</div><div style="height:8px"></div><button class="btn sec" id="copyLink" style="margin-bottom:4px">Скопировать ссылку</button>
       <div class="small muted" style="margin-top:6px">По ней человек сразу попадает к тебе и заполняет анкету. Без ссылки — сначала короткая заявка, и ты решаешь, брать ли его.</div></div>` : ''}
     ${coachExtras(d)}`;
 }
@@ -5168,7 +5171,7 @@ function bindCoach(app) {
   const ta = $('#trAll'); if (ta) ta.onclick = async () => { if (await Platform.confirm('Отметить тренировку сегодня всем активным подопечным?')) setC(await Api.call('train_mark', { all: true })); };
   app.querySelectorAll('[data-cok],[data-cno]').forEach(b => b.onclick = async () => { const ok = !!b.dataset.cok; try { const id = +(b.dataset.cok || b.dataset.cno), x = (coachData()?.cands || []).find(y => y.id === id); if (!ok && !await Platform.confirm(`Не добавлять «${x?.name || 'продукт'}» в общую базу?`)) return; const code = ok && x?.busy ? await Platform.confirm(`На этом штрих-коде у всех сейчас «${cut45(x.busy)}». Поставить вместо него «${cut45(x.name)}»?\nНажмёшь «Отмена» — продукт добавится в базу, а код останется прежним.`) : false; setC(await Api.call('cand', { id, ok, ...(code ? { code: true } : {}), ...(x ? { kcal: x.kcal, p: x.p, f: x.f, c: x.c } : {}) })); } catch (er) { Platform.toast('Не получилось: ' + er.message); } });
   { const u = $('#useB'); if (u) u.onclick = () => { Platform.haptic(); openUse(); }; }
-  const cl = $('#copyLink'); if (cl) cl.onclick = () => Platform.copy(coachData().link);
+  const cl = $('#copyLink'); if (cl) { cl.onclick = () => Platform.copy(coachData().link); const nb = document.createElement('button'); nb.className = 'lnk'; nb.id = 'newLink'; nb.style.minHeight = '44px'; nb.textContent = 'Заменить ссылку'; cl.after(nb); nb.onclick = async () => { if (!await Platform.confirm('Сделать новую ссылку? По старой новые люди больше не войдут. Кто уже с тобой, останется.')) return; nb.disabled = true; try { coachData().link = (await Api.call('c_invite_new')).link; render(); snack('Новая ссылка готова'); } catch (e) { nb.disabled = false; Platform.toast('Не получилось: ' + e.message); } }; }
   bindCoachExtras();
 }
 async function render() { try { return await render0(); } finally { dnTick(); } }
@@ -5238,7 +5241,7 @@ async function render0() {
     const ms = $('#manualSteps'); if (ms) ms.onclick = () => openSteps(d.today.steps);
     const st = $('#steps'); if (st) st.onclick = async () => {
       let r; try { r = await Api.call('steps_link'); } catch (e) { return Platform.toast('Не получилось: ' + e.message); } $('#stepsbox').innerHTML = stepsHelp(r.url);
-      $('#copy').onclick = () => Platform.copy(r.url);
+      const lk = url => { $('#stepsbox').innerHTML = stepsHelp(url); $('#copy').onclick = () => Platform.copy(url); $('#slNew').onclick = async () => { if (!await Platform.confirm('Сделать новую ссылку? Старая перестанет работать, и новую надо будет вставить в «Команды» на телефоне.')) return; try { lk((await Api.call('steps_link_new')).url); snack('Новая ссылка готова, скопируй её'); } catch (e) { Platform.toast('Не получилось: ' + e.message); } }; }; lk(r.url);
     };
     const is = $('#installSc'); if (is) is.onclick = async () => {
       let r; try { r = await Api.call('steps_link'); } catch (e) { return Platform.toast('Не получилось: ' + e.message); }

@@ -101,6 +101,7 @@ button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .wh-t{font-size:12px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .what .small{line-height:1.45}
 #app .pline .pbar{margin:0;background:var(--bg2)}
+.dbal{padding-top:6px}.b3r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.b3r b,.b3n b{font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}.b3r b{font-size:26px}.b3r i{font-style:normal;font-size:18px;color:var(--hint);margin-left:8px}div.b3r{border:0}div.b3r b{padding-right:18px}.b3d{border-radius:16px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,var(--bt) 13%,var(--bg2))}.b3n,.b3g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-width:0}.b3n{font-size:16px}.b3n b{font-size:34px;line-height:1.1}.b3g{font-size:14px;margin-top:4px;color:var(--hint)}.b3g b{color:var(--bt);text-align:right}.b3t{margin-top:10px;font-size:14px;line-height:1.45}.mac3{display:flex;flex-direction:column;gap:2px}
 .flow .fl-h{margin-top:10px;font-size:12px;font-weight:700;color:var(--hint)}.split .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.fl-r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:15px}.fl-r b{font-size:17px}.pastn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px;font-size:14px}.pastn .lnk{min-height:44px}
 details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
 details.split summary:after{content:' ▸'}details.split[open] summary:after{content:' ▾'}
@@ -276,7 +277,7 @@ h2{font-family:var(--fh);font-weight:700;letter-spacing:.08em;font-size:12px}
 .mring{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .mring text{font:700 11px var(--fb);fill:var(--tx)}.mring b{font-family:var(--fh);font-size:15px}.mring b span{font-size:11px;color:var(--hint);font-weight:600}.mring em{font-style:normal;font-size:11.5px;color:var(--hint)}
 .mring .arc{animation:dash .9s ease-out}@keyframes dash{from{stroke-dasharray:0 200}}
-.meal{padding:14px 16px 6px}
+.meal{padding:14px 16px 6px}button.mhead{width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;margin-bottom:8px}.meal.shut{padding:10px 16px}.meal.shut .mhead{margin:0}.mchv{font-style:normal;font-size:20px;color:var(--hint);transform:rotate(90deg);transition:transform .15s}.meal:not(.shut) .mchv{transform:rotate(-90deg)}.mall{display:block;margin:0 0 4px auto;min-height:44px}
 .mhead,.shead{display:flex;align-items:center;gap:12px}
 .mhead b,.shead b{font-size:16px}
 .mk{font-family:var(--fh);font-weight:800;font-size:20px;white-space:nowrap}.mk span{font-size:12px;color:var(--hint);font-weight:600}
@@ -509,7 +510,7 @@ const Demo = (() => {
   const cands = [{ id: 3, name: 'йогурт греческий 5%', kcal: 92, p: 8, f: 5, c: 3.8, n: 1, clients: [2], ask: true, who: 'Аня', was: null }, { id: 1, name: 'сырники бабушкины', kcal: 220, p: 14, f: 10, c: 18, n: 4, clients: [1, 2] }, { id: 2, name: 'шаурма в лаваше', kcal: 215, p: 10, f: 11, c: 19, n: 3, clients: [1, 3] }];
   const view = () => clrOf(today, view0()), view0 = () => {
     const eat = rows.reduce((s, r) => ({ kcal: s.kcal + r.kcal, p: s.p + r.p, f: s.f + r.f, c: s.c + r.c }), { kcal: 0, p: 0, f: 0, c: 0 });
-    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows, eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2172 + dmMove(), base: 2172, adj: dmMove(), p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: [`🚶 ${N(Demo.steps)} шагов, ${F1(Demo.steps * 0.000747)} км → потратил ≈ ${N(dmSt())} ккал`, ...(Demo.floors ? [`🪜 ${N(Demo.floors)} ${plural(Demo.floors, 'этаж', 'этажа', 'этажей')} пешком → потратил ≈ ${N(dmFl())} ккал`] : [])],
+    return { day: today, sleep: { need: 420, last: { bed: '23:40', wake: '07:10' }, ...(Demo.sleep ? { v: Demo.sleep } : {}) }, kg: 86, rows: [...rows], eat, acts: [{ id: 9, kind: 'steps', name: 'шаги с телефона', steps: Demo.steps, phone: true }, ...Demo.acts], wos: Demo.wos.filter(w => w.day === today), norm: { kcal: 2172 + dmMove(), base: 2172, adj: dmMove(), p: 180, f: 70, c: 225 }, steps: Demo.steps, stepsPartial: false, stepsDef: !Demo.steps, actLines: [`🚶 ${N(Demo.steps)} шагов, ${F1(Demo.steps * 0.000747)} км → потратил ≈ ${N(dmSt())} ккал`, ...(Demo.floors ? [`🪜 ${N(Demo.floors)} ${plural(Demo.floors, 'этаж', 'этажа', 'этажей')} пешком → потратил ≈ ${N(dmFl())} ккал`] : [])],
       split: { bmr: 1830, bmrErr: 130, pal: 1.35, house: 'обычный быт', houseAsked: true, base: 2172, counted: Math.max(Demo.steps, 2000), steps: dmSt(), floors: dmFl(), train: dmTr(), pct: -12, fixed: false },
       spent: { bmr: 1830, life: 642, steps: dmSt(), floors: dmFl(), train: dmTr(), house: 0, cut: 0 }, burn: 2472 + dmMove(), balance: Math.round(eat.kcal - 2472 - dmMove()), plan: -300, stepGoal: 9500, baseSteps: 2000, stride: settings.stride || 74.7, ...(settings.stride ? { strideOwn: 1 } : {}), stepKcal: 0.036, floors: Demo.floors, floorKcal: 2.75, factorPct: 100, perWeek: -0.4, water: { ml: Demo.water, goal: 2450 } };
   };
@@ -557,7 +558,7 @@ const Demo = (() => {
     return { n, from: day(n), to: day(1), short: false, counted: ok.length, partial: 0, level: low ? 'low' : 'good', eaten: ok.length * 2350 - bal, burned: ok.length * 2350, bal, perDay: Math.round(bal / (ok.length || 1)), keep: false, minor: false, strength: Math.round(n / 7 * 3), strengthWeek: 3, protOk: true, goal: bulk ? 'bulk' : 'cut', tissue: low ? null : { dir: bulk ? 'up' : 'down', kg: sum, fat, water: wat, muscle: m }, scale: low || n < 5 ? null : { d: bulk ? sum + 0.4 : -sum - 0.6, t: bulk ? sum : -sum, span: n - 2, rest: bulk ? 0.4 : -0.6 }, calm: !bulk, days: L }; };
   let favs = [{ name: 'овсянка на воде', grams: 250, kcal: 220, p: 7.5, f: 4, c: 38 }], measures = [{ day: day(30), waist: 92, hips: 104, arm: 36 }, { day: day(2), waist: 89.5, hips: 102.5, arm: 36.5 }];
   const yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10), yesterday = [{ id: 101, name: 'сырники', grams: 200, kcal: 420, p: 30, f: 18, c: 32, at: yd + 'T06:30:00Z' }, { id: 103, name: 'кофе с молоком', grams: 250, kcal: 95, p: 5, f: 4, c: 9, at: yd + 'T06:35:00Z' }, { id: 102, name: 'борщ', grams: 350, kcal: 190, p: 9, f: 8, c: 20, at: yd + 'T11:10:00Z' }, { id: 104, name: 'куриная грудка', grams: 200, kcal: 274, p: 60, f: 4, c: 1, at: yd + 'T16:40:00Z' }];
-  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя в норме', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000, 'b'], ['steps15k', '🚀', '15 000 за день', 11200, 15000, 's'], ['steps20k', '🌠', '20 000 за день', 11200, 20000, 'g'], ['fl50', '🪜', '50 этажей за неделю', 50, 50, 'b'], ['qd10', '🎯', 'Задания дня ×10', 4, 10, 'b'], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['sleep7', '🌙', 'Сон: 7 дней', 7, 7], ['slreg5', '⏰', 'Режим: 5 ночей', 6, 5, 'b'], ['slh195', '🚀', 'До Луны и обратно', 142, 195], ['slh3600', '🐻', 'Медвежья спячка', 142, 3600], ['ton10', '🏗', '10 тонн за тренировку', 10, 10, 's'], ['ton16', '🚋', '16 тонн за тренировку', 10, 16, 'g'], ['ttl41', '✈️', 'Боинг-737', 46, 41], ['ttl150', '🐋', 'Синий кит', 46, 150], ['rec10', '🏆', '10 рекордов', 7, 10, 's'], ['st_bench2', '💪', 'Жим: 75% веса', 81, 75, 's'], ['st_squat2', '🦵', 'Присед: 100% веса', 92, 100, 's'], ['pull2', '🧗', 'Подтягивания: 10', 11, 10, 's'], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
+  const ACH = [['food3', '🔥', 'Серия 3 дня', 5, 3], ['food7', '🔥', 'Серия 7 дней', 5, 7], ['norm7', '🎯', 'Неделя по плану', 2, 7], ['steps10k', '👟', '10 000 за день', 11200, 10000, 'b'], ['steps15k', '🚀', '15 000 за день', 11200, 15000, 's'], ['steps20k', '🌠', '20 000 за день', 11200, 20000, 'g'], ['fl50', '🪜', '50 этажей за неделю', 50, 50, 'b'], ['qd10', '🎯', 'Задания дня ×10', 4, 10, 'b'], ['wk3', '🏋️', '3 тренировки за неделю', 2, 3], ['sleep7', '🌙', 'Сон: 7 дней', 7, 7], ['slreg5', '⏰', 'Режим: 5 ночей', 6, 5, 'b'], ['slh195', '🚀', 'До Луны и обратно', 142, 195], ['slh3600', '🐻', 'Медвежья спячка', 142, 3600], ['ton10', '🏗', '10 тонн за тренировку', 10, 10, 's'], ['ton16', '🚋', '16 тонн за тренировку', 10, 16, 'g'], ['ttl41', '✈️', 'Боинг-737', 46, 41], ['ttl150', '🐋', 'Синий кит', 46, 150], ['rec10', '🏆', '10 рекордов', 7, 10, 's'], ['st_bench2', '💪', 'Жим: 75% веса', 81, 75, 's'], ['st_squat2', '🦵', 'Присед: 100% веса', 92, 100, 's'], ['pull2', '🧗', 'Подтягивания: 10', 11, 10, 's'], ['route42.2', '🗺', 'Марафон', 64, 42.2], ['route55', '🗺', 'Затока', 64, 55], ['route130', '🗺', 'Николаев', 64, 130], ['kg1', '📉', '−1 кг', 1.8, 1], ['kg3', '📉', '−3 кг', 1.8, 3]];
   let lbOn = false, lbNick = 'Тим';
   const challenges = [{ id: 'a1', title: 'Неделя по 8 000', type: 'steps', target: 8000, days: 5, start: day(2), end: day(-4), cnt: 2, active: true }];
   const team = { name: 'Одесса → Киев', km: 680, done: 212.4, people: 4, mine: 61.2 };
@@ -664,7 +665,7 @@ const Demo = (() => {
       if (op === 'ch_add') { challenges.push({ id: String(Date.now()), ...a, start: today, end: day(1 - a.len), cnt: 0, active: true }); return { ok: true }; }
       if (op === 'ch_del') { const i = challenges.findIndex(c => c.id === a.id); if (i >= 0) challenges.splice(i, 1); return { ok: true }; }
       if (op === 'team_goal') { team.name = a.name; team.km = a.km; return { ok: true }; }
-      if (op === 'say' && /съесть|осталось/.test(a.text || '')) { const v = view(), eat = /съесть/.test(a.text), reply = eat ? `Осталось <b>${N(v.norm.kcal - v.eat.kcal)} ккал</b> и <b>${N(v.norm.p - v.eat.p)} г</b> белка. Рекомендую:` : `Сегодня <b>${N(v.eat.kcal)}</b> из ${N(v.norm.kcal)} ккал, осталось <b>${N(v.norm.kcal - v.eat.kcal)}</b>\n🥩 Белки ${N(v.eat.p)} из ${N(v.norm.p)} г`, sug = eat ? [{ id: 'syrniki', n: 'Сырники обычные', e: '🥞', img: 'syrniki.webp', por: 1, g: 167, kcal: 351, p: 27, min: 30 }, { id: 'soup_borsch', n: 'Борщ с говядиной', e: '🍲', img: 'borscht.webp', por: 1.5, g: 703, kcal: 382, p: 23, min: 145 }] : []; chat.push({ role: 'me', text: a.text, at: Date.now() }, { role: 'bot', text: reply, sug, at: Date.now() }); return { reply, kb: [], card: null, sug, today: v }; }
+      if (op === 'say' && /съесть|осталось|дефицит/.test(a.text || '')) { const v = view(), eat = /съесть/.test(a.text), reply = eat ? `До цели по белку ещё <b>${N(v.norm.p - v.eat.p)} г</b>. Рекомендую:` : `🔥 Потратишь за день: ≈ <b>${N(v.burn)}</b> ккал\n🍽 Съел: <b>${N(v.eat.kcal)}</b> ккал\n<b>${dayBal(v.eat.kcal, v.norm.kcal, v.burn, { hour: kyivHour(Date.now()) }).line}</b>\n🥩 Белки ${N(v.eat.p)} из ${N(v.norm.p)} г`, sug = eat ? [{ id: 'syrniki', n: 'Сырники обычные', e: '🥞', img: 'syrniki.webp', por: 1, g: 167, kcal: 351, p: 27, min: 30 }, { id: 'soup_borsch', n: 'Борщ с говядиной', e: '🍲', img: 'borscht.webp', por: 1.5, g: 703, kcal: 382, p: 23, min: 145 }] : []; chat.push({ role: 'me', text: a.text, at: Date.now() }, { role: 'bot', text: reply, sug, at: Date.now() }); return { reply, kb: [], card: null, sug, today: v }; }
       if (op === 'say') {
         await new Promise(r => setTimeout(r, 700));
         const name = a.photo ? 'омлет из 2 яиц' : a.voice ? 'банан' : (a.text || 'еда').split(/[,и]/)[0].trim().slice(0, 40), kcal = a.photo ? 240 : 150;
@@ -672,8 +673,8 @@ const Demo = (() => {
         const v = view(), left = v.norm.kcal - v.eat.kcal;
         const reply = (a.voice ? '🎙 <i>банан средний</i>\n\n' : '') + `✅ Записал:\n• <b>${name}</b>, 150 г — ${kcal} ккал\n\nСегодня: <b>${v.eat.kcal}</b> из ${v.norm.kcal} ккал\nМожно ещё: <b>${left}</b> ккал`;
         const kb = /греч/.test(name) ? [{ text: '🔄 гречка варёная', id: 1 }] : [];
-        const id = rows[rows.length - 1].id, card = { items: [{ id, name, grams: 150, kcal, p: 12, f: 8, c: 15, est: !!a.photo }], add: { kcal }, day: { kcal: v.eat.kcal, norm: v.norm.kcal }, state: (b => ({ big: b.t, small: b.s || null, tone: { 'st-ok': 'good', 'st-warn': 'warn', 'st-low': 'low', 'st-over': 'over' }[b.cls] || 'neutral' }))(balState(v.eat.kcal, v.norm.kcal, v.burn, { hour: kyivHour(Date.now()) })) };
-        const tip = (a.voice ? '🎙 <i>банан средний</i>\n' : '') + (v.norm.p - v.eat.p > 30 ? `🥩 Белка ещё ${Math.round(v.norm.p - v.eat.p)} г — следующий приём сделай белковым: творог, курица, рыба, яйца.` : '');
+        const id = rows[rows.length - 1].id, card = { items: [{ id, name, grams: 150, kcal, p: 12, f: 8, c: 15, est: !!a.photo }], add: { kcal }, day: { kcal: v.eat.kcal, norm: v.norm.kcal }, state: (b => ({ big: b.word, small: b.line, tone: b.tone, k: b.k }))(dayBal(v.eat.kcal, v.norm.kcal, v.burn, { hour: kyivHour(Date.now()) })) };
+        const tip = (a.voice ? '🎙 <i>банан средний</i>\n' : '') + (v.norm.p - v.eat.p > 30 ? `🥩 До цели по белку ещё ${Math.round(v.norm.p - v.eat.p)} г. Следующий приём сделай белковым: творог, курица, рыба, яйца.` : '');
         chat.push({ role: 'me', text: a.text || '', photo: !!a.photo, voice: !!a.voice, at: Date.now() }, { role: 'bot', text: tip, kb, card, at: Date.now() });
         return { reply: tip, kb, card, today: v };
       }
@@ -798,14 +799,6 @@ function tabs(list) {
   t.onclick = e => { const b = e.target.closest('button'); if (!b) return; S.openSeq = (S.openSeq || 0) + 1; if (S.viewing) S.per = null; const was = S.tab; S.tab = b.dataset.t; S.viewing = null; if (S.tab === was || !DAY_TABS.includes(S.tab) || !DAY_TABS.includes(was)) S.selDay = null; Platform.haptic(); useHit(S.tab); render(); };
 }
 
-function ring(eaten, norm) {
-  const R = 56, C = 2 * Math.PI * R, pct = norm ? Math.min(eaten / norm, 1) : 0, over = norm && eaten > norm * 1.05;
-  const col = over ? 'var(--over)' : 'var(--acc)';
-  return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">
-    <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
-    ${pct > 0.005 ? `<circle class="v" cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}" style="animation:ringIn 1s ease-out both"/>` : ''}</svg>
-    <div class="in"><div class="big">${N(eaten)}</div><div class="small muted">из ${N(norm)} ккал</div></div></div>`;
-}
 const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], MNL = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 function loadStreak() {   // серия дней для значка в шапке — не чаще раза в 10 минут
   if (S.gam?.streak) { S.streak = S.gam.streak.food; return; }
@@ -826,30 +819,23 @@ const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 &
 const dOpen = k => `data-dt="${k}" ${S.dt?.[k] ? 'open' : ''}`;   // раскрытое остаётся раскрытым после записи
 // откуда калории пришли и куда ушли: приёмы пищи против расхода по частям
 function flowView(t) {
-  const s = t.spent, past = t.day !== S.data.today.day; if (!s || t.burn == null) return '';
-  const ln = (a, b, c = '') => `<div class="ln ${c}"><span>${a}</span><span>${b}</span></div>`, plus = (l, v) => v > 0 ? ln(l, '+' + N(v)) : '', d = t.burn - t.eat.kcal, st = t.steps || 0;
+  const s = t.spent; if (!s || t.burn == null) return '';
+  const ln = (a, b, c = '') => `<div class="ln ${c}"><span>${a}</span><span>${b}</span></div>`, plus = (l, v) => v > 0 ? ln(l, '+' + N(v)) : '', st = t.steps || 0;
   const inL = groupMeals(t.rows || []).map(g => ln(esc(g.name), '+' + N(g.kcal))).join('') || ln('<span class="muted">Еды пока нет</span>', '0');
-  return `<details class="split flow" ${dOpen('flow')}><summary>Откуда пришли и куда ушли калории</summary>
+  return `<details class="split flow" ${dOpen('flow')}><summary>Подробно: откуда пришли и куда ушли калории</summary>
     <div class="fl-h">Пришли с едой</div>${inL}${ln('Съедено', N(t.eat.kcal), 'tot')}
     <div class="fl-h">Ушли</div>${ln('Тело в покое', N(s.bmr))}${plus('Быт: работа, дела, дорога', s.life)}${plus(t.stepsDef ? 'Шаги не внесены, считаю 2 000' : t.stepsPartial ? `Шаги: пока ${N(Math.max(0, st - (t.split?.inRun || 0)))}, считаю 2 000` : `Шаги: ${N(t.split?.counted ?? st)}, ${kmOf(t, t.split?.counted ?? st)} км`, s.steps)}${plus(`Этажи: ${N(t.floors || 0)}`, s.floors)}${plus('Тренировки', s.train)}${plus('Домашние дела', s.house)}${s.cut > 0 ? ln('Не засчитано по настройке тренера', '−' + N(s.cut)) : ''}${ln('Расход за день', N(t.burn), 'tot')}
-    ${isTeen() || !(t.eat.kcal > 0) ? '' : `<div class="fl-r"><span>${Math.abs(d) <= 100 ? 'Поддержание' : d > 0 ? (past ? 'Дефицит' : 'Дефицит на сейчас') : 'Профицит'}</span><b>${N(Math.abs(d))} ккал</b></div>`}
+    <div class="small muted" style="margin-top:8px">${goalWhy(t)}</div>
     ${s.cut > 0 ? `<div class="small muted" style="margin-top:6px">Тренер задал, что из расхода на движение вычитаем ${100 - (t.factorPct ?? 100)}%.</div>` : ''}</details>`;
 }
-function splitView(t) {
-  const n = t.norm, sp = t.split;
-  if (!sp) return n.adj ? `<div class="note">Шаги и тренировки сегодня: <b class="st-ok">+${N(n.adj)} ккал</b> к норме</div>` : '';
-  const pct = sp.pct ? ` ${sp.pct > 0 ? '+' : '−'}${Math.abs(sp.pct)}%` : '';
-  const L = [];
-  if (sp.bmr && !sp.fixed) L.push([sp.kg && t.kg && Math.abs(sp.kg - t.kg) >= 0.5 ? `Тело в покое при ${F1(sp.kg)} кг (вес из анкеты)` : 'Тело в покое', `≈ ${N(sp.bmr)} ± ${N(sp.bmrErr)}`]);
-  if (sp.pal && !sp.fixed) L.push([`× бытовая активность «${esc(sp.house)}»${sp.houseAsked ? '' : ' <span class="muted">(уточнит бот)</span>'}`, `× ${String(sp.pal).replace('.', ',')}`]);
-  L.push([sp.fixed ? 'База — задал тренер' : `= база${pct ? `, с целью${pct}` : ''}`, `<b>${N(sp.base)}</b>`]);
-  L.push([t.stepsDef ? '🚶 Шаги не внесены, считаю 2 000' : t.stepsPartial ? `🚶 Шаги: пока ${N(Math.max(0, (t.steps || 0) - (sp.inRun || 0)))}, считаю 2 000` : `🚶 Шаги: ${N(sp.counted)}${(t.factorPct ?? 100) < 100 ? `, ≈ ${N(t.spent?.steps ?? 0)} ккал, в норму ${t.factorPct}%` : ''}`, `+${N(sp.steps)}`]); if (sp.floors) L.push([`🪜 Этажи: ${N(t.floors || 0)}`, `+${N(sp.floors)}`]);
-  if (sp.train) L.push(['🏋️ Тренировки и тяжёлые дела', `+${N(sp.train)}`]);
-  L.push([t.day === S.data.today.day ? 'Норма сегодня' : 'Норма за день', `<b>${N(n.kcal)}</b>`]);
-  return `<details class="split" ${dOpen('norm')}><summary>Из чего норма: ${N(sp.base)} + ${N(n.adj)} за движение</summary>
-    ${L.map(([a, b], i) => `<div class="ln${i === L.length - 1 ? ' tot' : ''}"><span>${a}</span><span>${b}</span></div>`).join('')}
-    <div class="small muted" style="margin-top:6px">${sp.pct ? `${sp.pct < 0 ? 'Сушка' : 'Набор'} меняет только базу. ` : ''}Движение прибавляется ${(t.factorPct ?? 100) === 100 ? 'целиком' : `на ${t.factorPct}%`}. Раз в неделю бот сверяет вес и питание и при необходимости поправляет базу.</div></details>`;
+// откуда взялась цель: одна фраза, без формул
+function goalWhy(t) {
+  const b = balOfDay(t), sp = t.split, kg = t.perWeek != null && Math.abs(t.perWeek) >= 0.05 ? ` При такой цели ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю.` : '';
+  if (!b || b.goal == null) return ''; if (Math.abs(b.goal) <= 50) return 'Цель: съедать столько, сколько тратишь.';
+  return `${b.goal > 0 ? 'Дефицит' : 'Профицит'} ${N(Math.abs(b.goal))} — твоя цель на каждый день.${sp?.fixed ? ' Её задал тренер.' : sp?.floored ? ' Она меньше обычной: ниже безопасного минимума план не опускается.' : sp?.pct ? ` Это ${Math.abs(sp.pct)}% от того, что тело тратит без шагов и тренировок.` : ''} От прогулок она не меняется.${kg}`;
 }
+// итог открытого дня: потратил, съел, дефицит и цель
+const balOfDay = t => t.norm ? dayBal(t.eat.kcal, t.norm.kcal, t.burn, { past: t.day !== S.data.today?.day, hour: kyivHour(Date.now()), goal: t.goal }) : null;
 function macro(lbl, v, n, col) {
   const pct = n ? Math.min(v / n * 100, 100) : 0;
   return `<div class="macro"><div class="lbl"><span>${lbl}</span><span class="sp"></span><span><b>${N(v)}</b> <span class="muted">/ ${N(n)} г</span></span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`;
@@ -857,13 +843,9 @@ function macro(lbl, v, n, col) {
 
 function todayView(t, opts = {}) {
   const n = t.norm;
-  if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">Норму ещё не задал тренер.</div></div>`;
-  const left = n.kcal - t.eat.kcal;
-  let h = `<div class="card"><div class="hero">${ring(t.eat.kcal, n.kcal)}<div class="sp">
-      ${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
-      ${t.perWeek != null && opts.edit && !isTeen() ? `<div class="note">Темп по плану: ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю</div>` : ''}</div>`;
+  if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">План питания ещё не задал тренер.</div></div>`;
+  let h = balanceCard(t) + `<div class="card mac3">${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div>`;
   if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
-  h += balanceCard(t, opts);
   const past = t.day !== S.data.today.day; if (opts.edit && !past) h += planCard();
   const slUp = !past && !hid('sleep') && !t.sleep?.v && kyivHour(Date.now()) < 14;   // утром, пока сон не записан, — повыше
   if (opts.edit && !past && S.data.fed === false && !t.rows?.length) h = `<div class="card" id="firstUp" style="border-color:var(--acc)"><b style="font-size:18px">Начни с одной записи</b><div class="small" style="margin:4px 0 10px">Напиши, что ел сегодня, своими словами. Граммы можно не знать, прикину сам.</div><button class="btn" data-first>Записать первую еду</button></div>` + h;   // до первой записи еды
@@ -878,44 +860,12 @@ function todayView(t, opts = {}) {
   return h;
 }
 
-// баланс дня одной карточкой: полоса «съедено → норма → расход» и одно понятное состояние
-// Те же правила, что balanceState в live.js на сервере — менять вместе.
-function balState(eaten, norm, burn, o = {}) {
-  const bulk = o.goal === 'bulk', hour = o.hour ?? 12, left = norm - eaten, tol = Math.max(80, norm * 0.05);
-  if (eaten <= 0) return { k: 'start', cls: 'st-neu', t: `На сегодня ${N(norm)} ккал` };
-  if (Math.abs(left) <= tol) return { k: 'norm', cls: 'st-ok', t: 'В норме 👌' };
-  if (left > 0) {
-    if (hour >= 20 && eaten < norm * 0.6) return { k: 'low', cls: 'st-low', t: bulk ? `Добери ещё ${N(left)} ккал` : `Сегодня мало: до нормы ${N(left)} ккал` };
-    return { k: 'left', cls: 'st-ok', t: bulk ? `Нужно ещё ${N(left)} ккал` : `Осталось ${N(left)} ккал` };
-  }
-  const over = -left;
-  if (burn == null || bulk) return { k: 'over', cls: 'st-warn', t: `+${N(over)} ккал к плану` };
-  const bal = burn - eaten;
-  if (bal > 100) return { k: 'overdef', cls: 'st-warn', t: `+${N(over)} ккал к плану`, s: 'дефицит сохраняется' };
-  if (bal >= -100) return { k: 'maint', cls: 'st-warn', t: 'Сегодня на поддержании' };
-  return { k: 'surplus', cls: 'st-over', t: `Профицит ${N(-bal)} ккал` };
-}
-const TONE = { 'st-ok': ['norm', 'norm'], 'st-neu': ['norm', 'norm'], 'st-warn': ['norm', 'warn'], 'st-over': ['burn', 'over'], 'st-low': ['low', 'low'] };
-function balanceCard(t, opts) {
-  const n = t.norm, e = t.eat.kcal, burn = t.burn, top = Math.max(e, n.kcal, burn || 0) * 1.08 || 1, X = v => Math.min(100, v / top * 100);
-  const past = t.day !== S.data.today.day, st = balState(e, n.kcal, burn, { goal: S.data?.settings?.profile?.goal, hour: past ? 23 : kyivHour(Date.now()) });
-  if (past) st.t = { start: 'Еда не записана', left: `Меньше нормы на ${N(n.kcal - e)} ккал`, low: `Заметно меньше нормы: на ${N(n.kcal - e)} ккал`, maint: 'День на поддержании' }[st.k] || st.t;
-  const [ik, ic] = TONE[st.cls] || TONE['st-ok'];
-  const fill = e <= n.kcal * 1.05 ? 'linear-gradient(90deg,var(--eat),var(--norm))' : burn != null && e <= burn ? 'linear-gradient(90deg,var(--eat),var(--warn))' : 'linear-gradient(90deg,var(--eat),var(--over))';
-  const pPct = n.p ? Math.min(100, t.eat.p / n.p * 100) : 0, pl = n.p ? Math.max(0, Math.round(n.p - t.eat.p)) : 0;
-  const prot = n.p && pl > 5 && ['start', 'left', 'low'].includes(st.k) ? `<div class="pline"><span style="color:var(--prot);display:flex"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round">${MI.prot}</svg></span><span>Белок</span><div class="pbar"><i style="width:${pPct}%"></i></div><span><b>${N(t.eat.p)}</b> / ${N(n.p)} г</span></div>` : '';
-  const close = burn != null && Math.abs(X(burn) - X(n.kcal)) < 14;
-  const tile = (k, v, l) => `<div class="tile" style="--c0:var(--${k})">${ico(k)}<b>${N(v)}</b><span>${l}</span></div>`;
-  return `<div class="card"><div class="bhead">${ico(ik, ic)}<div><div class="bstate ${st.cls}">${st.t}</div>${st.s ? `<div class="bsub">${st.s}</div>` : ''}</div></div>${prot}
-    <div class="track"><div class="e" style="width:${X(e)}%;background:${fill}"></div>
-      <div class="m" style="left:${X(n.kcal)}%;background:var(--norm)"></div><div class="ml" style="left:${Math.max(8, Math.min(92, X(n.kcal)))}%">норма</div>
-      ${burn != null ? `<div class="m" style="left:${X(burn)}%;background:var(--burn)"></div><div class="ml" style="left:${Math.max(8, Math.min(92, X(burn)))}%;${close ? 'top:-19px' : ''}">расход</div>` : ''}</div>
-    <div class="tiles">${tile('eat', e, 'съедено')}${tile('norm', n.kcal, 'норма')}${burn != null ? tile('burn', burn, 'расход тела') : tile('norm', Math.max(0, n.kcal - e), 'осталось')}</div>
-    ${flowView(t)}${splitView(t)}
-    ${opts.edit && !isTeen() ? `<details class="split" ${dOpen('what')}><summary>Что значат эти цифры</summary><div class="small" style="margin-top:6px;line-height:1.45">
-      <b>Норма</b> — сколько съесть ${past ? 'за этот день' : 'сегодня'}, чтобы идти к цели. В неё уже заложен ${t.plan != null && t.plan < 0 ? 'дефицит' : t.plan > 0 ? 'профицит' : 'баланс'}${t.plan != null && Math.abs(t.plan) >= 50 ? ` ≈ ${N(Math.abs(t.plan))} ккал` : ''}.<br>
-      <b>Расход тела</b> — сколько тело потратит за весь день: обмен + быт + шаги и тренировки. Растёт, когда ты двигаешься.<br>
-      <b>Дефицит</b> = расход − съеденное. Пока съедено меньше расхода, вес идёт вниз, даже если чуть вышел за норму.</div></details>` : ''}</div>`;
+// карточка дня: три числа и цель. Правила и слова — в bal.js
+const BAL_COL = { neutral: 'var(--hint)', good: 'var(--good)', warn: 'var(--warn)', over: 'var(--over)', low: 'var(--low)' };
+function balanceCard(t) {
+  const b = balOfDay(t), has = t.burn != null;
+  return `<div class="card dbal" style="--bt:${BAL_COL[b.tone]}">${has ? `<button class="b3r" id="b3Why" aria-label="Подробно, на что ушли калории"><span>${b.spentL}</span><b>${N(t.burn)}<i>›</i></b></button>` : ''}<div class="b3r"><span>Съел</span><b>${N(t.eat.kcal)}</b></div>
+    <div class="b3d">${has ? `<div class="b3n"><span>${b.lab}</span><b>${b.num == null ? '—' : N(b.num)}</b></div>` : ''}<div class="b3g"><span>${b.goalT || `План на день ${N(t.norm.kcal)}`}</span><b>${b.word}</b></div></div>${b.tip ? `<div class="b3t">${b.tip}</div>` : ''}${flowView(t)}</div>`;
 }
 // подсказки «ещё чуть-чуть» — только здесь, не уведомлениями; без «сожги перебор»
 function nudges(t) {
@@ -1065,27 +1015,25 @@ document.addEventListener('click', e => {
 // подписи столбика: по дням — число и день недели, по неделям и месяцам — с какого числа
 const dLab = (d, size, i) => size >= 30 ? { l: MON3[+d.slice(5, 7) - 1], s: d.slice(0, 4) } : size > 1 ? { l: dShort(d), s: '' } : { l: +d.slice(8) === 1 || !i ? dShort(d) : String(+d.slice(8)), s: wdOf(d) };
 const ln3 = L => `<div class="d3">${L.map(([v, l, c]) => `<div><b class="${c || ''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
-const isTeen = () => +((S.viewing || S.data)?.settings?.profile?.age ?? 99) < 18, notAll = x => x.k > 0 && x.n && x.k < x.n * 0.5 && !x.fl;
+const notAll = x => x.k > 0 && x.n && x.k < x.n * 0.5 && !x.fl;
 const FULL_BTN = d => S.viewing || d === S.data?.today?.day ? '' : `<button class="btn sec dfull" data-full="${d}">Это всё, что я ел в этот день</button>`;
 // x: { d, k — съел, n — план, b — потратил, fl }, size — сколько дней в столбике
 function kcalInfo(x, goal, today, size) {
   const t = size > 1 ? x.d === x.to ? dLong(x.d) : `${dShort(x.d)}–${dShort(x.to)}, в среднем за день` : dLong(x.d); if (!x.k) return `<b>${t}</b><div class="small muted">${size > 1 ? 'Дней, где записана вся еда, здесь нет.' : 'Еда не записана.'}</div>`;
-  const st = kcalSt(x.k, x.n, x.b, goal), now = x.d === today && size === 1, dp = Math.round(x.k - (x.n || 0)), db = x.b ? Math.round(x.k - x.b) : null, teen = isTeen();
-  const say = now ? ['muted', 'День ещё идёт'] : notAll(x) ? ['muted', 'Похоже, записана не вся еда. В итогах этот день не считаю'] : !x.n ? ['', ''] : { ok: ['st-ok', 'По плану'], less: ['st-low', `Меньше плана на ${N(-dp)}`], mid: ['st-warn', `Больше плана на ${N(dp)}${db != null && db < 0 && !teen ? ', но меньше, чем потратил' : ''}`], over: ['st-over', `Больше плана на ${N(dp)}${teen ? '' : ' и больше, чем потратил'}`] }[st] || ['', ''];
-  return `<b>${t}</b>${ln3([[N(x.k), 'съел'], ...(x.n ? [[N(x.n), 'план']] : []), ...(x.b && !teen ? [[N(x.b), 'потратил'], [(db > 0 ? '+' : db < 0 ? '−' : '') + N(Math.abs(db)), 'разница']] : [])])}${say[1] ? `<div class="small ${say[0]}">${say[1]}${db != null && !teen && !now && !notAll(x) && db < -100 && st !== 'mid' ? `. Съел на ${N(-db)} меньше, чем потратил` : ''}</div>` : ''}${size === 1 && notAll(x) && !now ? FULL_BTN(x.d) : ''}`;
+  const now = x.d === today && size === 1, b = x.n ? dayBal(x.k, x.n, x.b || null, now ? { hour: kyivHour(Date.now()) } : { past: true }) : null, part = !now && notAll(x);
+  return `<b>${t}</b>${ln3([[N(x.k), 'съел'], ...(x.b ? [[N(x.b), now && b?.open ? 'потратишь' : 'потратил']] : []), ...(b?.num != null ? [[N(b.num), b.lab.toLowerCase()]] : [])])}${part ? '<div class="small muted">Похоже, записана не вся еда. В итогах этот день не считаю</div>' : b ? `<div class="small"><span style="color:${now ? 'var(--hint)' : DAYC[kcalSt(x.k, x.n, x.b, goal)]}">${b.word}</span>${b.goalT ? `. ${b.goalT}` : ''}</div>` : ''}${size === 1 && part ? FULL_BTN(x.d) : ''}`;
 }
 function kcalChart(key, L, goal, today, size = 1) {   // L: дни или недели подряд
-  if (isTeen()) L = L.map(x => ({ ...x, b: 0 }));
-  const cols = L.map((x, i) => { const st = kcalSt(x.k, x.n, x.b, goal), dim = size === 1 && x.d === today && st === 'less' || size === 1 && notAll(x); return { id: x.d, ...dLab(x.d, size, i), a: `${dShort(x.d)}: ${x.k ? N(x.k) + ' ккал' : 'нет записей'}`, v: x.k, cap: x.k && !isTeen() ? x.b || 0 : 0, mark: x.k ? x.n || 0 : 0, col: dim ? 'var(--hint)' : DAYC[st], info: kcalInfo(x, goal, today, size) }; });
+  const cols = L.map((x, i) => { const st = kcalSt(x.k, x.n, x.b, goal), dim = size === 1 && x.d === today && st === 'less' || size === 1 && notAll(x); return { id: x.d, ...dLab(x.d, size, i), a: `${dShort(x.d)}: ${x.k ? N(x.k) + ' ккал' : 'нет записей'}`, v: x.k, cap: x.k ? x.b || 0 : 0, mark: x.k ? x.n || 0 : 0, col: dim ? 'var(--hint)' : DAYC[st], info: kcalInfo(x, goal, today, size) }; });
   const last = L.findLastIndex ? L.findLastIndex(x => x.k && x.d !== today) : L.length - 1;
   return dchart(key, cols, { wk: size > 1, min: Math.max(1, ...cols.map(c => c.v).some(Boolean) ? [] : L.map(x => x.n || 0), cols.some(c => c.v) ? 1 : 2000), sel: last >= 0 ? last : undefined, fmt: v => v >= 1000 ? F1(v / 1000) + 'к' : N(v) }) + KC_LEG();
 }
-const KC_LEG = () => `<details class="wrm"><summary>Как читать график</summary><div class="small dleg"><div><i style="background:var(--good)"></i>съел по плану</div><div><i style="background:var(--low)"></i>съел меньше плана</div><div><i style="background:var(--warn)"></i>больше плана</div>${isTeen() ? '' : '<div><i style="background:var(--over)"></i>больше, чем потратил</div>'}${isTeen() ? '' : '<div><i class="lcap"></i>бледный столбик позади: сколько потратил</div>'}<div><i class="lmark"></i>чёрточка: план на этот день, с шагами и тренировками</div></div></details>`;
+const KC_LEG = () => `<details class="wrm"><summary>Как читать график</summary><div class="small dleg"><div><i style="background:var(--good)"></i>съел по плану</div><div><i style="background:var(--low)"></i>съел меньше плана</div><div><i style="background:var(--warn)"></i>больше плана</div><div><i style="background:var(--over)"></i>больше, чем потратил</div><div><i class="lcap"></i>бледный столбик позади: сколько потратил</div><div><i class="lmark"></i>чёрточка: сколько съесть, чтобы выйти ровно на цель</div></div></details>`;
 // итог под заголовком: сколько в среднем съел и потратил. Сегодня не считаем: день не закончен. Полупустые дни — тоже
 function balLine(hist, today) {
-  const goal = S.data?.settings?.profile?.goal, L = (hist || []).filter(x => x.day !== today && x.b && x.n && x.kcal && (x.fl || x.kcal >= x.n * 0.5)), skip = (hist || []).filter(x => x.day !== today && x.kcal && x.n && !x.fl && x.kcal < x.n * 0.5).length; if (!L.length || isTeen()) return '';
+  const goal = S.data?.settings?.profile?.goal, L = (hist || []).filter(x => x.day !== today && x.b && x.n && x.kcal && (x.fl || x.kcal >= x.n * 0.5)), skip = (hist || []).filter(x => x.day !== today && x.kcal && x.n && !x.fl && x.kcal < x.n * 0.5).length; if (!L.length) return '';
   const a = f => L.reduce((s, x) => s + f(x), 0) / L.length, k = Math.round(a(x => x.kcal) / 10) * 10, b = Math.round(a(x => x.b) / 10) * 10, d = k - b, def = L.filter(x => x.b - x.kcal > 100).length, fit = L.filter(x => kcalSt(x.kcal, x.n, x.b, goal) === 'ok').length, D = n => `${n} из ${L.length}`;
-  return `<div class="small muted">В среднем за день</div>${ln3([[N(k), 'съел'], [N(b), 'потратил'], [(d > 0 ? '+' : d < 0 ? '−' : '') + N(Math.abs(d)), 'разница']])}<div style="margin:2px 0 10px"><b>${goal === 'cut' ? `Дней с дефицитом: ${D(def)}` : `Дней по плану: ${D(fit)}`}</b><div class="small muted">Сегодня не считаю: день ещё идёт.${skip ? ` И ${skip} ${plural(skip, 'день', 'дня', 'дней')}, где записана не вся еда: они серые.` : ''}</div></div>`;
+  return `<div class="small muted">В среднем за день</div>${ln3([[N(k), 'съел'], [N(b), 'потратил'], [N(Math.abs(d)), d > 0 ? 'профицит' : 'дефицит']])}<div style="margin:2px 0 10px"><b>${goal === 'cut' ? `Дней с дефицитом: ${D(def)}` : `Дней по плану: ${D(fit)}`}</b><div class="small muted">Сегодня не считаю: день ещё идёт.${skip ? ` И ${skip} ${plural(skip, 'день', 'дня', 'дней')}, где записана не вся еда: они серые.` : ''}</div></div>`;
 }
 function barChart(hist, norm, today) {
   const L = (hist || []).filter(x => x.kcal); if (L.length < 2) return '<div class="empty small">График появится, когда наберётся хотя бы 2 дня записей.</div>';
@@ -1215,6 +1163,37 @@ function openAct() {
 /* ---------- Журнал силовой ----------
    Черновик лежит в телефоне: закрыл приложение или пропал свет — подходы на месте. На сервер уходит по «Сохранить». */
 /*EXLIB*/
+// ===== Итог дня: потратил, съел, дефицит (или профицит) и цель. Решение тренера 23.12.2026 =====
+// Один расчёт для экрана, чата и закреплённого сообщения. На страницу переносит tools/exlib.mjs, поэтому без import и без заглядывания назад.
+// Норма (norm) остаётся внутри: цель = расход − норма, она одинаковая, сколько бы человек ни прошёл.
+const BAL_EVENING = 20;   // раньше этого часа день ещё идёт: дефицит показываем с пометкой «пока», без оценки
+const balN = x => Math.round(x).toLocaleString('ru-RU');
+const BAL_ADD = 'Поешь ещё, например творог, омлет или кашу. Если просто не всё записал, допиши.';
+function dayBal(eat, norm, burn, o = {}) {
+  if (!(norm > 0)) return null;
+  const e = Math.round(eat || 0), past = !!o.past, open = !past && (o.hour ?? 12) < BAL_EVENING, left = norm - e, tol = Math.min(150, Math.max(80, norm * 0.05));
+  const has = burn != null, diff = has ? Math.round(burn) - e : null, goal = has ? Math.round((o.goal ?? burn - norm) / 10) * 10 : null, keep = has && Math.abs(goal) <= 50;
+  const gs = !has ? '' : keep ? '' : goal > 0 ? 'дефицит' : 'профицит', ds = !has ? '' : diff >= 0 ? 'дефицит' : 'профицит';
+  const big = left < 0 && -left > Math.max(400, norm * 0.2);   // «сильно перебрал»
+  let k, tone, word, tip = '';
+  if (e <= 0) { k = 'start'; tone = 'neutral'; word = open ? 'День ещё идёт' : 'Еда не записана'; if (!open) tip = past ? 'Если помнишь, что ел, допиши.' : 'Если сегодня ел, допиши.'; }
+  else if (Math.abs(left) <= tol && (!gs || diff === 0 || gs === ds)) { k = 'plan'; tone = 'good'; word = 'По плану'; }
+  else if (left > 0) {
+    if (open) { k = 'open'; tone = 'neutral'; word = 'День ещё идёт'; }
+    else if (e < norm * 0.7) { k = 'low'; tone = 'low'; word = 'Еды маловато'; tip = past ? 'В этот день еды мало. Если что-то не записал, можно дописать.' : 'Сегодня еды маловато. ' + BAL_ADD; }
+    else { k = 'less'; tone = 'low'; word = gs === 'дефицит' ? 'Дефицит больше плана' : gs === 'профицит' ? (diff > 0 ? 'Для набора еды не хватило' : 'Профицит меньше плана') : 'Съел меньше плана'; if (gs === 'профицит' && diff > 0 && !past) tip = 'Для набора сегодня можно поесть ещё.'; }
+  } else {
+    k = big ? 'much' : 'over'; tone = big ? 'over' : 'warn';
+    word = gs === 'дефицит' ? (diff > 100 ? 'Дефицит меньше плана' : diff >= -100 ? 'Вышло на поддержание' : open ? 'Съел больше, чем потратишь' : 'Съел больше, чем потратил') : gs === 'профицит' ? 'Профицит больше плана' : 'Съел больше плана';
+    if (big) tip = (past ? 'В этот день вышло' : 'Сегодня вышло') + ' заметно больше плана. ' + (gs === 'профицит' ? 'Мышцы от лишней еды быстрее не растут. ' : '') + 'Один такой день ничего не портит: ' + (past ? 'дальше' : 'завтра') + ' ешь как обычно, урезать не нужно.';
+  }
+  const lab = !has ? '' : (diff >= 0 ? 'Дефицит' : 'Профицит') + (open ? ' пока' : ''), num = !has || e <= 0 ? null : Math.abs(diff);
+  const goalT = !has ? '' : keep ? 'Цель: держать вес' : gs === ds ? `Цель ${balN(Math.abs(goal))}` : `Цель: ${gs} ${balN(Math.abs(goal))}`;
+  // одна строка для чата: «Дефицит 500, цель 440»
+  const line = !has ? '' : num == null ? (keep ? goalT : `Цель: ${gs} ${balN(Math.abs(goal))}`) : `${lab} ${balN(num)}, ${goalT[0].toLowerCase()}${goalT.slice(1)}`;
+  return { k, tone, word, tip, lab, num, goal, goalT, line, open, spentL: open ? 'Потратишь за день' : 'Потратил за день' };
+}
+const BAL_ICON = { neutral: '🎯', good: '✅', warn: '🟡', over: '🟠', low: '🔵' };
 // ===== Справочник упражнений и расчёт расхода силовой =====
 // Единственный источник: на страницу попадает копия этого файла между метками EXLIB (node tools\exlib.mjs), совпадение проверяет sim.mjs.
 // Строка: ключ, название, группа, главные мышцы, помогают, доля своего веса, путь снаряда вверх за повтор (доля роста), особенности.
@@ -1939,7 +1918,7 @@ const LEARN = [
     ctl: [['d', 'Дефицит в день', 100, 700, 50, 400, 'ккал']], calc: v => { const k = v.d * 7 / 7700; return [['Жира за неделю', '−' + lF(Math.round(k * 100) / 100 < 0.1 ? 0.1 : k) + ' кг', 'ok'], ['А весы могут показать', `от −${lF(k + 1)} до +${lF(Math.max(0, 1 - k))} кг`, 'warn']]; }, end: 'Больший дефицит не лучше: теряются силы и мышцы. Размер дефицита выбирает тренер.', src: [] },
   { id: 'protein', e: '🥩', t: 'Зачем столько белка', lead: 'Из белка строятся мышцы, и он дольше других держит сытость.',
     p: ['При силовых тренировках обычно хватает 1,6–2,2 г на килограмм веса в день. Больше уже почти ничего не добавляет.', 'Лучше разделить на 3–5 приёмов, чем съесть всё вечером.'],
-    ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Белка в день', `${Math.round(v.w * 1.6)}–${Math.round(v.w * 2.2)} г`, 'ok'], ['Это примерно', `${Math.round(v.w * 1.6 / 23)} порций по 100 г курицы`, '']], end: 'Твоя норма стоит на экране «Сегодня». Её задал тренер, ориентируйся на неё.', src: ['https://pubmed.ncbi.nlm.nih.gov/28698222/'] },
+    ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Белка в день', `${Math.round(v.w * 1.6)}–${Math.round(v.w * 2.2)} г`, 'ok'], ['Это примерно', `${Math.round(v.w * 1.6 / 23)} порций по 100 г курицы`, '']], end: 'Твоя цель по белку стоит на экране «Сегодня». Её задал тренер, ориентируйся на неё.', src: ['https://pubmed.ncbi.nlm.nih.gov/28698222/'] },
   { id: 'rest', e: '⏱', t: 'Зачем отдыхать 2–3 минуты', lead: 'Отдых между тяжёлыми подходами не лень, а часть работы.',
     p: ['Тренированные мужчины 8 недель делали одно и то же, но отдыхали 1 или 3 минуты. У тех, кто отдыхал 3 минуты, сила и мышцы выросли больше.', 'Если отдохнуть мало, в следующем подходе выйдет меньше повторов. Значит, и работы сделано меньше.', 'В лёгких упражнениях на бицепс или махах хватает 1–1,5 минуты.'], end: 'Таймер в приложении включается сам после галочки.', src: ['https://pubmed.ncbi.nlm.nih.gov/26605807/', 'https://pubmed.ncbi.nlm.nih.gov/28641044/'] },
   { id: 'rpe', e: '🎚', t: 'Что такое RPE и запас повторов', lead: 'Это оценка, насколько тяжёлым был подход, от 1 до 10.',
@@ -2640,6 +2619,7 @@ async function setSteps(t, n) {
 function bindToday(t) {
   bindBeta();
   bindFeed();
+  { const w = $('#b3Why'); if (w) w.onclick = () => { const f = document.querySelector('.flow'); if (f) { f.open = !f.open; Platform.haptic(); } }; }
   document.querySelectorAll('details[data-dt]').forEach(x => x.ontoggle = () => { (S.dt ||= {})[x.dataset.dt] = x.open; });
   const sc = $('#stepsCard'); if (sc) sc.onclick = () => openSteps(t.steps);
   const sr = $('#stepsRow'); if (sr) sr.onclick = () => openSteps(t.steps);
@@ -2688,9 +2668,9 @@ const pastBar = (head = true) => { if (!pastDay()) return ''; const m = pMeal();
 const bindPM = el => el.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { pMeal(); S.pm.m = b.dataset.pm; Platform.haptic(); document.querySelectorAll('[data-pm]').forEach(x => x.classList.toggle('on', x.dataset.pm === S.pm.m)); });
 const putHist = (L, v) => { if (!L || !v?.rows || !v.eat) return L; const o = L.filter(x => x.day !== v.day); if (v.rows.length) o.push({ ...(L.find(x => x.day === v.day) || {}), day: v.day, kcal: v.eat.kcal, p: v.eat.p, items: v.rows.length, n: v.norm?.kcal, ...(v.burn ? { b: v.burn } : {}) }); return o.sort((a, b) => a.day < b.day ? -1 : 1); };
 function putDay(r) {   // свежий день с сервера — в нужное место
-  if (r.today) { S.data.today = r.today; S.data.history = putHist(S.data.history, r.today); if (S.hist) S.hist.days = putHist(S.hist.days, r.today); }
+  if (r.today) { mealNew(S.data.today, r.today); S.data.today = r.today; S.data.history = putHist(S.data.history, r.today); if (S.hist) S.hist.days = putHist(S.hist.days, r.today); }
   const v = r.view; if (!v) return;
-  (S.dayCache ||= {})[v.day] = v;
+  mealNew(dayV(v.day), v); (S.dayCache ||= {})[v.day] = v;
   if (v.day === S.data.today.day) S.data.today = v;   // приложение открыто с вечера: для сервера этот день уже прошлый
   if (S.hist) S.hist.days = putHist(S.hist.days, v);
   const ago = Math.round((Date.parse(S.data.today.day) - Date.parse(v.day)) / 864e5);
@@ -2724,7 +2704,7 @@ function settingsView(d) {
   const s = d.settings;
   const hours = [5, 6, 7, 8, 9, 10, 11, 12].map(h => `<option value="${h}" ${h === s.remindHour ? 'selected' : ''}>${h}:00</option>`).join('');
   return `<button class="card tap row" id="lookB" style="width:100%;border:0;color:inherit;font:inherit;text-align:left"><span style="font-size:24px">🎨</span><span class="sp"><b>Вид приложения</b><small class="muted" style="display:block">Размер, цвет и что показывать</small></span><span class="muted">›</span></button><h2>Живой баланс</h2><div class="card"><div class="row"><div class="sp"><b>Закреплённое сообщение в чате</b>
-      <div class="small muted">Сколько съедено и сколько можно ещё — вверху чата, обновляется само.</div></div>
+      <div class="small muted">Сколько потратил, съел и какой дефицит — вверху чата, обновляется само.</div></div>
       <label class="sw"><input type="checkbox" id="live" ${s.live ? 'checked' : ''}><span></span></label></div></div>
     <h2 ${HERO_OK || BETA ? '' : 'hidden'}>Помощник</h2><div class="card" ${HERO_OK || BETA ? '' : 'hidden'}><div class="row" style="gap:12px"><img src="${DN_BASE}hi.webp" alt="" width="56" height="56" style="object-fit:contain" onerror="this.remove()"><div class="sp"><b>Рекс</b><div class="small muted">Подсказывает в приложении. В Telegram сам не пишет.</div></div><label class="sw"><input type="checkbox" id="dnSw" aria-label="Показывать помощника" ${dnOff() ? '' : 'checked'}><span></span></label></div></div>
     <h2>Уведомления</h2><div class="card"><div class="row"><div class="sp"><b>Бот пишет сам</b><div class="small muted">${s.remindOff ? 'Всё выключено. Включи и выбери, что нужно.' : 'Что именно присылать, выбери ниже.'} Ответы на твои сообщения и сообщения тренера приходят всегда.</div></div>
@@ -2740,14 +2720,14 @@ function settingsView(d) {
       <div class="row"><span class="sp muted">Вес</span><b>${F1(s.profile.weight)} кг</b></div>
       <div class="row" style="margin-top:6px"><span class="sp muted">Рост</span><b>${N(s.profile.height)} см</b></div>
       <div class="row" style="margin-top:6px"><span class="sp muted">Бытовая активность</span><b>${esc(s.profile.houseName || '—')}</b></div>
-      <div class="row" style="margin-top:6px"><span class="sp muted">Цель</span><b>${s.profile.teen && s.profile.goal === 'cut' ? 'поддержание, норму уточнит тренер' : esc(TEMPO_RU[s.profile.tempo] || '—')}</b></div>
-      ${s.profile.pendingReq ? '<div class="note">⏳ Изменения у тренера на подтверждении.</div>' : '<div style="height:10px"></div><button class="btn sec" id="profReq">Изменить данные</button><div class="small muted" style="margin-top:6px">Изменения вступят в силу после подтверждения тренером — от них зависит норма.</div>'}</div>` : ''}
-    <h2>Как считается моя норма</h2><div class="card small" style="line-height:1.45">Базовый обмен по формуле (рост, вес, возраст, процент жира) × бытовая активность = <b>база</b>. С ней применяется цель (дефицит или профицит). Шаги, этажи и тренировки добавляются к базе каждый день по факту: шаги — по весу и длине шага, тренировки — по таблице нагрузок. Раз в неделю бот сверяет реальный вес с питанием и при необходимости предлагает тренеру поправить базу.</div>
+      <div class="row" style="margin-top:6px"><span class="sp muted">Цель</span><b>${s.profile.teen && s.profile.goal === 'cut' ? 'поддержание, план уточнит тренер' : esc(TEMPO_RU[s.profile.tempo] || '—')}</b></div>
+      ${s.profile.pendingReq ? '<div class="note">⏳ Изменения у тренера на подтверждении.</div>' : '<div style="height:10px"></div><button class="btn sec" id="profReq">Изменить данные</button><div class="small muted" style="margin-top:6px">Изменения вступят в силу после подтверждения тренером — от них зависят расход и цель.</div>'}</div>` : ''}
+    <h2>Как считаются расход и цель</h2><div class="card small" style="line-height:1.45"><b>Потратил</b> = тело в покое + быт + шаги, этажи и тренировки. Покой считаем по росту, весу, возрасту и проценту жира, шаги по весу и длине шага, тренировки по таблице нагрузок.<br><b>Дефицит</b> = потратил − съел. <b>Цель</b> — это процент от того, что тело тратит без шагов и тренировок. От прогулок она не меняется.<br>Раз в неделю бот сверяет реальный вес с питанием и, если нужно, предлагает тренеру поправить расчёт.</div>
     <h2>Тренер</h2><div class="card"><button class="btn sec" id="toCoach">✉️ Написать тренеру</button></div>
     <h2>Мои данные в боте</h2><div class="card">${PRIV_OK || BETA ? '<button class="btn sec" id="privB">🔒 Как хранятся мои данные</button><div style="height:8px"></div>' : ''}<button class="btn sec" id="exp">📦 Выгрузить мои данные файлом</button><div style="height:8px"></div><button class="btn sec" id="delReq" style="color:var(--bad)">Попросить удалить мои данные</button></div>
     <div id="ver" style="text-align:center;font-size:12px;color:var(--hint);padding:18px 0 6px;user-select:none">Версия 28${BETA ? ' · тест' : ''}</div>
     ${s.shortcutUrl ? AUTO_STEPS(s) : `<h2>Шаги</h2><div class="card"><b>Шаги вводятся вручную</b>
-      <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — норма и баланс пересчитаются сразу.</div>
+      <div class="small muted">Раз-два в день нажми карточку «Шаги» на экране «Сегодня» и впиши число из шагомера — расход пересчитается сразу.</div>
       <div style="height:10px"></div><button class="btn sec" id="manualSteps">Ввести шаги сейчас</button></div>`}`;
 }
 const TEMPO_RU = { cut_slow: 'медленная сушка', cut_mid: 'умеренная сушка', cut_fast: 'быстрая сушка', keep: 'поддержание веса', bulk_mid: 'умеренный набор', bulk_fast: 'быстрый набор' };
@@ -2767,7 +2747,7 @@ function openNum(title, hint, val, step, min, max, onSave, extra = '') {
 }
 function openProfile(p) {
   const sh = $('#sheet'); const st = { weight: p.weight, height: p.height, house: p.house, tempo: p.tempo };
-  sh.innerHTML = `<b>Изменить мои данные</b><div class="small muted">Тренер получит запрос и подтвердит — норма пересчитается.</div>
+  sh.innerHTML = `<b>Изменить мои данные</b><div class="small muted">Тренер получит запрос и подтвердит — расход и цель пересчитаются.</div>
     <div class="row" style="margin-top:10px"><span class="sp">Вес, кг</span><input id="pw" class="inp" inputmode="decimal" value="${F1(p.weight)}" style="width:90px"></div>
     <div class="row" style="margin-top:8px"><span class="sp">Рост, см</span><input id="ph" class="inp" inputmode="numeric" value="${p.height ?? ''}" style="width:90px"></div>
     <div style="margin-top:8px">Бытовая активность</div><select id="phs" style="width:100%;margin-top:4px">${HOUSE_RU.map((h, i) => `<option value="${i}" ${i === p.house ? 'selected' : ''}>${h}</option>`).join('')}</select>
@@ -2894,16 +2874,14 @@ function cardView(m) {
   const c = m.card, V = dayV(m.day), rows = V?.rows || [], isToday = m.day ? !!V : m.at ? kyivDay(m.at) === kyivDay(Date.now()) : true;
   const its = c.items.map(it => { const r = rows.find(x => x.id === it.id); return { ...it, g0: it.grams, ...(r ? { grams: r.grams, kcal: r.kcal, name: r.name } : {}), live: !!r, gone: isToday && !r }; });
   const sum = its.filter(x => !x.gone).reduce((a, x) => a + (+x.kcal || 0), 0);
-  let d = c.day, st = c.state;
+  let d = c.day;
   const T = S.data.today;
   // У каждого сообщения остаётся сумма на тот момент: 500, потом 1000, потом 1700. Считаем по записям до этой включительно, поэтому правка граммов видна и здесь.
   const upto = Math.max(0, ...its.filter(x => x.live).map(x => x.id)), then = upto ? Math.round(rows.filter(r => r.id <= upto).reduce((a, r) => a + (+r.kcal || 0), 0)) : c.day?.kcal ?? null, nowC = m === CH.last;
-  if (m.day) { if (V?.norm) d = { kcal: then ?? V.eat.kcal, norm: V.norm.kcal }; st = { big: 'За ' + dRu(m.day), small: null, tone: 'neutral' }; }
-  else if (isToday && T && T.norm) { const k0 = nowC ? T.eat.kcal : then ?? T.eat.kcal, n0 = nowC ? T.norm.kcal : c.day?.norm || T.norm.kcal, b = balState(k0, n0, T.burn, { hour: kyivHour(nowC ? Date.now() : m.at || Date.now()), goal: S.data.settings?.profile?.goal });
-    if (!nowC && c.state && c.day && Math.abs((c.day.kcal || 0) - k0) < 2) st = c.state;   // сумма та же — слова тоже те, что были тогда
-    else st = { big: b.t, small: b.s || null, tone: { 'st-ok': 'good', 'st-warn': 'warn', 'st-low': 'low', 'st-over': 'over' }[b.cls] || 'neutral' }; d = { kcal: k0, norm: n0 }; }
-  const bar = d && d.norm && !(its.length && its.every(x => x.gone)) ? `<div class="fc-bar"><i style="width:${Math.min(100, d.kcal / d.norm * 100).toFixed(1)}%;background:${TONE_COL[st?.tone] || 'var(--acc)'}"></i></div>
-      <div class="fc-st"><span><b>${esc(st?.big || '')}</b>${st?.small ? ` <span class="muted">· ${esc(st.small)}</span>` : ''}</span><span class="muted">${N(d.kcal)} / ${N(d.norm)}</span></div>` : '';
+  const H = kyivHour(nowC ? Date.now() : m.at || Date.now()); let b = null;
+  if (m.day) { if (V?.norm) { d = { kcal: then ?? V.eat.kcal }; b = dayBal(d.kcal, V.norm.kcal, V.burn, { past: true, goal: V.goal }); } }
+  else if (isToday && T?.norm) { d = { kcal: nowC ? T.eat.kcal : then ?? T.eat.kcal }; b = dayBal(d.kcal, T.norm.kcal, T.burn, { hour: H, goal: T.goal }); }
+  const bar = b && !(its.length && its.every(x => x.gone)) ? `<div class="fc-st"><span>${m.day ? `За ${dRu(m.day)} съел` : 'Съел за день'} <b>${N(d.kcal)}</b></span>${b.line ? `<span>${b.line}</span>` : ''}</div>${b.k === 'open' || b.k === 'start' ? '' : `<div class="fc-st"><b style="color:${BAL_COL[b.tone]}">${b.word}</b></div>`}` : '';
   const anyLive = its.some(x => x.live);
   return `<div class="bub bot fcard"><div class="fc-h"><span>✅</span><span class="sp">Записал</span><b>+${N(sum)} ккал</b></div>
     ${its.map(x => m === CH.last && x.live && x.grams > 0 ? (q => `<div class="fc-it fc-ed"><button class="sp fc-n" data-row="${x.id}" data-d="${m.day || ''}"><span class="nm">${esc(x.name)}</span><span class="sm" data-gk="${x.id}">${N(q ? q.base.kcal * q.g / q.base.grams : x.kcal)} ккал</span></button><button class="fc-pm" data-gm="${x.id}" data-s="-1" data-d="${m.day || ''}" aria-label="Меньше: ${esc(x.name)}">−</button><b data-gb="${x.id}">${N(q ? q.g : x.grams)} г</b><button class="fc-pm" data-gm="${x.id}" data-s="1" data-d="${m.day || ''}" aria-label="Больше: ${esc(x.name)}">＋</button></div>${x.est && !q && x.grams === x.g0 && !estOk(x.id) ? `<div class="fc-est"><span>Порцию оценил на глаз. Какая была?</span>${[[0.7, 'Меньше'], [1, 'Такая'], [1.4, 'Больше']].map(([k, l]) => `<button data-ge="${x.id}" data-k="${k}" data-d="${m.day || ''}">${l}</button>`).join('')}</div>` : ''}`)(CH.q?.[x.id]) : `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}" data-d="${m.day || ''}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерно' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? '<span class="ch">›</span>' : ''}</button>`).join('')}
@@ -2945,12 +2923,12 @@ function drawChat() {
   CH.last = [...(S.data.chat || [])].reverse().find(m => m.card) || null; CH.sugM = [...(S.data.chat || [])].reverse().find(m => m.sug?.length) || null; const T0 = S.data.today, lk = T0?.norm ? T0.norm.kcal - T0.eat.kcal : null, lp = T0?.norm?.p ? T0.norm.p - T0.eat.p : null;
   const oI = document.activeElement?.id === 'cin' ? [$('#cin').selectionStart, $('#cin').selectionEnd] : null, oM = $('#msgs'), oS = oM && oM.dataset.n ? [+oM.dataset.n, oM.scrollTop, oM.scrollHeight - oM.scrollTop - oM.clientHeight] : null;
   const el = $('#chat'), msgs = S.data.chat || [], favs = S.data.favs || [], pd = pastDay(), isNew = m => (!m.at || kyivDay(m.at) === kyivDay(Date.now())) && (m.day || null) === pd;
-  chPut(el, `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><div class="sp" style="text-align:center;line-height:1.15"><b>Записать</b><div class="small muted">${pastDay() || lk == null ? 'еда · шаги · вода · вес' : lk > 0 ? `ещё ${N(lk)} ккал${lp >= 5 ? `, белка ${N(lp)}` : ''}` : 'норма на сегодня закрыта 👌'}</div></div><button class="back" id="chCat">📒 Продукты</button></div>${pastBar()}
+  chPut(el, `<div class="ovh"><button class="back" id="chBack">‹ Назад</button><div class="sp" style="text-align:center;line-height:1.15"><b>Записать</b><div class="small muted">${pastDay() || lk == null ? 'еда · шаги · вода · вес' : (b => b?.line ? `съел ${N(S.data.today.eat.kcal)} · ${b.line[0].toLowerCase()}${b.line.slice(1)}` : 'еда · шаги · вода · вес')(balOfDay(S.data.today))}</div></div><button class="back" id="chCat">📒 Продукты</button></div>${pastBar()}
     <div class="msgs" id="msgs">${msgs.map((m, i) => { const d = m.at ? kyivDay(m.at) : kyivDay(Date.now()), p = i ? (msgs[i - 1].at ? kyivDay(msgs[i - 1].at) : kyivDay(Date.now())) : null; return (d !== p ? `<div class="dsep">${dayLbl(d)}</div>` : '') + bubble(m); }).join('')}${msgs.some(isNew) ? '' : `<div class="chat-hello"><div class="ch-h">👋 Что ${pd ? 'было ' + dRu(pd) : 'сегодня было'}?</div><div class="small muted">Пиши своими словами, как другу, — я разложу по местам еду, шаги, воду и тренировку.${pd ? ' Можно весь день одним сообщением.' : ''}</div>
         <div class="ch-ex">${(pd ? ['на завтрак овсянка 80 г, на обед борщ и 2 куска хлеба', 'на ужин рыба 200 г и салат', 'прошёл 9 тысяч шагов'] : ['овсянка 80 г и банан', 'тарелка борща и 2 куска хлеба', 'прошёл 9 тысяч шагов', 'выпил 500 мл воды']).map(x => `<button data-ex="${x}">${x}</button>`).join('')}</div>
         <div class="small muted">Можно голосом 🎤, а фото и штрих-код — в «＋ Ещё».${pd ? '' : ' И спросить: «сколько белка осталось?», «что съесть на ужин?»'}</div></div>`}
       ${CH.busy ? bubble({ role: 'bot', typing: true }) : ''}</div>
-    <div class="qchips">${!pd && (S.data.yesterday || []).length ? (g => g ? `<button class="tp" id="chY">↻ ${g.name}: как вчера</button>` : '')(yMeal()) : ''}<button class="wt" id="chW">💧 +250 мл</button>${pd ? '' : '<button class="tp ask" data-say="что съесть?">Что съесть?</button><button class="tp ask" data-say="сколько осталось?">Сколько осталось?</button>'}${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}${(S.data.phrases || []).map((x, i) => `<button class="tp ${CH.edit ? 'ed' : ''}" ${CH.edit ? `data-pdel="${i}"` : `data-say="${esc(x)}"`}>${CH.edit ? '✕ ' : '💬 '}${esc(x)}</button>`).join('')}${CH.edit ? '' : CH_TOP().map(x => `<button class="tp" data-say="${esc(x.name + ' ' + N(x.grams) + ' г')}">🍽 ${esc(x.name)} · ${N(x.grams)} г</button>`).join('') + CH_TPL.map(([l, x]) => `<button class="tp" data-tpl="${x}">${l}</button>`).join('')}<button class="tp add" id="phAdd">＋ Своя фраза</button>${(S.data.phrases || []).length ? `<button class="tp" id="phEd">${CH.edit ? 'Готово' : '✎'}</button>` : ''}</div>
+    <div class="qchips">${!pd && (S.data.yesterday || []).length ? (g => g ? `<button class="tp" id="chY">↻ ${g.name}: как вчера</button>` : '')(yMeal()) : ''}<button class="wt" id="chW">💧 +250 мл</button>${pd ? '' : '<button class="tp ask" data-say="что съесть?">Что съесть?</button><button class="tp ask" data-say="какой у меня дефицит?">Мой день</button>'}${favs.map((f, i) => `<button data-qf="${i}">⭐ ${esc(f.name)} · ${N(f.grams)} г</button>`).join('')}${(S.data.phrases || []).map((x, i) => `<button class="tp ${CH.edit ? 'ed' : ''}" ${CH.edit ? `data-pdel="${i}"` : `data-say="${esc(x)}"`}>${CH.edit ? '✕ ' : '💬 '}${esc(x)}</button>`).join('')}${CH.edit ? '' : CH_TOP().map(x => `<button class="tp" data-say="${esc(x.name + ' ' + N(x.grams) + ' г')}">🍽 ${esc(x.name)} · ${N(x.grams)} г</button>`).join('') + CH_TPL.map(([l, x]) => `<button class="tp" data-tpl="${x}">${l}</button>`).join('')}<button class="tp add" id="phAdd">＋ Своя фраза</button>${(S.data.phrases || []).length ? `<button class="tp" id="phEd">${CH.edit ? 'Готово' : '✎'}</button>` : ''}</div>
     ${chTipOn() ? '<div class="chtw"><button class="chtip" id="chTip">' + (hid('rec') ? 'Здесь фото, штрих-код, силовая' : 'Здесь фото, штрих-код, рецепты, силовая') + '</button></div>' : ''}
     <div class="inbar"><button class="ib more" id="chPh" aria-label="Ещё способы записать: фото, штрих-код, рецепты, силовая">＋ Ещё</button><input type="file" id="chFile" accept="image/*" hidden>
       <textarea id="cin" rows="1" placeholder="${innerWidth < 360 ? 'Что съел?' : 'Что съел? Или спроси'}">${esc(CH.draft)}</textarea>
@@ -3180,7 +3158,7 @@ function recList() {
 }
 async function recAdd(items, name, over, own) {   // items: [{ id, por } | { k, g, meal }]
   if (!items.length) return false; const pd = pastDay(), mk = JSON.stringify([items, pd || S.data.today?.day]), R = S.mrid ||= {}; if (!R[mk] || Date.now() - R[mk].at > 6e5) R[mk] = { id: planId() + planId(), at: Date.now() };   // тот же номер при повторе после обрыва: второй раз не запишется. Через 10 минут это уже новая порция
-  try { const r = await dayCall('menu_add', { items, ...(own ? { own } : {}), day: pd, rid: R[mk].id, ...(items[0].meal ? {} : pd ? { meal: pMeal() } : {}) }); delete R[mk]; Platform.haptic('medium'); const n = r.today?.norm, left = n ? n.kcal - r.today.eat.kcal : null; snack(`✅ ${name}${left != null ? left >= 0 ? ` · можно ещё ${N(left)} ккал` : '' : pd ? ` · за ${dRu(pd)}` : ''}`); return true; } catch (e) { Platform.toast(e.code === 'net' ? 'Связь прервалась. Нажми ещё раз: дважды не запишу.' : over || 'Не получилось: ' + e.message); return false; }
+  try { const r = await dayCall('menu_add', { items, ...(own ? { own } : {}), day: pd, rid: R[mk].id, ...(items[0].meal ? {} : pd ? { meal: pMeal() } : {}) }); delete R[mk]; Platform.haptic('medium'); const n = r.today?.norm, left = n ? n.kcal - r.today.eat.kcal : null; snack(`✅ ${name}${left != null ? ` · съел за день ${N(r.today.eat.kcal)}` : pd ? ` · за ${dRu(pd)}` : ''}`); return true; } catch (e) { Platform.toast(e.code === 'net' ? 'Связь прервалась. Нажми ещё раз: дважды не запишу.' : over || 'Не получилось: ' + e.message); return false; }
 }
 // пять звёзд и «за что»: сохраняем сразу, как нажал
 function starBox(box, v0, save, say = 'Понравилось? Оценка поможет другим выбрать.') {
@@ -3238,14 +3216,14 @@ function menuView() {
   const seg = srcs.length > 1 ? `<div class="pchips agr" style="margin:0 0 10px">${srcs.map(([k, l]) => `<button data-msrc="${k}" class="${MS.src === k ? 'on' : ''}" aria-pressed="${MS.src === k}">${l}</button>`).join('')}</div>` : '';
   if (MS.src === 'top') return seg + topMenus();
   if (MS.src === 'own') return seg + ownView(b);
-  if (MS.src === 'coach') { MS.menu = cm.menu; MS.key = ''; return seg + `<div class="card gstat"><div class="kb4">${[['ккал', N(cm.kcal)], ['белки', N(cm.p) + ' г'], ['жиры', N(cm.f) + ' г'], ['углеводы', N(cm.c) + ' г']].map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>${macroStrip(cm.p, cm.f, cm.c)}</div>${cm.note ? `<div class="note">💬 ${esc(cm.note)}</div>` : ''}<button class="btn" id="mAll" style="margin-bottom:10px">Записать весь день</button>${menuCards(cm.menu, true)}<div class="card"><b>Как тебе рацион?</b><div id="mRate"></div></div><div class="small muted" style="padding-bottom:20px">Рацион от ${dRu(new Date(cm.at).toISOString().slice(0, 10))}. Ешь не всё сразу? Записывай по одному приёму.</div>`; } if (b.minor && !b.kcal) return '<div class="card empty">Сначала тренер задаст твою норму. Тогда соберу рацион под неё.</div>'; if (!MS.own) MS.kcal = b.kcal || 2000; if (b.minor) MS.kcal = Math.max(MS.kcal, b.kcal); const fd = to ? to.foods : S.foods; if (MS.src === 'mine') { if (!fd) return seg + '<div class="empty">Смотрю, что обычно в дневнике…</div>'; if (fd.err) return seg + '<div class="card empty small">Не загрузилось. Открой ещё раз, когда будет связь.</div>'; if (fd.days < 3 || fd.list.length < 5) return seg + `<div class="card empty small">Пока мало записей. Нужно 3 дня, где записано хотя бы 2 продукта: есть ${fd.days}. Разных продуктов нужно 5: есть ${fd.list.length}. Когда наберётся, соберу день из того, что ${to ? 'человек' : 'ты'} и так ${to ? 'ест' : 'ешь'}.</div>`; }
+  if (MS.src === 'coach') { MS.menu = cm.menu; MS.key = ''; return seg + `<div class="card gstat"><div class="kb4">${[['ккал', N(cm.kcal)], ['белки', N(cm.p) + ' г'], ['жиры', N(cm.f) + ' г'], ['углеводы', N(cm.c) + ' г']].map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>${macroStrip(cm.p, cm.f, cm.c)}</div>${cm.note ? `<div class="note">💬 ${esc(cm.note)}</div>` : ''}<button class="btn" id="mAll" style="margin-bottom:10px">Записать весь день</button>${menuCards(cm.menu, true)}<div class="card"><b>Как тебе рацион?</b><div id="mRate"></div></div><div class="small muted" style="padding-bottom:20px">Рацион от ${dRu(new Date(cm.at).toISOString().slice(0, 10))}. Ешь не всё сразу? Записывай по одному приёму.</div>`; } if (b.minor && !b.kcal) return '<div class="card empty">Сначала тренер задаст твой план питания. Тогда соберу рацион под него.</div>'; if (!MS.own) MS.kcal = b.kcal || 2000; if (b.minor) MS.kcal = Math.max(MS.kcal, b.kcal); const fd = to ? to.foods : S.foods; if (MS.src === 'mine') { if (!fd) return seg + '<div class="empty">Смотрю, что обычно в дневнике…</div>'; if (fd.err) return seg + '<div class="card empty small">Не загрузилось. Открой ещё раз, когда будет связь.</div>'; if (fd.days < 3 || fd.list.length < 5) return seg + `<div class="card empty small">Пока мало записей. Нужно 3 дня, где записано хотя бы 2 продукта: есть ${fd.days}. Разных продуктов нужно 5: есть ${fd.list.length}. Когда наберётся, соберу день из того, что ${to ? 'человек' : 'ты'} и так ${to ? 'ест' : 'ешь'}.</div>`; }
   if (!MS.prot) { MS.prot = b.prot || 140; MS.goal = b.minor && b.goal === 'cut' ? 'keep' : b.goal; }
   const mine = MS.src === 'mine', key = JSON.stringify([MS.src, to?.id, MS.kcal, MS.prot, MS.goal, MS.meals, MS.no, MS.whey, MS.seed, MS.ban]); if (MS.key !== key) { MS.menu = mine ? menuMine(MS, fd.list) : menuMake(MS, S.rec.rec, S.rec.ing); MS.key = key; }
   const M = MS.menu, s = menuSum(M, S.rec.rec, S.rec.ing), low = b.kcal && MS.kcal < b.kcal * 0.9, ks = [...new Set([...(b.kcal ? [b.kcal] : []), MS.kcal, ...MK])].filter(k => !b.minor || !b.kcal || k >= b.kcal).sort((x, y) => x - y), ps = [...new Set([...(b.prot ? [b.prot] : []), ...MP])].sort((x, y) => x - y);
   const off = Math.abs(s.kcal - MS.kcal) / MS.kcal > 0.05 || s.p < MS.prot * 0.93, chip = (a, v, l, on) => `<button data-mm="${a}" data-v="${v}" class="${on ? 'on' : ''}">${l}</button>`;
   const mt = [mine ? '' : REC_GOAL[MS.goal], `${MS.meals} ${MS.meals === 5 ? 'приёмов' : 'приёма'}`, ...(mine ? [] : MS.no.map(k => ({ veg: 'без мяса', nolact: 'без молочного', lent: 'постное' })[k])), !mine && MS.whey ? 'с протеином' : ''].filter(Boolean).join(', ');
   return seg + `<button class="card tap mset" id="mSet"><span class="sp"><b>${N(MS.kcal)} ккал · белка ${N(MS.prot)} г</b><small>${esc(mt[0].toUpperCase() + mt.slice(1))}</small></span><span class="mch">Изменить</span></button>
-    ${low ? `<div class="note st-warn">Это заметно меньше ${to ? 'нормы человека' : 'твоей нормы'} (${N(b.kcal)} ккал).${to ? '' : ' Сначала спроси тренера.'}</div>` : ''}
+    ${low ? `<div class="note st-warn">Это заметно меньше ${to ? 'нормы человека' : 'плана на сегодня'} (${N(b.kcal)} ккал).${to ? '' : ' Сначала спроси тренера.'}</div>` : ''}
     <div class="card gstat"><div class="kb4">${[['ккал', N(s.kcal)], ['белки', N(s.p) + ' г'], ['жиры', N(s.f) + ' г'], ['углеводы', N(s.c) + ' г']].map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>${macroStrip(s.p, s.f, s.c)}${off ? '<div class="small st-warn" style="margin-top:8px">Точно попасть с этими условиями не вышло. Нажми «Другой вариант» или убери ограничение.</div>' : ''}</div>
     <div class="grid2" style="margin-bottom:10px"><button class="btn sec" id="mOther">🎲 Другой вариант</button>${to ? '<button class="btn" id="mSend">Отправить</button>' : CAT.ro ? '' : '<button class="btn" id="mAll">Записать весь день</button>'}</div>
     ${mine && M.length < MS.meals ? `<div class="small muted" style="margin-bottom:8px">Приёмов ${M.length}: для остальных в дневнике пока нет еды, калории разделил между этими.</div>` : ''}${menuCards(M)}${to || CAT.ro ? '' : '<div class="card"><b>Понравился рацион?</b><div id="mRate"></div></div>'}
@@ -3254,7 +3232,7 @@ function menuView() {
 // калории и белок вписываются числом; остальное — в этом же окне
 function openMenuSet(redraw) {
   const sh = $('#sheet'), to = CAT.to, b = CAT.ro && !to ? { kcal: 0, prot: 0, goal: 'keep' } : menuBase(), mine = MS.src === 'mine', v = { kcal: MS.kcal, prot: MS.prot, meals: MS.meals, goal: MS.goal, no: [...MS.no], whey: MS.whey ? 1 : 0 }, sex = to ? to.v?.sex : S.data.sex, lo = b.minor && b.kcal ? b.kcal : sex === 'ж' ? 1200 : 1500, R = { kcal: [lo, 6000, 50], prot: [50, 350, 5] };
-  const num = (k, t, u, n) => `<div class="msn"><b class="fh">${t}</b><div class="stepper"><button data-ms="${k}" data-d="-1" aria-label="${t}: меньше">−</button><input id="ms_${k}" inputmode="numeric" aria-label="${t}" value="${v[k]}"><button data-ms="${k}" data-d="1" aria-label="${t}: больше">＋</button></div>${n && n !== v[k] ? `<button class="lnk" data-mn="${k}" style="min-height:44px">${to ? 'Норма человека' : 'Моя норма'}: ${N(n)} ${u}</button>` : ''}</div>`;
+  const num = (k, t, u, n) => `<div class="msn"><b class="fh">${t}</b><div class="stepper"><button data-ms="${k}" data-d="-1" aria-label="${t}: меньше">−</button><input id="ms_${k}" inputmode="numeric" aria-label="${t}" value="${v[k]}"><button data-ms="${k}" data-d="1" aria-label="${t}: больше">＋</button></div>${n && n !== v[k] ? `<button class="lnk" data-mn="${k}" style="min-height:44px">${to ? 'Норма человека' : 'По плану на сегодня'}: ${N(n)} ${u}</button>` : ''}</div>`;
   const read = () => { for (const k of ['kcal', 'prot']) { const x = Math.round(woNum($('#ms_' + k).value) || 0); if (!(x >= R[k][0] && x <= R[k][1])) { Platform.toast(`${k === 'kcal' ? 'Калории' : 'Белок'}: от ${N(R[k][0])} до ${N(R[k][1])}.`); $('#ms_' + k).focus(); return false; } v[k] = x; } return true; };
   const draw = () => { const sw = (a, k, l, on, s2) => `<div class="row" style="padding:6px 0"><span class="sp">${l}${s2 ? `<small class="muted" style="display:block">${s2}</small>` : ''}</span><label class="sw"><input type="checkbox" data-${a}="${k}" aria-label="${l}" ${on ? 'checked' : ''}><span></span></label></div>`;
     sh.innerHTML = `<div class="row"><h1 class="sp" style="margin:0">Каким будет рацион</h1><button class="xbtn" id="cancel" aria-label="Закрыть">✕</button></div>${num('kcal', 'Калории на день', 'ккал', b.kcal)}${num('prot', 'Белок на день, г', 'г', b.prot)}<b class="fh">Приёмов пищи</b><div class="seg3">${[3, 4, 5].map(k => `<button data-mk="${k}" class="${v.meals === k ? 'on' : ''}" aria-pressed="${v.meals === k}">${k}</button>`).join('')}</div>${mine ? '' : `<b class="fh">Цель</b><div class="seg3">${Object.entries(REC_GOAL).filter(([k]) => !(b.minor && k === 'cut')).map(([k, l]) => `<button data-mg="${k}" class="${v.goal === k ? 'on' : ''}" aria-pressed="${v.goal === k}">${l}</button>`).join('')}</div><b class="fh">Чего не класть</b>${sw('mno', 'veg', 'Без мяса', v.no.includes('veg'))}${sw('mno', 'nolact', 'Без молочного', v.no.includes('nolact'))}${sw('mno', 'lent', 'Только постное', v.no.includes('lent'), 'без мяса, молочного и яиц')}<b class="fh">Дополнительно</b>${sw('mwh', '1', 'У меня есть протеин', v.whey, 'добавлю порцию, если не хватает белка')}`}<button class="btn" id="save" style="margin-top:14px">Подобрать</button>`;
@@ -3289,7 +3267,7 @@ function ownView(b) {
     return `<button class="btn" id="owNew" style="margin-bottom:10px">＋ Составить рацион</button>${L.length ? L.map((x, i) => `<div class="card"><div class="row"><div class="sp"><b>${esc(x.name)}</b><div class="small muted">${N(x.kcal)} ккал · Б ${N(x.p)} Ж ${N(x.f)} У ${N(x.c)}</div></div></div><div class="small" style="margin:4px 0 10px">${esc(x.menu.flatMap(m => m.items).slice(0, 4).map(y => menuItem(y, S.rec.rec, S.rec.ing).name).join(', '))}${x.menu.flatMap(m => m.items).length > 4 ? '…' : ''}</div><div class="grid2"><button class="btn" data-owg="${i}">Записать</button><button class="btn sec" data-owe="${i}">Открыть</button></div></div>`).join('') : '<div class="card empty small">Собери день из рецептов и продуктов: калории и белок посчитаю сразу. Нет нужного продукта — добавишь свой.</div>'}`;
   }
   MS.menu = c.menu.filter(m => m.items.length); MS.key = ''; const s = menuSum(c.menu, S.rec.rec, S.rec.ing), bar = (l, v, n, col, u) => `<div class="owb"><div class="row small"><span class="sp">${l}</span><span><b>${N(v)}</b>${n ? ` <span class="muted">из ${N(n)}${u}</span>` : u}</span></div>${n ? `<div class="bar"><i style="width:${Math.min(100, v / n * 100).toFixed(1)}%;background:var(--${col})"></i></div>` : ''}</div>`, left = b.kcal ? Math.round(b.kcal - s.kcal) : 0;
-  const stat = `${bar('Калории', s.kcal, b.kcal, 'eat', ' ккал')}${bar('Белки', s.p, b.prot, 'prot', ' г')}<div class="small muted" style="margin-top:8px">Жиры ${N(s.f)} г, углеводы ${N(s.c)} г${b.kcal && s.kcal ? '. ' + (Math.abs(left) <= Math.max(80, b.kcal * 0.05) ? `<span class="st-ok">Точно в ${to ? 'норме человека' : 'твоей норме'}</span>` : left > 0 ? `До нормы ещё ${N(left)} ккал` : `<span class="st-warn">Больше нормы на ${N(-left)}</span>`) : ''}</div>`; if (b.stat) return stat;
+  const stat = `${bar('Калории', s.kcal, b.kcal, 'eat', ' ккал')}${bar('Белки', s.p, b.prot, 'prot', ' г')}<div class="small muted" style="margin-top:8px">Жиры ${N(s.f)} г, углеводы ${N(s.c)} г${b.kcal && s.kcal ? '. ' + (Math.abs(left) <= Math.max(80, b.kcal * 0.05) ? `<span class="st-ok">${to ? 'Точно в норме человека' : 'Точно по плану'}</span>` : left > 0 ? `До ${to ? 'нормы' : 'плана'} ещё ${N(left)} ккал` : `<span class="st-warn">Больше ${to ? 'нормы' : 'плана'} на ${N(-left)}</span>`) : ''}</div>`; if (b.stat) return stat;
   return `<div class="card gstat"><input class="inp" id="owN" maxlength="40" aria-label="Название рациона" placeholder="Название, например «Рабочий день»" value="${esc(c.name)}" style="margin-top:0"><div id="owS">${stat}</div></div>
     ${c.menu.map((m, i) => { const q = menuSum([m], S.rec.rec, S.rec.ing); return `<div class="card meal"><div class="mhead">${mealIco(m.name)}<div class="sp"><b>${m.name}</b></div><div class="mk" data-owk="${i}">${m.items.length ? N(q.kcal) + '<span> ккал</span>' : ''}</div></div>${m.items.map((x, j) => { const v = menuItem(x, S.rec.rec, S.rec.ing); return `<div class="owr"><div class="row">${fpic(v)}<div class="sp"><div class="nm">${esc(v.name)}</div><div class="small muted" data-owt="${i}.${j}">${N(v.kcal)} ккал · Б ${N(v.p)} Ж ${N(v.f)} У ${N(v.c)}</div></div><button class="xbtn" data-owx="${i}.${j}" aria-label="Убрать: ${esc(v.name)}">✕</button></div><div class="owg"><button data-ows="${i}.${j}" data-d="-1" aria-label="Меньше">−</button>${x.id ? `<b>${F1(x.por)} порц. · ${N(v.g)} г</b>` : `<label><input inputmode="numeric" data-owi="${i}.${j}" value="${N(x.g).replace(/\s/g, '')}" aria-label="Граммы: ${esc(v.name)}"> г</label>`}<button data-ows="${i}.${j}" data-d="1" aria-label="Больше">＋</button></div></div>`; }).join('')}<button class="lnk" data-owa="${i}" style="min-height:44px">＋ Добавить</button></div>`; }).join('')}
     ${s.kcal ? to ? '<button class="btn" id="mSend">Отправить человеку</button>' : '<button class="btn" id="owSave">Сохранить</button><div style="height:8px"></div><button class="btn sec" id="mAll">Записать весь день в дневник</button>' : ''}<div class="grid2" style="margin:8px 0 20px"><button class="btn sec" id="owOut">${to ? 'Очистить' : 'К моим рационам'}</button>${c.id && !c.fresh ? '<button class="btn danger" id="owDel">Удалить</button>' : ''}</div>`;
@@ -3458,7 +3436,7 @@ function openAdd(x) {
       try {
         const pd = pastDay(), had = rowIds(pd), r = await dayCall('add', { name: x.name, grams: g, day: pd, rid: ridOf('add', [x.name, g, pd]) }); ridOk('add', [x.name, g, pd]); mkDone('cat', x.name, had, pd); Platform.haptic('medium');
         const n = r.today?.norm, left = n ? n.kcal - r.today.eat.kcal : null;
-        CAT.ok = `✅ ${esc(x.name)}, ${N(g)} г — ${N(x.kcal * g / 100)} ккал${left != null ? ` · можно ещё ${N(left)}` : pd ? ` · за ${dRu(pd)}` : ''}`;
+        CAT.ok = `✅ ${esc(x.name)}, ${N(g)} г — ${N(x.kcal * g / 100)} ккал${left != null ? ` · съел за день ${N(S.data.today.eat.kcal)}` : pd ? ` · за ${dRu(pd)}` : ''}`;
       } catch (e) { CAT.ok = ''; Platform.toast('Не получилось: ' + e.message); }
       drawCatList(); if ($('#chat').classList.contains('on')) drawChat();
     };
@@ -3470,7 +3448,7 @@ function openAdd(x) {
 const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 // день против СВОЕЙ нормы (с шагами и тренировками). Границы те же, что у balState: ±5%, но не меньше 80 ккал
 // burn — расход дня. Больше нормы, но не больше расхода — это 'mid': дефицит остался или день на поддержании, жир не прибавился
-const kcalSt = (kcal, norm, burn, goal) => !kcal ? 'none' : !norm ? 'any' : Math.abs(kcal - norm) <= Math.max(80, norm * 0.05) ? 'ok' : kcal > norm ? burn && goal !== 'bulk' && kcal > burn + 100 ? 'over' : 'mid' : 'less';   // расход неизвестен — не утверждаем, что он превышен; на наборе профицит и есть цель
+const kcalSt = (kcal, norm, burn, goal) => !kcal ? 'none' : !norm ? 'any' : Math.abs(kcal - norm) <= Math.min(150, Math.max(80, norm * 0.05)) ? 'ok' : kcal > norm ? burn && goal !== 'bulk' && kcal > burn + 100 ? 'over' : 'mid' : 'less';   // расход неизвестен — не утверждаем, что он превышен; на наборе профицит и есть цель
 const DAYC = { none: 'var(--sep)', any: 'var(--c)', ok: 'var(--good)', mid: 'var(--warn)', over: 'var(--over)', less: 'var(--low)' };
 function daysStrip(d, sel, hist) {
   const goal = d.settings?.profile?.goal;
@@ -3478,10 +3456,10 @@ function daysStrip(d, sel, hist) {
   const norm = d.today.norm?.kcal || h.norm, list = [];
   for (let i = 34; i >= 0; i--) { const dt = new Date(today + 'T12:00:00Z'); dt.setUTCDate(dt.getUTCDate() - i); list.push(dt.toISOString().slice(0, 10)); }
   return `<div class="days" id="days">${list.map(day => { const k = day === today ? d.today.eat.kcal : map[day]?.kcal; const dt = new Date(day + 'T12:00:00Z');
-    const st = kcalSt(k, day === today ? norm : map[day]?.n || h.norm, isTeen() ? 0 : day === today ? d.today.burn : map[day]?.b, goal);
+    const st = kcalSt(k, day === today ? norm : map[day]?.n || h.norm, day === today ? d.today.burn : map[day]?.b, goal);
     const col = day === today && st !== 'over' && st !== 'mid' && st !== 'ok' ? 'transparent;border:1.5px solid currentColor;box-sizing:border-box' : DAYC[st];
     return `<button class="dchip ${day === sel ? 'on' : ''}" data-day="${day}">${day === today ? 'сег.' : WD[dt.getUTCDay()]}<b>${dt.getUTCDate()}</b><i style="background:${col}"></i></button>`; }).join('')}</div>
-    <div class="legend" ${S.tab === 'today' ? 'hidden' : ''}>${[['good', 'в норме'], ['warn', 'больше плана'], ...(goal === 'bulk' || isTeen() ? [] : [['over', 'больше расхода']]), ['low', 'меньше'], ['sep', 'нет записей']].map(([c, l]) => `<span style="white-space:nowrap;display:inline-block;margin-right:10px"><i style="background:var(--${c});margin-left:0"></i>${l}</span>`).join('')}</div>`;
+    <div class="legend" ${S.tab === 'today' ? 'hidden' : ''}>${[['good', 'по плану'], ['warn', 'больше плана'], ...(goal === 'bulk' ? [] : [['over', 'больше расхода']]), ['low', 'меньше'], ['sep', 'нет записей']].map(([c, l]) => `<span style="white-space:nowrap;display:inline-block;margin-right:10px"><i style="background:var(--${c});margin-left:0"></i>${l}</span>`).join('')}</div>`;
 }
 
 /* ---------- Дневник (тёмный стиль) ---------- */
@@ -3519,27 +3497,36 @@ function ringSm(v, n, col, lbl) {
 }
 function daySummary(v, isToday) {
   const n = v.norm, e = v.eat;
-  if (!n) return `<div class="card dsum"><div class="dtop"><div><div class="dbig">${N(e.kcal)}</div><div class="small muted">ккал съедено</div></div></div><div class="small muted">Норму ещё не задал тренер.</div></div>`;
-  const left = n.kcal - e.kcal, tol = Math.max(80, n.kcal * 0.05);
-  let pill;
-  if (e.kcal <= 0) pill = ['neu', isToday ? `План ${N(n.kcal)}` : 'Нет записей'];
-  else if (Math.abs(left) <= tol) pill = ['ok', 'В норме 👌'];
-  else if (left > 0) pill = isToday ? ['ok', `Осталось ${N(left)}`] : ['low', `Меньше на ${N(left)}`];
-  else pill = kcalSt(e.kcal, n.kcal, v.burn, (S.viewing || S.data)?.settings?.profile?.goal) === 'over' ? ['over', `Больше расхода на ${N(e.kcal - v.burn)}`] : ['warn', `+${N(-left)} к плану`];
-  const pct = Math.min(100, e.kcal / n.kcal * 100), over = e.kcal > n.kcal + tol;
-  return `<div class="card dsum">
-    <div class="dtop"><div><div class="dbig">${N(e.kcal)}<span> / ${N(n.kcal)}</span></div><div class="small muted">ккал за ${isToday ? 'сегодня' : 'день'}</div></div><span class="dpill st-${pill[0]}">${pill[1]}</span></div>
-    <div class="dtrack"><i style="width:${pct}%;background:${over ? 'linear-gradient(90deg,var(--acc),var(--warn))' : 'linear-gradient(90deg,#7BD62A,var(--acc))'}"></i></div>
+  if (!n) return `<div class="card dsum"><div class="dtop"><div><div class="dbig">${N(e.kcal)}</div><div class="small muted">ккал съедено</div></div></div><div class="small muted">План питания ещё не задал тренер.</div></div>`;
+  const past = v.day !== (S.viewing || S.data).today?.day, b = dayBal(e.kcal, n.kcal, v.burn, { past, hour: kyivHour(Date.now()), goal: v.goal });
+  return `<div class="card dsum" style="--bt:${BAL_COL[b.tone]}">
+    <div class="dtop"><div><div class="dbig">${N(e.kcal)}</div><div class="small muted">ккал съел за ${isToday ? 'сегодня' : 'день'}</div></div><span class="dpill" style="color:var(--bt)">${b.word}</span></div>
+    <div class="small" style="margin:10px 0 14px">${v.burn != null ? `${b.spentL} <b>${N(v.burn)}</b>. ${b.line}.` : ''}${S.viewing ? ` <span class="muted">План на день ${N(n.kcal)}.</span>` : ''}${b.tip && !S.viewing ? `<div class="b3t">${b.tip}</div>` : ''}</div>
     <div class="mrings">${ringSm(e.p, n.p, 'var(--p)', 'белки')}${ringSm(e.f, n.f, 'var(--f)', 'жиры')}${ringSm(e.c, n.c, 'var(--c)', 'углеводы')}</div></div>`;
 }
 function mealsView(v, editable, coach) {
   if (!v.rows.length) return editable ? `<div class="card dempty"><svg viewBox="0 0 120 90" width="120" height="90"><ellipse cx="60" cy="52" rx="44" ry="26" fill="none" stroke="var(--bg2)" stroke-width="6"/><ellipse cx="60" cy="52" rx="28" ry="15" fill="none" stroke="var(--acc)" stroke-width="3" opacity=".7"/><path d="M14 20v22M9 20v10a5 5 0 0 0 10 0V20M106 20v38M106 20c-5 3-7 9-7 16h7" fill="none" stroke="var(--hint)" stroke-width="3" stroke-linecap="round"/></svg>
       <b>Пока пусто</b><div class="small muted">${pastDay() ? 'Если помнишь, что ел, — допиши. День попадёт в прогресс и в итог.' : 'Нажми «Записать еду» и напиши, надиктуй или сфотографируй, что съел, — разложу по приёмам пищи сам.'}</div></div>`
     : '<div class="card empty">В этот день записей нет.</div>';
-  return groupMeals(v.rows).map(g => `<div class="card meal">
-    <div class="mhead">${mealIco(g.name)}<div class="sp"><b>${g.name}</b>${g.time ? `<div class="small muted">${g.time}</div>` : ''}</div><div class="mk">${N(g.kcal)}<span> ккал</span></div></div>
+  const G = groupMeals(v.rows);
+  const all = G.length > 1 && !coach, opn = G.filter(g => mealOpen(v.day, g.name)).length;
+  return (all ? `<button class="lnk mall" id="mealAll">${opn === G.length ? 'Свернуть всё' : 'Развернуть всё'}</button>` : '') + G.map(g => { const op = coach || mealOpen(v.day, g.name), cn = `${g.rows.length} ${plural(g.rows.length, 'продукт', 'продукта', 'продуктов')}`; return `<div class="card meal ${op ? '' : 'shut'}">
+    <${coach ? 'div' : 'button'} class="mhead" ${coach ? '' : `data-mo="${esc(g.name)}" aria-expanded="${op}"`}>${mealIco(g.name)}<div class="sp"><b>${g.name}</b><div class="small muted">${[g.time, op ? '' : cn, !op && mealNotes(v.day, g.name) ? '💬' : ''].filter(Boolean).join(' · ')}</div></div><div class="mk">${N(g.kcal)}<span> ккал</span></div>${coach ? '' : '<i class="mchv" aria-hidden="true">›</i>'}</${coach ? 'div' : 'button'}>${op ? `
     ${macroStrip(g.p, g.f, g.c)}
-    <div class="frows">${g.rows.map(r => `<div class="frow" ${editable || coach ? `data-id="${r.id}"` : ''}>${fpic(r)}<div class="sp"><div class="nm">${esc(r.name)}</div><div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><b>${N(r.kcal)}</b>${editable || coach ? '<span class="chev">›</span>' : ''}</div>`).join('')}</div>${mealNotes(v.day, g.name, coach)}${coach ? `<button class="lnk" data-cm="${g.name}">💬 Комментарий</button>` : ''}</div>`).join('');
+    <div class="frows">${g.rows.map(r => `<div class="frow" ${editable || coach ? `data-id="${r.id}"` : ''}>${fpic(r)}<div class="sp"><div class="nm">${esc(r.name)}</div><div class="small muted">${N(r.grams)} г · Б ${F1(r.p)} · Ж ${F1(r.f)} · У ${F1(r.c)}</div></div><b>${N(r.kcal)}</b>${editable || coach ? '<span class="chev">›</span>' : ''}</div>`).join('')}</div>${mealNotes(v.day, g.name, coach)}${coach ? `<button class="lnk" data-cm="${g.name}">💬 Комментарий</button>` : ''}` : ''}</div>`; }).join('');
+}
+// приёмы пищи свёрнуты; что человек раскрыл, помним до закрытия приложения. «Развернуть всё» помним на телефоне
+const mealAllOn = () => { try { return localStorage.getItem('meal_all') === '1'; } catch { return false; } };
+const mealOpen = (day, name) => (S.mo?.[day + '|' + name]) ?? mealAllOn();
+const mealSet = (day, name, on) => { (S.mo ||= {})[day + '|' + name] = on; };
+// только что записал — этот приём пищи раскрываем, чтобы было видно, что добавилось
+function mealNew(old, v) {
+  if (!old?.rows || !v?.rows || old.day !== v.day) return; const had = new Set(old.rows.map(r => r.id));
+  for (const g of groupMeals(v.rows)) if (g.rows.some(r => !had.has(r.id))) mealSet(v.day, g.name, true);
+}
+function bindMeals(v) {
+  document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mealSet(v.day, b.dataset.mo, !mealOpen(v.day, b.dataset.mo)); Platform.haptic(); const y = scrollY; render(); scrollTo(0, y); [...document.querySelectorAll('[data-mo]')].find(x => x.dataset.mo === b.dataset.mo)?.focus({ preventScroll: true }); });
+  const a = $('#mealAll'); if (a) a.onclick = () => { const G = groupMeals(v.rows), on = !G.every(g => mealOpen(v.day, g.name)); try { localStorage.setItem('meal_all', on ? '1' : '0'); } catch {} S.mo = {}; Platform.haptic(); const y = scrollY; render(); scrollTo(0, y); $('#mealAll')?.focus({ preventScroll: true }); };
 }
 function hintOnce(key, text) {
   try { if (localStorage.getItem(key)) return ''; } catch { return ''; }
@@ -3624,12 +3611,12 @@ async function foodTab(app, demo, d) {
     v = got ? ((S.dayCache ||= {})[sel] ??= got) : null; $('#fab').hidden = !v; d = S.data;
   }
   app.innerHTML = demo + `<div class="thead"><div><h1>Дневник</h1><div class="d">${isToday ? 'Сегодня, ' : ''}${WDL[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MNL[dt.getUTCMonth()]}</div></div></div>${daysStrip(d, sel)}
-    ${v ? daySummary(v, isToday) + (isToday ? '' : `<h2>Дописать этот день</h2>${pastBar(false)}`) + `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><span class="sp"><b>Записать еду</b><span>текстом, голосом или фото</span></span></button><button class="tt" style="--t:var(--low)" id="dCat"><i>📒</i><b>Из списка</b></button><button class="tt" style="--t:var(--warn)" id="dFav"><i>⭐</i><b>Часто ем</b></button>${hid('rec') ? '' : '<button class="tt" style="--t:var(--over)" id="dRec"><i>🍳</i><b>Рецепты</b></button><button class="tt" style="--t:var(--floors)" id="dMenu"><i>🍽</i><b>Рационы</b></button>'}<button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--c)" id="dCode"><i>🔎</i><b>Штрих-код</b></button><button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--prot)" id="dShop" hidden><i>🛒</i><b>Покупки</b></button></div>${S.data.cmenu && Date.now() - S.data.cmenu.at < 21 * 864e5 ? `<button class="card libc" id="dCm"><i class="gic">🍽</i><div class="sp"><b>Рацион от тренера</b><small>${N(S.data.cmenu.kcal)} ккал · белка ${N(S.data.cmenu.p)} г</small></div><span class="muted">›</span></button>` : ''}` + mealNotes(sel, null) + (isToday ? hintOnce('hint_past', 'Забыл записать день? Нажми на него в ленте сверху и допиши еду, шаги, воду или вес.') : '') + (v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, true) + (v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : '<div class="card empty">Не удалось загрузить день.</div>'}
+    ${v ? daySummary(v, isToday) + (isToday ? '' : `<h2>Дописать этот день</h2>${pastBar(false)}`) + `<div class="dacts"><button class="pri" id="dChat"><i>💬</i><span class="sp"><b>Записать еду</b><span>текстом, голосом или фото</span></span></button><button class="tt" style="--t:var(--low)" id="dCat"><i>📒</i><b>Из списка</b></button><button class="tt" style="--t:var(--warn)" id="dFav"><i>⭐</i><b>Часто ем</b></button>${hid('rec') ? '' : '<button class="tt" style="--t:var(--over)" id="dRec"><i>🍳</i><b>Рецепты</b></button><button class="tt" style="--t:var(--floors)" id="dMenu"><i>🍽</i><b>Рационы</b></button>'}<button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--c)" id="dCode"><i>🔎</i><b>Штрих-код</b></button><button class="tt ${hid('rec') ? 'w2' : ''}" style="--t:var(--prot)" id="dShop" hidden><i>🛒</i><b>Покупки</b></button></div>${S.data.cmenu && Date.now() - S.data.cmenu.at < 21 * 864e5 ? `<button class="card libc" id="dCm"><i class="gic">🍽</i><div class="sp"><b>Рацион от тренера</b><small>${N(S.data.cmenu.kcal)} ккал · белка ${N(S.data.cmenu.p)} г</small></div><span class="muted">›</span></button>` : ''}` + mealNotes(sel, null) + (isToday ? hintOnce('hint_past', 'Забыл записать день? Нажми на него в ленте сверху и допиши еду, шаги, воду или вес.') : '') + (v.rows.length ? hintOnce('hint_food_tap', 'Изменить или удалить запись — открой приём пищи и нажми на продукт. Там же: поменять граммы, повторить, добавить в избранное.') : '') + mealsView(v, true) + (v.rows.length ? '<div class="note" style="text-align:center;margin:-4px 0 8px">✏️ Открой приём пищи и нажми на продукт, чтобы изменить граммы или удалить</div>' : '') : '<div class="card empty">Не удалось загрузить день.</div>'}
     ${isToday ? foodExtras(d) : v ? pastExtras(v) + foodExtras(d, true) : ''}${v ? clearBlock(v) : ''}`;
   bindStrip();
   app.querySelectorAll('[data-hint] button').forEach(b => b.onclick = () => { const h = b.closest('[data-hint]'); try { localStorage.setItem(h.dataset.hint, '1'); } catch {} h.remove(); });
   if (v) {
-    app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(v.rows.find(r => r.id === +el.dataset.id)));
+    bindMeals(v); app.querySelectorAll('[data-id]').forEach(el => el.onclick = () => openFood(v.rows.find(r => r.id === +el.dataset.id)));
     const a2 = $('#addFood2'); if (a2) a2.onclick = openChat;
     fabWatch(); $('#dChat').onclick = openChat; $('#dCat').onclick = () => openCatalog(); { const b = $('#dRec'); if (b) b.onclick = () => openCatalog('rec'); const m = $('#dMenu'); if (m) m.onclick = () => openCatalog('menu'); $('#dCode').onclick = () => scanCode(); const sp = $('#dShop'), sl = shGet(); if (sl?.menu?.length && (!hid('rec') || S.data.cmenu)) { sp.hidden = false; sp.onclick = async () => { try { await recLoad(); openShop(shGet().menu); } catch (e) { cErr(e); } }; } else $('#dCode').classList.add('w2'); const c = $('#dCm'); if (c) c.onclick = () => { Platform.haptic(); MS.src = 'coach'; openCatalog('menu'); }; }
     $('#dFav').onclick = () => { const f = document.querySelector('.favs') || document.querySelector('.sechead') || document.querySelector('.card.small'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
@@ -3783,8 +3770,8 @@ const RINGS = {
   food: { n: 'Питание', d: 'калории и белок вместе', col: 'eat', v: (x, P) => P.norm || P.protein ? avgOf([P.norm ? part(x.k, x.n || P.norm) : null, P.protein ? part(x.p, P.protein) : null].filter(v => v != null)) : x.i > 0 ? 1 : 0, s: (x, P) => x.i > 0 ? `${N(x.k || 0)} ккал, белок ${N(x.p || 0)} г` : 'нет записей' },
   move: { n: 'Движение', d: 'шаги, а тренировка — как половина цели', col: 'acc', v: (x, P) => Math.min(1, part(x.s, P.stepGoal) + (x.t ? 0.5 : 0)), s: x => [x.s != null ? `${N(x.s)} ${plural(x.s, 'шаг', 'шага', 'шагов')}` : '', x.t ? 'тренировка' : ''].filter(Boolean).join(' + ') || 'нет записей' },
   habit: { n: 'Режим', d: 'записал еду, внёс шаги, пил воду', col: 'water', v: (x, P) => avgOf([x.i > 0 ? 1 : 0, x.s != null ? 1 : 0, ...(ringHid(P, 'water') ? [] : [part(x.wa, P.waterGoal)])]), s: (x, P) => [`еда ${x.i > 0 ? '✓' : '—'}`, `шаги ${x.s != null ? '✓' : '—'}`, ...(ringHid(P, 'water') ? [] : [`вода ${part(x.wa, P.waterGoal) >= 0.9 ? '✓' : x.wa ? F1(x.wa / 1000) + ' л' : '—'}`])].join(', ') },
-  kcal: { n: 'Калории', d: 'сколько съедено от нормы дня, с учётом движения', col: 'eat', v: (x, P) => P.norm ? part(x.k, x.n || P.norm) : x.i > 0 ? 1 : 0, s: (x, P) => x.i > 0 ? `${N(x.k || 0)}${P.norm ? ' из ' + N(x.n || P.norm) : ''} ккал` : 'нет записей' },
-  prot: { n: 'Белок', d: 'сколько съедено от нормы', col: 'prot', v: (x, P) => part(x.p, P.protein), s: (x, P) => `${N(x.p || 0)}${P.protein ? ' из ' + N(P.protein) : ''} г` },
+  kcal: { n: 'Калории', d: 'сколько съел от плана на день', col: 'eat', v: (x, P) => P.norm ? part(x.k, x.n || P.norm) : x.i > 0 ? 1 : 0, s: (x, P) => x.i > 0 ? `${N(x.k || 0)} ккал${x.b ? ', потратил ' + N(x.b) : ''}` : 'нет записей' },
+  prot: { n: 'Белок', d: 'сколько съел от цели', col: 'prot', v: (x, P) => part(x.p, P.protein), s: (x, P) => `${N(x.p || 0)}${P.protein ? ' из ' + N(P.protein) : ''} г` },
   steps: { n: 'Шаги', d: 'от твоей цели', col: 'steps', v: (x, P) => part(x.s, P.stepGoal), s: (x, P) => x.s != null ? `${N(x.s)} из ${N(P.stepGoal)}` : 'не внесены' },
   water: { n: 'Вода', d: 'от твоей цели', col: 'water', hide: 'water', v: (x, P) => part(x.wa, P.waterGoal), s: (x, P) => `${F1((x.wa || 0) / 1000)} из ${F1(P.waterGoal / 1000)} л` },
   train: { n: 'Тренировка', d: 'была в этот день или нет', col: 'burn', v: x => x.t ? 1 : 0, s: x => x.t ? 'была' : 'не было' },
@@ -3898,7 +3885,7 @@ function progressView(P, per, ro) {
       ${perWeek != null && Math.abs(perWeek) >= 0.05 && n >= 10 ? `<span class="dpill st-${wGood == null ? 'neu' : wGood ? 'ok' : 'warn'}">${sgn(perWeek)}${F1(Math.abs(perWeek))} кг/нед</span>` : ''}</div>
       ${areaChart(wp, tr, 'var(--acc)')}<div class="small muted">Точки — взвешивания, линия — тренд без скачков воды. Смотри на линию.</div>
       ${ro ? '' : '<div style="height:10px"></div><button class="btn sec" id="addW">＋ Записать вес</button>'}</div>
-    <h2>Калории</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${kAvg != null ? N(kAvg) : '—'}<small> ккал/день</small></div><div class="small muted">записи ${fd.length} из ${n} ${plural(n, 'дня', 'дней', 'дней')} · ${sizeLbl}</div><div class="small muted">среднее без сегодняшнего${nHalf ? ` и ${nHalf} ${plural(nHalf, 'неполного дня', 'неполных дней', 'неполных дней')}` : ''}</div></div>${P.norm && fd.length ? `<span class="dpill st-ok">в норме ${inNorm}</span>` : ''}</div>
+    <h2>Калории</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${kAvg != null ? N(kAvg) : '—'}<small> ккал/день</small></div><div class="small muted">записи ${fd.length} из ${n} ${plural(n, 'дня', 'дней', 'дней')} · ${sizeLbl}</div><div class="small muted">среднее без сегодняшнего${nHalf ? ` и ${nHalf} ${plural(nHalf, 'неполного дня', 'неполных дней', 'неполных дней')}` : ''}</div></div>${P.norm && fd.length ? `<span class="dpill st-ok">по плану ${inNorm}</span>` : ''}</div>
       ${kcalChart('kc', kCols, P.goal, today, size)}</div>
     <h2>Шаги${cur.some(x => x.fl) ? ' и этажи' : ''}</h2><div class="card pcard"><div class="phead"><div><div class="pbig">${sAvg != null ? N(sAvg) : '—'}<small> шагов в день</small></div><div class="small muted">всего ${N(sTot)}, это ≈ ${F1(sTot * 0.75 / 1000)} км</div></div>${sd.length ? `<span class="dpill st-ok">цель ${sHit} ${plural(sHit, 'день', 'дня', 'дней')}</span>` : ''}</div>
       ${simple('st', x => x.s, { ref: P.stepGoal, refL: `цель ${N(P.stepGoal)} шагов`, col: v => v >= P.stepGoal ? 'var(--acc)' : 'var(--steps)', txt: v => `${N(v)} ${plural(Math.round(v), 'шаг', 'шага', 'шагов')}`, fmt: v => v >= 1000 ? F1(v / 1000) + 'к' : N(v), more: w => size === 1 && w[0].s ? `<br>≈ ${F1(w[0].s * 0.75 / 1000)} км${w[0].fl ? `, ${w[0].fl} ${plural(w[0].fl, 'этаж', 'этажа', 'этажей')} пешком` : ''}` : '' })}
@@ -3952,7 +3939,6 @@ function periodCard(r, per) {
   const row = (l, v, c) => `<div class="prow"><span>${l}</span><b ${c ? `style="color:var(--${c})"` : ''}>${v}</b></div>`, dot = (c, l, v) => `<div class="prow"><span><i class="pdot" style="background:var(--${c})"></i>${l}</span><b>${v}</b></div>`;
   const t = r.tissue, down = r.bal >= 0, kgs = x => `${sgn(x)}${F2(Math.abs(x))} кг`;
   const note = `<div class="note">Записано ${r.counted} из ${r.n} ${plural(r.n, 'дня', 'дней', 'дней')}: ${LEVEL_RU[r.level]}.</div>`;
-  if (r.minor && !S.viewing) return title + `<div class="card">${row('Съедено', N(r.eaten) + ' ккал')}${row('В среднем за день', N(r.counted ? r.eaten / r.counted : 0) + ' ккал')}${note}</div>`;   // младше 18 — без дефицита и пересчёта
   let h = title + `<div class="card"><div class="small muted">За ${r.counted} ${plural(r.counted, 'день', 'дня', 'дней')}</div>${ln3([[N(r.eaten), 'съел'], [N(r.burned), 'потратил']])}
     <div class="small muted">${down ? 'Съел меньше, чем потратил, на' : 'Съел больше, чем потратил, на'}</div><div class="pbig" style="color:var(--${down ? (r.calm ? 'acc' : 'tx') : r.goal === 'bulk' ? 'acc' : 'over'})">${N(Math.abs(r.bal))}<small> ккал</small></div>
     <div class="small muted">в среднем ${down ? '−' : '+'}${N(Math.abs(r.perDay))} в день · ${dYr(r.from, r.to)}, без сегодняшнего</div>${r.days.some(x => x.k) ? balRows(r) : ''}
@@ -3966,7 +3952,7 @@ function periodCard(r, per) {
       <div class="note">${t.dir === 'down' ? !r.calm ? 'Это оценка по записям, а не точное измерение.' : (r.strengthWeek >= 1.9 && r.protOk ? 'Силовые и белок есть — мышцы защищены.' : `Чтобы уходил жир, а не мышцы, нужны ${r.strengthWeek >= 1.9 ? '' : 'силовые от 2 раз в неделю'}${r.strengthWeek < 1.9 && !r.protOk ? ' и ' : ''}${r.protOk ? '' : 'больше белка'}.`)
         : t.muscle > 0 ? 'Мышцы — это верхняя граница: точно их по калориям не посчитать.' : 'Силовых меньше 2 в неделю, поэтому весь излишек считаю жиром.'}</div></div>`;
   }
-  else if (!r.keep && r.need && r.counted < r.need) h += `<h2>Во что это превратилось</h2><div class="card"><b>Пока рано считать</b><div class="pneed">${Array.from({ length: r.need }, (_, i) => `<i class="${i < r.counted ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">Чтобы перевести калории в жир и воду, нужно ${r.need} дня, где записана вся еда, а таких ${r.counted}.${r.partial ? ` Ещё ${r.partial} ${plural(r.partial, 'день', 'дня', 'дней')} не считаю: съедено меньше половины нормы, похоже, записано не всё.${S.viewing ? '' : ' Если это правда вся еда, нажми «Это всё, что ел» у такого дня выше.'}` : ''} ${r.n < r.need && !r.short ? 'Выбери период длиннее.' : S.viewing ? 'Пропущенные дни подопечный может дописать в «Дневнике».' : 'Пропущенный день можно дописать: «Дневник» → нажми на день в ленте сверху.'}</div></div>`;
+  else if (!r.keep && r.need && r.counted < r.need) h += `<h2>Во что это превратилось</h2><div class="card"><b>Пока рано считать</b><div class="pneed">${Array.from({ length: r.need }, (_, i) => `<i class="${i < r.counted ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">Чтобы перевести калории в жир и воду, нужно ${r.need} дня, где записана вся еда, а таких ${r.counted}.${r.partial ? ` Ещё ${r.partial} ${plural(r.partial, 'день', 'дня', 'дней')} не считаю: съедено меньше половины плана, похоже, записано не всё.${S.viewing ? '' : ' Если это правда вся еда, нажми «Это всё, что ел» у такого дня выше.'}` : ''} ${r.n < r.need && !r.short ? 'Выбери период длиннее.' : S.viewing ? 'Пропущенные дни подопечный может дописать в «Дневнике».' : 'Пропущенный день можно дописать: «Дневник» → нажми на день в ленте сверху.'}</div></div>`;
   if (r.scale) h += `<h2>Сверка с весами</h2><div class="card">${row('Весы', kgs(r.scale.d))}${row(t.dir === 'down' ? 'Из них жировая ткань' : 'Из них жир и мышцы', kgs(r.scale.t), 'over')}${row('Остальное: вода, соль, еда в животе', kgs(r.scale.rest), 'water')}
       <div class="note">Сравниваю первые и последние взвешивания периода, между ними ≈ ${F1(r.scale.span)} дн. Вода приходит и уходит за 1–3 дня. Одно взвешивание ничего не решает.</div></div>`;
   else if (t) h += `<div class="note" style="margin:0 4px 12px">Чтобы сверить с весами, взвешивайся хотя бы 2 раза в начале и в конце периода и записывай еду почти каждый день.</div>`;
@@ -4060,7 +4046,7 @@ function achView(g) {
         <div class="small muted">${g.nextLevel ? `до «${esc(g.nextLevel.name)}» — ${N(g.nextLevel.at - g.points)}` : 'максимальный уровень 👑'}</div>
         <div class="lweek">+${N(g.weekPts)} за неделю</div>${g.bonus && g.bonus.mult > 1 ? `<span class="multc">×${F1(g.bonus.mult)} за серию</span>` : ''}</div></div>
     ${bonusView(g)}
-    <details class="hint"><summary>За что дают очки</summary><div class="small muted"><b>Каждый день:</b> записал еду +10, съел по норме дня (±10%, вместе с шагами и тренировками) +10, белок закрыт +5, взвесился +5, вписал шаги +5, цель по шагам +10, вода +5, тренировка +15.<br>
+    <details class="hint"><summary>За что дают очки</summary><div class="small muted"><b>Каждый день:</b> записал еду +10, съел по плану дня (±10%) +10, белок закрыт +5, взвесился +5, вписал шаги +5, цель по шагам +10, вода +5, тренировка +15.<br>
       ${hid('sleep') ? '' : '<b>Сон:</b> записал +5, проспал 7 часов и больше (подросткам 8) +5, лёг в своё обычное время +5. За короткую ночь ничего не отнимаю.<br>'}
       <b>Сверх плана:</b> шаги 125% цели +5, 150% цели +10 (выше 25 000 шагов бонус не растёт); 10+ этажей +5, 25+ этажей +10; 3 тренировки за неделю +20, 4 и больше +30.<br>
       <b>Задания:</b> каждое задание дня +5, все три +10; задание недели +25.<br><b>Рекорды:</b> лучший день по шагам или этажам за 30 дней +10, рекорд в упражнении +10.<br>
@@ -4079,7 +4065,7 @@ function achView(g) {
     <div class="note">Считаю по среднему первых и последних трёх взвешиваний — так скачки воды не мешают.</div></div>`;
   const wt = g.water;
   if (wt) h += `<h2>Вода</h2><div class="trio"><div class="card"><div class="v">${F1(wt.week)}</div><div class="small muted">л за неделю</div></div>
-      <div class="card"><div class="v">${F1(wt.month)}</div><div class="small muted">л за месяц</div></div><div class="card"><div class="v">💧 ${g.streak.water || 0}</div><div class="small muted">дней в норме</div></div></div>
+      <div class="card"><div class="v">${F1(wt.month)}</div><div class="small muted">л за месяц</div></div><div class="card"><div class="v">💧 ${g.streak.water || 0}</div><div class="small muted">дней подряд воды хватает</div></div></div>
     ${wt.total ? `<div class="card small">Всего выпито <b>${F1(wt.total)} л</b>${wt.total_.eq ? ` — это ${esc(wt.total_.eq)}` : ''}.${wt.total_.next ? `<br>До «${esc(wt.total_.next.name)}» — ${wt.total_.next.pct}%${bar(wt.total_.next.pct, 'var(--p)')}` : ''}</div>` : ''}`;
   const sl = g.sleep;
   if (sl && !hid('sleep')) h += `<h2>Сон</h2>` + (sl.nights ? `<div class="trio"><div class="card"><div class="v">${sl.avg7 != null ? durT(sl.avg7).replace(' мин', 'м').replace(' ч', 'ч') : '—'}</div><div class="small muted">в среднем за неделю</div></div>
@@ -5183,7 +5169,7 @@ async function render0() {
   if (d.role === 'guest') {
     $('#tabs').hidden = true;
     const msg = d.status === 'pending' ? ['⏳', 'Заявка у тренера', 'Как только он её примет, бот напишет в чат — и здесь всё откроется.']
-      : d.status === 'onboarding' ? ['📝', 'Сначала несколько вопросов', 'Ответь в чате с ботом на вопросы анкеты (1–2 минуты) — по ним я посчитаю твою норму. Потом здесь появятся калории, шаги, вода и прогресс.']
+      : d.status === 'onboarding' ? ['📝', 'Сначала несколько вопросов', 'Ответь в чате с ботом на вопросы анкеты (1–2 минуты) — по ним я посчитаю твой расход и цель. Потом здесь появятся калории, шаги, вода и прогресс.']
       : ['👋', 'Нужно начать в чате', 'Вернись в чат с ботом и нажми «Старт» — это займёт минуту.'];
     app.innerHTML = `<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:44px">${msg[0]}</div><h1 style="margin:10px 0 6px">${msg[1]}</h1><div class="muted" style="line-height:1.45">${msg[2]}</div>
       <div style="height:16px"></div><button class="btn" id="toChat">Вернуться в чат</button></div>`;

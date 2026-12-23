@@ -101,7 +101,7 @@ button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .wh-t{font-size:12px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .what .small{line-height:1.45}
 #app .pline .pbar{margin:0;background:var(--bg2)}
-.dbal{padding-top:6px}.b3r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.b3r b,.b3n b{font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}.b3r b{font-size:26px}.b3r i{font-style:normal;font-size:18px;color:var(--hint);margin-left:8px}div.b3r{border:0}div.b3r b{padding-right:18px}.b3d{border-radius:16px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,var(--bt) 13%,var(--bg2))}.b3n,.b3g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-width:0}.b3n{font-size:16px}.b3n b{font-size:34px;line-height:1.1}.b3g{font-size:14px;margin-top:4px;color:var(--hint)}.b3g b{color:var(--bt);text-align:right}.b3t{margin-top:10px;font-size:14px;line-height:1.45}.mac3{display:flex;flex-direction:column;gap:2px}
+.dbal{padding-top:16px;margin-top:8px}.dbal .hero{margin-bottom:8px}.dbal .hero .sp{min-width:0}@media(max-width:350px){.dbal .hero{gap:12px}.dbal .ring{width:112px;height:112px}.dbal .ring svg{width:112px;height:112px}.dbal .ring .in .big{font-size:26px}}.b3r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.b3r b,.b3n b{font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}.b3r b{font-size:22px}.b3r i{font-style:normal;font-size:18px;color:var(--hint);margin-left:8px}button.b3r{border:0}.b3d{border-radius:16px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,var(--bt) 13%,var(--bg2))}.b3n,.b3g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-width:0}.b3n{font-size:16px}.b3n b{font-size:34px;line-height:1.1}.b3g{font-size:14px;margin-top:4px;color:var(--hint)}.b3g b{color:var(--bt);text-align:right}.b3t{margin-top:10px;font-size:14px;line-height:1.45}
 .flow .fl-h{margin-top:10px;font-size:12px;font-weight:700;color:var(--hint)}.split .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.fl-r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:15px}.fl-r b{font-size:17px}.pastn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px;font-size:14px}.pastn .lnk{min-height:44px}
 details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
 details.split summary:after{content:' ▸'}details.split[open] summary:after{content:' ▾'}
@@ -832,7 +832,7 @@ function flowView(t) {
 function goalWhy(t) {
   const b = balOfDay(t), sp = t.split, kg = t.perWeek != null && Math.abs(t.perWeek) >= 0.05 ? ` При такой цели ≈ ${t.perWeek > 0 ? '+' : '−'}${F1(Math.abs(t.perWeek))} кг в неделю.` : '';
   if (!b || b.goal == null) return ''; if (Math.abs(b.goal) <= 50) return 'Цель: съедать столько, сколько тратишь.';
-  return `${b.goal > 0 ? 'Дефицит' : 'Профицит'} ${N(Math.abs(b.goal))} — твоя цель на каждый день.${sp?.fixed ? ' Её задал тренер.' : sp?.floored ? ' Она меньше обычной: ниже безопасного минимума план не опускается.' : sp?.pct ? ` Это ${Math.abs(sp.pct)}% от того, что тело тратит без шагов и тренировок.` : ''} От прогулок она не меняется.${kg}`;
+  return `${b.goal > 0 ? 'Дефицит' : 'Профицит'} ${N(Math.abs(b.goal))} — твоя цель на каждый день.${sp?.fixed ? ' Её задал тренер.' : sp?.floored ? ' Она меньше обычной: ниже безопасного минимума план не опускается.' : sp?.pct ? ` Это ${Math.abs(sp.pct)}% от того, что тело тратит без шагов и тренировок.` : ''} От прогулок она не меняется. Чёрточка на кольце показывает, где ты выйдешь ровно на неё.${kg}`;
 }
 // итог открытого дня: потратил, съел, дефицит и цель
 const balOfDay = t => t.norm ? dayBal(t.eat.kcal, t.norm.kcal, t.burn, { past: t.day !== S.data.today?.day, hour: kyivHour(Date.now()), goal: t.goal }) : null;
@@ -844,12 +844,12 @@ function macro(lbl, v, n, col) {
 function todayView(t, opts = {}) {
   const n = t.norm;
   if (!n) return `<div class="card">Съедено: <b>${N(t.eat.kcal)}</b> ккал<div class="note">План питания ещё не задал тренер.</div></div>`;
-  let h = balanceCard(t) + `<div class="card mac3">${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div>`;
+  let h = balanceCard(t);
   if (opts.edit && S.flash) { h = `<div class="flash">${S.flash}</div>` + h; S.flash = ''; }
-  const past = t.day !== S.data.today.day; if (opts.edit && !past) h += planCard();
+  const past = t.day !== S.data.today.day; 
   const slUp = !past && !hid('sleep') && !t.sleep?.v && kyivHour(Date.now()) < 14;   // утром, пока сон не записан, — повыше
   if (opts.edit && !past && S.data.fed === false && !t.rows?.length) h = `<div class="card" id="firstUp" style="border-color:var(--acc)"><b style="font-size:18px">Начни с одной записи</b><div class="small" style="margin:4px 0 10px">Напиши, что ел сегодня, своими словами. Граммы можно не знать, прикину сам.</div><button class="btn" data-first>Записать первую еду</button></div>` + h;   // до первой записи еды
-  if (opts.edit) h = (past ? '' : feedCard(t)) + h + (past ? '' : nudges(t)) + (slUp ? sleepBlock(t) : '') + (past || hid('quests') ? '' : questsMini()) + (hid('floors') ? stepsBlock(t).split('<!--fl-->')[0] : stepsBlock(t)) + (hid('water') ? '' : waterBlock(t)) + (hid('sleep') || slUp ? '' : sleepBlock(t));
+  if (opts.edit) h = h + (past ? '' : feedCard(t) + planCard() + nudges(t)) + (slUp ? sleepBlock(t) : '') + (past || hid('quests') ? '' : questsMini()) + (hid('floors') ? stepsBlock(t).split('<!--fl-->')[0] : stepsBlock(t)) + (hid('water') ? '' : waterBlock(t)) + (hid('sleep') || slUp ? '' : sleepBlock(t));
   if (opts.edit) {
     const acts = t.acts || [];
     h += `<h2>Активность</h2><div class="card">${acts.length ? `<div class="list">${acts.map(a => `<div class="it" data-act="${a.id}" data-phone="${a.phone ? 1 : ''}">${a.kind === 'steps' ? ico('steps', 0, 1) : ico('act', 'eat', 1)}<div class="sp"><div class="nm">${esc(a.name)}</div>
@@ -862,10 +862,20 @@ function todayView(t, opts = {}) {
 
 // карточка дня: три числа и цель. Правила и слова — в bal.js
 const BAL_COL = { neutral: 'var(--hint)', good: 'var(--good)', warn: 'var(--warn)', over: 'var(--over)', low: 'var(--low)' };
+// кольцо: сколько съел от того, что потратишь; чёрточка — где сойдётся цель
+function dayRing(eat, burn, norm, tone) {
+  const R = 56, C = 2 * Math.PI * R, top = Math.max(burn || 0, norm) || 1, pct = Math.min(eat / top, 1), col = { warn: 'var(--warn)', over: 'var(--over)', low: 'var(--low)' }[tone] || 'var(--acc)', a = norm / top * 360;
+  return `<div class="ring" role="img" aria-label="Съел ${N(eat)} ккал${burn ? ` из ${N(burn)} потраченных` : ''}"><svg width="132" height="132" viewBox="0 0 132 132">
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--bg2)" stroke-width="12"/>
+    ${pct > 0.005 ? `<circle class="v" cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct} ${C}" style="animation:ringIn 1s ease-out both"/>` : ''}
+    ${burn && a > 8 && a < 352 ? `<line x1="${66 + R - 7}" y1="66" x2="${66 + R + 7}" y2="66" stroke="var(--tx)" stroke-width="3" stroke-linecap="round" transform="rotate(${a.toFixed(1)} 66 66)"/>` : ''}</svg>
+    <div class="in"><div class="big">${N(eat)}</div><div class="small muted">съел, ккал</div></div></div>`;
+}
 function balanceCard(t) {
-  const b = balOfDay(t), has = t.burn != null;
-  return `<div class="card dbal" style="--bt:${BAL_COL[b.tone]}">${has ? `<button class="b3r" id="b3Why" aria-label="Подробно, на что ушли калории"><span>${b.spentL}</span><b>${N(t.burn)}<i>›</i></b></button>` : ''}<div class="b3r"><span>Съел</span><b>${N(t.eat.kcal)}</b></div>
-    <div class="b3d">${has ? `<div class="b3n"><span>${b.lab}</span><b>${b.num == null ? '—' : N(b.num)}</b></div>` : ''}<div class="b3g"><span>${b.goalT || `План на день ${N(t.norm.kcal)}`}</span><b>${b.word}</b></div></div>${b.tip ? `<div class="b3t">${b.tip}</div>` : ''}${flowView(t)}</div>`;
+  const b = balOfDay(t), has = t.burn != null, n = t.norm;
+  return `<div class="card dbal" style="--bt:${BAL_COL[b.tone]}"><div class="hero">${dayRing(t.eat.kcal, t.burn, n.kcal, b.tone)}<div class="sp">${macro('Белки', t.eat.p, n.p, 'var(--p)')}${macro('Жиры', t.eat.f, n.f, 'var(--f)')}${macro('Углеводы', t.eat.c, n.c, 'var(--c)')}</div></div>
+    ${has ? `<button class="b3r" id="b3Why" aria-label="Подробно, на что ушли калории"><span>${b.spentL}</span><b>${N(t.burn)}<i>›</i></b></button>` : ''}
+    <div class="b3d">${has ? `<div class="b3n"><span>${b.lab}</span><b>${b.num == null ? '—' : N(b.num)}</b></div>` : ''}<div class="b3g"><span>${b.goalT || `План на день ${N(n.kcal)}`}</span><b>${b.word}</b></div></div>${b.tip ? `<div class="b3t">${b.tip}</div>` : ''}${flowView(t)}</div>`;
 }
 // подсказки «ещё чуть-чуть» — только здесь, не уведомлениями; без «сожги перебор»
 function nudges(t) {

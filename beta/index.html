@@ -102,6 +102,7 @@ button,a,input,textarea,.tap,.it,.catrow,.dchip{touch-action:manipulation}
 .what .small{line-height:1.45}
 #app .pline .pbar{margin:0;background:var(--bg2)}
 .dbal{padding-top:16px;margin-top:8px}.dbal .hero{margin-bottom:8px}.dbal .hero .sp{min-width:0}@media(max-width:350px){.dbal .hero{gap:12px}.dbal .ring{width:112px;height:112px}.dbal .ring svg{width:112px;height:112px}.dbal .ring .in .big{font-size:26px}}.b3r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.b3r b,.b3n b{font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}.b3r b{font-size:22px}.b3r i{font-style:normal;font-size:18px;color:var(--hint);margin-left:8px}button.b3r{border:0}.b3d{border-radius:16px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,var(--bt) 13%,var(--bg2))}.b3n,.b3g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-width:0}.b3n{font-size:16px}.b3n b{font-size:34px;line-height:1.1}.b3g{font-size:14px;margin-top:4px;color:var(--hint)}.b3g b{color:var(--bt);text-align:right}.b3t{margin-top:10px;font-size:14px;line-height:1.45}
+body.boot:after{content:'Обновляю…';position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;padding:6px 14px;border-radius:999px;background:var(--bg2);color:var(--hint);font-size:13px}
 .flow .fl-h{margin-top:10px;font-size:12px;font-weight:700;color:var(--hint)}.split .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.fl-r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:15px}.fl-r b{font-size:17px}.pastn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px;font-size:14px}.pastn .lnk{min-height:44px}
 details.split{margin-top:10px;font-size:13px}details.split summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}details.split summary::-webkit-details-marker{display:none}
 details.split summary:after{content:' ▸'}details.split[open] summary:after{content:' ▾'}
@@ -1910,7 +1911,7 @@ function xlsBest(sheets, how) {
   return { ...L[0].t, sheet: L[0].s.name, others: L.slice(1).filter(x => x.t.ex >= 3 && x.t.ex >= L[0].t.ex * 0.2).map(x => x.s.name) };
 }
 // ===== «Почему так»: короткие объяснения с ползунком. Только страница (tools\exlib.mjs), числа проверяет имитация =====
-// ctl — ползунки [ключ, подпись, от, до, шаг, сколько сразу, единица]; calc(v) — строки результата [что, сколько, тон]; adult — не показывать младше 18
+// ctl — ползунки [ключ, подпись, от, до, шаг, сколько сразу, единица]; calc(v) — строки результата [что, сколько, тон]; adult — не показывать младше 18; draft — тренер ещё не одобрил, видно только в тест-версии
 const lF = x => String(Math.round(x * 10) / 10).replace('.', ',');
 const LEARN_OK = true;   // тренер прочитал и одобрил 22.12.2026
 const LEARN = [
@@ -1934,6 +1935,8 @@ const LEARN = [
     ctl: [['w', 'Твой вес', 40, 140, 1, 75, 'кг']], calc: v => [['Белка в день', `${Math.round(v.w * 1.6)}–${Math.round(v.w * 2.2)} г`, 'ok'], ['Это примерно', `${Math.round(v.w * 1.6 / 23)} порций по 100 г курицы`, '']], end: 'Твоя цель по белку стоит на экране «Сегодня». Её задал тренер, ориентируйся на неё.', src: ['https://pubmed.ncbi.nlm.nih.gov/28698222/'] },
   { id: 'rest', e: '⏱', t: 'Зачем отдыхать 2–3 минуты', lead: 'Отдых между тяжёлыми подходами не лень, а часть работы.',
     p: ['Тренированные мужчины 8 недель делали одно и то же, но отдыхали 1 или 3 минуты. У тех, кто отдыхал 3 минуты, сила и мышцы выросли больше.', 'Если отдохнуть мало, в следующем подходе выйдет меньше повторов. Значит, и работы сделано меньше.', 'В лёгких упражнениях на бицепс или махах хватает 1–1,5 минуты.'], end: 'Таймер в приложении включается сам после галочки.', src: ['https://pubmed.ncbi.nlm.nih.gov/26605807/', 'https://pubmed.ncbi.nlm.nih.gov/28641044/'] },
+  { id: 'brace', draft: 1, e: '🫁', t: 'Как держать живот в тяжёлом подходе', lead: 'Плотный живот держит поясницу. Это называют брейсом.',
+    p: ['Попробуй без веса. Положи ладони на бока над тазом и вдохни так, чтобы живот толкнул ладони вперёд, в стороны и назад. Грудь и плечи не поднимаются.', 'Теперь напряги живот, будто сейчас в него легонько стукнут. Не втягивай его. Поясница ровная.', 'В подходе: вдох и напряжение до движения, держишь на самом трудном участке, выдыхаешь ближе к верху. Перед следующим повтором заново.', 'В лёгких подходах и на тренажёрах дыхание не задерживай, просто выдыхай на усилии.'], end: 'Высокое давление, болезни сердца или глаз, грыжа, беременность? Дыхание не задерживай и сначала спроси врача. Закружилась голова: закончи подход и сядь.', src: ['https://pubmed.ncbi.nlm.nih.gov/23222073/'] },
   { id: 'rpe', e: '🎚', t: 'Что такое RPE и запас повторов', lead: 'Это оценка, насколько тяжёлым был подход, от 1 до 10.',
     p: ['Представь: закончил подход. Сколько повторов ты ещё сделал бы с хорошей техникой? Это и есть запас.', 'Запас 2 повтора это RPE 8. Запас 0 это RPE 10, больше не поднять.'],
     ctl: [['r', 'Сколько ещё смог бы', 0, 5, 1, 2, 'повт.']], calc: v => [['Тяжесть', 'RPE ' + (10 - v.r), v.r < 1 ? 'warn' : 'ok'], ['Это значит', ['на пределе, так редко', 'очень тяжело', 'тяжело, но чисто', 'хорошая рабочая нагрузка', 'умеренно', 'разминка или лёгкий день'][v.r], '']], end: 'Сначала все ошибаются на 2–3 повтора. Через месяц получается точнее.', src: [] },
@@ -2481,7 +2484,7 @@ function woFin(a, was) {
 }
 const achSeen = g => { try { localStorage.setItem('ach_seen_' + (S.data.id || TG?.initDataUnsafe?.user?.id || 0), JSON.stringify(g.achievements.filter(x => x.done).map(x => x.id))); } catch { /* не запомним */ } };
 /* ---------- «Почему так»: короткие объяснения ---------- */
-const learnFor = () => { const a = +(S.data?.settings?.profile?.age ?? 99); return LEARN.filter(x => !(x.adult && a < 18)); };
+const learnFor = () => { const a = +(S.data?.settings?.profile?.age ?? 99); return LEARN.filter(x => !(x.adult && a < 18) && (!x.draft || BETA || !Platform.inTelegram)); };
 const learnOn = () => LEARN_OK || BETA;
 const learnStrip = () => !learnOn() ? '' : `<h2>Почему так</h2><div class="lrn agr">${learnFor().map(x => `<button data-lrn="${x.id}"><i>${x.e}</i><b>${x.t}</b></button>`).join('')}</div>`;
 const bindLearn = el => (el || document).querySelectorAll('[data-lrn]').forEach(b => !learnOn() ? b.remove() : b.onclick = e => { e.stopPropagation(); Platform.haptic(); openLearn(b.dataset.lrn); });
@@ -5252,11 +5255,18 @@ async function render0() {
   }
 }
 
+// Быстрый старт: пока грузятся свежие данные, показываем последний сегодняшний экран. Нажимать на нём нельзя, поэтому записать в старое нельзя тоже
+const bootKey = () => 'me_' + (TG?.initDataUnsafe?.user?.id || 0);
+const bootLock = on => { for (const q of ['#app', '#tabs', '#fab']) { const e = $(q); if (e) e.inert = on; } document.body.classList.toggle('boot', on); };
+function bootShow() {
+  if (!Platform.inTelegram) return; try { const d = JSON.parse(localStorage.getItem(bootKey()) || 'null'); if (d?.role !== 'client' || d.today?.day !== kyivDay(Date.now())) return; S.data = d; render(); bootLock(true); } catch { S.data = null; $('#app').innerHTML = '<div class="empty">Загружаю…</div>'; }
+}
+const bootKeep = () => { if (!Platform.inTelegram) return; try { if (S.data?.role === 'client') { const { chat, ...d } = S.data; localStorage.setItem(bootKey(), JSON.stringify(d)); } else localStorage.removeItem(bootKey()); } catch { /* нет места — просто без быстрого старта */ } };
 (async () => {
-  Platform.init();
-  try { S.data = await Api.call('me'); S.meAt = Date.now(); if (BETA && Platform.inTelegram && S.data.role === 'client') tstMark(true); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
+  Platform.init(); bootShow();
+  try { S.data = await Api.call('me'); bootLock(false); bootKeep(); S.meAt = Date.now(); if (BETA && Platform.inTelegram && S.data.role === 'client') tstMark(true); if (S.data.role === 'coach') S.tab = 'coach'; render(); }
   catch (e) {
-    if ((e.code || e.message) === 'beta_only_coach') { tstMark(false); $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
+    bootLock(false); S.data = null; if ((e.code || e.message) === 'beta_only_coach') { tstMark(false); $('#app').innerHTML = `<div class="card empty">🧪 Тест-версия открыта только для тренера и тех, кого он добавил.<br><br><button class="btn sec" id="toMain">← Обычная версия</button></div>`; bindBeta(); return; }
     $('#app').innerHTML = `<div class="card empty">Не удалось загрузить: ${esc(e.message)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
 })();
 </script>

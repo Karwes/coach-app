@@ -1681,7 +1681,7 @@ function dayProt(p, goal, b) {
 }
 // Шаги: с этого дня считаем ровно столько, сколько записано; не внесены — 0. До него пустой день шёл как 2 000 шагов, и прежние дни остаются с прежними числами.
 // При выкатке всем поставить сюда день выкатки. Лежит здесь, потому что нужно и серверу, и странице.
-const STEPS_FACT_FROM = '2026-12-23', OLD_STEPS = 2000;
+const STEPS_FACT_FROM = '2026-12-24', OLD_STEPS = 2000;
 const defSteps = day => day && day < STEPS_FACT_FROM ? OLD_STEPS : 0;
 const BAL_ICON = { neutral: '🎯', good: '✅', warn: '🟡', over: '🟠', low: '🔵' };
 // ===== Справочник упражнений и расчёт расхода силовой =====
@@ -2952,7 +2952,7 @@ function rollPlan(p, o) {
 // Решение тренера 23.12.2026: карточки «С чего начать» нет ни у кого. Один раз спрашиваем, показать ли, что где; дальше обычный экран.
 // На страницу переносит tools/exlib.mjs, поэтому без import и без заглядывания назад.
 // START_OK — это окно в обычной версии. В тест-версии оно включено всегда. «Как пользоваться» в настройках и строка тренеру от него не зависят.
-const START_OK = false;
+const START_OK = true;
 const START_ASK = 3, START_STUCK = 3, START_LAST = 14;   // сколько раз спросить, если человек не ответил; через сколько дней без новых записей сказать тренеру; когда перестать говорить
 // what — чего не хватает (для строки тренеру)
 const START_STEPS = [{ k: 'food', what: 'еду' }, { k: 'weight', what: 'вес' }, { k: 'move', what: 'шаги или тренировку' }];
@@ -3358,7 +3358,7 @@ const DN_POSE = { heart: 'hi', tip: 'think' }, dnImg = (p, k = heroCur()) => DN_
 const HERO_WO = 12, heroWo = () => S.gam?.train?.workoutsAll || 0;
 function heroStrong() { return !!heroMem().strong || heroWo() >= HERO_WO; }
 const DN = { t: null, day: '', said: {} };
-const HERO_OK = false;   // герой ещё не выбран: в обычной версии его нет
+const HERO_OK = true;   // герой ещё не выбран: в обычной версии его нет
 const HERO_PEEK = false;   // герой выглядывает из-за края экрана. Тренер 23.12.2026: в таком виде неуместен. Код оставлен на потом, герой живёт в «Успехах» и в настройках (из чата убран 23.12.2026: часто мелькал)
 const dnOff = () => { if (!HERO_OK && !BETA) return true; try { return localStorage.getItem('dino_off') === '1' || localStorage.getItem('dino_hide') === S.data?.today?.day; } catch { return false; } };
 const dnMem = () => { try { const m = JSON.parse(localStorage.getItem('dino_said') || '{}'); return m.day === S.data.today.day ? m : { day: S.data.today.day, k: {}, n: 0, at: 0 }; } catch { return { day: S.data.today.day, k: {}, n: 0, at: 0 }; } };
@@ -5521,7 +5521,7 @@ function oknShow() {
       const r = await was(op, a), t = r?.today; if (op === 'hist') r.days = []; if (op === 'progress') { r.first = r.day; r.days = r.days.filter(x => x.d === r.day).map(x => { const v = S.data.today; return { d: x.d, k: v.eat.kcal, p: v.eat.p, f: v.eat.f, c: v.eat.c, i: v.rows.length, n: v.norm.kcal, b: v.burn, s: v.steps, w: S.data.weights?.at(-1)?.kg || null, wa: v.water.ml || null }; }); }
       if (op === 'gam') { const g = zero(r); return { ...g, level: 'Новичок', levelN: 1, levelFrom: 0, nextLevel: { name: 'Ученик', at: 250 }, challenges: r.challenges, team: r.team, totals: r.totals, prs: [], bonus: { ...g.bonus, today: { pts: 0, raw: 0, mult: 1, parts: [] }, mult: 1, records: [] }, journey: { ...r.journey, km: 0, passed: [], next: { ...r.journey.next, left: 130 } } }; } if (op === 'period') return { ...r, empty: true };
       return r?.role === 'client' ? { ...r, fed: t.rows.length > 0, top: [], vids: [], tour: Demo.tour } : r; }; } }
-const APP_VER = 28;   // номер обычной версии, при выкатке меняет tools/release.mjs. Тест-версия — следующий номер
+const APP_VER = 29;   // номер обычной версии, при выкатке меняет tools/release.mjs. Тест-версия — следующий номер
 const isTester = () => { try { return !!S.data?.tester || localStorage.getItem('tester') === '1'; } catch { return false; } };
 const privRow = () => (PRIV_OK || BETA) && (S.data?.priv || 0) < PRIV_V ? `<button class="card tap tstr" id="privR">${icp('lock', 'floors')}<span class="sp"><b>Как хранятся твои данные</b><small>Прочитай и подтверди согласие, это один раз</small></span><span class="muted">${icn('chr', 0, 'ch')}</span></button>` : '';
 function openPriv(yes) {   // yes — согласие до анкеты: запомнит тот, кто открыл окно

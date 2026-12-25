@@ -1913,12 +1913,12 @@ function modCut(line) {
 }
 // ===== Разминка: набор под день программы и под человека. Одна копия для сервера и страницы (tools\exlib.mjs) =====
 // Движение: k, n, a — зоны (legs, hip, back, sh, core), q — сколько, u: r повторы, s секунды, e на каждую сторону; j — нагрузка на суставы 0…3; h — как делать; b — что нужно: 1 резинка, 2 палка, 3 лёгкие гантели (WARM_GEAR).
-// Порядок в списке важен: разминка дня берёт движения сверху, растяжки с удержанием стоят внизу и сами в набор почти не попадают.
+// Какие движения к какому упражнению — WARM_BY ниже, правила там же.
 // Тексты — ЧЕРНОВИК: в обычной версии разминка появится, только когда тренер одобрит (WARM_OK).
 
 const WARM_OK = false;
 const WARM_AREA = { legs: 'Ноги', hip: 'Таз и ягодицы', back: 'Спина', sh: 'Плечи и грудь', arm: 'Руки', core: 'Кор' };
-const WARM_GEAR = { 1: 'с резинкой', 2: 'с палкой', 3: 'с лёгкими гантелями' }, WARM_N = 5;   // WARM_N — сколько движений в разминке дня
+const WARM_GEAR = { 1: 'с резинкой', 2: 'с палкой', 3: 'с лёгкими гантелями' };
 const WARM_CARDIO = 'Быстрая ходьба, велотренажёр, эллипс или гребля. Темп такой, чтобы стало тепло, но говорить было легко.';
 const WARM = [
   ['w_ankle', 'Колено к стене', 'legs', 8, 'e', { knee: 1 }, 'Стопа в ладони от стены. Веди колено вперёд, пока пятка стоит на полу. Готовит голеностоп к приседу.'],
@@ -1970,22 +1970,54 @@ const WARM = [
 const WARM_CLIP_OK = true, WARM_WIDE = 'turn hipf adkn pigeon cat thread bird bug br1 fig4 crunch coss squat frog butt'.split(' ').map(k => 'w_' + k), WARM_CLIP = 'disl eight stick upr curl fore tri turn hipf adkn pigeon cat thread bird bug br1 fig4 crunch coss squat frog swing fly row pulld face rot90 roti rot butt lat'.split(' ').map(k => 'w_' + k);
 const warmOf = k => WARM.find(x => x.k === k) || null;
 const warmQ = x => x.u === 's' ? `${x.q} секунд` : x.u === 'x' ? `по ${x.q} секунд на сторону` : x.u === 'e' ? `по ${x.q} на сторону` : `${x.q} раз`;
-// какие зоны нагружает день: по группам мышц упражнений, первые упражнения важнее
-function warmZones(rows) {
-  const w = {}, add = (z, v) => { w[z] = (w[z] || 0) + v; };
-  (rows || []).forEach((r, i) => { const e = exOf(r.k); if (!e) return; const v = i < 2 ? 2 : 1; if (e.g === 'Ноги') { add('legs', v); add('hip', v * 0.8); } if (e.g === 'Ягодицы') { add('hip', v); add('back', v * 0.4); } if (e.g === 'Спина') { add('back', v); if (/ягодицы/.test(e.m)) add('hip', v); else add('sh', v * 0.4); } if (e.g === 'Грудь' || e.g === 'Плечи') add('sh', v); if (e.g === 'Руки') { add('sh', v * 0.3); add('arm', v * 0.4); } if (e.g === 'Кор') add('core', v * 0.5); });
-  return w;
+/* ===== Правила подбора (вместе с тренером, 25.12.2026) =====
+   1. Смотрим главные упражнения дня и по каждому берём свой список WARM_BY. Первое упражнение важнее: движения берём по очереди, начиная с него.
+   2. Сколько: тяжёлая база — 5 движений и 2 круга, обычный день — 4 и 2 круга, лёгкий день — 3 и 1 круг (WARM_SIZE).
+   3. Одинаковые упражнения — одинаковая разминка на всю программу. Лёгкая неделя берёт те же движения, только первые три.
+   4. Болит сустав — меняем только то движение, которое его нагружает, на следующее из того же списка. Прошло — вернётся прежнее.
+   5. Набор тренера (на день или на все дни) главнее всего этого. */
+const WARM_SIZE = { 3: { n: 5, rounds: 2, min: 5 }, 2: { n: 4, rounds: 2, min: 5 }, 1: { n: 3, rounds: 1, min: 3 } }, WARM_LV = { 3: 'Тяжёлая база', 2: 'Обычный день', 1: 'Лёгкий день' };
+const WARM_BY = {
+  squat: ['Присед, выпады, жим ногами', 'ankle squat bridge coss step hipf swing calf'],
+  hinge: ['Становая, румынская, наклоны, мост со штангой', 'cat hinge bridge bird stick swing bug'],
+  bench: ['Жим лёжа, брусья, отжимания', 'arms face rot scap fly thread'],
+  ohp: ['Жим стоя и сидя', 'disl rot face thor arms book'],
+  pull: ['Подтягивания и тяги на спину', 'cat row pulld thread hang pull'],
+  legs: ['Ноги и ягодицы в тренажёрах', 'bridge calf swing hipf'],
+  sh: ['Плечи и грудь: махи, разводки', 'arms face rot lat pull'],
+  bi: ['Бицепс', 'arms curl fore row'],
+  tri: ['Трицепс', 'arms tri fore rot'],
+  core: ['Пресс', 'cat bug bird']
+};
+const WARM_PAT = { squat: 'squat front_squat goblet bw_squat smith_squat hack leg_press lunge lunge_bar bulgarian lunge_bw step_up', hinge: 'deadlift sumo rdl rdl_db good_morning swing hip_thrust glute_bridge bridge_one hyper', bench: 'bench bench_inc bench_db bench_db_inc chest_mach pushup pushup_knee dips dips_help bench_close', ohp: 'ohp ohp_db ohp_mach upright', pull: 'pullup chinup pullup_help lat_pull row_bar row_db row_cable row_tbar row_mach row_inv pullover', bi: 'curl_bar curl_db hammer curl_scott curl_cable wrist', tri: 'pushdown french tri_over bench_dips' };
+const WARM_KEY = Object.fromEntries(Object.entries(WARM_PAT).flatMap(([p, s]) => s.split(' ').map(k => [k, p]))), WARM_MAIN = ['squat', 'hinge', 'bench', 'ohp', 'pull'], WARM_BIG = 'squat front_squat deadlift sumo bench bench_inc bench_close ohp rdl good_morning hip_thrust row_bar'.split(' ');
+// к какому списку относится упражнение; своё упражнение — по группе мышц
+const warmPat = k => WARM_KEY[k] || (e => !e ? '' : { 'Ноги': 'legs', 'Ягодицы': 'legs', 'Спина': 'sh', 'Грудь': 'sh', 'Плечи': 'sh', 'Руки': 'bi', 'Кор': 'core' }[e.g] || '')(exOf(k));
+// списки дня по порядку упражнений. Есть база — подсобные упражнения на разминку не влияют
+function warmPats(rows) { const L = [...new Set((rows || []).map(r => warmPat(r.k)).filter(Boolean))], M = L.filter(p => WARM_MAIN.includes(p)); return M.length ? M : L.filter(p => p !== 'core').length ? L.filter(p => p !== 'core') : L; }
+const warmPcts = rows => (rows || []).flatMap(r => (r.b || []).map(x => +x.pct || 0)).filter(Boolean);
+// насколько тяжёлый день: 3 — штанга от 72% или подходы до 6 повторов, 2 — база полегче, 1 — базы нет
+function warmLv(rows) {
+  if (!warmPats(rows).some(p => WARM_MAIN.includes(p))) return 1;
+  return (rows || []).some(r => WARM_BIG.includes(r.k) && (r.b || []).some(x => x.pct ? x.pct >= 72 : x.r > 0 && x.r <= 6)) ? 3 : 2;
 }
-// подобрать разминку: rows — упражнения дня, sore — где недавно болело (ключи JOINT). Одинаковый день — одинаковая разминка
-function warmFor(rows, sore = []) {
-  const z = warmZones(rows), T = Object.keys(z).length ? z : { legs: 1, hip: 1, back: 1, sh: 1 }, ok = WARM.filter(x => !sore.some(s => (x.j[s] || 0) > 0)), out = [], used = {};
-  const want = Object.entries(T).sort((a, b) => b[1] - a[1]);
-  const hinge = (rows || []).some(r => ['deadlift', 'sumo', 'rdl', 'rdl_db', 'good_morning'].includes(r.k)), squat = (rows || []).some(r => /squat|goblet|hack|lunge|bulgarian/.test(r.k || '')), push = (rows || []).some(r => /^(bench|ohp|dips|pushup)/.test(r.k || ''));
-  const first = [...(hinge ? ['w_bridge', 'w_cat', 'w_hinge'] : []), ...(squat ? ['w_ankle', 'w_squat', 'w_bridge'] : []), ...(push ? ['w_arms', 'w_face', 'w_rot'] : [])].map(warmOf), put = x => { if (!x || out.includes(x) || !ok.includes(x) || out.length >= WARM_N) return; out.push(x); for (const a of x.a) used[a] = (used[a] || 0) + 1; };
-  first.slice(0, 4).forEach(put);
-  for (let i = 0; i < 12 && out.length < WARM_N; i++) { const [a] = want.slice().sort((p, q) => q[1] / (1 + (used[q[0]] || 0)) - p[1] / (1 + (used[p[0]] || 0)))[0] || ['back']; const x = ok.find(y => !out.includes(y) && y.a[0] === a) || ok.find(y => !out.includes(y) && y.a.includes(a)); if (x) put(x); else { if (out.length >= 4) break; const n = ok.find(y => !out.includes(y)); if (!n) break; put(n); } }
-  const pos = { back: 0, hip: 1, legs: 2, sh: 3, arm: 4, core: 5 }; return { min: 5, rounds: 2, items: out.sort((a, b) => pos[a.a[0]] - pos[b.a[0]]).map(x => ({ k: x.k, q: x.q })) };
+// подобрать разминку: rows — упражнения дня, sore — где недавно болело (ключи JOINT), lv — насколько тяжёлый день
+function warmFor(rows, sore = [], lv = warmLv(rows)) {
+  const Z = WARM_SIZE[lv] || WARM_SIZE[2], P = warmPats(rows), Q = (P.length ? P : ['squat', 'bench']).map(p => WARM_BY[p][1].split(' ').map(k => 'w_' + k)), bad = k => sore.some(s => (warmOf(k).j[s] || 0) > 0), out = [];
+  // сначала набор как для здорового человека, всегда на пять мест: короткая разминка — его начало
+  for (let i = 0; out.length < 5 && i < 40; i++) { const L = Q[i % Q.length], k = L.find(x => !out.includes(x)); if (k) out.push(k); else if (Q.every(l => l.every(x => out.includes(x)))) break; }
+  const base = out.slice(0, Z.n), rest = [...new Set([...Q.flat(), 'w_bridge', 'w_bug', 'w_calf'])], got = [];
+  base.forEach((k, i) => { if (!bad(k)) return got.push(k); const same = Q.find(l => l.includes(k)) || [], x = [...same, ...rest].find(y => !bad(y) && !base.includes(y) && !got.includes(y)); if (x) got.push(x); });
+  const pos = { back: 0, core: 1, hip: 2, legs: 3, sh: 4, arm: 5 }; return { min: Z.min, rounds: Z.rounds, lv, items: got.map(warmOf).sort((a, b) => pos[a.a[0]] - pos[b.a[0]]).map(x => ({ k: x.k, q: x.q })) };
 }
+// тяжесть каждого дня программы: { номер дня: 1…3 }. Берём по самому тяжёлому дню с теми же упражнениями, поэтому от недели к неделе разминка не гуляет.
+// Лёгкая неделя (все веса до 62,5%, а в другие недели тяжелее) — 1: те же движения, только первые три
+function warmLvs(weeks) {
+  const sig = d => warmPats(d.rows).join('+'), top = {}, out = {}; for (const w of weeks || []) for (const d of w.days) top[sig(d)] = Math.max(top[sig(d)] || 1, warmLv(d.rows));
+  for (const w of weeks || []) for (const d of w.days) { const P = warmPcts(d.rows), m = top[sig(d)]; out[d.id] = m === 3 && P.length && Math.max(...P) <= 62.5 ? 1 : m; } return out;
+}
+// под что подобрана: «присед, выпады, жим ногами»
+const warmWhy = rows => warmPats(rows).map(p => WARM_BY[p][0]);
 // проверка набора, который составил тренер
 function warmClean(b) {
   const L = [], s = (x, n) => String(x ?? '').replace(/[<>&]/g, '').replace(/\s+/g, ' ').trim().slice(0, n), int = (v, a, z, d) => { v = Math.round(+v); return v >= a && v <= z ? v : d; };
@@ -3159,7 +3191,7 @@ async function openWo(edit, pl, free) { useHit('wo');
   const yest = new Date(Date.parse(now + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); let mode = d.items.length || edit ? 'log' : 'pick', cant = -1, gr = null, q = '', busy = false, dirty = false, part = false;
   let list1 = !!edit || localStorage.getItem('wo_view') === 'list', at = d.at ?? d.items.findIndex(it => it.sets.some(s => !s.ok)); if (at === -1) at = d.items.length ? 'end' : 0;
   // разминка: набор тренера на этот день, общий или подобранный. Как только начал отмечать, набор не меняется
-  const wset = () => { const W = S.data.warm; if (edit || !W) return null; return d.wm?.set || d.plan && W.days?.[d.plan.did] || W.all || (d.items.length ? warmFor(d.items, W.sore) : null); }, wn = w => (w ? w.rounds * w.items.length + (w.min ? 1 : 0) : 0), wd = () => Object.values(d.wm?.on || {}).filter(Boolean).length;
+  const wset = () => { const W = S.data.warm; if (edit || !W) return null; return d.wm?.set || d.plan && W.days?.[d.plan.did] || W.all || (d.items.length ? warmFor(d.plan && S.data.plan?.days?.find(x => x.id === d.plan.did)?.rows || d.items, W.sore, d.plan ? W.lv?.[d.plan.did] : undefined) : null); }, wn = w => (w ? w.rounds * w.items.length + (w.min ? 1 : 0) : 0), wd = () => Object.values(d.wm?.on || {}).filter(Boolean).length;
   if (!edit && d.at == null && wset() && d.items.length && !d.items.some(it => it.sets.some(s => s.ok))) at = 'warm';   // list1 — вся тренировка списком, иначе по одному упражнению; at — какое открыто
   const leave = async () => { if (mode === 'cant' || mode === 'pick' && d.items.length) { mode = 'log'; draw(); return; } if (edit && dirty && !busy && !await Platform.confirm('Закрыть без сохранения? Исправления пропадут.')) return; closeSheet(); if (S.tab === 'gym') render(); };
   const shut = !!d.plan && !d.plan.own;   // программа от тренера: вес и повторы заданы, человек отмечает «сделал» или пишет, сколько вышло
@@ -3282,7 +3314,7 @@ async function openWo(edit, pl, free) { useHit('wo');
     const best = it && !help && !it.mod?.b ? topSet((S.woHist || []).filter(w => w.id !== d.id).flatMap(w => w.items.filter(y => woSame(it, y) && !y.mod?.b).flatMap(y => y.sets))) : null, nx = it && d.items[at + 1];
     return `<div class="wpan"><div class="row"><div class="sp"><b class="wttl">${d.plan ? esc(d.plan.title) : 'Силовая'}</b><div class="small muted">${d.day === now ? 'сегодня' : dRu(d.day)} · сохраняется само</div></div><button class="xbtn" id="woView" aria-label="Показать всю тренировку списком">${icn('list')}</button><button class="xbtn" id="cancel" aria-label="Закрыть">${icn('x')}</button></div>
       <div class="wohd"><div><span>Время</span><b id="whT">—</b></div><div><span>Поднято</span><b id="whK">0 кг</b></div><div><span>Подходы</span><b id="whN">0</b></div></div><div class="wtabs" id="woTabs"></div>${flBox()}
-      ${at === 'warm' ? warmView(wset(), d.wm) + `<button class="btn ${wd() ? '' : 'sec'}" id="woNext">${wd() ? 'К упражнениям' : 'Без разминки, к упражнениям'} ${icn('chr', 0, 'ch')}</button>` : it ? `<div class="wox wop"><button data-exi="${at}" class="wopm" aria-label="Об упражнении">${exMap(it.k, 104)}</button><div><b class="wopn">${esc(it.name)}</b>${it.pl ? `<div class="wpl">${esc(it.pl)}</div>` : ''}${best && (best.kg || best.sec || best.reps) ? `<div class="small muted">Рекорд ${best.kg ? `${F1(best.kg)} кг${best.reps ? ' × ' + best.reps : best.sec ? `, ${best.sec} с` : ''}` : best.sec ? best.sec + ' с' : best.reps + ' ' + plural(best.reps, 'повтор', 'повтора', 'повторов')}</div>` : ''}<div class="small muted">${esc([e?.m, u].filter(Boolean).join(' · '))}</div></div></div>
+      ${at === 'warm' ? warmView(wset(), d.wm, d.plan && S.data.plan?.days?.find(x => x.id === d.plan.did)?.rows || d.items) + `<button class="btn ${wd() ? '' : 'sec'}" id="woNext">${wd() ? 'К упражнениям' : 'Без разминки, к упражнениям'} ${icn('chr', 0, 'ch')}</button>` : it ? `<div class="wox wop"><button data-exi="${at}" class="wopm" aria-label="Об упражнении">${exMap(it.k, 104)}</button><div><b class="wopn">${esc(it.name)}</b>${it.pl ? `<div class="wpl">${esc(it.pl)}</div>` : ''}${best && (best.kg || best.sec || best.reps) ? `<div class="small muted">Рекорд ${best.kg ? `${F1(best.kg)} кг${best.reps ? ' × ' + best.reps : best.sec ? `, ${best.sec} с` : ''}` : best.sec ? best.sec + ' с' : best.reps + ' ' + plural(best.reps, 'повтор', 'повтора', 'повторов')}</div>` : ''}<div class="small muted">${esc([e?.m, u].filter(Boolean).join(' · '))}</div></div></div>
       ${it.was ? `<div class="small st-warn">Вместо «${esc(it.was.name)}»</div>` : ''}${it.ss && hop(at) !== at ? `<div class="note">Без отдыха с «${esc(d.items[hop(at)].name)}»: после подхода открою его сам.</div>` : ''}${hints(it, at)}
       <div class="wox won ${lock ? 'lk' : ''}"><div class="wos wosh"><span></span><span title="${l ? dRu(l.day) : ''}">Было${l ? ' ' + dShort(l.day) : ''}</span><span>кг</span><span>${t ? 'секунды' : 'повторы'}</span><span></span>${lock ? '' : '<span></span>'}</div>${rows(it, at, l ? l.sets : [])}${shut && it.sets.some(s => s.fk || s.fr) ? '<div class="small muted" style="margin-top:8px">Вышло не так, как в плане? Нажми на число.</div>' : ''}${edit ? '' : `<div id="pltIn">${pltRow(it, at)}</div>`}</div><div id="restIn"></div>${noteBox(it, at)}
       <div class="wbtns">${lock ? '' : `<button data-add="${at}">${icg('plus')}Подход</button>`}${it.nt || it.note ? '' : `<button data-no="${at}">Заметка</button>`}<button data-exi="${at}">Техника</button>${lock ? `<button data-cant="${at}" class="st-warn">Не могу</button>` : `<button data-del="${at}">Убрать</button>`}</div>
@@ -3390,13 +3422,15 @@ function warmSore(w, W) {
   return w.note || w.by || W.all || Object.values(W.days || {}).includes(w) ? '' : `<div class="note">Недавно болело: ${s}. Движения, которые это нагружают, не ставлю.</div>`;
 }
 // экран разминки: движения строками, кружок на каждый круг
+// коротко, под что разминка: «под присед и жим лёжа»
+const WARM_FOR = Object.fromEntries(Object.entries({ squat: 'присед', hinge: 'тягу с пола', bench: 'жим лёжа', ohp: 'жим над головой', pull: 'спину', legs: 'ноги', sh: 'плечи', bi: 'бицепс', tri: 'трицепс', core: 'пресс' }).map(([k, v]) => [WARM_BY[k][0], v]));
 const warmClip = k => WARM_CLIP_OK && WARM_CLIP.includes(k) ? `<details class="wclp${WARM_WIDE.includes(k) ? ' wd' : ''}" data-wclp="${k}"><summary>${icg('play', 'acc')}<span class="ws0">Показать</span><span class="ws1">Скрыть</span></summary></details>` : '';
 function warmClipBind(sh) {   // ролик грузим, только когда его открыли; закрыли — останавливаем
   sh.querySelectorAll('[data-wclp]').forEach(d => d.ontoggle = () => { let v = d.querySelector('video'); if (!d.open) { if (v) v.pause(); return; } if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Как делать: ' + warmOf(d.dataset.wclp).n); v.onerror = () => { v.remove(); d.insertAdjacentHTML('beforeend', '<div class="small muted">Ролик не загрузился. Проверь интернет.</div>'); }; v.src = (BETA ? 'warm/' : 'beta/warm/') + d.dataset.wclp + '.mp4'; d.append(v); } v.play().catch(() => {}); });
 }
-function warmView(w, m) {
+function warmView(w, m, rows) {   // rows — упражнения дня: под них подобрана автоматическая разминка
   if (!w) return ''; const on = m?.on || {}, W = S.data.warm || S.viewing?.warm || {}, ck = (k, l, a) => `<button data-wr="${k}" class="wrd ${on[k] ? 'on' : ''}" aria-pressed="${!!on[k]}" aria-label="${esc(a)}">${on[k] ? icn('tick') : l}</button>`, band = w.items.some(x => warmItem(x).b);
-  return `<div class="wox wwarm"><div class="row"><div class="sp"><b class="wopn">Разминка</b><div class="small muted">${w.rounds} ${plural(w.rounds, 'круг', 'круга', 'кругов')}, примерно ${Math.round(w.min + w.rounds * w.items.length * 0.6)} мин. Без спешки и без боли</div></div>${w.video ? `<button class="btn sec" data-wv="${esc(w.video)}" style="width:auto;margin:0">${icg('play', 'acc')}Видео</button>` : ''}</div>${w.note ? `<div class="note">${icg('chat', 'acc')}${esc(w.note)}</div>` : ''}${warmSore(w, W)}
+  return `<div class="wox wwarm"><div class="row"><div class="sp"><b class="wopn">Разминка</b><div class="small muted">${w.rounds} ${plural(w.rounds, 'круг', 'круга', 'кругов')}, примерно ${Math.round(w.min + w.rounds * w.items.length * 0.6)} мин. Без спешки и без боли</div>${w.lv && rows ? `<div class="small" style="margin-top:4px"><span style="color:var(--acc);font-weight:600">${WARM_LV[w.lv]}.</span> ${warmWhy(rows).length ? 'Под ' + warmWhy(rows).slice(0, 3).map(x => WARM_FOR[x] || x.toLowerCase()).join(', ') : 'Общая разминка'}</div>` : ''}</div>${w.video ? `<button class="btn sec" data-wv="${esc(w.video)}" style="width:auto;margin:0">${icg('play', 'acc')}Видео</button>` : ''}</div>${w.note ? `<div class="note">${icg('chat', 'acc')}${esc(w.note)}</div>` : ''}${warmSore(w, W)}
     ${w.min ? `<div class="wrr"><div class="sp"><b>Разогрев, ${w.min} мин</b><small>${WARM_CARDIO}</small></div>${ck('c', icn('ring', 'hint'), 'Разогрев сделан')}</div>` : ''}${w.items.map((x, i) => { const e = warmItem(x), v = W.vid?.[x.k]; const cl = v ? '' : warmClip(x.k); return `<div class="wrr${cl ? ' wcl' : ''}"><div class="sp"><b>${esc(e.n)}</b><small class="wrq">${warmQ(e)}${e.b ? ' · ' + WARM_GEAR[e.b] : ''}</small>${e.h ? `<details><summary>Как делать</summary>${esc(e.h)}</details>` : ''}${v ? `<button class="lnk" data-wv="${esc(v)}" style="min-height:44px">${icg('play', 'acc')}Видео</button>` : ''}</div><div class="wrds">${Array.from({ length: w.rounds }, (_, r) => ck(r + '.' + i, r + 1, `${e.n}, круг ${r + 1}`)).join('')}</div>${cl}</div>`; }).join('')}${band ? '<div class="small muted" style="margin-top:8px">Нет резинки или палки — просто пропусти это движение.</div>' : ''}</div>`;
 }
 // тренер задал вес и повторы, а вышло иначе: записываем факт, план не меняется
@@ -6623,7 +6657,7 @@ async function planTab(app, head, bindHead, id, still) {
 const ledLine = (x, p) => `<div class="small" id="pLed">Как ведём: <b>${x ? 'Мой цикл' : 'Как написано'}</b>${x ? `, ${CYC_KIND[x.k][0].toLowerCase()}${x.z - x.a + 1 < p.weeks.length ? `, недели ${x.a}–${x.z}` : ''}` : ''}</div>`;
 // тренер собирает разминку: для одного дня или для всех
 function openWarm(cid, day, di) {
-  const sh = $('#sheet'), W = S.viewing.warm, had = W.days?.[day.id] ? 'day' : W.all ? 'all' : '', auto = () => warmFor(day.rows, W.sore), src = W.days?.[day.id] || W.all || auto(), w = { min: src.min, rounds: src.rounds, note: src.note || '', video: src.video || '', items: prCopy(src.items) }; let scope = had === 'all' ? 'all' : 'day', pick = false, ar = '', q = '', busy = false;
+  const sh = $('#sheet'), W = S.viewing.warm, had = W.days?.[day.id] ? 'day' : W.all ? 'all' : '', auto = () => warmFor(day.rows, W.sore, W.lv?.[day.id]), src = W.days?.[day.id] || W.all || auto(), w = { min: src.min, rounds: src.rounds, note: src.note || '', video: src.video || '', items: prCopy(src.items) }; let scope = had === 'all' ? 'all' : 'day', pick = false, ar = '', q = '', busy = false;
   const main = () => {
     const y = sh.scrollTop, st = (k, l, v) => `<div class="wfr"><span>${l}</span><button data-ws="${k}" data-d="-1" aria-label="Меньше: ${l}">${icn('minus')}</button><b>${v}</b><button data-ws="${k}" data-d="1" aria-label="Больше: ${l}">${icn('plus')}</button></div>`;
     sh.innerHTML = `<div class="row"><div class="sp"><h1 style="margin:0">Разминка</h1><div class="small muted">${esc(planDay(day, di))}</div></div><button class="xbtn" id="cancel" aria-label="Закрыть">${icn('x')}</button></div>${WARM_OK ? '' : '<div class="note">Тексты движений — черновик. Подопечные увидят разминку после твоего одобрения, пока она есть только в тест-версии.</div>'}<div class="seg" style="grid-template-columns:1fr 1fr;margin-top:10px">${[['day', 'Только этот день'], ['all', 'Все дни']].map(([k, l]) => `<button data-wsc="${k}" class="${scope === k ? 'on' : ''}">${l}</button>`).join('')}</div>${st('min', 'Разогрев, минут', w.min)}${st('rounds', 'Кругов', w.rounds)}

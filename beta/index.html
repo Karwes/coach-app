@@ -2005,9 +2005,9 @@ function modCut(line) {
 // ===== Разминка: набор под день программы и под человека. Одна копия для сервера и страницы (tools\exlib.mjs) =====
 // Движение: k, n, a — зоны (legs, hip, back, sh, core), q — сколько, u: r повторы, s секунды, e на каждую сторону; j — нагрузка на суставы 0…3; h — как делать; b — что нужно: 1 резинка, 2 палка, 3 лёгкие гантели, 4 валик (WARM_GEAR).
 // Какие движения к какому упражнению — WARM_BY ниже, правила там же.
-// Тексты — ЧЕРНОВИК: в обычной версии разминка появится, только когда тренер одобрит (WARM_OK).
+// 49 движений утвердил тренер 25.12.2026, включить всем решил 26.12.2026, не дожидаясь двадцати роликов (WARM_OK).
 
-const WARM_OK = false;
+const WARM_OK = true;
 const WARM_AREA = { legs: 'Ноги', hip: 'Таз и ягодицы', back: 'Спина', sh: 'Плечи и грудь', arm: 'Руки', core: 'Кор' };
 const WARM_GEAR = { 1: 'с резинкой', 2: 'с палкой', 3: 'с лёгкими гантелями', 4: 'с валиком' };
 const WARM_CARDIO = 'Быстрая ходьба, велотренажёр, эллипс или гребля. Темп такой, чтобы стало тепло, но говорить было легко.';
@@ -3026,7 +3026,7 @@ const shopAmt = x => (x.g >= 1000 ? String(Math.ceil(x.g / 100) / 10).replace('.
 // PRIV_V 5: уточнено, что уходит в ИИ (фото штрих-кода, свой рецепт, продукт, упражнение), что храним и что видят другие; ждёт одобрения тренера.
 // PRIV_V 6: добавлено про анкету недели, самочувствие перед тренировкой и занятия с тренером, одобрено тренером 25.12.2026.
 // PRIV_V 7: добавлено про фото прогресса, стаж и соревнования, одобрено тренером 26.12.2026.
-// PRIV_V 8: добавлен счётчик фраз, которые ушли к ИИ (идея тренера 26.12.2026); текст ждёт одобрения тренера.
+// PRIV_V 8: добавлен счётчик фраз, которые ушли к ИИ (идея тренера 26.12.2026), текст одобрен 26.12.2026.
 const PRIV_OK = true, PRIV_V = 8;
 const PRIV = [
   ['Кто отвечает', ['Твой тренер. Вопрос о данных можно задать кнопкой «Написать тренеру» в настройках.']],
@@ -4209,10 +4209,11 @@ function ctxOpen(el, x, y) {
   document.body.appendChild(b); el.classList.add('ctxh'); const r = { width: box.offsetWidth * z, height: box.offsetHeight * z }, px = Math.max(10, Math.min(innerWidth - r.width - 10, x - (matchMedia('(pointer:fine)').matches ? 0 : r.width / 2))), py = y + 12 + r.height < innerHeight - 12 ? y + 12 : Math.max(12, Math.min(innerHeight - r.height - 12, y - 12 - r.height)); box.style.left = px / z + 'px'; box.style.top = py / z + 'px'; box.focus({ preventScroll: true });
   b.onclick = e => { if (e.target === b) end(); }; b.oncontextmenu = e => { e.preventDefault(); if (e.target === b) end(); }; box.querySelectorAll('[data-cx]').forEach(q => q.onclick = () => { Platform.haptic(); end(); L[+q.dataset.cx][3](); }); return true;
 }
-{ let t = 0, at = null, eat = 0; const stop = () => { clearTimeout(t); t = 0; }, find = e => { const el = e.target.closest?.(CTX_S); return el && !document.querySelector('.minibg') && !e.target.closest('input,textarea,select,.e-hd,.btn,.lnk,[data-tr],.mv-b,[data-qg]') ? el : null; };
-  addEventListener('pointerdown', e => { stop(); if (e.isPrimary) eat = 0; if (e.pointerType === 'mouse' || !e.isPrimary) return; const el = find(e); if (!el) return; at = [e.clientX, e.clientY]; t = setTimeout(() => { t = 0; if (el.isConnected && ctxOpen(el, ...at)) { eat = Infinity; Platform.haptic('medium'); } }, 450); }, true);
+{ let t = 0, at = null, eat = 0, held = null, top0 = 0; const stop = () => { clearTimeout(t); t = 0; }, find = e => { const el = e.target.closest?.(CTX_S); return el && !document.querySelector('.minibg') && !e.target.closest('input,textarea,select,.e-hd,.btn,.lnk,[data-tr],.mv-b,[data-qg]') ? el : null; };
+  addEventListener('pointerdown', e => { stop(); if (e.isPrimary) eat = 0; if (e.pointerType === 'mouse' || !e.isPrimary) return; const el = find(e); if (!el) return; at = [e.clientX, e.clientY]; held = el; top0 = el.getBoundingClientRect().top; t = setTimeout(() => { t = 0; const q = el.isConnected ? el : document.elementFromPoint(...at)?.closest(CTX_S);   /* экран успел перерисоваться под пальцем */ if (q && ctxOpen(q, ...at)) { eat = Infinity; Platform.haptic('medium'); } }, 450); }, true);
   addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 9) stop(); }, true);
-  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { stop(); if (eat) eat = Date.now() + 350; }, true); addEventListener('scroll', stop, true);
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { stop(); if (eat) eat = Date.now() + 350; }, true);
+  addEventListener('scroll', () => { if (t && held?.isConnected && Math.abs(held.getBoundingClientRect().top - top0) > 9) stop(); }, true);   // лента дней прокручивается сама — это не палец
   addEventListener('click', e => { if (!eat) return; const y = Date.now() < eat; eat = 0; if (y) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // палец отпустили: это конец долгого нажатия, а не нажатие
   addEventListener('contextmenu', e => { const el = find(e); if (!el) return; e.preventDefault(); if (e.pointerType !== 'touch' && !eat && !t) ctxOpen(el, e.clientX, e.clientY); }, true); }
 function openChat() { useHit('chat'); CH.hold = 0; overlay('chat', true); drawChat(); }
@@ -6135,7 +6136,7 @@ function oknShow() {
       const r = await was(op, a), t = r?.today; if (op === 'hist') r.days = []; if (op === 'progress') { r.first = r.day; r.days = r.days.filter(x => x.d === r.day).map(x => { const v = S.data.today; return { d: x.d, k: v.eat.kcal, p: v.eat.p, f: v.eat.f, c: v.eat.c, i: v.rows.length, n: v.norm.kcal, b: v.burn, s: v.steps, w: S.data.weights?.at(-1)?.kg || null, wa: v.water.ml || null }; }); }
       if (op === 'gam') { const g = zero(r); return { ...g, level: 'Новичок', levelN: 1, levelFrom: 0, nextLevel: { name: 'Ученик', at: 250 }, challenges: r.challenges, team: r.team, totals: r.totals, prs: [], bonus: { ...g.bonus, today: { pts: 0, raw: 0, mult: 1, parts: [] }, mult: 1, records: [] }, journey: { ...r.journey, km: 0, passed: [], next: { ...r.journey.next, left: 130 } } }; } if (op === 'period') return { ...r, empty: true };
       return r?.role === 'client' ? { ...r, fed: t.rows.length > 0, top: [], vids: [], tour: Demo.tour } : r; }; } }
-const APP_VER = 29;   // номер обычной версии, при выкатке меняет tools/release.mjs. Тест-версия — следующий номер
+const APP_VER = 30;   // номер обычной версии, при выкатке меняет tools/release.mjs. Тест-версия — следующий номер
 const isTester = () => { try { return !!S.data?.tester || localStorage.getItem('tester') === '1'; } catch { return false; } };
 const privRow = () => (PRIV_OK || BETA) && (S.data?.priv || 0) < PRIV_V ? `<button class="card tap tstr" id="privR">${icp('lock', 'floors')}<span class="sp"><b>Как хранятся твои данные</b><small>Прочитай и подтверди согласие, это один раз</small></span><span class="muted">${icn('chr', 0, 'ch')}</span></button>` : '';
 function openPriv(yes) {   // yes — согласие до анкеты: запомнит тот, кто открыл окно

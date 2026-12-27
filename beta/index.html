@@ -1085,8 +1085,10 @@ const Demo = (() => {
         const id = rows[rows.length - 1].id, card = { items: [{ id, name, grams: 150, kcal, p: 12, f: 8, c: 15, est: !!a.photo }], add: { kcal }, day: { kcal: v.eat.kcal, norm: v.norm.kcal }, state: (b => ({ big: b.word, small: b.line, tone: b.tone, k: b.k }))(dayBal(v.eat.kcal, v.norm.kcal, v.burn, { hour: kyivHour(Date.now()) })) };
         const tip = (a.voice ? '🎙 <i>банан средний</i>\n' : '') + (v.norm.p - v.eat.p > 30 ? `🥩 До цели по белку ещё ${Math.round(v.norm.p - v.eat.p)} г. Следующий приём сделай белковым: творог, курица, рыба, яйца.` : '');
         chat.push({ role: 'me', text: a.text || '', photo: !!a.photo, voice: !!a.voice, at: Date.now() }, { role: 'bot', text: tip, kb, card, at: Date.now() });
+        if (Demo.night) { const nq = { t: today, y: day(1) }; chat.at(-1).nq = nq; return { reply: tip, kb, card, nq, today: v }; }
         return { reply: tip, kb, card, today: v };
       }
+      if (op === 'food_day') { const m = chat.find(x => x.nq && x.card.items.some(i => a.ids.includes(i.id))), y = day(1); if (a.to === 'no') { delete m.nq; return { today: view(), chat: [...chat] }; } const q = pq(y), F = a.to === 'y' ? rows : q.rows, T = F === rows ? q.rows : rows; for (const id of a.ids) { const i = F.findIndex(x => x.id === id); if (i >= 0) T.push({ ...F.splice(i, 1)[0], at: a.to === 'y' ? y + 'T17:00:00Z' : new Date().toISOString() }); } if (a.to === 'y') m.day = y; else { delete m.day; delete m.nq; } return { chat: [...chat], view: pv(y), upd: { today: view() } }; }
       if (op === 'fs') { chat.forEach(m => m.kb = []); chat.push({ role: 'bot', text: '✏️ Исправил: гречка → <b>гречка варёная</b>' }); return { today: view(), chat }; }
       if (op === 'chat_clear') { chat.length = 0; return { chat: [] }; }
       if (op === 'hist') return { from: day(34), day: today, norm: 2250, protein: 180, days: Array.from({ length: 34 }, (_, i) => ({ day: day(34 - i), kcal: i % 9 === 4 ? 0 : Math.round(2250 + Math.sin(i * 1.3) * 330), items: 4, n: 2250 + (i % 3) * 180, b: 2510 + (i % 3) * 180 })).filter(x => x.kcal) };
@@ -4302,6 +4304,8 @@ const CH_TOP = () => { const fv = new Set((S.data.favs || []).map(f => String(f.
 const CH_TPL = [['⚖️ Вес', 'вес '], ['🚶 Шаги', 'прошёл шагов: '], ['🏋️ Тренировка', 'был в зале: ']];
 const dayLbl = d => { const t = kyivDay(Date.now()), y = kyivDay(Date.now() - 864e5); return d === t ? 'Сегодня' : d === y ? 'Вчера' : new Date(d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); };
 const TONE_COL = { neutral: 'var(--acc)', good: 'var(--acc)', warn: '#FFD24A', over: '#FF9F43', low: '#5EC8FF' };
+// ночью: «Это за вчера?». Ответил «да» — еда переезжает, и можно вернуть
+const nqBox = (m, its) => { const q = m.nq, L = its.filter(x => !x.gone).map(x => x.id).join(','); if (!q || !L || Date.now() - m.at > 12 * 36e5) return ''; const b = (to, l) => `<button data-ny="${to}" data-nids="${L}">${l}</button>`; return m.day ? `<div class="fc-est"><span>Перенёс на ${dRu(q.y)}</span>${b('t', 'Вернуть на ' + dRu(q.t))}</div>` : `<div class="fc-est"><span>Это за вчера, ${dRu(q.y)}?</span>${b('y', 'Да, за вчера')}${b('no', 'Нет, за сегодня')}</div>`; };
 function cardView(m) {
   const c = m.card, V = dayV(m.day), rows = V?.rows || [], isToday = m.day ? !!V : m.at ? kyivDay(m.at) === kyivDay(Date.now()) : true;
   const its = c.items.map(it => { const r = rows.find(x => x.id === it.id); return { ...it, g0: it.grams, ...(r ? { grams: r.grams, kcal: r.kcal, name: r.name } : {}), live: !!r, gone: isToday && !r }; });
@@ -4318,7 +4322,7 @@ function cardView(m) {
   return `<div class="bub bot fcard"><div class="fc-h">${icp('ok', 'good')}<span class="sp">Записал</span><b>+${N(sum)} ккал</b></div>
     ${its.map(x => m === CH.last && x.live && x.grams > 0 ? (q => `<div class="fc-it fc-ed"><button class="sp fc-n" data-row="${x.id}" data-d="${m.day || ''}"><span class="nm">${esc(x.name)}</span><span class="sm">${x.est ? '≈ ' : ''}<span data-gk="${x.id}">${N(q ? q.base.kcal * q.g / q.base.grams : x.kcal)} ккал</span></span></button><button class="fc-pm" data-gm="${x.id}" data-s="-1" data-d="${m.day || ''}" aria-label="Меньше: ${esc(x.name)}">${icn('minus')}</button><b data-gb="${x.id}">${N(q ? q.g : x.grams)} г</b><button class="fc-pm" data-gm="${x.id}" data-s="1" data-d="${m.day || ''}" aria-label="Больше: ${esc(x.name)}">${icn('plus')}</button></div>${x.est && !q && x.grams === x.g0 && !estOk(x.id) ? `<div class="fc-est"><span>≈ Это примерная оценка. Какая была порция?</span>${[[0.7, 'Меньше'], [1, 'Такая'], [1.4, 'Больше']].map(([k, l]) => `<button data-ge="${x.id}" data-k="${k}" data-d="${m.day || ''}">${l}</button>`).join('')}</div>` : ''}`)(CH.q?.[x.id]) : `<button class="fc-it ${x.gone ? 'gone' : ''}" ${x.live ? `data-row="${x.id}" data-d="${m.day || ''}"` : ''}><span class="sp"><span class="nm">${esc(x.name)}</span><span class="sm">${N(x.grams)} г${x.est ? ' · примерная оценка' : ''}</span></span><span class="kc">${N(x.kcal)}</span>${x.live ? `<span class="ch">${icn('chr', 0, 'ch')}</span>` : ''}</button>`).join('')}
     ${m === CH.last && !m.day && !pastDay() && m.at && Date.now() - m.at < 30 * 6e4 && its.some(x => x.live && x.est) && phoAsk(m) ? `<div class="fc-more"><span>На фото не видно? Добавь</span><div>${PHO.map(([t, l]) => `<button data-say="${t}">${l}</button>`).join('')}</div></div>` : ''}
-    ${isToday ? bar : ''}
+    ${nqBox(m, its)}${isToday ? bar : ''}
     ${m.text ? `<div class="fc-tip">${safeHtml(noCmds(m.text))}</div>` : ''}
     ${(m.kb || []).length ? `<div class="bkb">${m.kb.map(b => `<button data-fs="${b.id}" data-k="${b.k || 0}" data-d="${m.day || ''}">${esc(b.text)}</button>`).join('')}</div>` : ''}
     ${anyLive ? `<div class="fc-act"><button data-edit="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">${icg('pen', 'hint')}КБЖУ и название</button></div><div class="fc-act"><button data-again="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">${icg('rep', 'steps')}Ещё раз</button><button class="dl" data-undo="${its.filter(x => x.live).map(x => x.id).join(',')}" data-d="${m.day || ''}">${icg('undo', 'steps')}Отменить</button></div>` : ''}</div>`;
@@ -4413,6 +4417,12 @@ function drawChat() {
     if (CH.busy) return;
     const f = S.data.favs[+b.dataset.qf]; Platform.haptic();
     try { b.disabled = true; await dayCall('fav_use', { i: +b.dataset.qf, day: pd, rid: ridOf('fav', [f.name, pd]) }); ridOk('fav', [f.name, pd]); snack('✅ ' + f.name); } catch (e) { Platform.toast('Не получилось: ' + e.message); }
+    drawChat();
+  });
+  el.querySelectorAll('[data-ny]').forEach(b => b.onclick = async () => {
+    if (b.disabled) return; const box = b.parentElement, to = b.dataset.ny; box.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    try { const r = await dayCall('food_day', { ids: b.dataset.nids.split(',').map(Number), to, day: null }); S.data.chat = r.chat; Platform.haptic('medium'); if (to !== 'no') snack(to === 'y' ? 'Перенёс на вчера' : 'Вернул на сегодня'); }
+    catch (e) { Platform.toast('Не получилось: ' + e.message); }
     drawChat();
   });
   el.querySelectorAll('[data-fs]').forEach(b => b.onclick = async () => {
@@ -4518,7 +4528,7 @@ async function chatSend(payload, me, { day, meal } = chDay()) {
   drawChat();
   try {
     payload.rid ||= planId() + planId(); const r = await dayCall('say', { ...payload, day });
-    S.data.chat.push({ role: 'bot', ...dd, text: r.reply, kb: r.kb || [], card: r.card || undefined, ...(r.sug?.length ? { sug: r.sug } : {}), at: Date.now() });
+    S.data.chat.push({ role: 'bot', ...dd, text: r.reply, kb: r.kb || [], card: r.card || undefined, ...(r.nq ? { nq: r.nq } : {}), ...(r.sug?.length ? { sug: r.sug } : {}), at: Date.now() });
     Platform.haptic('medium');
   } catch (e) { const net = e.code === 'net' || e.code === 'wait' || e.code === 'server'; S.data.chat.push({ role: 'bot', ...dd, text: net ? 'Связь прервалась, не знаю, дошло ли. Нажми «Повторить»: дважды не запишу.' : 'Не получилось отправить: ' + esc(e.message), ...(net ? { retry: { payload, day, meal } } : {}) }); }
   CH.busy = false; drawChat(); if (!$('#chat').classList.contains('on')) render();
